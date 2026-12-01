@@ -93,6 +93,16 @@ def main(argv: list[str] | None = None) -> int:
                         help="spec ids to run, e.g. --only CSP-EN-301 CSP-EN-305")
     parser.add_argument("--reading-order", default="geometric",
                         choices=[item.value for item in TextReadingOrder])
+    # The web app runs "inventory_compact_document" (see api/app.py), and the
+    # compact wire format resolves a claim with no parameter_id to
+    # normalization_state="unresolved" on the way in. The whole_document
+    # strategy makes the model set that field itself, and a document whose
+    # quantities have no registry parameter then fails schema validation for a
+    # reason the product never hits in production. Measure what ships.
+    parser.add_argument("--strategy", default="inventory_compact_document",
+                        choices=["inventory_compact_document", "compact_document",
+                                 "whole_document", "focused_passes"],
+                        help="defaults to what the web app uses")
     args = parser.parse_args(argv)
 
     pdfs = sorted(p for p in args.pdfs.glob("*.pdf"))
@@ -121,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
             document = ingestor.ingest(pdf)
             run = CustomerRequirementRunner(
                 provider, source_pdf_bytes=pdf.read_bytes()
-            ).run(document)
+            ).run(document, strategy=args.strategy)
         except (IngestionError, CustomerExtractionError, ValueError) as error:
             print(f"{spec}: FAILED - {error}", flush=True)
             failed.append((spec, str(error)))
@@ -139,6 +149,7 @@ def main(argv: list[str] | None = None) -> int:
             json.dumps({
                 "spec_id": spec, "run_id": run.run_id, "provider": run.provider,
                 "model": run.model, "prompt_version": run.prompt_version,
+                "strategy": args.strategy,
                 "schema_version": run.schema_version,
                 "started_at": run.started_at.isoformat(),
                 "latency_ms": run.latency_ms,
@@ -151,7 +162,8 @@ def main(argv: list[str] | None = None) -> int:
               flush=True)
         written.append(spec)
 
-    print(f"\nwrote {len(written)} of {len(pdfs)}: {', '.join(written) or 'none'}")
+    print(f"\nstrategy: {args.strategy}")
+    print(f"wrote {len(written)} of {len(pdfs)}: {', '.join(written) or 'none'}")
     if failed:
         print("failed:")
         for spec, error in failed:
