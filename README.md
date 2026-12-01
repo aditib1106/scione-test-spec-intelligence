@@ -125,6 +125,10 @@ from recorded completion ratios, and older failure histories may be incomplete. 
 matching coverage and review burden are not accuracy. This page uses existing app/MySQL
 resources, adds no external monitoring service and makes no model calls.
 
+Use **Add specification** in the Library or **Add PDF** in PDF & review to
+select a file. You can replace or remove the selection before clicking
+**Save & open PDF**. Start analysis from the review page when ready.
+
 Source confirmation verifies extracted information; it does not approve lab support.
 Corrections save a reviewed-facts revision used by Library and matching, preserving the
 original model output. Changed source rows require fresh confirmation. Detailed source
@@ -137,7 +141,15 @@ sample instructions. In a gap report, the information icon beside a result opens
 assessment reason and available source evidence. Recorded provenance identifies AI
 assistance or a field comparison when available. Opening these details does not run AI.
 
-In Gap report, **Accept assessment** records the lab's review of the current findings.
+Gap report initially shows **Needs attention** when a specification has gaps
+or open questions. **All tests** includes the matched items. The report remembers
+the filter you choose for each specification in the browser tab.
+**Tests** counts whole tests. **Requirement checks** counts individual findings
+across those tests. Expand **Condition** or **Test specification** to compare the
+customer and lab values. Select **Full wording** for a shortened passage.
+On a phone, **Choose test** takes you to the list and selecting a test takes you
+back to its comparison.
+**Accept assessment** records the lab's review of the current findings.
 **Edit decision** records a follow-up plan and note, such as customer clarification,
 outsourcing or declining a test. Acceptance does not turn gaps or missing information
 into matches. Reviews belong to the exact saved assessment; changed inputs require a
@@ -146,9 +158,9 @@ history is a separate JSON export; the PDF remains an immutable assessment snaps
 **Review history → Related past reviews** looks up this lab's other documents with
 the same test name and recorded method references. It shows the earlier decision
 and comparison as context, without applying it to the current report. The lookup
-is bounded to recent history and skips oversized snapshots. **Report options →
-Review summary** shows one frozen saved report with a business-facing CSV export;
-it is a record of findings and decisions, not a final sign-off.
+is bounded to recent history and skips oversized snapshots. For a handoff,
+open **PDF & download → Review summary & CSV** to see and export the findings,
+decisions and customer follow-ups from the same saved snapshot.
 Maintainers can access the older mapping/quantity workflow through **Gap report →
 Report options → Review test matching**.
 

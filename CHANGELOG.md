@@ -7,6 +7,100 @@ the deployed commit and environment. Do not include credentials or private accou
 
 ## Unreleased
 
+### Lab workspace usability — 2026-11-30
+
+- PDF review shows the selected test and method together. Within a test,
+  consecutive requirements from the same stage share a heading. Page links
+  stay beside each requirement, including on narrow screens.
+- The gap report labels whole-test totals separately from individual checks.
+  Customer and lab values line up in each expanded section. Long passages
+  can be opened in place. On a phone, **Choose test** opens the list and a
+  selection returns the reader to the comparison.
+- Recording a customer clarification focuses the question when the form opens.
+  Reviewers can move straight to the contact field and enter a name there.
+- Both specification entry points use the same PDF selection and version form.
+  Users can replace or remove a file before saving. Leaving the page during a
+  save keeps the destination they chose.
+- A new gap report opens on items needing attention when there are any.
+  Reviewers can show all tests, keep their own filter, and find the saved review
+  summary and CSV in the download tab. On narrow screens the summary keeps each
+  test's finding and follow-up together.
+- Lab capability places the inventory counts beside the list and keeps methods,
+  rates and actions within reach on smaller screens. Method searches across the
+  lab, editors, catalog and reports recognize spacing and typographic dash
+  variants in identifiers.
+
+### Evidence used in automatic comparisons — 2026-11-30
+
+- Check the full PDF instruction before reporting that a required method is
+  missing from the lab. A method permitted for a supplier can be optional.
+  A single DC range cannot establish support for a second voltage or
+  superimposed excitation. A direction-specific lab restriction takes
+  precedence over a broader measurement label. Limits and prohibitions on a
+  scribe length stay available for review.
+- Recover a missing submitted-lot count from its quoted PDF instruction and
+  retain a verified customer release decision as a workflow note. Replaying
+  four identical model responses for one new CSP-EN-301 run moved the colour
+  test to fully matched. Its technical checks already passed. The gloss gap
+  remained visible.
+- Recognize signed intervals with repeated units. A result required in both
+  material directions now needs a covering lab range for each direction.
+  The report also checks explicitly declared DC voltage ranges and absolute
+  pH ranges whose scale is named in the specification.
+- A separate replay of the ten saved English specifications with the same
+  lab and catalog yielded three additional supported checks, one each in
+  CSP-EN-305, 306 and 307. Checks needing information fell from 300 to 297.
+  The nine gaps and all 27 overall test classifications were preserved.
+
+### English specification extraction and capability comparison — 2026-11-30
+
+- Match a physically verified panel size against both dimensions of the selected
+  lab service. Preserve independent shape and material requirements. Distinguish
+  a through-film scribe or a section reserved for thickness mapping from specimen
+  length. Compare separately reported machine and transverse direction ranges
+  only when the source defines the axes and the measurements have the same scope.
+- Identify a required, revision-specific method missing from the lab's complete
+  inventory when the PDF and catalog establish the method and its owner. The
+  result describes what the lab has registered. Unspecified revisions, uncertain
+  alternatives and incomplete declarations still need review.
+- Retain verified customer sign-off as a workflow note. Avoid asking a reviewer
+  to resolve a sample allocation already preserved with all its counts and
+  destinations in the source.
+- In a paired report replay using the ten English CSP-EN-301–310 PDFs, the same
+  lab and catalog, and the saved model proposals, matched checks rose from 175
+  to 186 and checks requiring clarification fell from 324 to 300. Of 27 test
+  items, one became fully matched, four remained partial, and five had a
+  documented method gap. Seventeen still required information. These are
+  observed pilot outcomes; accuracy requires independent ground truth.
+
+### Conditioning duration and lab workspace navigation — 2026-11-30
+
+- Correct a time tolerance copied from a neighboring temperature when the PDF
+  explicitly gives a single conditioning time. Record the original tolerance
+  and source location. In a paired replay of ten English specifications,
+  three time values were corrected. Two checks moved from needing information
+  to matched against a recorded lab range. The third still needed lab evidence.
+- The specification library shows one upload action on first use, a clear way
+  to reset an empty search, and a retry action if the saved library fails to load.
+  On phones, the file identity, review status and actions fit together, including
+  after closing the version or removal dialog.
+- Report links direct the reviewer to the source PDF for a source question and
+  to the lab record for a capability question. Search accepts compact method
+  codes and typographic dashes. The document and report menus handle opening
+  the page while its saved data is still loading.
+
+### Source-backed humidity comparisons and report review — 2026-11-30
+
+- Recognize a conditioning setting written as `65 ± 5% relative humidity` when
+  the cited passage supports the complete value, unit and tolerance. The lab's
+  declared range must cover the full tolerance. In a replay of 530 saved checks
+  from CSP-EN-301 through 310, the same shared condition on two CSP-EN-305 tests
+  changed from needing information to matched. All 528 other checks retained
+  their results, including four gaps.
+- In the report's **Needs attention** view, expanding a group shows its gaps and
+  open questions first. Reviewers can reveal the other checks in place or switch
+  to **All tests** to see the full comparison.
+
 ### Library layout, saved review updates and capability chronology — 2026-11-24
 
 Local implementation; not deployed. Hosted accounts and records are unchanged.

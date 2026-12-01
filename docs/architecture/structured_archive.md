@@ -128,9 +128,9 @@ saved snapshot instead of merging overlays under an incompatible export ID.
   Requested model aliases and resolved response versions
   are saved separately so an alias does not trigger a new call on every click.
 - Parameter-policy and input-projection revisions also bind the application matching
-  fingerprint. The current source normalizer is `atomic_requirements_v0_40`, parameter
-  policy `pilot_parameters_v7`, source review `0.21`, and semantic validation
-  `semantic_alignment_guards_v0_26`. Extraction uses `customer_requirements_compact_v0.18`
+  fingerprint. The current source normalizer is `atomic_requirements_v0_43`, parameter
+  policy `pilot_parameters_v8`, source review `0.23`, and semantic validation
+  `semantic_alignment_guards_v0_30`. Extraction uses `customer_requirements_compact_v0.18`
   and semantic matching uses `semantic_matching_v0_11`.
   The literal source-quantity audit is separately stamped as `native_clause_literal_v2`
   in saved comparisons and source/read-cache signatures. This diagnostic stamp is not
@@ -166,13 +166,13 @@ Every active requested clause stays represented. Missing information is distinct
 explicit limitation. A measurement/reporting range does not promise the material passes.
 Workflow instructions are retained as instructions, not inferred lab capabilities.
 Alternative methods and independent equipment configurations cannot be merged silently.
-Report policy `native_atoms_first_v6` retains document-level source-coverage hints
+Report policy `native_atoms_first_v9` retains document-level source-coverage hints
 in `source_coverage_issues` and report notes. The interactive report shows one compact
 warning with exact expandable notes and a link to the current specification. Filtering
 extracted items cannot hide that document warning; it does not rewrite per-claim
 verdicts or establish that an unverified phrase is a semantic omission.
 
-The comparison and source views use `atomic_requirements_v0_40_native_first`.
+The comparison and source views use `atomic_requirements_v0_43_native_first`.
 Grounded native atoms are the authoritative fact set. Legacy parser proposals,
 duplicates and residual wording stay in source-linked `normalization_actions`;
 genuinely uncovered numbers or material restrictions become source-review issues,
