@@ -206,7 +206,7 @@ PAGE_SCHEMA: dict[str, Any] = {
 
 #: Bumped whenever the prompt or either schema changes, so a stored run says
 #: which judge produced it.
-JUDGE_PROMPT_VERSION = "judge-v2"
+JUDGE_PROMPT_VERSION = "judge-v3"
 
 
 @dataclass
@@ -218,8 +218,23 @@ class JudgeVerdict:
     error: str | None = None
 
 
-def ask(provider: Any, referral: Referral) -> JudgeVerdict:
-    """One question, one call. Errors are recorded, never retried silently."""
+#: Seconds to wait before re-sending a request the provider rate-limited.
+#: Retrying a 429 re-sends an identical request after a transport refusal, so
+#: it does not weaken reproducibility the way retrying a model answer would.
+#: The product deliberately does not retry extraction; this is the harness.
+BACKOFF_SECONDS = (2, 8, 20)
+
+
+def ask(provider: Any, referral: Referral, pause: float = 0.0) -> JudgeVerdict:
+    """One question, one answer, with a wait and retry when rate-limited.
+
+    A refused call is not a wrong answer and must never be scored as one. The
+    first calibration run lost 26 of 36 cases to HTTP 429 and reported 28%
+    agreement, which read as a judge that could not tell requirements apart.
+    It had answered every case it was allowed to answer correctly.
+    """
+    import time
+
     from scione.providers.base import ProviderError, StructuredGenerationRequest
 
     schema = PAGE_SCHEMA if referral.kind == "page" else EQUIVALENCE_SCHEMA
@@ -229,10 +244,21 @@ def ask(provider: Any, referral: Referral) -> JudgeVerdict:
         schema_name="judge_verdict",
         json_schema=schema,
     )
-    try:
-        response = provider.generate_structured(request)
-    except ProviderError as exc:
-        return JudgeVerdict(referral.ref_id, referral.kind, "error", "", str(exc))
+    if pause:
+        time.sleep(pause)
+    last = ""
+    for attempt, wait in enumerate((*BACKOFF_SECONDS, None)):
+        try:
+            response = provider.generate_structured(request)
+            break
+        except ProviderError as exc:
+            last = str(exc)
+            rate_limited = getattr(exc, "http_status", None) == 429 or "429" in last
+            if not rate_limited or wait is None:
+                return JudgeVerdict(referral.ref_id, referral.kind, "error", "", last)
+            time.sleep(wait)
+    else:  # pragma: no cover - the loop always breaks or returns
+        return JudgeVerdict(referral.ref_id, referral.kind, "error", "", last)
     parsed = response.parsed or {}
     verdict = parsed.get("verdict")
     if not verdict:
@@ -374,39 +400,69 @@ GATE_OVERALL = 0.90
 GATE_DIFFERENT = 0.90
 
 
+#: A calibration needs most of its cases to have been answered at all. Below
+#: this the run is inconclusive, which is a different fact from a judge that
+#: disagrees, and is reported as such.
+MINIMUM_ANSWERED = 0.80
+
+
 @dataclass
 class Calibration:
     rows: list[dict] = field(default_factory=list)
     overall: float = 0.0
     on_different: float = 0.0
     passed: bool = False
+    answered: int = 0
+    cases: int = 0
     gate_overall: float = GATE_OVERALL
     gate_different: float = GATE_DIFFERENT
 
+    @property
+    def inconclusive(self) -> bool:
+        return not self.cases or self.answered < MINIMUM_ANSWERED * self.cases
+
     def as_dict(self) -> dict:
-        return {"gate": {"overall": self.gate_overall, "on_different": self.gate_different},
+        return {"gate": {"overall": self.gate_overall,
+                         "on_different": self.gate_different,
+                         "minimum_answered": MINIMUM_ANSWERED},
                 "overall": self.overall, "on_different": self.on_different,
-                "passed": self.passed, "cases": len(self.rows), "rows": self.rows}
+                "passed": self.passed, "inconclusive": self.inconclusive,
+                "cases": self.cases or len(self.rows), "answered": self.answered,
+                "not_answered": (self.cases or len(self.rows)) - self.answered,
+                "rates_are_over": "answered cases only",
+                "rows": self.rows}
 
 
-def calibrate(provider: Any, cases: list[CalibrationCase]) -> Calibration:
-    """Grade the judge on known answers. 'unclear' counts as a disagreement."""
-    rows, agree, diff_total, diff_agree = [], 0, 0, 0
+def calibrate(provider: Any, cases: list[CalibrationCase],
+              pause: float = 0.0) -> Calibration:
+    """Grade the judge on known answers.
+
+    Rates are over cases the judge actually answered. A call the provider
+    refused is not a wrong answer: counting it as one turned a judge that was
+    right on all ten cases it reached into a reported 28% agreement. 'unclear'
+    is a real answer and does count as a disagreement.
+    """
+    rows, agree, answered, diff_total, diff_agree = [], 0, 0, 0, 0
     for case in cases:
-        verdict = ask(provider, case.referral)
-        ok = verdict.verdict == case.truth
-        agree += ok
-        if case.truth == "different":
-            diff_total += 1
-            diff_agree += ok
+        verdict = ask(provider, case.referral, pause=pause)
+        errored = verdict.verdict == "error"
+        ok = (not errored) and verdict.verdict == case.truth
+        if not errored:
+            answered += 1
+            agree += ok
+            if case.truth == "different":
+                diff_total += 1
+                diff_agree += ok
         rows.append({"ref_id": case.referral.ref_id, "truth": case.truth,
-                     "judge": verdict.verdict, "agreed": ok, "basis": case.basis,
+                     "judge": verdict.verdict, "answered": not errored,
+                     "agreed": ok, "basis": case.basis,
                      "reason": verdict.reason, "error": verdict.error})
-    overall = agree / len(cases) if cases else 0.0
+    overall = agree / answered if answered else 0.0
     on_diff = diff_agree / diff_total if diff_total else 0.0
-    return Calibration(rows, overall, on_diff,
-                       passed=bool(cases) and overall >= GATE_OVERALL
-                       and on_diff >= GATE_DIFFERENT)
+    calibration = Calibration(rows, overall, on_diff, False, answered, len(cases))
+    calibration.passed = (not calibration.inconclusive
+                          and overall >= GATE_OVERALL and on_diff >= GATE_DIFFERENT)
+    return calibration
 
 
 # ---------------------------------------------------------------- applying
@@ -462,10 +518,14 @@ def summarise_judge(fact_rows: list[dict], calibration: Calibration) -> dict:
         "fully_right_rules_only": rule_right,
         "fully_right_with_judge": judge_right if calibration.passed else None,
         "moved_by_judge": (judge_right - rule_right) if calibration.passed else None,
-        "note": ("The judge did not clear calibration, so it did not run and only "
-                 "rule figures are reported." if not calibration.passed else
-                 "Rule verdicts are unchanged; the judge only settled rows the "
-                 "rules left open."),
+        "note": (
+            "Calibration could not be completed: too many calls were refused by "
+            "the provider to judge anything from them. This says nothing about "
+            "whether the judge is any good." if calibration.inconclusive else
+            "The judge did not clear calibration, so it did not run and only "
+            "rule figures are reported." if not calibration.passed else
+            "Rule verdicts are unchanged; the judge only settled rows the rules "
+            "left open."),
     }
 
 

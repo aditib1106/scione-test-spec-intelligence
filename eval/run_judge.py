@@ -90,6 +90,9 @@ def main() -> int:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--limit", type=int, default=0,
                         help="grade at most this many referrals (0 = all); for a cheap trial run")
+    parser.add_argument("--pause", type=float, default=0.5,
+                        help="seconds to wait between calls. The provider rate-limits "
+                             "a fast loop; a refused call is not a verdict.")
     parser.add_argument("--skip-calibration", action="store_true",
                         help=argparse.SUPPRESS)  # for tests only; never for a reported run
     args = parser.parse_args()
@@ -110,16 +113,23 @@ def main() -> int:
     cases = calibration_set(key)
     print(f"calibrating on {len(cases)} known answers "
           f"({sum(c.truth == 'different' for c in cases)} of them 'different')...")
-    calibration = calibrate(provider, cases)
+    calibration = calibrate(provider, cases, pause=args.pause)
     (args.out / "judge_calibration.json").write_text(
         json.dumps(calibration.as_dict(), indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"  overall {calibration.overall:.0%}, on 'different' {calibration.on_different:.0%} "
-          f"-> {'PASS' if calibration.passed else 'FAIL'}")
+    print(f"  answered {calibration.answered} of {calibration.cases}; "
+          f"overall {calibration.overall:.0%}, on 'different' {calibration.on_different:.0%} "
+          f"-> {'INCONCLUSIVE' if calibration.inconclusive else 'PASS' if calibration.passed else 'FAIL'}")
 
     if not calibration.passed and not args.skip_calibration:
         summary = summarise_judge(facts, calibration)
         (args.out / "judge_summary.json").write_text(
             json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+        if calibration.inconclusive:
+            print(f"\nOnly {calibration.answered} of {calibration.cases} calibration calls "
+                  f"were answered; the rest were refused by the provider.\n"
+                  "That is not a verdict on the judge. Re-run with a longer --pause, or "
+                  "wait for the rate limit to clear.")
+            return 3
         print("\nThe judge did not clear calibration, so it has not graded anything.\n"
               "Rule-only figures stand. See judge_calibration.json for which cases it "
               "got wrong.")
@@ -139,7 +149,7 @@ def main() -> int:
 
     verdicts = []
     for index, referral in enumerate(referrals, start=1):
-        verdicts.append(ask(provider, referral))
+        verdicts.append(ask(provider, referral, pause=args.pause))
         if index % 10 == 0 or index == len(referrals):
             print(f"  {index}/{len(referrals)}")
 

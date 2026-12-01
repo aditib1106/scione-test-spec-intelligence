@@ -158,3 +158,56 @@ def test_the_question_does_not_assume_the_answer():
                  pred_text="cycle_low_temperature = -20 C").question()
     assert "may" in q and "different details" in q
     assert not q.startswith("Two statements of the same")
+
+
+def test_a_refused_call_is_not_a_wrong_answer():
+    """26 of 36 calls came back HTTP 429 and were scored as disagreements,
+    turning a judge that was right on everything it answered into 28%."""
+    from scione_eval.judge import Calibration
+
+    cal = Calibration(rows=[], overall=1.0, on_different=1.0, passed=False,
+                      answered=10, cases=36)
+    assert cal.inconclusive is True
+    assert cal.as_dict()["not_answered"] == 26
+
+
+def test_enough_answers_is_not_inconclusive():
+    from scione_eval.judge import Calibration
+
+    cal = Calibration(rows=[], overall=1.0, on_different=1.0, passed=True,
+                      answered=36, cases=36)
+    assert cal.inconclusive is False
+
+
+def test_calibration_rates_ignore_refused_calls(monkeypatch):
+    import scione_eval.judge as judge
+    from scione_eval.judge import CalibrationCase, Referral, calibrate
+
+    monkeypatch.setattr(judge, "BACKOFF_SECONDS", ())  # do not really wait
+
+    class Provider:
+        """Answers correctly, then is rate-limited for good."""
+        def __init__(self):
+            self.calls = 0
+
+        def generate_structured(self, request):
+            from scione.providers.base import ProviderError
+            self.calls += 1
+            if self.calls > 2:
+                raise ProviderError("Sail API request failed (HTTP 429).")
+            truth = "same" if "A: x" in request.user_prompt else "different"
+            return type("R", (), {"parsed": {"verdict": truth, "reason": ""},
+                                  "raw_text": ""})()
+
+    def case(truth, a, b):
+        return CalibrationCase(
+            Referral(ref_id=f"c{a}", kind="wording", spec="S", req="R", fact="F",
+                     key_text=a, pred_text=b), truth=truth, basis="")
+
+    cases = [case("same", "x", "x"), case("different", "y", "z"),
+             case("same", "x", "x"), case("different", "y", "z")]
+    cal = calibrate(Provider(), cases)
+    assert cal.answered == 2
+    assert cal.overall == 1.0          # right on everything it answered
+    assert cal.inconclusive is True    # but not enough of them to conclude
+    assert cal.passed is False
