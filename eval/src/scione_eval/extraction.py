@@ -37,6 +37,15 @@ class Fact:
     unit: str | None
     page: int | None
     ident: str = ""
+    #: How the SYSTEM identified this fact, when the fact came from a real
+    #: extraction: the registry parameter it chose, the stage it put it in,
+    #: and whether it managed to resolve it at all. None on answer-key facts,
+    #: whose parameter names are the key's own wording and have to be mapped.
+    #: Re-deriving these for a system fact would throw away the system's work
+    #: and mark every claim unresolved.
+    registry_parameter: str | None = None
+    stage: str | None = None
+    state: str | None = None
     #: The sentence on the cited page that states this fact, where the key
     #: carries one. The product refuses to compare a claim it cannot find in
     #: the page text, so a fact without a quote cannot be matched at all.
@@ -148,6 +157,9 @@ def adapt_system_extraction(doc: dict) -> list[Req]:
                 # product's grounding gate looks for exactly this text inside
                 # the requirement's evidence, so an end-to-end run needs it.
                 quote=c.get("raw_text"),
+                registry_parameter=c.get("parameter_id"),
+                stage=c.get("stage"),
+                state=c.get("normalization_state") or "unresolved",
             ))
         evidence = [{"page": e["page"], "quote": e.get("quote", "")}
                     for e in r.get("evidence", []) if e.get("quote")]

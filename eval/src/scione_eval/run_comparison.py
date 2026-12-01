@@ -77,13 +77,24 @@ def _claims(req: Req) -> list[dict]:  # noqa: C901
     """
     out = []
     for i, f in enumerate(req.facts, 1):
-        pid, stage, mapped = map_parameter(f.parameter)
-        grounded = mapped and bool(f.quote)
+        if f.state is not None:
+            # A fact from a real extraction: the system already chose a
+            # registry parameter and a stage and said whether it resolved
+            # them. Those are its answer and the thing under test. Running its
+            # parameter_id through the answer key's vocabulary -- which maps
+            # the key's own wording, not registry names -- resolves nothing
+            # and silently marks every claim unresolved.
+            pid, stage = f.registry_parameter, f.stage
+            grounded = f.state != "unresolved" and bool(pid)
+        else:
+            pid, stage, mapped = map_parameter(f.parameter)
+            grounded = mapped and bool(f.quote)
         c = {"id": f"{req.ident}_c{i}", "parameter_id": pid if grounded else None,
              "label": f.parameter,
              "kind": _KIND.get(f.kind or "cond", "condition"),
              "stage": stage or "general",
-             "normalization_state": "reviewed" if grounded else "unresolved",
+             "normalization_state": (f.state if f.state is not None
+                                     else ("reviewed" if grounded else "unresolved")),
              "unit": f.unit,
              "source_pages": [f.page] if f.page else [],
              # The source sentence is the claim's own text. Without it the

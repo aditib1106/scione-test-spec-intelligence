@@ -123,3 +123,44 @@ def test_a_requirement_never_reported_shows_in_the_verdict_mix():
     out = score_rows(rows, key)
     assert out["verdict_mix"]["not_reported"] == 1
     assert sum(out["verdict_mix"].values()) == out["requirements_seen"]
+
+
+def test_a_system_fact_keeps_the_parameter_the_system_chose():
+    """The system's parameter_id is its answer and the thing under test.
+    Mapping it through the answer key's vocabulary -- which maps the key's own
+    wording, not registry names -- resolves nothing and marks every claim
+    unresolved, which is what turned the first end-to-end run into noise."""
+    from scione_eval.extraction import Fact, Req
+    from scione_eval.run_comparison import _claims
+
+    fact = Fact(parameter="duration", kind="cond", operator="=", value=240, unit="h",
+                page=1, ident="c1", quote="Expose for 240 h.",
+                registry_parameter="duration", stage="exposure", state="reviewed")
+    claim = _claims(Req("R1", "Salt spray", ["ISO 1"], [fact], [1]))[0]
+    assert claim["parameter_id"] == "duration"
+    assert claim["stage"] == "exposure"
+    assert claim["normalization_state"] == "reviewed"
+
+
+def test_an_unresolved_system_fact_stays_unresolved():
+    from scione_eval.extraction import Fact, Req
+    from scione_eval.run_comparison import _claims
+
+    fact = Fact(parameter="odd_thing", kind="cond", operator="=", value=1, unit="x",
+                page=1, ident="c1", quote="Odd thing 1 x.",
+                registry_parameter=None, stage=None, state="unresolved")
+    claim = _claims(Req("R1", "t", [], [fact], [1]))[0]
+    assert claim["parameter_id"] is None
+    assert claim["normalization_state"] == "unresolved"
+
+
+def test_an_answer_key_fact_is_still_mapped():
+    """Key facts carry the key's wording and must go through the vocabulary."""
+    from scione_eval.extraction import Fact, Req
+    from scione_eval.run_comparison import _claims
+
+    fact = Fact(parameter="exposure_duration", kind="cond", operator="=", value=240,
+                unit="h", page=1, ident="c1", quote="Expose for 240 h.")
+    claim = _claims(Req("R1", "Salt spray", ["ISO 1"], [fact], [1]))[0]
+    assert claim["parameter_id"] == "duration"
+    assert claim["normalization_state"] == "reviewed"
