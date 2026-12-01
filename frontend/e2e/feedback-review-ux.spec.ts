@@ -178,7 +178,7 @@ test("Pending excludes the selected confirmed test and stays empty after the las
   await expect(selected).toBeDisabled();
   await expect(
     page.getByRole("button", { name: "Pending", exact: true }),
-  ).toHaveClass(/MuiButton-contained/);
+  ).toHaveAttribute("aria-pressed", "true");
   if (testInfo.project.name === "desktop") {
     const sourcePage = page.getByRole("img", { name: /^PDF page/ }).first();
     await expect(sourcePage).toBeVisible();

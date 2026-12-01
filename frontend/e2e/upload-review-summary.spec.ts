@@ -43,7 +43,14 @@ test("saved uploads are explicit and review notes stay compact above the PDF", a
     }),
   );
   let modelPosts = 0;
+  let uploads = 0;
   page.on("request", (sent) => {
+    if (
+      sent.method() === "POST" &&
+      new URL(sent.url()).pathname === "/api/specifications"
+    ) {
+      uploads++;
+    }
     if (
       sent.method() === "POST" &&
       /\/api\/specifications\/[^/]+\/(analysis|matching)$/.test(
@@ -70,11 +77,26 @@ test("saved uploads are explicit and review notes stay compact above the PDF", a
   await expect(page.getByText(sourceCheck, { exact: true })).toBeVisible();
   await expect(page.getByText(documentNote, { exact: true })).toBeVisible();
   await summary.click();
-  await page.locator('input[type="file"]').setInputFiles({
+  const add = page.getByRole("button", { name: "Add PDF", exact: true });
+  const dialog = page.getByRole("dialog", {
+    name: "Add customer specification",
+  });
+  const file = {
     name: "renamed-copy.pdf",
     mimeType: "application/pdf",
     buffer: pdf,
-  });
+  };
+  await add.click();
+  await dialog.locator('input[type="file"]').setInputFiles(file);
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+  await expect(dialog).not.toBeVisible();
+  await expect(
+    page.getByRole("combobox", { name: "Saved specification" }),
+  ).toHaveValue(source.original_name);
+  expect(uploads).toBe(0);
+  await add.click();
+  await dialog.locator('input[type="file"]').setInputFiles(file);
+  await dialog.getByRole("button", { name: "Save & open PDF" }).click();
   await expect(
     page.getByText(
       "Opened saved analysis for this file in your lab. No new analysis started.",
@@ -88,6 +110,7 @@ test("saved uploads are explicit and review notes stay compact above the PDF", a
     page.getByText("Saved as renamed-copy.pdf.", { exact: false }),
   ).toHaveCount(0);
   expect(modelPosts).toBe(0);
+  expect(uploads).toBe(1);
 });
 
 test("adding an existing file through the library preserves metadata and explains saved analysis", async ({

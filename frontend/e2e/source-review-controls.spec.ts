@@ -136,9 +136,17 @@ test("source references stay compact, notes expand on demand, and editing focuse
   await expect(
     page.getByRole("tab", { name: "Conditions (1)", exact: true }),
   ).toBeVisible();
+  const specificationTab = page.getByRole("tab", {
+    name: "Test specification",
+    exact: true,
+  });
+  await specificationTab.click();
   await expect(
-    page.getByRole("tab", { name: "Test specification (0)", exact: true }),
+    page.getByText("Requirement as written in the specification", {
+      exact: true,
+    }),
   ).toBeVisible();
+  await page.getByRole("tab", { name: "Conditions (1)", exact: true }).click();
   await expect(table.getByRole("row")).toHaveCount(2); // heading plus one actual parameter
   const reference = table
     .getByRole("button", { name: /^View condition source on page/ })
@@ -198,21 +206,9 @@ test("source references stay compact, notes expand on demand, and editing focuse
       ),
   );
   await page
-    .getByRole("table", { name: "Test details" })
+    .getByRole("region", { name: "Selected test details", exact: true })
     .evaluate((element) => {
-      for (
-        let parent = element.parentElement;
-        parent;
-        parent = parent.parentElement
-      ) {
-        if (
-          getComputedStyle(parent).overflowY === "auto" &&
-          parent.scrollHeight > parent.clientHeight
-        ) {
-          parent.scrollTop = 0;
-          break;
-        }
-      }
+      element.scrollTop = 0;
     });
   const cleanLayout = await layoutFacts();
   expect(cleanLayout.header.top).toBe(0);

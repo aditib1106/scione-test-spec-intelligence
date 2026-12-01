@@ -95,7 +95,7 @@ test("previous and next pending navigation skip confirmed tests without saving d
   await expect(selected).toContainText(pending[1].original_test_name);
   await expect(
     page.getByRole("button", { name: "Pending", exact: true }),
-  ).toHaveClass(/MuiButton-contained/);
+  ).toHaveAttribute("aria-pressed", "true");
   expect(source.review!.decisions[confirmed.id].status).toBe("confirmed");
   expect(Object.keys(source.review!.decisions)).toEqual([confirmed.id]);
   expect(writes).toBe(0);

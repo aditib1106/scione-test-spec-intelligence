@@ -39,6 +39,7 @@ import DocumentScannerOutlinedIcon from "@mui/icons-material/DocumentScannerOutl
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import MoreHorizRoundedIcon from "@mui/icons-material/MoreHorizRounded";
 import ExtractionEvidence from "../components/ExtractionEvidence";
+import SourcePageReference from "../components/SourcePageReference";
 import {
   ApiError,
   apiFetch,
@@ -60,6 +61,8 @@ import ExtractionReviewTable, {
 import InferenceProgress, {
   recordInferenceDuration,
 } from "../components/InferenceProgress";
+import SpecificationDetailsDialog from "../components/SpecificationDetailsDialog";
+import { useSpecificationLibrary } from "../useSpecificationLibrary";
 import SpecificationReviewSummary from "../components/SpecificationReviewSummary";
 import DocumentNotes from "../components/DocumentNotes";
 import type {
@@ -256,8 +259,8 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
   );
   const [permission, setPermission] = useState(false);
   const [freeTierConfirmed, setFreeTierConfirmed] = useState(false);
-  const [uploading, setUploading] = useState(false);
-  const [uploadError, setUploadError] = useState("");
+  const [addingSpecification, setAddingSpecification] = useState(false);
+  const { library, families } = useSpecificationLibrary(addingSpecification);
   const [uploadReceipt, setUploadReceipt] =
     useState<SpecificationUploadReceipt | null>(null);
   useEffect(() => {
@@ -323,8 +326,11 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
   const requestedSourcePage = params.get("page");
 
   useEffect(() => {
-    setBatchOpen(false);
     setDocumentActions(null);
+  }, [documentId]);
+
+  useEffect(() => {
+    setBatchOpen(false);
     setReviewActions(null);
     setBatchIds([]);
     setBatchAck(false);
@@ -842,31 +848,6 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
     }
   };
 
-  const upload = async (file?: File) => {
-    if (!file) return;
-    setUploading(true);
-    setUploadError("");
-    setUploadReceipt(null);
-    try {
-      const form = new FormData();
-      form.append("file", file);
-      const result = await request<SpecificationUploadReceipt>(
-        "/api/specifications",
-        {
-          method: "POST",
-          body: form,
-        },
-      );
-      setUploadReceipt(result);
-      onRefresh();
-      lastRequirementParam.current = null;
-      setParams({ document: result.document_id });
-    } catch (reason) {
-      setUploadError(errorText(reason));
-    } finally {
-      setUploading(false);
-    }
-  };
   const analyze = async () => {
     if (
       analysisSubmitting.current ||
@@ -1190,6 +1171,25 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
   const sourceNotices = selected
     ? (data?.assessments[selected.id]?.notices ?? [])
     : [];
+  const identitySource = (field: "name" | "method") => {
+    if (!selected) return null;
+    const exact = selected.evidence.find((evidence) =>
+      field === "method"
+        ? selected.requested_methods.some((method) =>
+            evidence.quote.includes(method.code),
+          )
+        : evidence.quote.includes(selected.original_test_name),
+    );
+    const page = exact?.page ?? selected.evidence[0]?.page;
+    return page ? (
+      <SourcePageReference
+        compact
+        page={page}
+        label={`View ${field} source on page ${page}`}
+        onClick={() => locateSource(field, page)}
+      />
+    ) : null;
+  };
   const selectedStatusChip =
     selected && states[state] ? (
       <Chip
@@ -1199,7 +1199,23 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
             ? "Added by you"
             : states[state].label
         }
-        color={states[state].color}
+        sx={{
+          height: 22,
+          fontSize: 11,
+          fontWeight: 650,
+          bgcolor:
+            states[state].color === "warning"
+              ? "#fff0d6"
+              : states[state].color === "success"
+                ? "#e7f3ec"
+                : "#eef1f5",
+          color:
+            states[state].color === "warning"
+              ? "#80510c"
+              : states[state].color === "success"
+                ? "#205d45"
+                : "text.secondary",
+        }}
       />
     ) : null;
   const detail = selected ? (
@@ -1215,11 +1231,8 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
         onSource={locateSource}
       />
       <ExtractionReviewTable
-        compactIdentity
         requirement={selected}
         claims={data?.normalized_requirements?.[selected.id]?.claims}
-        displayName={displayTestName(selected)}
-        sourceField={sourceField}
         sourceClaimId={sourceClaimId}
         onSource={locateSource}
       />
@@ -1282,21 +1295,11 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
       />
       <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
         <Button
-          component="label"
           variant="outlined"
           startIcon={<UploadFileOutlinedIcon />}
-          disabled={uploading}
+          onClick={() => setAddingSpecification(true)}
         >
-          {uploading ? "Saving…" : "Add PDF"}
-          <input
-            hidden
-            type="file"
-            accept="application/pdf,.pdf"
-            onChange={(event) => {
-              void upload(event.target.files?.[0]);
-              event.currentTarget.value = "";
-            }}
-          />
+          Add PDF
         </Button>
         {data?.run && data.document_id === documentId && (
           <Button
@@ -1320,13 +1323,13 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
           <IconButton
             size="small"
             aria-label="Document actions"
+            disabled={data?.document_id !== documentId}
             onClick={(event) => setDocumentActions(event.currentTarget)}
           >
             <MoreHorizRoundedIcon />
           </IconButton>
         </Tooltip>
       </Stack>
-      {uploadError && <Alert severity="error">{uploadError}</Alert>}
     </Stack>
   );
 
@@ -1375,6 +1378,23 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
           {documentControls}
         </Stack>
 
+        {addingSpecification && (
+          <SpecificationDetailsDialog
+            families={families}
+            familiesReady={Boolean(library.data)}
+            familiesError={library.error}
+            onRetryFamilies={library.refresh}
+            onClose={() => setAddingSpecification(false)}
+            onRefresh={onRefresh}
+            onSaved={(id, receipt) => {
+              setAddingSpecification(false);
+              setUploadReceipt(receipt);
+              lastRequirementParam.current = null;
+              documentNavigationIntent.current = id === documentId ? null : id;
+              setParams({ document: id });
+            }}
+          />
+        )}
         {uploadReceipt?.document_id === documentId && uploadReceipt.reused && (
           <Alert severity="info" sx={{ py: 0 }}>
             {uploadReceipt.has_saved_analysis
@@ -1404,23 +1424,12 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
               justifyContent="center"
             >
               <Button
-                component="label"
                 variant="contained"
                 startIcon={<UploadFileOutlinedIcon />}
-                disabled={uploading}
+                onClick={() => setAddingSpecification(true)}
               >
-                {uploading ? "Saving…" : "Choose PDF"}
-                <input
-                  hidden
-                  type="file"
-                  accept="application/pdf,.pdf"
-                  onChange={(event) => {
-                    void upload(event.target.files?.[0]);
-                    event.currentTarget.value = "";
-                  }}
-                />
+                Add PDF
               </Button>
-
               <Typography
                 variant="caption"
                 color="text.secondary"
@@ -1429,11 +1438,6 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
                 Scanned PDFs: OCR coming soon.
               </Typography>
             </Stack>
-            {uploadError && (
-              <Alert severity="error" sx={{ mt: 2 }}>
-                {uploadError}
-              </Alert>
-            )}
             <Typography
               variant="caption"
               color="text.secondary"
@@ -1958,49 +1962,65 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
               >
                 {data.run ? (
                   <>
-                    <Stack
-                      direction={{ xs: "column", sm: "row" }}
-                      alignItems={{ sm: "center" }}
-                      justifyContent="space-between"
-                      gap={1}
+                    <Box
+                      sx={{
+                        display: "grid",
+                        gridTemplateColumns: "minmax(0,1fr) auto",
+                        alignItems: "center",
+                        columnGap: 0.75,
+                        rowGap: 0.35,
+                      }}
                     >
-                      <Box sx={{ minWidth: 0 }}>
+                      <Typography
+                        variant="subtitle1"
+                        fontWeight={650}
+                        lineHeight={1.35}
+                      >
+                        Test requirements
+                      </Typography>
+                      <Stack direction="row" gap={0.5} alignItems="center">
                         <Stack
+                          role="group"
+                          aria-label="Review filter"
                           direction="row"
-                          alignItems="center"
-                          gap={0.75}
-                          flexWrap="wrap"
+                          sx={{
+                            p: "2px",
+                            bgcolor: "#f2f5f9",
+                            border: "1px solid",
+                            borderColor: "divider",
+                            borderRadius: 1.5,
+                            "& .MuiButton-root": {
+                              minWidth: 44,
+                              minHeight: 28,
+                              px: 1,
+                              py: 0.25,
+                              fontSize: 12,
+                              color: "text.secondary",
+                            },
+                            '& .MuiButton-root[aria-pressed="true"]': {
+                              bgcolor: "#fff",
+                              color: "primary.dark",
+                              boxShadow: "0 1px 3px #152f511c",
+                            },
+                          }}
                         >
-                          <Typography variant="subtitle1" fontWeight={700}>
-                            Test requirements
-                          </Typography>
-                          {selectedStatusChip}
+                          <Button
+                            size="small"
+                            aria-pressed={filter === "pending"}
+                            disabled={reviewBusy}
+                            onClick={() => setFilter("pending")}
+                          >
+                            Pending
+                          </Button>
+                          <Button
+                            size="small"
+                            aria-pressed={filter === "all"}
+                            disabled={reviewBusy}
+                            onClick={() => setFilter("all")}
+                          >
+                            All
+                          </Button>
                         </Stack>
-                        <Typography variant="caption" color="text.secondary">
-                          {requirements.length} tests · {actionableIds.length}{" "}
-                          {actionableIds.length === 1 ? "needs" : "need"} your
-                          review
-                          {state === "needs_attention" &&
-                            ` · Pending item ${actionableIds.indexOf(selectedId) + 1} of ${actionableIds.length}`}
-                        </Typography>
-                      </Box>
-                      <Stack direction="row" spacing={0.5}>
-                        <Button
-                          size="small"
-                          variant={filter === "pending" ? "contained" : "text"}
-                          disabled={reviewBusy}
-                          onClick={() => setFilter("pending")}
-                        >
-                          Pending
-                        </Button>
-                        <Button
-                          size="small"
-                          variant={filter === "all" ? "contained" : "text"}
-                          disabled={reviewBusy}
-                          onClick={() => setFilter("all")}
-                        >
-                          All
-                        </Button>
                         <Tooltip title="More review actions">
                           <IconButton
                             size="small"
@@ -2014,73 +2034,191 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
                           </IconButton>
                         </Tooltip>
                       </Stack>
-                    </Stack>
-                    <Stack
-                      direction="row"
-                      alignItems="center"
-                      gap={0.5}
-                      sx={{ mt: 1.25 }}
+                      <Stack
+                        direction="row"
+                        justifyContent="space-between"
+                        alignItems="center"
+                        useFlexGap
+                        flexWrap="wrap"
+                        gap={0.5}
+                        sx={{ gridColumn: "1 / -1" }}
+                      >
+                        <Typography variant="caption" color="text.secondary">
+                          {requirements.length}{" "}
+                          {requirements.length === 1 ? "test" : "tests"} ·{" "}
+                          {state === "needs_attention"
+                            ? `Pending item ${actionableIds.indexOf(selectedId) + 1} of ${actionableIds.length}`
+                            : `${actionableIds.length} ${actionableIds.length === 1 ? "needs" : "need"} your review`}
+                        </Typography>
+                        {selectedStatusChip}
+                      </Stack>
+                    </Box>
+                    <Box
+                      component="section"
+                      aria-label="Test and method"
+                      sx={{
+                        mt: 1.25,
+                        minWidth: 0,
+                        pb: 0.75,
+                        borderBottom: "1px solid",
+                        borderColor: "divider",
+                      }}
                     >
-                      <FormControl fullWidth size="small" sx={{ minWidth: 0 }}>
-                        <InputLabel id="selected-test-label">
-                          Selected test
-                        </InputLabel>
-                        <Select
-                          labelId="selected-test-label"
-                          label="Selected test"
-                          value={selected?.id ?? ""}
-                          onChange={(event) =>
-                            selectRequirement(event.target.value)
-                          }
-                          disabled={!displayed.length || reviewBusy}
+                      <Stack direction="row" alignItems="center" gap={0.5}>
+                        <FormControl
+                          fullWidth
+                          size="small"
+                          sx={{ minWidth: 0 }}
                         >
-                          {displayed.map((item) => (
-                            <MenuItem key={item.id} value={item.id}>
-                              <Typography
-                                variant="body2"
-                                sx={{ whiteSpace: "normal" }}
-                              >
-                                {displayTestName(item)}
-                              </Typography>
-                            </MenuItem>
-                          ))}
-                        </Select>
-                      </FormControl>
-                      {actionableIds.length > 0 && (
+                          <Select
+                            inputProps={{ "aria-label": "Selected test" }}
+                            value={selected?.id ?? ""}
+                            displayEmpty
+                            renderValue={() =>
+                              selected ? (
+                                <Typography
+                                  component="h2"
+                                  variant="subtitle1"
+                                  title={selected.original_test_name}
+                                  sx={{
+                                    fontSize: { xs: 15, md: 16 },
+                                    lineHeight: 1.36,
+                                    fontWeight: 650,
+                                    letterSpacing: "-.015em",
+                                    whiteSpace: "normal",
+                                    overflowWrap: "anywhere",
+                                    display: "-webkit-box",
+                                    WebkitLineClamp: 2,
+                                    WebkitBoxOrient: "vertical",
+                                    overflow: "hidden",
+                                  }}
+                                >
+                                  {displayTestName(selected)}
+                                </Typography>
+                              ) : (
+                                "Select a test"
+                              )
+                            }
+                            sx={{
+                              bgcolor:
+                                sourceField === "name"
+                                  ? "#edf4ff"
+                                  : "background.paper",
+                              "& .MuiSelect-select": { py: 0.7, pl: 1.1 },
+                            }}
+                            onChange={(event) =>
+                              selectRequirement(event.target.value)
+                            }
+                            disabled={!displayed.length || reviewBusy}
+                          >
+                            {displayed.map((item) => (
+                              <MenuItem key={item.id} value={item.id}>
+                                <Typography
+                                  variant="body2"
+                                  sx={{ whiteSpace: "normal" }}
+                                >
+                                  {displayTestName(item)}
+                                </Typography>
+                              </MenuItem>
+                            ))}
+                          </Select>
+                        </FormControl>
+                        {identitySource("name")}
+                        {actionableIds.length > 0 && (
+                          <Stack
+                            direction="row"
+                            spacing={0.25}
+                            alignItems="center"
+                          >
+                            <Tooltip title="Previous pending test">
+                              <span>
+                                <IconButton
+                                  size="small"
+                                  disabled={reviewBusy || !previousPendingId}
+                                  onClick={() =>
+                                    navigatePending(previousPendingId)
+                                  }
+                                  aria-label="Previous pending test"
+                                >
+                                  <ChevronLeftIcon fontSize="small" />
+                                </IconButton>
+                              </span>
+                            </Tooltip>
+                            <Tooltip title="Next pending test">
+                              <span>
+                                <IconButton
+                                  size="small"
+                                  disabled={reviewBusy || !nextPendingId}
+                                  onClick={() => navigatePending(nextPendingId)}
+                                  aria-label="Next pending test"
+                                >
+                                  <ChevronRightIcon fontSize="small" />
+                                </IconButton>
+                              </span>
+                            </Tooltip>
+                          </Stack>
+                        )}
+                      </Stack>
+                      {selected && (
                         <Stack
                           direction="row"
-                          spacing={0.25}
+                          useFlexGap
+                          flexWrap="wrap"
                           alignItems="center"
+                          columnGap={0.75}
+                          sx={{
+                            pt: 0.6,
+                            pl: 0.3,
+                            bgcolor:
+                              sourceField === "method" ? "#edf4ff" : undefined,
+                          }}
                         >
-                          <Tooltip title="Previous pending test">
-                            <span>
-                              <IconButton
-                                size="small"
-                                disabled={reviewBusy || !previousPendingId}
-                                onClick={() =>
-                                  navigatePending(previousPendingId)
+                          <Typography variant="caption" color="text.secondary">
+                            Method
+                          </Typography>
+                          {selected.requested_methods.length > 0 ? (
+                            selected.requested_methods.map((method, index) => (
+                              <Tooltip
+                                key={index}
+                                title={
+                                  method.role
+                                    ? `Source use: ${method.role}`
+                                    : "Method stated in the specification"
                                 }
-                                aria-label="Previous pending test"
                               >
-                                <ChevronLeftIcon fontSize="small" />
-                              </IconButton>
-                            </span>
-                          </Tooltip>
-                          <Tooltip title="Next pending test">
-                            <span>
-                              <IconButton
-                                size="small"
-                                disabled={reviewBusy || !nextPendingId}
-                                onClick={() => navigatePending(nextPendingId)}
-                                aria-label="Next pending test"
-                              >
-                                <ChevronRightIcon fontSize="small" />
-                              </IconButton>
-                            </span>
-                          </Tooltip>
+                                <Typography
+                                  component="span"
+                                  variant="body2"
+                                  sx={{
+                                    fontWeight: 550,
+                                    overflowWrap: "anywhere",
+                                  }}
+                                >
+                                  {index > 0 && (
+                                    <Box
+                                      component="span"
+                                      aria-hidden="true"
+                                      sx={{ mr: 0.65, color: "text.disabled" }}
+                                    >
+                                      ·
+                                    </Box>
+                                  )}
+                                  {method.code}
+                                  {method.revision
+                                    ? ` (${method.revision})`
+                                    : ""}
+                                </Typography>
+                              </Tooltip>
+                            ))
+                          ) : (
+                            <Typography variant="body2" color="text.secondary">
+                              No method number stated
+                            </Typography>
+                          )}
+                          {identitySource("method")}
                         </Stack>
                       )}
-                    </Stack>
+                    </Box>
                     <SourceFactsEditor
                       key={`add-${documentId}`}
                       data={data}
@@ -2102,7 +2240,6 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
                       }
                       onSaved={onAdded}
                     />
-                    <Divider sx={{ my: 0.75 }} />
                     <Box
                       role="region"
                       aria-label="Selected test details"
@@ -2130,7 +2267,8 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
                       hidden={!selected}
                       sx={{
                         p: 0.75,
-                        bgcolor: "#fff",
+                        bgcolor: "#f8fafd",
+                        borderRadius: 1,
                         flexShrink: 0,
                       }}
                     >

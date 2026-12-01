@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   Accordion,
@@ -8,7 +8,6 @@ import {
   Box,
   Button,
   Card,
-  CardContent,
   Chip,
   Dialog,
   DialogActions,
@@ -29,6 +28,7 @@ import {
   TextField,
   Tooltip,
   Typography,
+  useMediaQuery,
 } from "@mui/material";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
@@ -37,6 +37,7 @@ import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
 import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
 import { ApiError, request, useResource } from "../api";
+import { identifierMatcher } from "../identifierSearch";
 import {
   capabilitiesNewestFirst,
   capabilityCreationTimes,
@@ -66,10 +67,17 @@ import {
   sharedDeclarations,
 } from "../components/labCapabilityPresentation";
 
-const money = (capability: Capability) =>
-  capability.price
-    ? `${capability.currency ?? ""} ${capability.price}${capability.pricing_basis ? ` / ${capability.pricing_basis}` : ""}`.trim()
-    : "—";
+function referenceRate(capability: Capability) {
+  if (!capability.price) return "Not priced";
+  const amount = [capability.currency, capability.price]
+    .filter(Boolean)
+    .join("\u00a0");
+  const basis = capability.pricing_basis?.trim();
+  if (!basis) return amount;
+  return /^per\s|^\//i.test(basis)
+    ? `${amount} ${basis}`
+    : `${amount} / ${basis}`;
+}
 
 const previewSx = {
   display: "-webkit-box",
@@ -168,6 +176,7 @@ function SharedLabDeclarations({
 
 export default function MyLab({ workspace, onRefresh }: PageProps) {
   const [params, setParams] = useSearchParams();
+  const compact = useMediaQuery("(max-width: 599px)");
   const { lab, catalog } = workspace;
   const creationTimes = useMemo(
     () => capabilityCreationTimes(lab, workspace.capability_creation),
@@ -194,6 +203,12 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
     [sharedClaims],
   );
   const [query, setQuery] = useState("");
+  const searchInput = useRef<HTMLInputElement>(null);
+  const methodCount = new Set(lab.capabilities.flatMap((cap) => cap.method_ids))
+    .size;
+  const pricedCount = lab.capabilities.filter(
+    (cap) => cap.price !== null,
+  ).length;
   const [commonEditingId, setCommonEditingId] = useState("");
   const [editingCapability, setEditingCapability] = useState<
     Capability | undefined
@@ -241,12 +256,15 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
   );
   const filtered = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase();
+    const matchesIdentifier = identifierMatcher(needle);
     return displayedCapabilities.filter((capability) => {
       if (!needle) return true;
       const test = tests.get(capability.canonical_test_id);
-      const methodText = capability.method_ids
+      const linkedMethods = capability.method_ids
         .map((id) => methods.get(id))
-        .filter(Boolean)
+        .filter(Boolean);
+      if (linkedMethods.some(matchesIdentifier)) return true;
+      const methodText = linkedMethods
         .map(
           (method) =>
             `${method!.identifier} ${method!.name} ${method!.edition ?? ""} ${method!.aliases.map((a) => a.text).join(" ")}`,
@@ -368,11 +386,13 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
         sx={{ mb: 3 }}
       >
         <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Typography variant="overline" color="primary.main">
-            LAB PROFILE
-          </Typography>
           <Stack direction="row" spacing={1} alignItems="center">
-            <Typography variant="h4" fontWeight={700}>
+            <Typography
+              variant="h4"
+              component="h1"
+              fontWeight={700}
+              sx={{ overflowWrap: "anywhere" }}
+            >
               {lab.name}
             </Typography>
             <IconButton
@@ -392,43 +412,16 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
             {lab.description || "Your lab capabilities, methods and pricing."}
           </Typography>
         </Box>
-        <Button
-          variant="contained"
-          startIcon={<AddRoundedIcon />}
-          onClick={() => editCapability()}
-          sx={{ flexShrink: 0, minWidth: 124, whiteSpace: "nowrap" }}
-        >
-          Add a test
-        </Button>
-      </Stack>
-
-      <Stack direction="row" spacing={{ xs: 1, sm: 1.5 }} sx={{ mb: 2.5 }}>
-        {[
-          ["Capabilities", lab.capabilities.length],
-          [
-            "Methods declared",
-            new Set(lab.capabilities.flatMap((cap) => cap.method_ids)).size,
-          ],
-          [
-            "Priced tests",
-            lab.capabilities.filter((cap) => cap.price !== null).length,
-          ],
-        ].map(([label, value]) => (
-          <Card
-            key={label}
-            variant="outlined"
-            sx={{ flex: 1, borderColor: "divider" }}
+        {lab.capabilities.length > 0 && (
+          <Button
+            variant="contained"
+            startIcon={<AddRoundedIcon />}
+            onClick={() => editCapability()}
+            sx={{ flexShrink: 0, minWidth: 124, whiteSpace: "nowrap" }}
           >
-            <CardContent sx={{ py: "14px !important" }}>
-              <Typography variant="caption" color="text.secondary">
-                {label}
-              </Typography>
-              <Typography variant="h5" fontWeight={700}>
-                {value}
-              </Typography>
-            </CardContent>
-          </Card>
-        ))}
+            Add a test
+          </Button>
+        )}
       </Stack>
 
       {saveError && (
@@ -473,14 +466,20 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
                 </Tooltip>
               )}
             </Stack>
-            <Typography variant="caption" color="text.secondary">
-              View declared conditions, reportable measurements and rates.
-              Select a test for full details.
-            </Typography>
+            {lab.capabilities.length > 0 && (
+              <Typography variant="body2" color="text.secondary">
+                {lab.capabilities.length}{" "}
+                {lab.capabilities.length === 1 ? "test" : "tests"} ·{" "}
+                {methodCount} {methodCount === 1 ? "method" : "methods"} ·{" "}
+                {pricedCount} priced
+              </Typography>
+            )}
           </Box>
           <TextField
             size="small"
             placeholder="Search tests and methods"
+            inputRef={searchInput}
+            inputProps={{ "aria-label": "Search tests and methods" }}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             sx={{ width: { xs: "100%", sm: 280 } }}
@@ -533,25 +532,63 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
             <Typography variant="body2" color="text.secondary">
               Try another test name or method code.
             </Typography>
+            <Button
+              size="small"
+              sx={{ mt: 1 }}
+              onClick={() => {
+                setQuery("");
+                searchInput.current?.focus();
+              }}
+            >
+              Clear search
+            </Button>
           </Box>
         ) : (
-          <TableContainer>
+          <TableContainer sx={{ containerType: "inline-size" }}>
             <Table
               size="small"
               aria-label="Lab capabilities"
-              sx={{ minWidth: 980, tableLayout: "fixed" }}
+              sx={{
+                tableLayout: "fixed",
+                "& td": { overflowWrap: "anywhere" },
+                "@container (max-width: 900px)": {
+                  "& .cap-preview": { display: "none" },
+                  "& .cap-name, & .cap-method": { width: "auto" },
+                  "& .cap-rate": { width: "20%" },
+                  "& .cap-actions": { width: 104 },
+                },
+                "@container (max-width: 520px)": {
+                  "& .cap-rate": { width: "29%" },
+                  "& .cap-actions": { width: 92 },
+                  "& td, & th": { px: 1 },
+                },
+              }}
             >
               <TableHead>
                 <TableRow>
-                  <TableCell sx={{ width: "17%" }}>Test</TableCell>
-                  <TableCell sx={{ width: "15%" }}>Method</TableCell>
-                  <TableCell sx={{ width: "23%" }}>Conditions</TableCell>
-                  <TableCell sx={{ width: "22%" }}>
+                  <TableCell className="cap-name" sx={{ width: "17%" }}>
+                    {compact ? "Test / method" : "Test"}
+                  </TableCell>
+                  {!compact && (
+                    <TableCell className="cap-method" sx={{ width: "15%" }}>
+                      Method
+                    </TableCell>
+                  )}
+                  <TableCell className="cap-preview" sx={{ width: "23%" }}>
+                    Conditions
+                  </TableCell>
+                  <TableCell className="cap-preview" sx={{ width: "22%" }}>
                     Measurements & reporting
                   </TableCell>
-                  <TableCell sx={{ width: "13%" }}>Rate</TableCell>
-                  <TableCell sx={{ width: "10%" }} align="right">
-                    Action
+                  <TableCell className="cap-rate" sx={{ width: "13%" }}>
+                    Rate
+                  </TableCell>
+                  <TableCell
+                    className="cap-actions"
+                    sx={{ width: "10%" }}
+                    align="right"
+                  >
+                    Actions
                   </TableCell>
                 </TableRow>
               </TableHead>
@@ -561,6 +598,9 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
                   const declaredMethods = capability.method_ids
                     .map((id) => methods.get(id))
                     .filter(Boolean);
+                  const methodNames = declaredMethods
+                    .map((method) => method!.identifier)
+                    .join(" · ");
                   return (
                     <TableRow
                       key={capability.id}
@@ -586,6 +626,15 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
                         >
                           {test?.name ?? "Unrecognized test"}
                         </Button>
+                        {compact && methodNames && (
+                          <Typography
+                            variant="caption"
+                            color="text.secondary"
+                            sx={previewSx}
+                          >
+                            {methodNames}
+                          </Typography>
+                        )}
                         {test?.id.startsWith("labtest_") && (
                           <Typography
                             variant="caption"
@@ -595,14 +644,14 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
                           </Typography>
                         )}
                       </TableCell>
-                      <TableCell>
-                        <Typography variant="body2" sx={previewSx}>
-                          {declaredMethods
-                            .map((method) => method!.identifier)
-                            .join(" · ") || "Not specified"}
-                        </Typography>
-                      </TableCell>
-                      <TableCell>
+                      {!compact && (
+                        <TableCell>
+                          <Typography variant="body2" sx={previewSx}>
+                            {methodNames || "Not specified"}
+                          </Typography>
+                        </TableCell>
+                      )}
+                      <TableCell className="cap-preview">
                         <Typography
                           variant="body2"
                           color="text.secondary"
@@ -616,7 +665,7 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
                               : "Not specified")}
                         </Typography>
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="cap-preview">
                         <Typography
                           variant="body2"
                           color="text.secondary"
@@ -626,11 +675,16 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
                             "Not specified"}
                         </Typography>
                       </TableCell>
-                      <TableCell>
-                        <Typography variant="body2" fontWeight={600}>
-                          {money(capability) === "—"
-                            ? "Not priced"
-                            : money(capability)}
+                      <TableCell className="cap-rate">
+                        <Typography
+                          variant="body2"
+                          color={
+                            capability.price ? "text.primary" : "text.secondary"
+                          }
+                          fontWeight={capability.price ? 600 : 400}
+                          sx={{ fontVariantNumeric: "tabular-nums" }}
+                        >
+                          {referenceRate(capability)}
                         </Typography>
                       </TableCell>
                       <TableCell align="right">
@@ -817,7 +871,7 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
                     Reference price
                   </Typography>
                   <Typography variant="body2" fontWeight={600}>
-                    {money(viewed) === "—" ? "Not priced" : money(viewed)}
+                    {referenceRate(viewed)}
                   </Typography>
                 </Box>
               </Stack>

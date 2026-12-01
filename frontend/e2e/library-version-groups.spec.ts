@@ -154,7 +154,7 @@ test("two real PDF uploads group through Save under and keep each dated source a
   await expect(listing.getByRole("row")).toHaveCount(2);
   await page
     .getByRole("textbox", { name: "Search specification library", exact: true })
-    .fill("coating-2026-11-01.pdf");
+    .fill("coating‑2026–11‑01.pdf");
   await expect(listing.getByRole("row")).toHaveCount(2);
   await expect(listing).toContainText("coating-2026-11-24.pdf");
   await listing

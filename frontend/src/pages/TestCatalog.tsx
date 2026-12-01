@@ -26,6 +26,7 @@ import {
 } from "@mui/material";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import type { PageProps } from "../types";
+import { identifierMatcher } from "../identifierSearch";
 
 const previewSx = {
   display: "-webkit-box",
@@ -84,6 +85,7 @@ export default function TestCatalog({ workspace }: PageProps) {
   );
   const filtered = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase();
+    const matchesIdentifier = identifierMatcher(needle);
     return catalog.tests.filter((test) => {
       if (view === "shared" && privateTest(test.id)) return false;
       if (
@@ -95,6 +97,7 @@ export default function TestCatalog({ workspace }: PageProps) {
       const methods = test.method_ids
         .map((id) => methodById.get(id))
         .filter(Boolean);
+      if (methods.some(matchesIdentifier)) return true;
       return [
         test.name,
         ...test.aliases.map((alias) => alias.text),
@@ -119,9 +122,11 @@ export default function TestCatalog({ workspace }: PageProps) {
   }, [catalog.tests]);
   const filteredMethods = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase();
+    const matchesIdentifier = identifierMatcher(needle);
     return catalog.methods.filter((method) => {
       if (view === "shared" && privateMethod(method.id)) return false;
       if (view === "private" && !privateMethod(method.id)) return false;
+      if (matchesIdentifier(method)) return true;
       return [
         method.identifier,
         method.name,

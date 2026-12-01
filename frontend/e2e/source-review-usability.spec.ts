@@ -25,7 +25,10 @@ test("source review groups fields, locates citations, and adds or removes a miss
   await page.goto(
     `/specifications?document=${documentId}&requirement=${selected.id}`,
   );
-  const details = page.getByRole("table", { name: "Test details" });
+  const details = page.getByRole("region", {
+    name: "Test and method",
+    exact: true,
+  });
   await expect(
     details.getByRole("heading", {
       level: 2,

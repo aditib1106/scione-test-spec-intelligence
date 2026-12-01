@@ -40,18 +40,30 @@ export function claimValue(claim: SourceReviewClaim): string {
   return `${operator}${operator ? " " : ""}${claim.value ?? "…"}${claim.tolerance ? ` ± ${claim.tolerance}` : ""}${unit}`;
 }
 
-export function claimContext(claim: SourceReviewClaim): string {
+export function claimContext(
+  claim: SourceReviewClaim,
+  { includeStage = true }: { includeStage?: boolean } = {},
+): string {
   const stage =
     claim.stage && claim.stage !== "general"
       ? claim.stage.replaceAll("_", " ")
       : "";
-  return [
+  const parts = [
     stage,
-    claim.sequence ? `step ${claim.sequence}` : "",
+    claim.sequence != null ? `step ${claim.sequence}` : "",
     claim.configuration,
     claim.source_context,
-  ]
-    .filter(Boolean)
+  ];
+  const seen = new Set<string>();
+  if (!includeStage && stage) seen.add(stage);
+  return parts
+    .filter((part) => {
+      // Case can distinguish scientific units or fixture identifiers.
+      const key = part?.trim().replace(/\s+/g, " ");
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
     .join(" · ");
 }
 

@@ -88,6 +88,7 @@ for (const viewport of viewports) {
         exact: true,
       }),
     ).toBeVisible();
+    await expect(card.getByRole("textbox")).toHaveCount(0);
     expect((await card.boundingBox())!.height).toBeLessThan(
       viewport.width < 600 ? 520 : 410,
     );
@@ -153,6 +154,20 @@ for (const viewport of viewports) {
       exact: true,
     });
     await remove.getByRole("button", { name: "Cancel", exact: true }).click();
+    if (viewport.width < 600) {
+      await expect(
+        latestRow.getByRole("button", { name: latest.title!, exact: true }),
+      ).toBeInViewport({ ratio: 1 });
+      await expect(
+        latestRow.getByRole("button", {
+          name: `Remove ${latest.title}`,
+          exact: true,
+        }),
+      ).toBeInViewport({ ratio: 1 });
+      expect(
+        await scroller.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+      ).toBe(true);
+    }
     expect(writes).toEqual([]);
     await noPageOverflow(page);
     await page.screenshot({
@@ -185,6 +200,12 @@ for (const viewport of viewports) {
       name: "Search specification library",
       exact: true,
     });
+    await search.fill("no-such-customer-file");
+    await expect(
+      card.getByText("No specifications match this search."),
+    ).toBeVisible();
+    await card.getByRole("button", { name: "Clear filters" }).click();
+    await expect(table.getByRole("row")).toHaveCount(11);
     await search.fill("qualification-31.pdf");
     await expect(table.getByRole("row")).toHaveCount(2);
     await expect(table).toContainText("LAYOUT-031");
@@ -214,3 +235,24 @@ for (const viewport of viewports) {
     });
   });
 }
+
+test("failed library load offers retry without suggesting the lab has no files", async ({
+  page,
+}) => {
+  let failed = true;
+  await page.route("**/api/library", (route) =>
+    route.fulfill(
+      failed
+        ? { status: 503, json: { detail: "Library unavailable" } }
+        : { json: { documents: [specification(1)] } },
+    ),
+  );
+  await page.goto("/specifications/library");
+  await expect(page.getByRole("alert")).toContainText("Library unavailable");
+  await expect(
+    page.getByText("Your customer specifications, in one place"),
+  ).toHaveCount(0);
+  failed = false;
+  await page.getByRole("button", { name: "Retry" }).click();
+  await expect(page.getByRole("table")).toContainText("LAYOUT-001");
+});

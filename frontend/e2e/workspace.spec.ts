@@ -80,6 +80,9 @@ test("lab capability edits persist and can be cancelled", async ({
   await expect(
     page.getByText("Start with your lab’s capabilities"),
   ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Add a test", exact: true }),
+  ).toHaveCount(1);
 
   const profile = await readJson<{ version: number }>(
     request,
@@ -134,7 +137,7 @@ test("lab capability edits persist and can be cancelled", async ({
   }
   await dialog.getByRole("button", { name: "Save capability" }).click();
   await expect(
-    page.getByText("USD 101.25 / per panel", { exact: true }),
+    page.getByText("USD 101.25 per panel", { exact: true }),
   ).toBeVisible();
   await expect
     .poll(async () => {
@@ -154,9 +157,28 @@ test("lab capability edits persist and can be cancelled", async ({
 
   await page.reload();
   await expect(
-    page.getByText("USD 101.25 / per panel", { exact: true }),
+    page.getByText("USD 101.25 per panel", { exact: true }),
   ).toBeVisible();
-  await expect(page.getByText("Browser review saved note")).toBeVisible();
+  async function expectSavedNote() {
+    if (testInfo.project.name === "narrow") {
+      await page
+        .getByRole("button", { name: "Pencil hardness", exact: true })
+        .click();
+      const detail = page.getByRole("dialog");
+      await detail
+        .getByRole("button", { name: /Measurements & reporting/ })
+        .click();
+      const more = detail.getByText("Additional description", { exact: true });
+      if (await more.isVisible()) await more.click();
+      await expect(
+        detail.getByText("Browser review saved note", { exact: true }),
+      ).toBeVisible();
+      await detail.getByRole("button", { name: "Close", exact: true }).click();
+    } else {
+      await expect(page.getByText("Browser review saved note")).toBeVisible();
+    }
+  }
+  await expectSavedNote();
   await page
     .getByRole("button", { name: "Edit", exact: true })
     .nth(pencilIndex)
@@ -216,7 +238,7 @@ test("lab capability edits persist and can be cancelled", async ({
   await expect(
     page.getByText("Updated from another local session.", { exact: true }),
   ).toBeVisible();
-  await expect(page.getByText("Browser review saved note")).toBeVisible();
+  await expectSavedNote();
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({
     path: testInfo.outputPath("lab-capability.png"),
@@ -261,10 +283,19 @@ test("catalog search, mobile navigation, and real PDF upload do not analyze", as
     page.getByRole("heading", { name: "Specification library" }),
   ).toBeVisible();
   await page.getByRole("tab", { name: "PDF & review", exact: true }).click();
-  await page
+  await page.getByRole("button", { name: "Add PDF", exact: true }).click();
+  const uploadDialog = page.getByRole("dialog", {
+    name: "Add customer specification",
+  });
+  await uploadDialog
     .locator("input[type=file]")
-    .first()
     .setInputFiles("../docs/samples/MS-PNT-410_demo_spec.pdf");
+  const selected = await readJson<unknown[]>(
+    request,
+    `${emptyBase}/api/specifications`,
+  );
+  expect(selected).toHaveLength(0);
+  await uploadDialog.getByRole("button", { name: "Save & open PDF" }).click();
   await expect(page.getByText("No extraction yet")).toBeVisible();
   if (testInfo.project.name === "narrow") {
     await page.getByRole("button", { name: /Source PDF preview/ }).click();

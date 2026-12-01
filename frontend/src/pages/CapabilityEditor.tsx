@@ -35,6 +35,7 @@ import type {
   OperatingLimit,
 } from "../types";
 import { ApiError } from "../api";
+import { identifierMatcher } from "../identifierSearch";
 import CapabilityParameters from "../components/CapabilityParameters";
 import CapabilityResources from "../components/CapabilityResources";
 import { shortcutResources } from "../components/labResourceClaims";
@@ -571,14 +572,23 @@ export default function CapabilityEditor({
                 isOptionEqualToValue={(option, value) => option.id === value.id}
                 filterOptions={(options, { inputValue }) => {
                   const needle = inputValue.trim().toLocaleLowerCase();
-                  return options.filter((item) =>
-                    `${item.name} ${item.aliases.map((alias) => alias.text).join(" ")} ${catalog.methods
-                      .filter((method) => item.method_ids.includes(method.id))
-                      .map((method) => method.identifier)
-                      .join(" ")}`
-                      .toLocaleLowerCase()
-                      .includes(needle),
-                  );
+                  const matchesIdentifier = identifierMatcher(needle);
+                  return options.filter((item) => {
+                    const methods = catalog.methods.filter((method) =>
+                      item.method_ids.includes(method.id),
+                    );
+                    return (
+                      methods.some(matchesIdentifier) ||
+                      [
+                        item.name,
+                        ...item.aliases.map((alias) => alias.text),
+                        ...methods.map((method) => method.identifier),
+                      ]
+                        .join(" ")
+                        .toLocaleLowerCase()
+                        .includes(needle)
+                    );
+                  });
                 }}
                 onChange={(_, selected) => {
                   setTestId(selected?.id ?? "");
@@ -633,10 +643,13 @@ export default function CapabilityEditor({
                 }
                 filterOptions={(options, { inputValue }) => {
                   const needle = inputValue.trim().toLocaleLowerCase();
-                  return options.filter((method) =>
-                    `${method.identifier} ${method.name} ${method.aliases.map((alias) => alias.text).join(" ")}`
-                      .toLocaleLowerCase()
-                      .includes(needle),
+                  const matchesIdentifier = identifierMatcher(needle);
+                  return options.filter(
+                    (method) =>
+                      matchesIdentifier(method) ||
+                      `${method.identifier} ${method.name} ${method.aliases.map((alias) => alias.text).join(" ")}`
+                        .toLocaleLowerCase()
+                        .includes(needle),
                   );
                 }}
                 renderOption={(optionProps, method, { selected }) => {

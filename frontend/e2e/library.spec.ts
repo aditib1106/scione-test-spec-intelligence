@@ -31,7 +31,7 @@ test("library keeps source versions separate and links atomic fields to their PD
   page,
 }, testInfo) => {
   const documents = [
-    record({}),
+    record({ updated_at: "2026-11-08T12:00:00Z" }),
     record({
       document_id: "source-a",
       revision: "Issue A",
@@ -107,7 +107,9 @@ test("library keeps source versions separate and links atomic fields to their PD
   const sourceRow = listing
     .getByRole("row")
     .filter({ hasText: "Exterior fascia finish" });
-  await expect(sourceRow.getByRole("cell").nth(2)).toHaveText("Nov 3, 2026");
+  await expect(
+    sourceRow.getByText("Nov 3, 2026", { exact: true }),
+  ).toBeVisible();
   await expect(
     listing.getByText("Date not provided", { exact: true }),
   ).toBeVisible();
@@ -228,7 +230,7 @@ for (const scenario of [
     parameter: "test_method",
     kind: "method",
     status: "unknown",
-    capability: null,
+    capability: "cap_gloss",
     label: "Review test and method",
     destination: "/specifications?document=source-b&requirement=req_gloss",
   },
@@ -321,7 +323,7 @@ for (const scenario of [
     await expect(
       page.getByRole("link", { name: scenario.label, exact: true }),
     ).toHaveAttribute("href", scenario.destination);
-    if (!scenario.capability || scenario.status !== "unknown")
+    if (scenario.label !== "Update lab information")
       await expect(
         page.getByRole("link", { name: "Update lab information", exact: true }),
       ).toHaveCount(0);

@@ -57,6 +57,76 @@ async function openUpload(page: Page) {
   return page.getByRole("dialog", { name: "Add customer specification" });
 }
 
+test("leaving PDF review while saving keeps the chosen page and finishes the saved version", async ({
+  page,
+}) => {
+  const saved = {
+    ...documents[0],
+    document_id: "new-review-upload",
+    version: 0,
+    family_id: "new-review-family",
+    title: "Version saved after leaving",
+    original_name: pdf.name,
+  };
+  let uploaded = 0;
+  let metadataWrites = 0;
+  let readingUploadedFile = false;
+  let finishRead!: () => void;
+  const pauseRead = new Promise<void>((resolve) => {
+    finishRead = resolve;
+  });
+  await page.route("**/api/library", (route) =>
+    route.fulfill({
+      json: { documents: metadataWrites ? [saved, ...documents] : documents },
+    }),
+  );
+  await page.route("**/api/specifications", (route) => {
+    if (route.request().method() !== "POST") return route.fallback();
+    uploaded++;
+    return route.fulfill({
+      json: { document_id: saved.document_id, reused: false },
+    });
+  });
+  await page.route(`**/api/library/${saved.document_id}`, async (route) => {
+    readingUploadedFile = true;
+    await pauseRead;
+    return route.fulfill({
+      json: { document: saved, versions: [], requirements: [] },
+    });
+  });
+  await page.route(`**/api/library/${saved.document_id}/metadata`, (route) => {
+    expect(route.request().postDataJSON().title).toBe(saved.title);
+    metadataWrites++;
+    return route.fulfill({ json: {} });
+  });
+  await page.goto("/specifications/library");
+  await page.getByRole("tab", { name: "PDF & review", exact: true }).click();
+  await page.getByRole("button", { name: "Add PDF", exact: true }).click();
+  const dialog = page.getByRole("dialog", {
+    name: "Add customer specification",
+  });
+  await dialog.locator('input[type="file"]').setInputFiles(pdf);
+  await dialog
+    .getByLabel("Specification title", { exact: true })
+    .fill(saved.title);
+  await dialog.getByRole("button", { name: "Save & open PDF" }).click();
+  try {
+    await expect.poll(() => readingUploadedFile).toBe(true);
+    await page.goBack();
+    await expect(
+      page.getByRole("heading", { name: "Specification library" }),
+    ).toBeVisible();
+  } finally {
+    finishRead();
+  }
+  await expect(
+    page.getByText(saved.title, { exact: true }).first(),
+  ).toBeVisible();
+  await expect(page).toHaveURL(/\/specifications\/library(?:\?|$)/);
+  expect(uploaded).toBe(1);
+  expect(metadataWrites).toBe(1);
+});
+
 test("selected PDF can be replaced, removed and reselected without uploading or losing metadata", async ({
   page,
 }, testInfo) => {

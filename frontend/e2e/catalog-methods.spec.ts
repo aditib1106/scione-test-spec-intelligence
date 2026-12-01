@@ -205,6 +205,10 @@ test("method browsing includes a real private lab method and never adds it to th
   });
   await expect(row).toContainText("Private");
   await expect(row).toContainText(sharedTest.name);
+  await search.fill("LAB-SEARCH/731");
+  await expect(row).toHaveCount(0);
+  await search.fill("lab‑search–731");
+  await expect(row).toBeVisible();
   await row.getByRole("button", { name: identifier, exact: true }).click();
   const detail = page.getByRole("dialog", { name: identifier, exact: true });
   await expect(detail).toContainText("Private to this lab");

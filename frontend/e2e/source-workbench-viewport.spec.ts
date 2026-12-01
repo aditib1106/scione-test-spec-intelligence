@@ -99,7 +99,10 @@ for (const viewport of [
       page
         .getByRole("table", { name: "Condition parameters", exact: true })
         .getByRole("row")
-        .nth(1),
+        .filter({
+          has: page.getByRole("button", { name: /^View condition source/ }),
+        })
+        .first(),
     ).toBeInViewport({ ratio: 0.75 });
     await page.screenshot({
       path: testInfo.outputPath(
@@ -141,6 +144,28 @@ test("narrow source review remains stacked, with source preview and actions reac
   await expect(
     page.getByRole("region", { name: "Extracted test review", exact: true }),
   ).toBeVisible();
+  const condition = page
+    .getByRole("table", { name: "Condition parameters", exact: true })
+    .getByRole("row")
+    .filter({
+      has: page.getByRole("button", { name: /^View condition source/ }),
+    })
+    .first();
+  await expect
+    .poll(() =>
+      condition.evaluate((row) => {
+        const [name, value, citation] = Array.from(
+          row.querySelectorAll("td"),
+          (cell) => cell.getBoundingClientRect(),
+        );
+        return (
+          citation.left >= name.right &&
+          value.top >= Math.max(name.bottom, citation.bottom) - 1 &&
+          value.width > row.getBoundingClientRect().width * 0.88
+        );
+      }),
+    )
+    .toBe(true);
   const preview = page.getByRole("button", { name: /^Source PDF preview/ });
   await preview.click();
   await expect(page.getByRole("img", { name: /^PDF page/ })).toBeVisible();

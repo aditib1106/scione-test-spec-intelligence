@@ -2,6 +2,55 @@ import { expect, test } from "@playwright/test";
 import type { SpecificationData } from "../src/types";
 import { editRequirement } from "./sourceEditor";
 
+test("a new stage has a visible boundary even when it contains a single parameter", async ({
+  page,
+  request,
+}) => {
+  const receipt = await request.post("/api/specifications/worked-example");
+  expect(receipt.ok()).toBeTruthy();
+  const { document_id: id } = await receipt.json();
+  const path = `/api/specifications/${id}`;
+  const displayed = (await (
+    await request.get(path)
+  ).json()) as SpecificationData;
+  const requirement = displayed.run!.extraction.requirements[0];
+  const normalized = displayed.normalized_requirements![requirement.id];
+  const first = normalized.claims.find(
+    (claim) => claim.kind === "condition" && claim.parameter_id,
+  )!;
+  normalized.claims = [
+    "conditioning",
+    "conditioning",
+    "conditioning",
+    "curing",
+  ].map((stage, index) => ({
+    ...first,
+    id: `stage-example-${index}`,
+    stage,
+    label: ["Duration", "Temperature", "Relative humidity", "Cure time"][index],
+    configuration: null,
+    sequence: null,
+    source_context: stage,
+  }));
+  await page.route(`**${path}`, (route) => route.fulfill({ json: displayed }));
+  await page.goto(
+    `/specifications?document=${id}&requirement=${requirement.id}`,
+  );
+  const table = page.getByRole("table", {
+    name: "Condition parameters",
+    exact: true,
+  });
+  await expect(table.locator('th[scope="rowgroup"]')).toHaveText([
+    "Conditioning",
+    "Curing",
+  ]);
+  const curing = table.getByRole("rowgroup").filter({ hasText: "Cure time" });
+  await expect(curing.getByRole("row")).toHaveCount(2);
+  await expect(
+    curing.getByRole("button", { name: /^View condition source/ }).first(),
+  ).toBeVisible();
+});
+
 test("PDF width follows the reading panel after zoom and navigation resize", async ({
   page,
   request,
@@ -212,8 +261,26 @@ test("review keeps a tall PDF, separates parameters from prose, and opens one fo
       .toBe(true);
   await expect(evidence).toHaveAttribute("aria-expanded", "false");
   await waitForAccordions();
-  const identities = page.getByRole("table", { name: "Test details" });
-  await expect(identities.getByRole("row")).toHaveCount(1);
+  const identities = page.getByRole("region", {
+    name: "Test and method",
+    exact: true,
+  });
+  // The chosen name is the selector itself. It only appears once in the visible workbench.
+  const visibleName = await identities
+    .getByRole("heading", { level: 2 })
+    .innerText();
+  await expect(
+    identities.getByRole("combobox", { name: "Selected test" }),
+  ).toContainText(visibleName);
+  await expect(
+    page
+      .getByRole("region", { name: "Extracted test review" })
+      .getByText(visibleName, { exact: true })
+      .filter({ visible: true }),
+  ).toHaveCount(1);
+  await expect(
+    table.getByRole("columnheader", { name: "Source", exact: true }),
+  ).toBeVisible();
   await expect(identities.getByRole("heading", { level: 2 })).toHaveAttribute(
     "title",
     selected.original_test_name,
@@ -232,7 +299,7 @@ test("review keeps a tall PDF, separates parameters from prose, and opens one fo
     .poll(() =>
       evidence.evaluate((button) => {
         const identity = document.querySelector(
-          'table[aria-label="Test details"]',
+          'section[aria-label="Test and method"]',
         )!;
         const name = identity.querySelector("h2")!;
         const method = identity.querySelector(
@@ -243,14 +310,14 @@ test("review keeps a tall PDF, separates parameters from prose, and opens one fo
         )!;
         return (
           Boolean(
-            button.compareDocumentPosition(identity) &
+            identity.compareDocumentPosition(button) &
             Node.DOCUMENT_POSITION_FOLLOWING,
           ) &&
-          button.getBoundingClientRect().bottom <=
-            identity.getBoundingClientRect().top &&
+          identity.getBoundingClientRect().bottom <=
+            button.getBoundingClientRect().top + 1 &&
           name.getBoundingClientRect().bottom <=
             method.getBoundingClientRect().top + 1 &&
-          identity.getBoundingClientRect().bottom <=
+          button.getBoundingClientRect().bottom <=
             parameters.getBoundingClientRect().top
         );
       }),

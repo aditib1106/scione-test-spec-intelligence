@@ -92,6 +92,24 @@ test("new capabilities display newest first, while editing preserves real creati
   await expect(
     page.getByText("Newest added first", { exact: true }),
   ).toBeVisible();
+  await expect(
+    table.getByRole("columnheader", { name: "Actions" }),
+  ).toBeInViewport();
+  expect(
+    await table.evaluate((table) => {
+      const container = table.parentElement!;
+      return container.scrollWidth - container.clientWidth;
+    }),
+  ).toBeLessThanOrEqual(1);
+  const search = page.getByRole("textbox", {
+    name: "Search tests and methods",
+  });
+  await search.fill("absent capability");
+  await page.getByRole("button", { name: "Clear search", exact: true }).click();
+  await expect(search).toBeFocused();
+  await expect(table.getByRole("row").nth(1)).toContainText(
+    "Newest lab fixture",
+  );
   expect(writes).toBe(0);
   const edited = await request.put(
     `/api/lab/capabilities/${first.capability.id}`,
