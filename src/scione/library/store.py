@@ -160,7 +160,7 @@ _EXPORT_REFERENCE = "_scione_comparison_export_reference"
 _EXPORT_REFERENCE_VERSION = 1
 _COMPARISON_IDENTITY = frozenset({"comparison_id", "created_at"})
 _EXPORT_OVERLAYS = frozenset({
-    "machine_comparison_id", "assessment_reviews", "customer_clarifications",
+    "machine_comparison_id", "assessment_reviews", "customer_clarifications", "check_dispositions",
     "export_format_version",
 })
 

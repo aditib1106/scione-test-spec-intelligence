@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from uuid import uuid4
 
+from fastapi import HTTPException
 from sqlalchemy import (
     JSON,
     Column,
@@ -94,6 +95,50 @@ def upgrade_clarifications_schema(library: LibraryStore) -> None:
                     ) from None
 
 
+def _question_origin(assessment: dict, requirement: dict, body) -> dict | None:
+    """Freeze the source of a new question from the server's assessment."""
+    if body.origin_scope != "check":
+        return {"scope": "test"} if body.origin_scope == "test" else None
+    checks = requirement["comparison"]["checks"]
+    test_id = requirement["requirement_id"]
+    if sum(row["requirement_id"] == test_id for row in assessment["requirements"]) != 1:
+        raise HTTPException(400, "Choose a test with an identifiable requirement.")
+    if body.check_index is None:
+        matches = [index for index, check in enumerate(checks) if check.get("id") == body.check_id]
+        if len(matches) != 1:
+            raise HTTPException(400, "Choose a requirement from this test's current assessment.")
+        index = matches[0]
+    else:
+        index = body.check_index
+        if index >= len(checks) or (
+            body.check_id is not None and body.check_id != checks[index].get("id")
+        ):
+            raise HTTPException(400, "Choose a requirement from this test's current assessment.")
+    check = checks[index]
+    claim = check.get("requirement_claim") or {}
+    stage = check.get("stage")
+    context = dict.fromkeys(part for part in (
+        stage.replace("_", " ") if stage and stage != "general" else "",
+        f"Step {claim['sequence']}" if claim.get("sequence") else "",
+        claim.get("configuration"), claim.get("source_context"),
+    ) if part)
+    def excerpt(value: str, limit: int) -> str:
+        value = value.strip()
+        return value if len(value) <= limit else value[:limit - 1].rstrip() + "…"
+
+    origin = {
+        "scope": "check",
+        "check_index": index,
+        "label": excerpt(check.get("label") or "Requirement", 256),
+        "context": excerpt(" · ".join(context), 300),
+        "requested": excerpt(check.get("requested") or claim.get("raw_text") or "", 600),
+    }
+    check_id = check.get("id")
+    if check_id and len(check_id) <= 256 and check_id == check_id.strip():
+        origin["check_id"] = check_id
+    return origin
+
+
 class SQLCustomerClarifications:
     def __init__(self, library: LibraryStore, workspace_id: str):
         self.library, self.workspace_id = library, workspace_id
@@ -154,12 +199,17 @@ class SQLCustomerClarifications:
         actor_label = "Local reviewer"
         if principal is not None and principal.user_id != "local":
             actor_label = principal.display_name.strip() or principal.username.strip() or "Lab user"
+        # Old requests included question_id even when null. Omit only the new
+        # empty origin fields so an outstanding retry survives an app upgrade.
+        request_payload = body.model_dump(mode="json", exclude={
+            key for key in ("origin_scope", "check_id", "check_index") if getattr(body, key) is None
+        })
         fingerprint = digest(
             {
                 "document_id": document_id,
                 "source_run_id": source_run_id,
                 "actor": actor,
-                "request": body.model_dump(mode="json"),
+                "request": request_payload,
             }
         )
 
@@ -201,6 +251,9 @@ class SQLCustomerClarifications:
                 prior = prior_request(connection)
                 if prior is not None:
                     return prior
+                origin = _question_origin(assessment, requirement, body)
+                if origin is not None:
+                    event["origin"] = origin
                 previous = connection.execute(
                     select(clarifications.c.version)
                     .where(*scope)

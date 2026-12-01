@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from uuid import uuid4
 
 import pymupdf
-from fastapi import FastAPI, HTTPException, Request, UploadFile
+from fastapi import FastAPI, Form, HTTPException, Request, UploadFile
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -26,6 +26,7 @@ from scione.api.contracts import (
     AssessmentReview,
     CapabilityRemoval,
     CapabilityWrite,
+    CheckDisposition,
     CustomerClarification,
     DocumentNotesReview,
     ExclusionReview,
@@ -46,7 +47,7 @@ from scione.api.contracts import (
 from scione.api.inference_activity import create_inference_activity_router
 from scione.api.inference_gate import InferenceBusyError, InferenceGate
 from scione.api.inference_jobs import InferenceJobs
-from scione.api.lab_capabilities import remove_capability, save_capability
+from scione.api.lab_capabilities import remove_capability, save_capability, save_lab_profile
 from scione.api.method_bank import router as method_bank_router
 from scione.api.monitoring import create_monitoring_router
 from scione.api.public_views import (
@@ -441,7 +442,7 @@ def create_app(settings: Settings | None = None, frontend_dir: Path | None = Non
 
     @app.put("/api/lab")
     def save_lab(body: LabProfile):
-        workspace.labs.save(body)
+        save_lab_profile(workspace, body)
         return workspace.labs.load_or_create()
 
     @app.post("/api/lab/capabilities")
@@ -485,7 +486,7 @@ def create_app(settings: Settings | None = None, frontend_dir: Path | None = Non
 
     @app.get("/api/library")
     def library():
-        return business_view(workspace.library.listing())
+        return business_view(workspace.library.listing(include_search_tests=True))
 
     @app.get("/api/library/{document_id}")
     def library_document(document_id: str):
@@ -540,6 +541,23 @@ def create_app(settings: Settings | None = None, frontend_dir: Path | None = Non
                 headers={"Content-Disposition": 'attachment; filename="assessment-reviews.json"'},
             )
         return payload
+
+    @app.get("/api/comparisons/{document_id}/check-dispositions")
+    def check_disposition_history(
+        document_id: str, comparison_id: str, input_fingerprint: str,
+        requirement_id: str, check_id: str,
+    ):
+        return workspace.library.check_decision_thread(
+            workspace.library.comparison(document_id), comparison_id, input_fingerprint,
+            requirement_id, check_id,
+        )
+
+    @app.post("/api/comparisons/{document_id}/check-dispositions")
+    def record_check_disposition(document_id: str, body: CheckDisposition):
+        return workspace.library.check_decision_thread(
+            workspace.library.comparison(document_id), body.comparison_id,
+            body.input_fingerprint, body.requirement_id, body.check_id, save=body,
+        )
 
     @app.get("/api/comparisons/{document_id}/clarifications")
     def customer_clarification_history(
@@ -673,26 +691,39 @@ def create_app(settings: Settings | None = None, frontend_dir: Path | None = Non
         return [asdict(item) for item in workspace.active_documents()]
 
     @app.post("/api/specifications")
-    async def upload_specification(file: UploadFile):
+    async def upload_specification(file: UploadFile, preview_duplicate: bool = Form(False)):
         try:
             data = await file.read(MAX_PDF_BYTES + 1)
             if len(data) > MAX_PDF_BYTES:
                 raise HTTPException(413, "Choose a PDF smaller than 25 MB.")
-            saved, created = workspace.specs.import_pdf_with_status(
-                file.filename or "specification.pdf", data
+            # During a version check, an existing source keeps its display name
+            # and archive state until the user chooses to reopen it.
+            import_pdf = (
+                workspace.specs.import_pdf_source
+                if preview_duplicate
+                else workspace.specs.import_pdf_with_status
             )
-            restored = False
-            if saved.document_id in workspace.library.store.archived_document_ids():
+            filename = file.filename or "specification.pdf"
+            saved, created = import_pdf(filename, data)
+            archived = saved.document_id in workspace.library.store.archived_document_ids()
+            pending_reopen = None
+            if preview_duplicate and not created:
+                if archived:
+                    pending_reopen = "restore"
+                elif saved.original_name != filename:
+                    pending_reopen = "rename"
+            restored = archived and not preview_duplicate
+            if restored:
                 current = workspace.library.store.document(saved.document_id)
                 workspace.library.store.set_document_archived(
                     saved.document_id, archived=False, expected_version=current["version"]
                 )
-                restored = True
             return {
                 "document_id": saved.document_id,
                 "created": created,
                 "reused": not created,
                 "restored": restored,
+                **({"pending_reopen": pending_reopen} if pending_reopen else {}),
                 "has_saved_analysis": (
                     workspace.specs.load_latest_extraction(saved.document_id) is not None
                 ),

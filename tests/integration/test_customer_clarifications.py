@@ -15,7 +15,7 @@ from test_library_api import client as client
 
 from scione.api.contracts import CustomerClarification
 from scione.library.clarifications import SQLCustomerClarifications, clarifications
-from scione.library.store import LibraryConflict, LibraryStore
+from scione.library.store import LibraryConflict, LibraryStore, digest
 from scione.specifications.store import FileSpecStore
 
 
@@ -119,6 +119,17 @@ def test_clarification_requests_are_idempotent_and_validate_question_scope(clien
     body = _body(assessment)
     first = http.post(path + "/clarifications", json=body)
     assert first.status_code == 200, first.text
+    assert "origin" not in first.json()["events"][0]
+    # A client retrying a save from before source references were introduced
+    # must compute the same fingerprint, including the original null question_id.
+    store = LibraryStore(root)
+    with store.engine.connect() as connection:
+        saved_digest = connection.scalar(select(clarifications.c.request_fingerprint))
+    store.close()
+    assert saved_digest == digest({
+        "document_id": source.document_id, "source_run_id": assessment["source_run_id"],
+        "actor": first.json()["events"][0]["actor"], "request": {**body, "question_id": None},
+    })
     retry = http.post(path + "/clarifications", json=body)
     assert retry.status_code == 200, retry.text
     assert retry.json()["events"] == first.json()["events"]
@@ -188,6 +199,86 @@ def test_clarification_requests_are_idempotent_and_validate_question_scope(clien
     assert repeated.status_code == 200, repeated.text
     assert repeated.json()["version"] == 2
     assert len(repeated.json()["events"]) == 2
+
+
+def test_question_origin_survives_an_edited_body_reply_and_export(client):
+    http, root = client
+    source, _run = _seed(root)
+    path = f"/api/comparisons/{source.document_id}"
+    report = http.get(path).json()
+    thread = path + "/clarifications"
+    checks = next(
+        row["comparison"]["checks"] for row in report["requirements"]
+        if row["requirement_id"] == "req_gloss"
+    )
+    index = next(i for i, check in enumerate(checks) if check["kind"] != "method")
+    check = checks[index]
+    body = _body(report, text="Can you confirm?", origin_scope="check", check_id=check["id"])
+    first = http.post(thread, json=body)
+    assert first.status_code == 200, first.text
+    event = first.json()["events"][0]
+    origin = event["origin"]
+    assert origin["scope"] == "check" and origin["check_index"] == index
+    assert origin["check_id"] == check["id"] and origin["label"] == check["label"]
+    assert origin["requested"] == check["requested"]
+    assert event["text"] == "Can you confirm?"
+    assert http.post(thread, json=body).json()["events"] == [event]
+    assert http.post(thread, json={**body, "check_index": index + 1}).status_code == 409
+
+    for locator in ({"check_id": "unknown"}, {"check_index": len(checks)},
+                    {"check_index": index, "check_id": "wrong-id"}):
+        invalid = _body(report, origin_scope="check", expected_version=1, **locator)
+        assert http.post(thread, json=invalid).status_code == 400
+    for locator in ({"origin_scope": "test", "check_index": index}, {"check_id": check["id"]},
+                    {"origin_scope": "check"}, {"origin_scope": "check", "check_index": -1}):
+        assert http.post(thread, json=_body(report, **locator)).status_code == 422
+    foreign_test = _body(
+        report, requirement_id="req_thickness", origin_scope="check", check_id=check["id"],
+    )
+    assert http.post(thread, json=foreign_test).status_code == 400
+
+    reply = _body(report, event_kind="customer_reply", question_id=event["event_id"],
+                  expected_version=1, text="Confirmed.")
+    assert http.post(thread, json={**reply, "origin_scope": "test"}).status_code == 422
+    assert http.post(thread, json=reply).status_code == 200
+    whole = _body(report, text="When is the deadline?", origin_scope="test", expected_version=2)
+    final = http.post(thread, json=whole).json()
+    events = final["events"]
+    assert events[1]["question_id"] == event["event_id"]
+    assert events[2]["origin"] == {"scope": "test"}
+    assert events == http.get(thread, params=_query(report)).json()["events"]
+    assert final["comparison"]["requirements"] == report["requirements"]
+    export = f"/api/comparison-snapshots/{final['comparison']['export_snapshot_id']}"
+    exported = http.get(export + "/json").json()["customer_clarifications"]["req_gloss"]["events"]
+    assert exported == events
+    with pymupdf.open(stream=http.get(export + "/pdf").content, filetype="pdf") as document:
+        text = normalize("NFKC", " ".join(page.get_text() for page in document))
+    assert "Whole test" in text and f"Requirement: {check['label']}" in text
+
+
+def test_question_origin_can_use_position_in_exact_assessment_for_an_old_check(client):
+    http, root = client
+    source, _run = _seed(root)
+    assessment = http.get(f"/api/comparisons/{source.document_id}").json()
+    requirement = assessment["requirements"][0]
+    check = deepcopy(requirement["comparison"]["checks"][0])
+    check.pop("id")
+    check.update(label="Unstructured Requirement", stage="after_cycle", requested="all readings",
+                 requirement_claim={"sequence": 2, "source_context": "five sites"})
+    requirement["comparison"]["checks"] = [deepcopy(check), check]
+    store = LibraryStore(root)
+    try:
+        body = CustomerClarification.model_validate(_body(
+            assessment, requirement_id=requirement["requirement_id"], origin_scope="check",
+            check_index=1,
+        ))
+        question = SQLCustomerClarifications(store, "tenant-a").save(assessment, requirement, body)
+        assert question["origin"] == {
+            "scope": "check", "check_index": 1, "label": "Unstructured Requirement",
+            "context": "after cycle · Step 2 · five sites", "requested": "all readings",
+        }
+    finally:
+        store.close()
 
 
 def test_thread_survives_recomparison_and_scope_change_but_not_reextraction(client):

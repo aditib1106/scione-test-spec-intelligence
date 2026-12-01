@@ -179,6 +179,44 @@ def _excluded(row: dict) -> bool:
     )
 
 
+def _note_paragraphs(text: str) -> list[str]:
+    """Flow long user-written notes as small escaped paragraphs across PDF pages."""
+    paragraphs = []
+    while text:
+        end = len(text) if len(text) <= 800 else text.rfind(" ", 0, 801)
+        if end <= 0:
+            end = min(800, len(text))
+        paragraphs.append(f"<p>{_text(text[:end])}</p>")
+        text = text[end:].lstrip(" ")
+    return paragraphs
+
+
+def _check_decision_notes(payload: dict, row: dict, comparison: StructuredComparison) -> str:
+    decisions = payload.get("check_dispositions", {}).get(row.get("requirement_id"), {})
+    if not decisions:
+        return ""
+    labels = {
+        "clarified": "Resolved by clarification",
+        "customer_waived": "Customer waived this requirement",
+        "agreed_gap": "Agreed gap",
+        "reopened": "Reopened for follow-up",
+    }
+    parts = []
+    for check in comparison.checks:
+        event = decisions.get(check.id)
+        if event and event.get("disposition") in labels:
+            parts.append(f"<p><b>{_text(labels[event['disposition']])}</b></p>")
+            parts.append(f"<p>{_text(check.label)} · {_text(check.requested)}</p>")
+            parts.extend(_note_paragraphs(event["note"]))
+            parts.append(
+                f"<p class='meta'>{_text(event['actor_label'])} · "
+                f"{_text(_date(event['created_at']))}</p>"
+            )
+    if not parts:
+        return ""
+    return "<h3>Agreed actions on individual checks</h3>" + "".join(parts)
+
+
 def _clarification_log(payload: dict, requirement_id: str) -> str:
     """Flow escaped manual notes as short paragraphs, never unbreakable table rows."""
     thread = payload.get("customer_clarifications", {}).get(requirement_id, {})
@@ -201,6 +239,9 @@ def _clarification_log(payload: dict, requirement_id: str) -> str:
         label = "Question" if event.get("event_kind") == "question" else "Customer reply"
         if question is not None:
             label += f" {question}"
+        origin = event.get("origin") or {}
+        if origin.get("scope") == "test":
+            label += " · Whole test"
         previous = (
             " · Earlier assessment"
             if event.get("comparison_id") != payload.get(
@@ -209,15 +250,14 @@ def _clarification_log(payload: dict, requirement_id: str) -> str:
             else ""
         )
         parts.append(f"<p><b>{_text(label + previous)}</b></p>")
+        if origin.get("scope") == "check":
+            reference = " · ".join(dict.fromkeys(
+                value for key in ("label", "context", "requested") if (value := origin.get(key))
+            ))
+            parts.append(f"<p class='meta'>Requirement: {_text(reference)}</p>")
         # Bound each layout paragraph while retaining the full saved text in
         # order. The JSON snapshot remains the exact original plain text.
-        text = str(event.get("text", ""))
-        while text:
-            end = len(text) if len(text) <= 800 else text.rfind(" ", 0, 801)
-            if end <= 0:
-                end = min(800, len(text))
-            parts.append(f"<p>{_text(text[:end])}</p>")
-            text = text[end:].lstrip(" ")
+        parts.extend(_note_paragraphs(str(event.get("text", ""))))
         contact = f" · Contact: {event['contact']}" if event.get("contact") else ""
         parts.append(
             "<p class='meta'>Recorded by "
@@ -497,6 +537,7 @@ def _html(payload: dict, *, section_breaks: bool = False, flowing_checks: bool =
                     else ""
                 ),
                 review_text,
+                _check_decision_notes(payload, row, comparison),
                 _clarification_log(payload, row.get("requirement_id", "")),
                 _check_rows(
                     comparison.model_copy(update={"checks": own_checks}),

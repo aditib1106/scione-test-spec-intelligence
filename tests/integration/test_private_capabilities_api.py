@@ -97,6 +97,66 @@ def save_new(client, payload, **kwargs):
     return response.json()
 
 
+@pytest.mark.parametrize("price_fields", [
+    {"currency": "USD"},
+    {"pricing_basis": "per hour"},
+    {"currency": "USD", "pricing_basis": "per hour"},
+])
+def test_unpriced_fields_cannot_be_introduced_through_capability_or_profile(api, price_fields):
+    client, _ = api
+    original = client.get("/api/lab").json()
+    draft = body(original["version"])
+    draft["capability"].update(price_fields)
+    assert client.post("/api/lab/capabilities", json=draft).status_code == 422
+    assert client.get("/api/lab").json() == original
+
+    saved = save_new(client, body(original["version"]))["lab"]
+    entry = saved["capabilities"][-1]
+    attempt = {**entry, **price_fields}
+    assert client.put(f"/api/lab/capabilities/{entry['id']}", json={
+        "version": saved["version"], "capability": attempt,
+    }).status_code == 422
+    assert client.put("/api/lab", json={
+        **saved, "capabilities": [*saved["capabilities"][:-1], attempt],
+    }).status_code == 422
+    assert client.get("/api/lab").json() == saved
+
+
+def test_old_unpriced_metadata_can_be_read_retained_and_cleared(api):
+    client, settings = api
+    lab = client.get("/api/lab").json()
+    saved = save_new(client, body(lab["version"]))["lab"]
+    entry_id = saved["capabilities"][-1]["id"]
+    workspace = Workspace(settings)
+    try:
+        old = workspace.labs.load_or_create()
+        old.capabilities[-1].currency = "USD"  # Stored before write validation.
+        workspace.labs.save(old)
+    finally:
+        workspace.library.store.close()
+    existing = client.get("/api/lab").json()
+    assert existing["capabilities"][-1]["currency"] == "USD"
+    res = client.put("/api/lab", json={**existing, "name": "Renamed lab"})
+    assert res.status_code == 200
+    renamed = res.json()
+    assert renamed["capabilities"] == existing["capabilities"]
+
+    target = f"/api/lab/capabilities/{entry_id}"
+    retained = client.put(target, json={
+        "version": renamed["version"],
+        "capability": {**renamed["capabilities"][-1], "notes": "Updated independently."},
+    })
+    assert retained.status_code == 200
+    updated = retained.json()["lab"]
+    assert updated["capabilities"][-1]["currency"] == "USD"
+    cleared = client.put(target, json={
+        "version": updated["version"],
+        "capability": {**updated["capabilities"][-1], "currency": None},
+    })
+    assert cleared.status_code == 200
+    assert cleared.json()["lab"]["capabilities"][-1]["currency"] is None
+
+
 def seed_source(root, *, code="LAB-SOP-17"):
     text = f"Custom cure exposure: {code}. Hold at 25 °C."
     with pymupdf.open() as pdf:

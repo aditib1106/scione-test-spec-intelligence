@@ -46,6 +46,28 @@ def _result(workspace):
     return {"lab": saved, "catalog": workspace.catalog_for_lab(saved)}
 
 
+def save_lab_profile(workspace, lab):
+    # Existing profiles may have a currency or basis without a price. Keep those
+    # records readable and allow unrelated edits without introducing new partial rates.
+    partial_rates = {
+        (entry.id, entry.currency, entry.pricing_basis)
+        for entry in lab.capabilities
+        if entry.price is None and (entry.currency or entry.pricing_basis)
+    }
+    if partial_rates:
+        current = _current(workspace, lab.version)
+        existing = {
+            (entry.id, entry.currency, entry.pricing_basis)
+            for entry in current.capabilities
+            if entry.price is None
+        }
+        if not partial_rates.issubset(existing):
+            raise HTTPException(
+                422, "Enter a price with its currency and pricing basis, or clear all three fields."
+            )
+    workspace.labs.save(lab)
+
+
 def save_capability(workspace, body, *, capability_id=None):
     lab = _current(workspace, body.version).model_copy(deep=True)
     initial = next((entry for entry in lab.capabilities if entry.id == capability_id), None)
@@ -127,7 +149,7 @@ def save_capability(workspace, body, *, capability_id=None):
         [capability if entry.id == initial.id else entry for entry in lab.capabilities]
         if initial else [*lab.capabilities, capability]
     )
-    workspace.labs.save(_prune_private(lab))
+    save_lab_profile(workspace, _prune_private(lab))
     return _result(workspace)
 
 
