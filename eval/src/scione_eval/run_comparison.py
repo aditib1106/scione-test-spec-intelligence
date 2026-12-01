@@ -40,7 +40,8 @@ from scione.specifications.store import RequirementReviewSet, StoredSpecificatio
 from scione.structured import compare_requirement, normalize_capability, normalize_requirement
 
 from .comparison import VerdictKey, direction, score_rows
-from .extraction import Req, load_key
+from .alignment import align
+from .extraction import Req, _req_similarity, load_key, load_predictions
 from .key_vocabulary import apply as map_parameter
 
 _KIND = {"cond": "condition", "crit": "criterion", "prep": "condition", "rec": "reporting"}
@@ -100,6 +101,13 @@ def build_requirement(req: Req, index: int) -> CustomerRequirement:
     # keeping one quote per page silently ungrounds every other fact.
     seen: set[tuple[int, str]] = set()
     evidence: list[dict] = []
+    # An end-to-end run carries the system's own evidence. Rebuilding it from
+    # the key's reviewed quotes there would hand the system grounding text it
+    # never produced, and the comparison would be measuring the key.
+    for e in req.evidence:
+        if (e["page"], e["quote"]) not in seen:
+            seen.add((e["page"], e["quote"]))
+            evidence.append({"page": e["page"], "quote": e["quote"]})
     for f in req.facts:
         if f.quote and f.page and (f.page, f.quote) not in seen:
             seen.add((f.page, f.quote))
@@ -185,15 +193,116 @@ def verdict_of(line, comparison=None) -> str:
     return VERDICT_OF_STATUS[line.status]
 
 
+def _verdicts(reqs, spec_id, lab, catalog, pages_dir):
+    """Run the product's report over these requirements and read off a verdict
+    for each. The single place the report is driven, so the probes and the
+    scored run cannot drift apart."""
+    requirements = [build_requirement(r, i) for i, r in enumerate(reqs, 1)]
+    snapshot = build_report(*_report_inputs(requirements, spec_id, lab, catalog, pages_dir))
+    out = []
+    for req, line in zip(reqs, snapshot.lines):
+        method_status = "unknown"
+        if line.status in {"test_gap", "method_gap"}:
+            method_status = "gap"
+        elif line.capability and not line.unknown_methods and line.status != "needs_review":
+            method_status = "supported"
+        lab_claims = normalize_capability(line.capability) if line.capability else []
+        comparison = compare_requirement(
+            normalize_requirement(line.requirement, native_first=True),
+            lab_claims, method_status)
+        out.append((req, line, comparison, method_status, verdict_of(line, comparison)))
+    return out
+
+
+def run_probes(key_path, lab=None, pages_dir=None, kinds=("out_of_range", "unknown_method")):
+    """The checks that need no answer key (probes.summarise_* read the rows)."""
+    from .probes import planted_requirement, rewrite_facts
+
+    key = load_key(key_path)
+    lab = lab or development_lab_baseline()
+    catalog = load_reference_catalog()
+
+    planted_rows, reword_rows = [], []
+    for spec_id, reqs in key.items():
+        baseline = {r.ident: v for r, _l, _c, _m, v in
+                    _verdicts(reqs, spec_id, lab, catalog, pages_dir)}
+
+        for kind in kinds:
+            extra = planted_requirement(kind)
+            results = _verdicts([*reqs, extra], spec_id, lab, catalog, pages_dir)
+            req, line, _c, _m, verdict = results[-1]
+            assert req.ident == extra.ident, "planted requirement lost its place in the report"
+            planted_rows.append({
+                "spec": spec_id, "kind": kind, "req_id": extra.ident,
+                "verdict": verdict, "report_status": line.status,
+                "reasons": " | ".join(line.reasons)})
+
+        rewritten, change_log = [], {}
+        for r in reqs:
+            new, changes = rewrite_facts(r)
+            rewritten.append(new)
+            change_log[r.ident] = changes
+        for req, line, _c, _m, verdict in _verdicts(rewritten, spec_id, lab, catalog, pages_dir):
+            reword_rows.append({
+                "spec": spec_id, "req_id": req.ident, "item": req.item,
+                "baseline_verdict": baseline.get(req.ident), "verdict": verdict,
+                "report_status": line.status,
+                "changes": "; ".join(change_log.get(req.ident, []))})
+    return planted_rows, reword_rows
+
+
+def _requirement_source(spec_id, key_reqs, predicted):
+    """Which requirements go into the report, and how they map to the key.
+
+    Returns the requirements to report on, a map from each one's id to the key
+    requirement it aligns with, and the key requirements nothing aligned to.
+    Without predictions this is the identity: the key is the source.
+    """
+    if predicted is None:
+        return key_reqs, {r.ident: r for r in key_reqs}, []
+    reported = predicted.get(spec_id, [])
+    alignment = align(reported, key_reqs, _req_similarity, minimum=0.4)
+    pairing = {p.ident: e for p, e, _ in alignment.pairs}
+    return reported, pairing, list(alignment.unmatched_expected)
+
+
 def run(key_path: str | Path, verdict_key: str | Path | None = None,
-        lab=None, pages_dir: str | Path | None = None) -> tuple[dict, list[dict]]:
+        lab=None, pages_dir: str | Path | None = None,
+        predictions: str | Path | None = None) -> tuple[dict, list[dict]]:
+    """Score the comparison step.
+
+    By default the requirements come from the hand-written answer key, which
+    isolates the comparison: anything wrong is the comparison's own fault and
+    nothing is inherited from extraction.
+
+    With `predictions`, they come from a real extraction run instead. That is
+    the end-to-end number -- real reading feeding real checking -- and it is
+    the one a customer experiences. Each reported requirement is aligned to the
+    answer key's, by the same rule the extraction scorer uses, so its verdict
+    can be compared with the one we decided by hand. A requirement the system
+    invented has no expected verdict; one it never reported gets no verdict at
+    all, which is its own kind of failure and is counted separately.
+    """
     key = load_key(key_path)
     lab = lab or development_lab_baseline()
     catalog = load_reference_catalog()
     vkey = VerdictKey.load(verdict_key)
+    predicted = load_predictions(predictions) if predictions else None
 
     rows: list[dict] = []
-    for spec_id, reqs in key.items():
+    for spec_id, key_reqs in key.items():
+        reqs, pairing, unreported = _requirement_source(spec_id, key_reqs, predicted)
+        for key_req in unreported:
+            rows.append({
+                "spec": spec_id, "req_id": key_req.ident, "item": key_req.item,
+                "methods": "; ".join(key_req.methods),
+                "verdict": "not_reported", "report_status": "not_reported",
+                "reasons": "the extraction step did not report this requirement",
+                "expected": vkey.expected(key_req.ident),
+                "direction": "not_reported",
+                "facts_in_key": len(key_req.facts), "checks": [],
+                "supported_count": 0, "gap_count": 0, "unknown_count": 0,
+            })
         requirements = [build_requirement(r, i) for i, r in enumerate(reqs, 1)]
         snapshot = build_report(
             *_report_inputs(requirements, spec_id, lab, catalog, pages_dir))
@@ -211,9 +320,11 @@ def run(key_path: str | Path, verdict_key: str | Path | None = None,
                 normalize_requirement(line.requirement, native_first=True),
                 lab_claims, method_status)
             v = verdict_of(line, comparison)
-            expected = vkey.expected(req.ident)
+            key_req = pairing.get(req.ident)
+            expected = vkey.expected(key_req.ident) if key_req is not None else None
             rows.append({
                 "spec": spec_id, "req_id": req.ident, "item": req.item,
+                "key_req_id": key_req.ident if key_req is not None else "",
                 "methods": "; ".join(req.methods),
                 "verdict": v, "report_status": line.status,
                 "operating": line.operation_assessment,
@@ -236,8 +347,9 @@ def run(key_path: str | Path, verdict_key: str | Path | None = None,
                 "gap_count": comparison.gap_count,
                 "unknown_count": comparison.unknown_count,
                 "expected": expected,
-                "direction": direction(v, expected),
-                "facts_in_key": len(req.facts),
+                "direction": ("spurious" if expected is None and predicted is not None
+                              else direction(v, expected)),
+                "facts_in_key": len(key_req.facts) if key_req is not None else 0,
             })
 
     summary = score_rows(rows, vkey)
@@ -248,7 +360,11 @@ def run(key_path: str | Path, verdict_key: str | Path | None = None,
         "page_text": "the specification PDFs" if pages_dir else "not supplied",
         "facts_with_a_source_quote": sum(
             1 for reqs in key.values() for r in reqs for f in r.facts if f.quote),
-        "requirement_source": "hand-written answer key (clean input, no model called)",
+        "requirement_source": (
+            f"real extraction output ({Path(predictions).name}) feeding real checking"
+            if predictions else
+            "hand-written answer key (clean input, no model called)"),
+        "end_to_end": bool(predictions),
         "report_path": "scione.reports.matching.build_report",
     }
     return summary, rows

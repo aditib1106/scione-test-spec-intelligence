@@ -40,6 +40,7 @@
     "page_text": "the specification PDFs",
     "facts_with_a_source_quote": 153,
     "requirement_source": "hand-written answer key (clean input, no model called)",
+    "end_to_end": false,
     "report_path": "scione.reports.matching.build_report"
   }
 }

@@ -31,10 +31,19 @@ def main(argv: list[str] | None = None) -> int:
     cm.add_argument("--verdict-key", default=None)
     cm.add_argument("--pages", default=None,
                     help="folder of page_<nnn>.txt files from the specification PDFs")
+    cm.add_argument("--pred", default=None,
+                    help="folder of real extraction output. Without it the requirements "
+                         "come from the answer key, which isolates the comparison; with "
+                         "it you get the end-to-end number, real reading feeding real "
+                         "checking.")
     cm.add_argument("--out", required=True)
     cv = sub.add_parser("coverage", help="can the product's registry express the key at all?")
     cv.add_argument("--key", required=True)
     cv.add_argument("--out", required=True)
+    pr = sub.add_parser("probe", help="checks that need no answer key: plant a gap, reword a value")
+    pr.add_argument("--key", required=True)
+    pr.add_argument("--pages", default=None)
+    pr.add_argument("--out", required=True)
     st = sub.add_parser("stability", help="compare several runs of the same documents")
     st.add_argument("--runs", required=True, nargs="+",
                     help="two or more result folders from `extract`")
@@ -43,7 +52,8 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     if a.cmd == "compare":
         from .run_comparison import run as run_comparison
-        summary, rows = run_comparison(a.key, a.verdict_key, pages_dir=a.pages)
+        summary, rows = run_comparison(a.key, a.verdict_key, pages_dir=a.pages,
+                                       predictions=a.pred)
         out = Path(a.out)
         out.mkdir(parents=True, exist_ok=True)
         (out / "comparison_summary.json").write_text(
@@ -53,6 +63,20 @@ def main(argv: list[str] | None = None) -> int:
         _write_csv(out / "comparison_checks.csv",
                    [{"spec": r["spec"], "req_id": r["req_id"], **c}
                     for r in rows for c in r["checks"]])
+        print(json.dumps(summary, indent=2, ensure_ascii=False))
+        return 0
+    if a.cmd == "probe":
+        from .probes import summarise_planted, summarise_reworded
+        from .run_comparison import run_probes
+        planted, reworded = run_probes(a.key, pages_dir=a.pages)
+        summary = {"planted_gap": summarise_planted(planted),
+                   "reworded": summarise_reworded(reworded)}
+        out = Path(a.out)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "probe_summary.json").write_text(
+            json.dumps(summary, indent=2, ensure_ascii=False))
+        _write_csv(out / "probe_planted.csv", planted)
+        _write_csv(out / "probe_reworded.csv", reworded)
         print(json.dumps(summary, indent=2, ensure_ascii=False))
         return 0
     if a.cmd == "stability":

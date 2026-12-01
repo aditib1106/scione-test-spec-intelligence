@@ -50,6 +50,12 @@ class Req:
     methods: list[str]  # accepted method codes (key) or stated codes (system)
     facts: list[Fact] = field(default_factory=list)
     pages: list[int] = field(default_factory=list)
+    #: The requirement's own evidence quotes, as the system reported them
+    #: (`{"page": int, "quote": str}`). Empty for answer-key requirements,
+    #: whose evidence is rebuilt from each fact's reviewed quote instead. The
+    #: product grounds every claim against this text, so an end-to-end run has
+    #: to carry the system's evidence rather than the key's.
+    evidence: list[dict] = field(default_factory=list)
 
 
 # ---------------------------------------------------------------- loading
@@ -138,9 +144,16 @@ def adapt_system_extraction(doc: dict) -> list[Req]:
                 kind=_KIND.get(c.get("kind", ""), None),
                 operator=op, value=val, unit=_split_unit(c.get("unit")),
                 page=pages[0] if pages else None, ident=c["id"],
+                # The sentence the system says it read this claim from. The
+                # product's grounding gate looks for exactly this text inside
+                # the requirement's evidence, so an end-to-end run needs it.
+                quote=c.get("raw_text"),
             ))
+        evidence = [{"page": e["page"], "quote": e.get("quote", "")}
+                    for e in r.get("evidence", []) if e.get("quote")]
         pages = sorted({e["page"] for e in r.get("evidence", [])})
-        reqs.append(Req(r["id"], r["original_test_name"], methods, facts, pages))
+        reqs.append(Req(r["id"], r["original_test_name"], methods, facts, pages,
+                        evidence=evidence))
     return reqs
 
 
