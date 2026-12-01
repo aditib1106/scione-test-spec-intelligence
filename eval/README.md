@@ -67,3 +67,32 @@ nothing qualifies the fact is reported unquoted; no quote is ever invented.
 153 of 161 facts carry a quote. None has been reviewed by a second person, and
 102 have a value that appears more than once on its page, so those are the rows
 to check first (`to_review.json`).
+
+## Producing the extraction output
+
+`run_extraction.py` drives the product's own extraction headlessly, so the
+extraction step can be scored without clicking through the web app:
+
+    py eval/run_extraction.py --pdfs <folder of CSP-EN-*.pdf> --out eval/predictions
+    scione-eval extract --key eval/answer_key_extraction_v3.json \
+        --pred eval/predictions --out eval/results
+
+It calls the configured provider, so it needs a working `.env` and costs API
+calls. Each PDF runs once; a document that fails is reported and skipped rather
+than retried, and `--only CSP-EN-305` redoes single specs. It writes a
+`<SPEC>.run.json` beside each extraction recording the provider, model and
+prompt version, so a score can be tied to the run that produced it.
+
+## Checking the quotes a second way
+
+`verify_quotes.py` reads each quote on its own and asks what it states, instead
+of searching the page for the fact. It is deliberately a different method, so
+it can catch the finder's own mistakes rather than repeat them: it pulls the
+quantities out of the quote, checks the fact's value and unit are among them,
+and flags a quote holding a rival value in the same unit.
+
+Of the 117 numeric quotes it can parse, 69 are confirmed independently and none
+was found to be wrong. The rest are its own limits, not quote errors: 12 use
+units it cannot parse (grade scales, V DC, pH units, °C/min), and 33 sit in a
+sentence that legitimately states two facts, so a person should confirm which
+is meant. The 36 wording facts cannot be checked this way at all.
