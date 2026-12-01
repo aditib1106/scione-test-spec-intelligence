@@ -1,0 +1,10 @@
+# These files are verified byte-for-byte against a sha256 in the provenance
+# manifest, so git must never translate their line endings. A default Windows
+# checkout (core.autocrlf=true) rewrites LF to CRLF, which changes the bytes
+# and makes the integrity check fail before any work can start.
+src/scione/catalogs/data/*.json -text
+src/scione/catalogs/data/*.csv.gz -text binary
+
+# Source page text the evaluation quotes from; a quote is matched against these
+# bytes, so they must not be translated either.
+eval/pages/*.txt -text

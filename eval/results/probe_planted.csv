@@ -1,0 +1,21 @@
+﻿spec,kind,req_id,verdict,report_status,reasons
+CSP-EN-301,out_of_range,PLANTED-out_of_range-1,gap,in_house,"Method is listed in-house, but some operating conditions / scope remain unresolved. Material pass/fail and accreditation are not predicted."
+CSP-EN-301,unknown_method,PLANTED-unknown_method-1,needs_information,needs_review,Unrecognized method reference: ZZZ 99999:2099.
+CSP-EN-302,out_of_range,PLANTED-out_of_range-1,gap,in_house,"Method is listed in-house, but some operating conditions / scope remain unresolved. Material pass/fail and accreditation are not predicted."
+CSP-EN-302,unknown_method,PLANTED-unknown_method-1,needs_information,needs_review,Unrecognized method reference: ZZZ 99999:2099.
+CSP-EN-303,out_of_range,PLANTED-out_of_range-1,gap,in_house,"Method is listed in-house, but some operating conditions / scope remain unresolved. Material pass/fail and accreditation are not predicted."
+CSP-EN-303,unknown_method,PLANTED-unknown_method-1,needs_information,needs_review,Unrecognized method reference: ZZZ 99999:2099.
+CSP-EN-304,out_of_range,PLANTED-out_of_range-1,gap,in_house,"Method is listed in-house, but some operating conditions / scope remain unresolved. Material pass/fail and accreditation are not predicted."
+CSP-EN-304,unknown_method,PLANTED-unknown_method-1,needs_information,needs_review,Unrecognized method reference: ZZZ 99999:2099.
+CSP-EN-305,out_of_range,PLANTED-out_of_range-1,gap,in_house,"Method is listed in-house, but some operating conditions / scope remain unresolved. Material pass/fail and accreditation are not predicted."
+CSP-EN-305,unknown_method,PLANTED-unknown_method-1,needs_information,needs_review,Unrecognized method reference: ZZZ 99999:2099.
+CSP-EN-306,out_of_range,PLANTED-out_of_range-1,gap,in_house,"Method is listed in-house, but some operating conditions / scope remain unresolved. Material pass/fail and accreditation are not predicted."
+CSP-EN-306,unknown_method,PLANTED-unknown_method-1,needs_information,needs_review,Unrecognized method reference: ZZZ 99999:2099.
+CSP-EN-307,out_of_range,PLANTED-out_of_range-1,gap,in_house,"Method is listed in-house, but some operating conditions / scope remain unresolved. Material pass/fail and accreditation are not predicted."
+CSP-EN-307,unknown_method,PLANTED-unknown_method-1,needs_information,needs_review,Unrecognized method reference: ZZZ 99999:2099.
+CSP-EN-308,out_of_range,PLANTED-out_of_range-1,gap,in_house,"Method is listed in-house, but some operating conditions / scope remain unresolved. Material pass/fail and accreditation are not predicted."
+CSP-EN-308,unknown_method,PLANTED-unknown_method-1,needs_information,needs_review,Unrecognized method reference: ZZZ 99999:2099.
+CSP-EN-309,out_of_range,PLANTED-out_of_range-1,gap,in_house,"Method is listed in-house, but some operating conditions / scope remain unresolved. Material pass/fail and accreditation are not predicted."
+CSP-EN-309,unknown_method,PLANTED-unknown_method-1,needs_information,needs_review,Unrecognized method reference: ZZZ 99999:2099.
+CSP-EN-310,out_of_range,PLANTED-out_of_range-1,gap,in_house,"Method is listed in-house, but some operating conditions / scope remain unresolved. Material pass/fail and accreditation are not predicted."
+CSP-EN-310,unknown_method,PLANTED-unknown_method-1,needs_information,needs_review,Unrecognized method reference: ZZZ 99999:2099.

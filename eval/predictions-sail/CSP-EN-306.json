@@ -1,0 +1,1332 @@
+{
+ "schema_version": "0.1",
+ "document": {
+  "title": "Control Cable - Electrical Screening Addendum",
+  "identifier": "CSP-EN-306",
+  "revision": "Issue A"
+ },
+ "requirements": [
+  {
+   "id": "req_001",
+   "original_test_name": "Dielectric breakdown strength (field to breakdown)",
+   "requested_methods": [
+    {
+     "code": "ISO 60967:2026",
+     "revision": null,
+     "role": "primary"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "Determine the electrical field at failure with reference to ISO 60967:2026, including the electrode configuration used by the testing laboratory.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Increase the applied voltage at a controlled ramp agreed with us in advance, and log the first sustained breakdown voltage Vb in kV, not the setting at which the power supply trips after failure.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Report E = Vb / t, where t is the minimum measured wall thickness in mm, so E is expressed in kV/mm.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "From three extrusion runs take ten straight, undamaged jacket sections per run, each at least 200 mm long, and preserve a matching 300 mm section for thickness mapping. Mark location, extrusion direction, melt temperature, cooling bath temperature and nominal wall thickness.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Measure jacket thickness at eight circumferential positions with a calibrated gauge; use the smallest intact wall thickness for the electrical-field calculation.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Half of the sections are kept dry at 23 ± 2 °C; the other half are immersed in deionized water at 40 ± 2 °C for 168 hours and surface-dried for only one minute before testing.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Test cut-outs must come from trial-extruded production cable rather than separately moulded plaques.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "Field to breakdown, dry: >=24 kV/mm individually.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Field to breakdown, after 168 h soak: >=19 kV/mm individually.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Every dry specimen shall exhibit at least 24 kV/mm and every water-aged specimen at least 19 kV/mm before sustained breakdown.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Any visible longitudinal split or carbon tracking is a failure even if a calculated field exceeds the limit.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Tracking or longitudinal split: Not permitted.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "The report shall identify whether damage initiated from a cut edge; edge-initiated failures must be assessed, not silently deleted.",
+    "Covered supply: Extruded insulating polymer specimen from control-cable jacket.",
+    "This document applies bank-listed breakdown and insulation-resistance methods to the two electrical test items; water-soak history and pass limits remain purchaser requirements."
+   ],
+   "special_instructions": [
+    "Include individual breakdown voltages, thickness maps, resistance values, photos, water temperature trace and a signed deviation log for the lot review.",
+    "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+    "Flag damaged specimens for review; replacement requires the buyer's written consent."
+   ],
+   "evidence": [
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Determine the electrical field at failure with reference to ISO 60967:2026, including the electrode configuration used by the testing laboratory. Increase the applied voltage at a controlled ramp agreed with us in advance, and log the first sustained breakdown voltage Vb in kV, not the setting at which the power supply trips after failure. Report E = Vb / t, where t is the minimum measured wall thickness in mm, so E is expressed in kV/mm. The report shall identify whether damage initiated from a cut edge; edge-initiated failures must be assessed, not silently deleted."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Field to breakdown, dry                            >=24 kV/mm individually"
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Field to breakdown, after 168 h soak                  >=19 kV/mm individually"
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Every dry specimen shall exhibit at least 24 kV/mm and every water-aged specimen at least 19 kV/mm before sustained breakdown."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "From three extrusion runs take ten straight, undamaged jacket sections per run, each at least 200 mm long, and preserve a matching 300 mm section for thickness mapping. Mark location, extrusion direction, melt temperature, cooling bath temperature and nominal wall thickness. Measure jacket thickness at eight circumferential positions with a calibrated gauge; use the smallest intact wall thickness for the electrical-field calculation. Half of the sections are kept dry at 23 ± 2 °C; the other half are immersed in deionized water at 40 ± 2 °C for 168 hours and surface-dried for only one minute before testing."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Test cut-outs must come from trial-extruded production cable rather than separately moulded plaques."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Any visible longitudinal split or carbon tracking is a failure even if a calculated field exceeds the limit."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Tracking or longitudinal split                         Not permitted"
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Include individual breakdown voltages, thickness maps, resistance values, photos, water temperature trace and a signed deviation log for the lot review."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Flag damaged specimens for review; replacement requires the buyer's written consent."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Determine the electrical field at failure with reference to ISO 60967:2026, including the electrode configuration used by the testing laboratory."
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_001_claim_1",
+     "parameter_id": "breakdown_field_dry",
+     "label": "Breakdown Field Dry",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": ">=",
+     "value": "24",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "kV/mm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Field to breakdown, dry                            >=24 kV/mm individually",
+     "source_context": "dry specimens; individual limit",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_2",
+     "parameter_id": "breakdown_field_after_soak",
+     "label": "Breakdown Field After Soak",
+     "kind": "criterion",
+     "stage": "after_aging",
+     "operator": ">=",
+     "value": "19",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "kV/mm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Field to breakdown, after 168 h soak                  >=19 kV/mm individually",
+     "source_context": "after 168 h water soak; individual limit",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_3",
+     "parameter_id": "breakdown_voltage",
+     "label": "Breakdown Voltage",
+     "kind": "reporting",
+     "stage": "measurement",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "log the first sustained breakdown voltage Vb in kV, not the setting at which the power supply trips after failure",
+     "availability": "supported",
+     "raw_text": "log the first sustained breakdown voltage Vb in kV, not the setting at which the power supply trips after failure",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_4",
+     "parameter_id": "field_calculation",
+     "label": "Field Calculation",
+     "kind": "reporting",
+     "stage": "measurement",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Report E = Vb / t, where t is the minimum measured wall thickness in mm, so E is expressed in kV/mm.",
+     "availability": "supported",
+     "raw_text": "Report E = Vb / t, where t is the minimum measured wall thickness in mm, so E is expressed in kV/mm.",
+     "source_context": "t is the minimum measured wall thickness",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_5",
+     "parameter_id": "voltage_ramp",
+     "label": "Voltage Ramp",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Increase the applied voltage at a controlled ramp agreed with us in advance",
+     "availability": "supported",
+     "raw_text": "Increase the applied voltage at a controlled ramp agreed with us in advance",
+     "source_context": "ramp rate agreed with the customer in advance",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_6",
+     "parameter_id": "electrode_configuration",
+     "label": "Electrode Configuration",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "including the electrode configuration used by the testing laboratory",
+     "availability": "supported",
+     "raw_text": "including the electrode configuration used by the testing laboratory",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_7",
+     "parameter_id": "edge_initiated_failure",
+     "label": "Edge Initiated Failure",
+     "kind": "reporting",
+     "stage": "measurement",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "The report shall identify whether damage initiated from a cut edge; edge-initiated failures must be assessed, not silently deleted.",
+     "availability": "supported",
+     "raw_text": "The report shall identify whether damage initiated from a cut edge; edge-initiated failures must be assessed, not silently deleted.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_8",
+     "parameter_id": "extrusion_run_count",
+     "label": "Extrusion Run Count",
+     "kind": "condition",
+     "stage": "preparation",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "extrusion runs",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "From three extrusion runs take ten straight, undamaged jacket sections per run",
+     "source_context": "per run allocation",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_9",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "preparation",
+     "operator": "=",
+     "value": "10",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "sections",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "take ten straight, undamaged jacket sections per run",
+     "source_context": "straight, undamaged jacket sections; per extrusion run",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_10",
+     "parameter_id": "specimen_length",
+     "label": "Specimen Length",
+     "kind": "condition",
+     "stage": "preparation",
+     "operator": ">=",
+     "value": "200",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "mm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "each at least 200 mm long",
+     "source_context": "jacket sections",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_11",
+     "parameter_id": "thickness_mapping_section_length",
+     "label": "Thickness Mapping Section Length",
+     "kind": "condition",
+     "stage": "preparation",
+     "operator": "=",
+     "value": "300",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "mm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "preserve a matching 300 mm section for thickness mapping",
+     "source_context": "matching section for thickness mapping",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_12",
+     "parameter_id": "measurement_locations",
+     "label": "Measurement Locations",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "8",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "circumferential positions",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Measure jacket thickness at eight circumferential positions with a calibrated gauge",
+     "source_context": "jacket thickness; calibrated gauge; smallest intact wall thickness used for electrical-field calculation",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_13",
+     "parameter_id": "air_temperature",
+     "label": "Air Temperature",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "23",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Half of the sections are kept dry at 23 ± 2 °C",
+     "source_context": "dry half of sections",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_14",
+     "parameter_id": "water_temperature",
+     "label": "Water Temperature",
+     "kind": "condition",
+     "stage": "exposure",
+     "operator": "=",
+     "value": "40",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "immersed in deionized water at 40 ± 2 °C for 168 hours",
+     "source_context": "deionized water immersion",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_15",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "exposure",
+     "operator": "=",
+     "value": "168",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "h",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "immersed in deionized water at 40 ± 2 °C for 168 hours",
+     "source_context": "water immersion of the wet half",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_16",
+     "parameter_id": "surface_dry_duration",
+     "label": "Surface Dry Duration",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "1",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "minute",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "surface-dried for only one minute before testing",
+     "source_context": "after water immersion, before testing",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_17",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Extruded insulating polymer specimen from control-cable jacket",
+     "availability": "supported",
+     "raw_text": "Covered supply              Extruded insulating polymer specimen from control-cable jacket",
+     "source_context": "Covered supply",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_18",
+     "parameter_id": "specimen_origin",
+     "label": "Specimen Origin",
+     "kind": "scope",
+     "stage": "preparation",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Test cut-outs must come from trial-extruded production cable rather than separately moulded plaques.",
+     "availability": "supported",
+     "raw_text": "Test cut-outs must come from trial-extruded production cable rather than separately moulded plaques.",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_19",
+     "parameter_id": "tracking_or_split_acceptance",
+     "label": "Tracking Or Split Acceptance",
+     "kind": "criterion",
+     "stage": "after_aging",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Tracking or longitudinal split: Not permitted",
+     "availability": "supported",
+     "raw_text": "Tracking or longitudinal split                         Not permitted",
+     "source_context": "any visible longitudinal split or carbon tracking is a failure even if a calculated field exceeds the limit",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_20",
+     "parameter_id": "lot_review_report_contents",
+     "label": "Lot Review Report Contents",
+     "kind": "reporting",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "individual breakdown voltages, thickness maps, resistance values, photos, water temperature trace and a signed deviation log",
+     "availability": "supported",
+     "raw_text": "Include individual breakdown voltages, thickness maps, resistance values, photos, water temperature trace and a signed deviation log for the lot review.",
+     "source_context": "for the lot review",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_21",
+     "parameter_id": "raw_observation_retention",
+     "label": "Raw Observation Retention",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "the supplier must retain the recorded raw observations and submit any proposed deviations before testing",
+     "availability": "supported",
+     "raw_text": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+     "source_context": "release review",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_22",
+     "parameter_id": "damaged_specimen_replacement",
+     "label": "Damaged Specimen Replacement",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Flag damaged specimens for review; replacement requires the buyer's written consent.",
+     "availability": "supported",
+     "raw_text": "Flag damaged specimens for review; replacement requires the buyer's written consent.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  },
+  {
+   "id": "req_002",
+   "original_test_name": "Insulation resistance after water soak",
+   "requested_methods": [
+    {
+     "code": "ISO 60465:2019",
+     "revision": null,
+     "role": "primary"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "For matched water-aged cable insulation, apply the megohmmeter method represented by ISO 60465:2019 (ELE-04). Connect the conductor and 100 mm contact wrap, apply 500 V DC, and read after 60 s; report MOhm and elapsed time since removal from water.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "The 168 h water hold is a buyer adaptation to the bank's humidity-conditioned route, not an identical condition.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "From three extrusion runs take ten straight, undamaged jacket sections per run, each at least 200 mm long, and preserve a matching 300 mm section for thickness mapping. Mark location, extrusion direction, melt temperature, cooling bath temperature and nominal wall thickness.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Measure jacket thickness at eight circumferential positions with a calibrated gauge; use the smallest intact wall thickness for the electrical-field calculation.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Half of the sections are kept dry at 23 ± 2 °C; the other half are immersed in deionized water at 40 ± 2 °C for 168 hours and surface-dried for only one minute before testing.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Test cut-outs must come from trial-extruded production cable rather than separately moulded plaques.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "Resistance after soak, at 60 s: >=180 MΩ.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Each resistance observation after soaking must be not less than 180 MΩ at the specified voltage and period.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Any visible longitudinal split or carbon tracking is a failure even if a calculated field exceeds the limit.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Tracking or longitudinal split: Not permitted.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "Covered supply: Extruded insulating polymer specimen from control-cable jacket.",
+    "This document applies bank-listed breakdown and insulation-resistance methods to the two electrical test items; water-soak history and pass limits remain purchaser requirements."
+   ],
+   "special_instructions": [
+    "Include individual breakdown voltages, thickness maps, resistance values, photos, water temperature trace and a signed deviation log for the lot review.",
+    "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+    "Flag damaged specimens for review; replacement requires the buyer's written consent."
+   ],
+   "evidence": [
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For matched water-aged cable insulation, apply the megohmmeter method represented by ISO 60465:2019 (ELE-04). Connect the conductor and 100 mm contact wrap, apply 500 V DC, and read after 60 s; report MOhm and elapsed time since removal from water."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Resistance after soak, at 60 s                        >=180 MΩ"
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Each resistance observation after soaking must be not less than 180 MΩ at the specified voltage and period."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "From three extrusion runs take ten straight, undamaged jacket sections per run, each at least 200 mm long, and preserve a matching 300 mm section for thickness mapping. Mark location, extrusion direction, melt temperature, cooling bath temperature and nominal wall thickness. Measure jacket thickness at eight circumferential positions with a calibrated gauge; use the smallest intact wall thickness for the electrical-field calculation. Half of the sections are kept dry at 23 ± 2 °C; the other half are immersed in deionized water at 40 ± 2 °C for 168 hours and surface-dried for only one minute before testing."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Test cut-outs must come from trial-extruded production cable rather than separately moulded plaques."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Any visible longitudinal split or carbon tracking is a failure even if a calculated field exceeds the limit."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Tracking or longitudinal split                         Not permitted"
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Include individual breakdown voltages, thickness maps, resistance values, photos, water temperature trace and a signed deviation log for the lot review."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Flag damaged specimens for review; replacement requires the buyer's written consent."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For matched water-aged cable insulation, apply the megohmmeter method represented by ISO 60465:2019 (ELE-04)."
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_002_claim_1",
+     "parameter_id": "insulation_resistance",
+     "label": "Insulation Resistance",
+     "kind": "criterion",
+     "stage": "after_aging",
+     "operator": ">=",
+     "value": "180",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "MΩ",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Resistance after soak, at 60 s                        >=180 MΩ",
+     "source_context": "after soaking; at 60 s; each observation",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_2",
+     "parameter_id": "test_voltage",
+     "label": "Test Voltage",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "500",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "V DC",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "apply 500 V DC, and read after 60 s",
+     "source_context": "megohmmeter applied voltage",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_3",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "60",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "s",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "apply 500 V DC, and read after 60 s",
+     "source_context": "read after 60 s of electrification",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_4",
+     "parameter_id": "contact_wrap_length",
+     "label": "Contact Wrap Length",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "100",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "mm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Connect the conductor and 100 mm contact wrap",
+     "source_context": "contact wrap connected to conductor",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_5",
+     "parameter_id": "elapsed_time_since_water_removal",
+     "label": "Elapsed Time Since Water Removal",
+     "kind": "reporting",
+     "stage": "after_aging",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "report MOhm and elapsed time since removal from water",
+     "availability": "supported",
+     "raw_text": "report MOhm and elapsed time since removal from water",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_6",
+     "parameter_id": "extrusion_run_count",
+     "label": "Extrusion Run Count",
+     "kind": "condition",
+     "stage": "preparation",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "extrusion runs",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "From three extrusion runs take ten straight, undamaged jacket sections per run",
+     "source_context": "per run allocation",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_7",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "preparation",
+     "operator": "=",
+     "value": "10",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "sections",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "take ten straight, undamaged jacket sections per run",
+     "source_context": "straight, undamaged jacket sections; per extrusion run",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_8",
+     "parameter_id": "specimen_length",
+     "label": "Specimen Length",
+     "kind": "condition",
+     "stage": "preparation",
+     "operator": ">=",
+     "value": "200",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "mm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "each at least 200 mm long",
+     "source_context": "jacket sections",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_9",
+     "parameter_id": "thickness_mapping_section_length",
+     "label": "Thickness Mapping Section Length",
+     "kind": "condition",
+     "stage": "preparation",
+     "operator": "=",
+     "value": "300",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "mm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "preserve a matching 300 mm section for thickness mapping",
+     "source_context": "matching section for thickness mapping",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_10",
+     "parameter_id": "measurement_locations",
+     "label": "Measurement Locations",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "8",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "circumferential positions",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Measure jacket thickness at eight circumferential positions with a calibrated gauge",
+     "source_context": "jacket thickness; calibrated gauge; smallest intact wall thickness used for electrical-field calculation",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_11",
+     "parameter_id": "air_temperature",
+     "label": "Air Temperature",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "23",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Half of the sections are kept dry at 23 ± 2 °C",
+     "source_context": "dry half of sections",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_12",
+     "parameter_id": "water_temperature",
+     "label": "Water Temperature",
+     "kind": "condition",
+     "stage": "exposure",
+     "operator": "=",
+     "value": "40",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "immersed in deionized water at 40 ± 2 °C for 168 hours",
+     "source_context": "deionized water immersion",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_13",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "exposure",
+     "operator": "=",
+     "value": "168",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "h",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "immersed in deionized water at 40 ± 2 °C for 168 hours",
+     "source_context": "water immersion of the wet half",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_14",
+     "parameter_id": "surface_dry_duration",
+     "label": "Surface Dry Duration",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "1",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "minute",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "surface-dried for only one minute before testing",
+     "source_context": "after water immersion, before testing",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_15",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Extruded insulating polymer specimen from control-cable jacket",
+     "availability": "supported",
+     "raw_text": "Covered supply              Extruded insulating polymer specimen from control-cable jacket",
+     "source_context": "Covered supply",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_16",
+     "parameter_id": "specimen_origin",
+     "label": "Specimen Origin",
+     "kind": "scope",
+     "stage": "preparation",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Test cut-outs must come from trial-extruded production cable rather than separately moulded plaques.",
+     "availability": "supported",
+     "raw_text": "Test cut-outs must come from trial-extruded production cable rather than separately moulded plaques.",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_17",
+     "parameter_id": "tracking_or_split_acceptance",
+     "label": "Tracking Or Split Acceptance",
+     "kind": "criterion",
+     "stage": "after_aging",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Tracking or longitudinal split: Not permitted",
+     "availability": "supported",
+     "raw_text": "Tracking or longitudinal split                         Not permitted",
+     "source_context": "any visible longitudinal split or carbon tracking is a failure even if a calculated field exceeds the limit",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_18",
+     "parameter_id": "lot_review_report_contents",
+     "label": "Lot Review Report Contents",
+     "kind": "reporting",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "individual breakdown voltages, thickness maps, resistance values, photos, water temperature trace and a signed deviation log",
+     "availability": "supported",
+     "raw_text": "Include individual breakdown voltages, thickness maps, resistance values, photos, water temperature trace and a signed deviation log for the lot review.",
+     "source_context": "for the lot review",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_19",
+     "parameter_id": "raw_observation_retention",
+     "label": "Raw Observation Retention",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "the supplier must retain the recorded raw observations and submit any proposed deviations before testing",
+     "availability": "supported",
+     "raw_text": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+     "source_context": "release review",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_20",
+     "parameter_id": "damaged_specimen_replacement",
+     "label": "Damaged Specimen Replacement",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Flag damaged specimens for review; replacement requires the buyer's written consent.",
+     "availability": "supported",
+     "raw_text": "Flag damaged specimens for review; replacement requires the buyer's written consent.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  }
+ ],
+ "review_issues": [
+  "req_002: The 168 h water hold is stated as a buyer adaptation of the bank's humidity-conditioned route, not an identical condition; the megohmmeter method is 'represented by' ISO 60465:2019 rather than performed strictly to it."
+ ],
+ "document_notices": [
+  {
+   "kind": "synthetic_provenance",
+   "page": 2,
+   "quote": "Prepared for synthetic extraction and normalization benchmarking. All customer entities, acceptance limits and cited test-method designations in this document are fictional; no method is asserted to be a published or officially equivalent standard."
+  }
+ ]
+}

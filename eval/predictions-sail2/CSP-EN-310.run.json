@@ -1,0 +1,15 @@
+{
+ "spec_id": "CSP-EN-310",
+ "run_id": "ecb8702d-cb59-4151-a752-eee9a8efb0d8",
+ "provider": "sail",
+ "model": "zai-org/GLM-5.3",
+ "prompt_version": "customer_requirements_compact_v0.18",
+ "strategy": "inventory_compact_document",
+ "schema_version": "0.1",
+ "started_at": "2026-12-01T18:17:25.288473+00:00",
+ "latency_ms": 97538.19730004761,
+ "requirements": 2,
+ "review_issues": [
+  "req_002: The source explicitly states as-received thickness is a sampling/material qualification condition, not a test method; retained as a customer acceptance condition with its limit rather than a measurement test."
+ ]
+}

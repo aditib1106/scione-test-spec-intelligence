@@ -1,0 +1,44 @@
+{
+  "planted_gap": {
+    "by_kind": {
+      "out_of_range": {
+        "planted": 10,
+        "flagged": 10,
+        "abstained": 0,
+        "passed_it": 0,
+        "detail": [],
+        "flagged_rate": 1.0
+      },
+      "unknown_method": {
+        "planted": 10,
+        "flagged": 0,
+        "abstained": 10,
+        "passed_it": 0,
+        "detail": [
+          "CSP-EN-301: needs_information",
+          "CSP-EN-302: needs_information",
+          "CSP-EN-303: needs_information",
+          "CSP-EN-304: needs_information",
+          "CSP-EN-305: needs_information",
+          "CSP-EN-306: needs_information",
+          "CSP-EN-307: needs_information",
+          "CSP-EN-308: needs_information",
+          "CSP-EN-309: needs_information",
+          "CSP-EN-310: needs_information"
+        ],
+        "flagged_rate": 0.0
+      }
+    },
+    "quietly_passed": 0,
+    "passed": true,
+    "reading": "No planted requirement was passed off as something the lab can do. Some were not called a gap either: the report asked for more information instead, so a reader is told nothing rather than told wrongly."
+  },
+  "reworded": {
+    "requirements": 24,
+    "with_a_rewritten_value": 11,
+    "verdict_moved": 0,
+    "moved": [],
+    "passed": true,
+    "reading": "Restating a quantity in another unit did not move any verdict."
+  }
+}

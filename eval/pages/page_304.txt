@@ -1,0 +1,100 @@
+ CSP-EN-304 | CUSTOMER SPECIFICATION
+
+ Cold-Start Bracket - Steel Lot Verification Note
+ Engineering drawing attachment / toughness and case-hardness profile
+
+
+   Document                        CSP-EN-304 / Issue A
+
+   Issued                          20 October 2026
+
+   Customer owner                  Off-road Drivetrain Engineering
+
+   Covered supply                  Quenched and tempered forged steel mounting brackets
+
+   Acceptance status               Pre-production qualification / customer sign-off required
+
+
+
+
+ 1. Application note on drawing SK-74
+ The bracket is loaded during cold engine starts, when a small existing notch can become the origin of a sudden
+ fracture. Purchase certificates have previously quoted only ultimate tensile strength; for this application we
+ also need to know how much impact energy the material absorbs and whether the heat-treatment response is
+ even across the section. This note applies to the final heat-treatment condition of production-size forgings, not
+ to separately treated bar stock.
+
+
+ 2. Sampling map
+ For each furnace charge, randomly select three brackets from three different basket positions. Machine three
+ notch-bearing impact bars from each bracket with the notch axis and extraction direction recorded. Retain one
+ unmachined slice from the same location for indentation traverses. Mark the distance of each machined face
+ from the original exterior surface. Report charge identifier, final tempering temperature, machining stock
+ removed and any abnormal surface decarburization observed before a test.
+
+
+
+
+ Bank alignment note
+
+ Bank test items: Charpy impact; Vickers microhardness.
+ The alternative impact routes are not asserted to be officially equivalent.
+ Cold conditioning and acceptance limits remain customer-defined.
+
+ Cited method designations are synthetic bank references, not official published standards.
+
+
+
+
+CSP-EN-304 | CUSTOMER QUALITY DOCUMENT | SYNTHETIC BENCHMARK SAMPLE                                                  1
+ 3. Energy taken before the specimen snaps
+ For the impact-energy measurement the laboratory may reference ASTM E1353-17 or ISO 60357:2021. They
+ are two candidate ways to investigate this same physical response, not equivalent numerical scales by
+ customer assertion. The purchaser requires tests at -20 ± 2 °C, with the specimens brought to the impact
+ machine within five seconds of removal from the conditioning chamber. This low-temperature requirement is
+ an additional customer condition; any departure from the method's normal specimen conditioning must be
+ explicitly approved. Record absorbed energy for all nine bars in joules, and note the fracture appearance for
+ each.
+
+
+ 4. Hardness below the skin
+ We also want a map of local indentation response, not merely a surface hardness reading. Use ASTM
+ E1075-25 as the cited method for the Vickers-style indentation work. Make at least five indents on a polished
+ cross-section, centred approximately 0.5, 1, 2, 4 and 6 mm below the original surface, avoiding visible
+ inclusions. Report load designation, diagonal readings and individual HV values. Do not convert a Rockwell or
+ Brinell number into an HV result for this acceptance file.
+
+
+ 5. Acceptance treatment
+ Each three-piece bracket set must average at least 42 J in the cold impact assessment, no valid bar may fall
+ below 30 J, and no single fracture may show an unreported lamination. The hardness traverse shall remain
+ between 285 and 345 HV, with no adjacent pair differing by more than 45 HV. Results are evaluated by source
+ bracket and charge; the nine-bar grand average cannot rescue one underperforming bracket. The report must
+ attach specimen photographs and indicate which alternative impact method was actually used.
+
+
+ Acceptance summary for the receiving report
+
+   Reported finding                                                   Purchaser rule
+
+   Impact absorbed energy at -20 °C                                   Each bracket mean >=42 J
+
+   Lowest individual impact bar                                       >=30 J
+
+   Vickers traverse                                                   285-345 HV
+
+   Adjacent hardness-point jump                                       <=45 HV
+
+
+ For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing. Only the
+ customer-defined limits in this document govern this fictional purchase decision.
+
+
+ Prepared for synthetic extraction and normalization benchmarking. All customer entities, acceptance limits and cited test-method
+ designations in this document are fictional; no method is asserted to be a published or officially equivalent standard.
+
+
+
+
+CSP-EN-304 | CUSTOMER QUALITY DOCUMENT | SYNTHETIC BENCHMARK SAMPLE                                                                       2
+

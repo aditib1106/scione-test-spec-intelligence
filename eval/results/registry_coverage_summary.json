@@ -1,0 +1,113 @@
+{
+  "facts": 161,
+  "outcomes": {
+    "expressible": 87,
+    "qualitative": 31,
+    "named": 9,
+    "absent": 3,
+    "unknown_unit": 31
+  },
+  "rates": {
+    "named": 0.055900621118012424,
+    "expressible": 0.5403726708074534,
+    "absent": 0.018633540372670808,
+    "unknown_unit": 0.19254658385093168,
+    "qualitative": 0.19254658385093168
+  },
+  "per_spec": {
+    "CSP-EN-301": {
+      "facts": 31,
+      "named": 5,
+      "expressible": 20,
+      "absent": 0,
+      "unknown_unit": 0,
+      "qualitative": 6,
+      "not_comparable_rate": 0.0
+    },
+    "CSP-EN-302": {
+      "facts": 16,
+      "named": 0,
+      "expressible": 11,
+      "absent": 0,
+      "unknown_unit": 0,
+      "qualitative": 5,
+      "not_comparable_rate": 0.0
+    },
+    "CSP-EN-303": {
+      "facts": 19,
+      "named": 2,
+      "expressible": 13,
+      "absent": 2,
+      "unknown_unit": 0,
+      "qualitative": 2,
+      "not_comparable_rate": 0.10526315789473684
+    },
+    "CSP-EN-304": {
+      "facts": 13,
+      "named": 0,
+      "expressible": 6,
+      "absent": 0,
+      "unknown_unit": 4,
+      "qualitative": 3,
+      "not_comparable_rate": 0.3076923076923077
+    },
+    "CSP-EN-305": {
+      "facts": 19,
+      "named": 1,
+      "expressible": 7,
+      "absent": 0,
+      "unknown_unit": 8,
+      "qualitative": 3,
+      "not_comparable_rate": 0.42105263157894735
+    },
+    "CSP-EN-306": {
+      "facts": 15,
+      "named": 0,
+      "expressible": 8,
+      "absent": 0,
+      "unknown_unit": 4,
+      "qualitative": 3,
+      "not_comparable_rate": 0.26666666666666666
+    },
+    "CSP-EN-307": {
+      "facts": 13,
+      "named": 1,
+      "expressible": 2,
+      "absent": 0,
+      "unknown_unit": 6,
+      "qualitative": 4,
+      "not_comparable_rate": 0.46153846153846156
+    },
+    "CSP-EN-308": {
+      "facts": 13,
+      "named": 0,
+      "expressible": 7,
+      "absent": 1,
+      "unknown_unit": 5,
+      "qualitative": 0,
+      "not_comparable_rate": 0.46153846153846156
+    },
+    "CSP-EN-309": {
+      "facts": 9,
+      "named": 0,
+      "expressible": 1,
+      "absent": 0,
+      "unknown_unit": 4,
+      "qualitative": 4,
+      "not_comparable_rate": 0.4444444444444444
+    },
+    "CSP-EN-310": {
+      "facts": 13,
+      "named": 0,
+      "expressible": 12,
+      "absent": 0,
+      "unknown_unit": 0,
+      "qualitative": 1,
+      "not_comparable_rate": 0.0
+    }
+  },
+  "registry": {
+    "parameters": 40
+  },
+  "reading": "'absent' and 'unknown_unit' facts cannot be compared by the product today, whatever the extraction does. 'expressible' is a naming difference between the answer key and the registry, not a product error. 'qualitative' facts are not judged here."
+}

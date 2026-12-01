@@ -1,0 +1,29 @@
+﻿spec,req,status,item,method_ok,pred_id,pred_methods,key_methods
+CSP-EN-301,CSP-EN-301-R4,found,Dry film thickness,True,req_001,ISO 60152:2025,ISO 60152:2025
+CSP-EN-301,CSP-EN-301-R1,found,Cross-cut adhesion,True,req_002,ISO 60038:2021; ASTM D1037-20,ISO 60038:2021
+CSP-EN-301,CSP-EN-301-R2,found,Specular gloss,True,req_003,ASTM D1627-16,ASTM D1627-16
+CSP-EN-301,CSP-EN-301-R3,found,Colour difference,True,req_004,ISO 60570:2025,ISO 60570:2025
+CSP-EN-302,CSP-EN-302-R1,found,Neutral salt spray,True,req_001,ISO 61882:2017; ASTM D2884-19,ISO 61882:2017
+CSP-EN-302,CSP-EN-302-R2,found,Scribe corrosion creep,True,req_002,GB/T 50019-2024,GB/T 50019-2024
+CSP-EN-302,CSP-EN-302-R3,found,Dry film thickness,True,req_003,ISO 60706:2018,ISO 60706:2018
+CSP-EN-302,req_004,added,Cabinet punched-edge appearance review,,,,
+CSP-EN-303,CSP-EN-303-R1,found,Compression set,True,req_001,ASTM D1025-19,ASTM D1025-19
+CSP-EN-303,CSP-EN-303-R2,found,Compression set (after oven aging),True,req_002,ASTM D1065-26,ASTM D1065-26
+CSP-EN-303,req_003,added,Lot hold decision on compression-set conditions,,,,
+CSP-EN-304,CSP-EN-304-R1,found,Charpy impact,True,req_001,ASTM E1353-17; ISO 60357:2021,ASTM E1353-17; ISO 60357:2021
+CSP-EN-304,CSP-EN-304-R2,found,Vickers microhardness,True,req_002,ASTM E1075-25,ASTM E1075-25
+CSP-EN-305,CSP-EN-305-R1,found,Rub colorfastness,True,req_001,ISO 60147:2020,ISO 60147:2020
+CSP-EN-305,CSP-EN-305-R2,found,Martindale pilling,True,req_002,ISO 61030:2023,ISO 61030:2023
+CSP-EN-305,CSP-EN-305-R3,found,Dimensional change after laundering,True,req_003,ISO 60343:2018,ISO 60343:2018
+CSP-EN-306,CSP-EN-306-R1,found,Dielectric breakdown strength,True,req_001,ISO 60967:2026,ISO 60967:2026
+CSP-EN-306,CSP-EN-306-R2,found,Insulation resistance,True,req_002,ISO 60465:2019,ISO 60465:2019
+CSP-EN-307,CSP-EN-307-R1,found,Water pH,True,req_001,ISO 60591:2024; ASTM D1592-25,ISO 60591:2024
+CSP-EN-307,CSP-EN-307-R2,found,Metals in water by ICP-MS,True,req_002,DIN EN ISO 60682:2024-08,DIN EN ISO 60682:2024-08
+CSP-EN-307,CSP-EN-307-R3,found,Turbidity,True,req_003,ISO 60197:2026,ISO 60197:2026
+CSP-EN-308,CSP-EN-308-R1,found,Izod impact resistance,True,req_001,ASTM D1012-17,ASTM D1012-17
+CSP-EN-308,CSP-EN-308-R2,found,Heat deflection temperature,True,req_002,ISO 60221:2017,ISO 60221:2017
+CSP-EN-309,CSP-EN-309-R1,found,Element migration from toys,True,req_001,ASTM F1558-24,ASTM F1558-24
+CSP-EN-309,CSP-EN-309-R2,found,Toy mechanical safety (product impact),True,req_002,ASTM F1151-24,ASTM F1151-24
+CSP-EN-310,CSP-EN-310-R1,missing,Separator dimensional stability,,,,ISO 60070:2020
+CSP-EN-310,req_001,added,MD/TD gauge-line length retention after thermal cycling,,,ISO 60070:2020; ASTM F1070-20; DIN EN ISO 60070:2026-05,
+CSP-EN-310,req_002,added,As-received film thickness qualification (sampling condition),,,,

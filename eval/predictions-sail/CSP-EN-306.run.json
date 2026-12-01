@@ -1,0 +1,15 @@
+{
+ "spec_id": "CSP-EN-306",
+ "run_id": "c0f5505c-594e-4f06-9d21-dfd5b34d244c",
+ "provider": "sail",
+ "model": "zai-org/GLM-5.3",
+ "prompt_version": "customer_requirements_compact_v0.18",
+ "strategy": "inventory_compact_document",
+ "schema_version": "0.1",
+ "started_at": "2026-12-01T07:55:55.565756+00:00",
+ "latency_ms": 148257.6913998928,
+ "requirements": 2,
+ "review_issues": [
+  "req_002: The 168 h water hold is stated as a buyer adaptation of the bank's humidity-conditioned route, not an identical condition; the megohmmeter method is 'represented by' ISO 60465:2019 rather than performed strictly to it."
+ ]
+}

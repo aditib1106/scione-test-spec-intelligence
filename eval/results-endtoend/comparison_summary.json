@@ -1,0 +1,47 @@
+{
+  "requirements_seen": 28,
+  "requirements_scored": 24,
+  "requirements_unreviewed": 4,
+  "agreement": {
+    "right": 1,
+    "of": 24,
+    "rate": 0.041666666666666664
+  },
+  "error_directions": {
+    "agree": 1,
+    "abstained": 22,
+    "false_supported": 0,
+    "false_gap": 0,
+    "disagree_other": 0
+  },
+  "verdict_mix": {
+    "covered": 0,
+    "gap": 0,
+    "needs_information": 27,
+    "excluded": 0,
+    "not_reported": 1
+  },
+  "review_burden": {
+    "checks": 457,
+    "flagged_for_a_human": 455,
+    "rate": 0.9956236323851203,
+    "asserted_without_review": 2
+  },
+  "flag_accuracy": {
+    "checks_on_reviewed_rows": 424,
+    "flagged": 422,
+    "note": "Whether each flag was deserved needs a per-check human decision, which the verdict key does not yet carry."
+  },
+  "note": "Agreement covers reviewed rows only. Review burden and the verdict mix need no key and cover every row.",
+  "inputs": {
+    "lab": "development_lab",
+    "lab_fingerprint": "65de2f2522f968efad6912054f84a8a236ceae026ada5f0d19c253c9d922a3e7",
+    "catalog_synthetic": true,
+    "answer_key": "answer_key_extraction_v3.json",
+    "page_text": "the specification PDFs",
+    "facts_with_a_source_quote": 153,
+    "requirement_source": "real extraction output (predictions-sail2) feeding real checking",
+    "end_to_end": true,
+    "report_path": "scione.reports.matching.build_report"
+  }
+}
