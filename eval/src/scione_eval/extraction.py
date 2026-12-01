@@ -146,12 +146,26 @@ def adapt_system_extraction(doc: dict) -> list[Req]:
 
 def load_predictions(path: str | Path) -> dict[str, list[Req]]:
     """Directory or file. Each spec file is named/identified by its spec id
-    (CSP-EN-30x) either in its filename or in document.identifier."""
+    (CSP-EN-30x) either in its filename or in document.identifier.
+
+    A `<SPEC>.run.json` sitting beside an extraction records the provider and
+    model that produced it, not requirements, so it is skipped rather than read
+    as a prediction.
+    """
     p = Path(path)
-    files = sorted(p.glob("*.json")) if p.is_dir() else [p]
+    if p.is_dir():
+        files = sorted(f for f in p.glob("*.json")
+                       if not f.name.endswith(".run.json"))
+    else:
+        files = [p]
     out: dict[str, list[Req]] = {}
     for f in files:
         doc = json.loads(f.read_text(encoding="utf-8"))
+        if not isinstance(doc, dict) or not isinstance(doc.get("requirements"), list):
+            raise ValueError(
+                f"{f.name} is not an extraction: it has no list of requirements. "
+                "Expected one CustomerExtraction JSON per spec."
+            )
         m = re.search(r"CSP-EN-\d{3}", f.name) or re.search(
             r"CSP-EN-\d{3}", str((doc.get("document") or {}).get("identifier") or ""))
         if not m:

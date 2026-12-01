@@ -47,3 +47,38 @@ def test_missing_spec_is_listed_not_scored_zero():
     only = {k: v for k, v in list(key.items())[:1]}
     summary, _ = score_all(key, only)
     assert len(summary["specs_without_prediction"]) == len(key) - 1
+
+
+def test_run_metadata_beside_an_extraction_is_not_read_as_a_prediction(tmp_path):
+    """`<SPEC>.run.json` records the model, not requirements. Skip it."""
+    import json
+
+    from scione_eval.extraction import load_predictions
+
+    (tmp_path / "CSP-EN-301.json").write_text(json.dumps({
+        "schema_version": "0.1", "document": {"identifier": "CSP-EN-301"},
+        "requirements": [{
+            "id": "req_001", "original_test_name": "Cross-cut adhesion",
+            "requested_methods": [{"code": "ISO 60038:2021"}],
+            "evidence": [{"page": 2, "quote": "x"}], "atomic_claims": [],
+        }],
+    }))
+    # Its "requirements" is a count, which used to be fed in as a list.
+    (tmp_path / "CSP-EN-301.run.json").write_text(json.dumps(
+        {"spec_id": "CSP-EN-301", "requirements": 4, "model": "gemini"}))
+
+    loaded = load_predictions(tmp_path)
+    assert list(loaded) == ["CSP-EN-301"]
+    assert len(loaded["CSP-EN-301"]) == 1
+
+
+def test_a_file_that_is_not_an_extraction_says_so(tmp_path):
+    import json
+
+    import pytest
+
+    from scione_eval.extraction import load_predictions
+
+    (tmp_path / "CSP-EN-302.json").write_text(json.dumps({"requirements": 7}))
+    with pytest.raises(ValueError, match="no list of requirements"):
+        load_predictions(tmp_path)
