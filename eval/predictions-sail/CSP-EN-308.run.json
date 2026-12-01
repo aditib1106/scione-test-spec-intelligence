@@ -1,0 +1,13 @@
+{
+ "spec_id": "CSP-EN-308",
+ "run_id": "8f39d323-717b-41fb-b915-49f39971e75e",
+ "provider": "sail",
+ "model": "zai-org/GLM-5.3",
+ "prompt_version": "customer_requirements_compact_v0.18",
+ "strategy": "inventory_compact_document",
+ "schema_version": "0.1",
+ "started_at": "2026-12-01T08:00:16.621265+00:00",
+ "latency_ms": 185166.65239993017,
+ "requirements": 2,
+ "review_issues": []
+}

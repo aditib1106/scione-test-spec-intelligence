@@ -265,3 +265,5 @@ uploads/
 
 # Raw model output saved when an extraction fails, for diagnosis only.
 eval/predictions*/
+
+eval/.pytest_cache/

@@ -1,0 +1,16 @@
+{
+ "spec_id": "CSP-EN-310",
+ "run_id": "1c485b8c-b04b-45c6-a900-25b9d440c7b4",
+ "provider": "sail",
+ "model": "zai-org/GLM-5.3",
+ "prompt_version": "customer_requirements_compact_v0.18",
+ "strategy": "inventory_compact_document",
+ "schema_version": "0.1",
+ "started_at": "2026-12-01T08:06:20.589730+00:00",
+ "latency_ms": 313550.65409990493,
+ "requirements": 3,
+ "review_issues": [
+  "req_001: The source's bank alignment note states as-received thickness is a sampling/material qualification condition, not a test method; it is retained here as a customer-defined qualification check with its acceptance limit rather than as a coded test.",
+  "req_002: The three cited method designations are stated as candidate routes that must not be reported as officially equivalent; their relationship to each other is not asserted beyond the default (ISO 60070:2020) and the facility-based proposals requiring agreement."
+ ]
+}

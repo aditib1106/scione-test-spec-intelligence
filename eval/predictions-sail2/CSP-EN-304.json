@@ -1,0 +1,975 @@
+{
+ "schema_version": "0.1",
+ "document": {
+  "title": "Cold-Start Bracket - Steel Lot Verification Note",
+  "identifier": "CSP-EN-304 / Issue A",
+  "revision": "Issue A"
+ },
+ "requirements": [
+  {
+   "id": "req_001",
+   "original_test_name": "Charpy impact absorbed energy at -20 °C",
+   "requested_methods": [
+    {
+     "code": "ASTM E1353-17",
+     "revision": null,
+     "role": "alternative"
+    },
+    {
+     "code": "ISO 60357:2021",
+     "revision": null,
+     "role": "alternative"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "The purchaser requires tests at -20 ± 2 °C, with the specimens brought to the impact machine within five seconds of removal from the conditioning chamber.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "This low-temperature requirement is an additional customer condition; any departure from the method's normal specimen conditioning must be explicitly approved.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "For each furnace charge, randomly select three brackets from three different basket positions.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Machine three notch-bearing impact bars from each bracket with the notch axis and extraction direction recorded.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Retain one unmachined slice from the same location for indentation traverses.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Mark the distance of each machined face from the original exterior surface.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "Each three-piece bracket set must average at least 42 J in the cold impact assessment, no valid bar may fall below 30 J, and no single fracture may show an unreported lamination.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "They are two candidate ways to investigate this same physical response, not equivalent numerical scales by customer assertion.",
+    "This note applies to the final heat-treatment condition of production-size forgings, not to separately treated bar stock.",
+    "Covered supply: Quenched and tempered forged steel mounting brackets."
+   ],
+   "special_instructions": [
+    "Record absorbed energy for all nine bars in joules, and note the fracture appearance for each.",
+    "Report charge identifier, final tempering temperature, machining stock removed and any abnormal surface decarburization observed before a test.",
+    "Results are evaluated by source bracket and charge; the nine-bar grand average cannot rescue one underperforming bracket.",
+    "The report must attach specimen photographs and indicate which alternative impact method was actually used.",
+    "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+   ],
+   "evidence": [
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For the impact-energy measurement the laboratory may reference ASTM E1353-17 or ISO 60357:2021. They are two candidate ways to investigate this same physical response, not equivalent numerical scales by customer assertion. The purchaser requires tests at -20 ± 2 °C, with the specimens brought to the impact machine within five seconds of removal from the conditioning chamber. This low-temperature requirement is an additional customer condition; any departure from the method's normal specimen conditioning must be explicitly approved. Record absorbed energy for all nine bars in joules, and note the fracture appearance for each."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Each three-piece bracket set must average at least 42 J in the cold impact assessment, no valid bar may fall below 30 J, and no single fracture may show an unreported lamination."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "For each furnace charge, randomly select three brackets from three different basket positions. Machine three notch-bearing impact bars from each bracket with the notch axis and extraction direction recorded. Retain one unmachined slice from the same location for indentation traverses. Mark the distance of each machined face from the original exterior surface. Report charge identifier, final tempering temperature, machining stock removed and any abnormal surface decarburization observed before a test."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "This note applies to the final heat-treatment condition of production-size forgings, not to separately treated bar stock."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Results are evaluated by source bracket and charge; the nine-bar grand average cannot rescue one underperforming bracket."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "The report must attach specimen photographs and indicate which alternative impact method was actually used."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "The purchaser requires tests at -20 ± 2 °C, with the specimens brought to the impact machine within five seconds of removal from the conditioning chamber. This low-temperature requirement is an additional customer condition; any departure from the method's normal specimen conditioning must be explicitly approved."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For the impact-energy measurement the laboratory may reference ASTM E1353-17 or ISO 60357:2021. They are two candidate ways to investigate this same physical response, not equivalent numerical scales by customer assertion."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For the impact-energy measurement the laboratory may reference ASTM E1353-17 or ISO 60357:2021. They are two candidate ways to investigate this same physical response, not equivalent numerical scales by customer assertion."
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_001_claim_1",
+     "parameter_id": "impact_energy",
+     "label": "Impact Energy",
+     "kind": "reporting",
+     "stage": "measurement",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "J",
+     "text_value": "Record absorbed energy for all nine bars in joules, and note the fracture appearance for each.",
+     "availability": "supported",
+     "raw_text": "Record absorbed energy for all nine bars in joules, and note the fracture appearance for each.",
+     "source_context": "All nine bars",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_2",
+     "parameter_id": "fracture_appearance",
+     "label": "Fracture Appearance",
+     "kind": "reporting",
+     "stage": "measurement",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "note the fracture appearance for each",
+     "availability": "supported",
+     "raw_text": "Record absorbed energy for all nine bars in joules, and note the fracture appearance for each.",
+     "source_context": "Each bar",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_3",
+     "parameter_id": "panel_count",
+     "label": "Panel Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "brackets",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "For each furnace charge, randomly select three brackets from three different basket positions.",
+     "source_context": "From each furnace charge; three different basket positions",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_4",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "impact bars",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Machine three notch-bearing impact bars from each bracket with the notch axis and extraction direction recorded.",
+     "source_context": "Per bracket; notch-bearing",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_5",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "reporting",
+     "stage": "general",
+     "operator": "=",
+     "value": "9",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "bars",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Record absorbed energy for all nine bars in joules, and note the fracture appearance for each.",
+     "source_context": "All nine bars",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_6",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Quenched and tempered forged steel mounting brackets",
+     "availability": "supported",
+     "raw_text": "Covered supply            Quenched and tempered forged steel mounting brackets",
+     "source_context": "Covered supply",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_7",
+     "parameter_id": "evaluation_granularity",
+     "label": "Evaluation Granularity",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Results are evaluated by source bracket and charge; the nine-bar grand average cannot rescue one underperforming bracket.",
+     "availability": "supported",
+     "raw_text": "Results are evaluated by source bracket and charge; the nine-bar grand average cannot rescue one underperforming bracket.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_8",
+     "parameter_id": "specimen_photographs",
+     "label": "Specimen Photographs",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "The report must attach specimen photographs and indicate which alternative impact method was actually used.",
+     "availability": "supported",
+     "raw_text": "The report must attach specimen photographs and indicate which alternative impact method was actually used.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_9",
+     "parameter_id": "raw_observation_retention",
+     "label": "Raw Observation Retention",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+     "availability": "supported",
+     "raw_text": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+     "source_context": "For release review",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_10",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "-20",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "The purchaser requires tests at -20 ± 2 °C, with the specimens brought to the impact machine within five seconds of removal from the conditioning chamber.",
+     "source_context": "Impact tests; specimens removed from conditioning chamber",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_11",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "<=",
+     "value": "5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "s",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "with the specimens brought to the impact machine within five seconds of removal from the conditioning chamber",
+     "source_context": "Transfer time from conditioning chamber to impact machine",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_12",
+     "parameter_id": "conditioning_deviation_approval",
+     "label": "Conditioning Deviation Approval",
+     "kind": "instruction",
+     "stage": "conditioning",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "any departure from the method's normal specimen conditioning must be explicitly approved",
+     "availability": "supported",
+     "raw_text": "This low-temperature requirement is an additional customer condition; any departure from the method's normal specimen conditioning must be explicitly approved.",
+     "source_context": "Low-temperature requirement",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_13",
+     "parameter_id": "impact_energy",
+     "label": "Impact Energy",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": ">=",
+     "value": "42",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "J",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Each three-piece bracket set must average at least 42 J in the cold impact assessment",
+     "source_context": "Bracket-set mean; cold impact assessment",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_14",
+     "parameter_id": "impact_energy",
+     "label": "Impact Energy",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": ">=",
+     "value": "30",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "J",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "no valid bar may fall below 30 J",
+     "source_context": "Lowest individual valid bar",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_15",
+     "parameter_id": "fracture_lamination",
+     "label": "Fracture Lamination",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "no single fracture may show an unreported lamination",
+     "availability": "supported",
+     "raw_text": "no single fracture may show an unreported lamination",
+     "source_context": "Single fracture",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  },
+  {
+   "id": "req_002",
+   "original_test_name": "Vickers microhardness traverse below surface",
+   "requested_methods": [
+    {
+     "code": "ASTM E1075-25",
+     "revision": null,
+     "role": "primary"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "Make at least five indents on a polished cross-section, centred approximately 0.5, 1, 2, 4 and 6 mm below the original surface, avoiding visible inclusions.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "For each furnace charge, randomly select three brackets from three different basket positions.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Machine three notch-bearing impact bars from each bracket with the notch axis and extraction direction recorded.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Retain one unmachined slice from the same location for indentation traverses.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Mark the distance of each machined face from the original exterior surface.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "The hardness traverse shall remain between 285 and 345 HV, with no adjacent pair differing by more than 45 HV.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "Do not convert a Rockwell or Brinell number into an HV result for this acceptance file.",
+    "This note applies to the final heat-treatment condition of production-size forgings, not to separately treated bar stock.",
+    "Covered supply: Quenched and tempered forged steel mounting brackets."
+   ],
+   "special_instructions": [
+    "Report load designation, diagonal readings and individual HV values.",
+    "Report charge identifier, final tempering temperature, machining stock removed and any abnormal surface decarburization observed before a test.",
+    "Results are evaluated by source bracket and charge; the nine-bar grand average cannot rescue one underperforming bracket.",
+    "The report must attach specimen photographs and indicate which alternative impact method was actually used.",
+    "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+   ],
+   "evidence": [
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Use ASTM E1075-25 as the cited method for the Vickers-style indentation work. Make at least five indents on a polished cross-section, centred approximately 0.5, 1, 2, 4 and 6 mm below the original surface, avoiding visible inclusions. Report load designation, diagonal readings and individual HV values. Do not convert a Rockwell or Brinell number into an HV result for this acceptance file."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "The hardness traverse shall remain between 285 and 345 HV, with no adjacent pair differing by more than 45 HV."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "For each furnace charge, randomly select three brackets from three different basket positions. Machine three notch-bearing impact bars from each bracket with the notch axis and extraction direction recorded. Retain one unmachined slice from the same location for indentation traverses. Mark the distance of each machined face from the original exterior surface. Report charge identifier, final tempering temperature, machining stock removed and any abnormal surface decarburization observed before a test."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "This note applies to the final heat-treatment condition of production-size forgings, not to separately treated bar stock."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Results are evaluated by source bracket and charge; the nine-bar grand average cannot rescue one underperforming bracket."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "The report must attach specimen photographs and indicate which alternative impact method was actually used."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Make at least five indents on a polished cross-section, centred approximately 0.5, 1, 2, 4 and 6 mm below the original surface, avoiding visible inclusions."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Do not convert a Rockwell or Brinell number into an HV result for this acceptance file."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Report load designation, diagonal readings and individual HV values."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Use ASTM E1075-25 as the cited method for the Vickers-style indentation work."
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_002_claim_1",
+     "parameter_id": "panel_count",
+     "label": "Panel Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "brackets",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "For each furnace charge, randomly select three brackets from three different basket positions.",
+     "source_context": "From each furnace charge; three different basket positions",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_2",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "impact bars",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Machine three notch-bearing impact bars from each bracket with the notch axis and extraction direction recorded.",
+     "source_context": "Per bracket; notch-bearing",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_3",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "reporting",
+     "stage": "general",
+     "operator": "=",
+     "value": "9",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "bars",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Record absorbed energy for all nine bars in joules, and note the fracture appearance for each.",
+     "source_context": "All nine bars",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_4",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Quenched and tempered forged steel mounting brackets",
+     "availability": "supported",
+     "raw_text": "Covered supply            Quenched and tempered forged steel mounting brackets",
+     "source_context": "Covered supply",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_5",
+     "parameter_id": "evaluation_granularity",
+     "label": "Evaluation Granularity",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Results are evaluated by source bracket and charge; the nine-bar grand average cannot rescue one underperforming bracket.",
+     "availability": "supported",
+     "raw_text": "Results are evaluated by source bracket and charge; the nine-bar grand average cannot rescue one underperforming bracket.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_6",
+     "parameter_id": "specimen_photographs",
+     "label": "Specimen Photographs",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "The report must attach specimen photographs and indicate which alternative impact method was actually used.",
+     "availability": "supported",
+     "raw_text": "The report must attach specimen photographs and indicate which alternative impact method was actually used.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_7",
+     "parameter_id": "raw_observation_retention",
+     "label": "Raw Observation Retention",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+     "availability": "supported",
+     "raw_text": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+     "source_context": "For release review",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_8",
+     "parameter_id": "measurement_locations",
+     "label": "Measurement Locations",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": ">=",
+     "value": "5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "indents",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Make at least five indents on a polished cross-section",
+     "source_context": "Polished cross-section",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_9",
+     "parameter_id": "distance",
+     "label": "Distance",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "one_of",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [
+      "0.5",
+      "1",
+      "2",
+      "4",
+      "6"
+     ],
+     "unit": "mm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "centred approximately 0.5, 1, 2, 4 and 6 mm below the original surface",
+     "source_context": "Below the original surface; approximately",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_10",
+     "parameter_id": "inclusion_avoidance",
+     "label": "Inclusion Avoidance",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "avoiding visible inclusions",
+     "availability": "supported",
+     "raw_text": "avoiding visible inclusions",
+     "source_context": "Indent placement",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_11",
+     "parameter_id": "vickers_hardness",
+     "label": "Vickers Hardness",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": "range",
+     "value": null,
+     "minimum": "285",
+     "maximum": "345",
+     "tolerance": null,
+     "values": [],
+     "unit": "HV",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "The hardness traverse shall remain between 285 and 345 HV",
+     "source_context": "Hardness traverse",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_12",
+     "parameter_id": "vickers_hardness",
+     "label": "Vickers Hardness",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": "<=",
+     "value": "45",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "HV",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "with no adjacent pair differing by more than 45 HV",
+     "source_context": "Adjacent hardness-point difference",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_13",
+     "parameter_id": "hardness_conversion_prohibition",
+     "label": "Hardness Conversion Prohibition",
+     "kind": "scope",
+     "stage": "measurement",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Do not convert a Rockwell or Brinell number into an HV result for this acceptance file.",
+     "availability": "supported",
+     "raw_text": "Do not convert a Rockwell or Brinell number into an HV result for this acceptance file.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_14",
+     "parameter_id": "vickers_hardness",
+     "label": "Vickers Hardness",
+     "kind": "reporting",
+     "stage": "measurement",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Report load designation, diagonal readings and individual HV values.",
+     "availability": "supported",
+     "raw_text": "Report load designation, diagonal readings and individual HV values.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  }
+ ],
+ "review_issues": [],
+ "document_notices": [
+  {
+   "kind": "synthetic_provenance",
+   "page": 1,
+   "quote": "Cited method designations are synthetic bank references, not official published standards."
+  },
+  {
+   "kind": "synthetic_provenance",
+   "page": 2,
+   "quote": "Prepared for synthetic extraction and normalization benchmarking. All customer entities, acceptance limits and cited test-method designations in this document are fictional; no method is asserted to be a published or officially equivalent standard."
+  }
+ ]
+}
