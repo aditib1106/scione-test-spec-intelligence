@@ -96,3 +96,16 @@ was found to be wrong. The rest are its own limits, not quote errors: 12 use
 units it cannot parse (grade scales, V DC, pH units, °C/min), and 33 sit in a
 sentence that legitimately states two facts, so a person should confirm which
 is meant. The 36 wording facts cannot be checked this way at all.
+
+## Reading the facts CSV
+
+`extraction_facts.csv` has one row per fact, with `status` of found, missing or
+added. Two columns name the parameter and they always mean the same thing:
+`parameter` is the answer key's name, `pred_parameter` is the system's. An added
+fact has no key name and a missing one has no predicted name, so the blank is
+information rather than an omission, and grouping the whole file by either
+column works.
+
+The `*_ok` columns are only filled for a found fact: there is nothing to judge
+about the value of a fact that was never extracted. `page_ok` is additionally
+blank where the key records no page for that fact.

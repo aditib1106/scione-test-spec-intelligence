@@ -114,3 +114,31 @@ def test_a_folder_of_nothing_but_failures_says_so(tmp_path):
     (tmp_path / "CSP-EN-301.failure.json").write_text(json.dumps({"error": "x"}))
     with pytest.raises(ValueError, match="Every document failed to extract"):
         load_predictions(tmp_path)
+
+
+def test_every_row_names_the_parameter_in_the_same_column(tmp_path):
+    """`parameter` is the key's name, `pred_parameter` the system's, always.
+
+    Grouping a whole facts file by either column has to work, so neither may
+    hold the other side's name depending on the row's status.
+    """
+    import copy
+
+    from scione_eval.extraction import Fact, Req, score_spec
+
+    key = [Req("R1", "Cross-cut adhesion", ["ISO 60038:2021"],
+               [Fact("dwell", "cond", "=", 2, "h", 1, "k1")])]
+    pred = [Req("p1", "Cross cut adhesion", ["ISO 60038:2021"],
+                [Fact("dwell", "cond", "=", 2, "h", 1, "c1"),
+                 Fact("surface_prep", "prep", "=", 5, "min", 1, "c2")]),
+            Req("p2", "A test nobody asked for", [],
+                [Fact("invented", "cond", "=", 9, "h", 1, "c3")])]
+    result = score_spec("S", pred, key)
+
+    by_status = {row["status"]: row for row in result.fact_rows}
+    assert by_status["found"]["parameter"] == "dwell"
+    assert by_status["found"]["pred_parameter"] == "dwell"
+    # Added rows name the system's parameter, and only there.
+    added = [r for r in result.fact_rows if r["status"] == "added"]
+    assert {r["pred_parameter"] for r in added} == {"surface_prep", "invented"}
+    assert {r["parameter"] for r in added} == {""}

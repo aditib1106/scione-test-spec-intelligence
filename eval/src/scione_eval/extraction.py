@@ -301,9 +301,14 @@ def score_spec(spec_id: str, pred: list[Req], key: list[Req]) -> SpecResult:
                               "parameter": ef.parameter, "status": "missing",
                               "key_value": json.dumps(ef.value), "key_unit": ef.unit})
         for pf in fa.unmatched_predicted:
+            # `parameter` is always the key's name and `pred_parameter` always the
+            # system's, whatever the status, so either column can be grouped on
+            # across a whole file. An added fact has no key name, and a missing
+            # one no predicted name.
             fact_rows.append({"spec": spec_id, "req": e.ident, "fact": pf.ident, "kind": pf.kind,
-                              "parameter": pf.parameter, "status": "added",
-                              "pred_value": json.dumps(pf.value), "pred_unit": pf.unit})
+                              "parameter": "", "status": "added",
+                              "pred_value": json.dumps(pf.value), "pred_unit": pf.unit,
+                              "pred_parameter": pf.parameter})
     for e in ra.unmatched_expected:
         req_rows.append({"spec": spec_id, "req": e.ident, "status": "missing", "item": e.item,
                          "key_methods": "; ".join(e.methods)})
@@ -317,8 +322,9 @@ def score_spec(spec_id: str, pred: list[Req], key: list[Req]) -> SpecResult:
                          "pred_methods": "; ".join(p.methods)})
         for pf in p.facts:
             fact_rows.append({"spec": spec_id, "req": p.ident, "fact": pf.ident, "kind": pf.kind,
-                              "parameter": pf.parameter, "status": "added",
+                              "parameter": "", "status": "added",
                               "pred_value": json.dumps(pf.value), "pred_unit": pf.unit,
+                              "pred_parameter": pf.parameter,
                               "note": "requirement added"})
     return SpecResult(spec_id, req_rows, fact_rows)
 
