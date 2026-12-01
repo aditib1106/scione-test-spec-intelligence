@@ -59,6 +59,32 @@ state becomes unresolved. This source-only step
 does not substitute a ground-truth fact, rewrite a value or infer a missing stage.
 The original provider response remains untouched in `run.calls[].raw_response`.
 
+During a new extraction, `conditioning_duration_tolerance_v1` reconciles one
+specific misreading. For example, “condition the fabric for 24 hours at
+20 ± 2 °C” assigns the tolerance to temperature. If the model also copied
+that same tolerance onto the duration, the runner removes it from the derived
+duration only after locating the complete instruction at one physical location
+and verifying the atom and its parent condition against it. Explicit time
+tolerances, ambiguous holds and missing citations skip this correction.
+The audit records the original tolerance, claim ID, PDF page, text offsets and
+quotation. This is a local check on a new run. It makes no inference request or
+change to earlier saved results.
+
+On a new extraction, a complete, physically located panel preparation instruction
+can supply a missing rectangular size or correct a size filed under shape. A
+source audit retains the quote, page, offsets and original claim ID. The
+deterministic check requires a confirmed method and both compatible axes in the
+selected lab service. If only one loading orientation fits an unlabelled pair,
+this check leaves it unresolved. Similarly, a cited length of a coating scribe
+or a separate thickness-mapping section retains its specific subject through
+extraction and comparison.
+
+An absent-method result uses the complete current lab inventory and a mandatory
+method reference on the physical page. A candidate list or an AI abstention is
+insufficient. Customer sign-off can be recorded as informational when the PDF
+establishes the actor and obligation; a lab test or mixed obligation remains a
+capability question. All these checks run locally without additional model calls.
+
 ## Source representation and candidate boundaries
 
 Guided extraction first proposes a short test inventory, then reads the source
@@ -395,7 +421,10 @@ uses copies and preserves the recorded identities and roles for display and audi
 
 A registered relative-humidity claim recorded with `%` can use `% RH` on a
 comparison copy only when its owned source quotation, page, literal RH expression,
-operator and complete values/tolerance prove that unit. An ordinary percentage or
+operator and complete values/tolerance prove that unit. This includes explicit
+setting language such as `at 65 ± 5% relative humidity`. Percentage changes,
+retention and a humidity label attached to another reading do not establish that
+the percentage represents a humidity setting. An ordinary percentage or
 unfamiliar property cannot use this rule. A closed topcoat/per-panel context can
 be consumed only when the source owns that subject and the selected capability
 separately declares unconditional per-panel reporting in the same configuration.
@@ -421,9 +450,22 @@ Saved assessment identity also hashes the complete computed report payload, incl
 source-review policy and warnings. A warning-policy upgrade creates a separate snapshot
 without replacing an earlier PDF/JSON assessment for the same source and lab inputs.
 
-Current policy versions are `atomic_requirements_v0_39`, source review `0.19`,
-`pilot_parameters_v7` and `semantic_alignment_guards_v0_26`; matching uses prompt
+Current policy versions are `atomic_requirements_v0_43`, source review `0.23`,
+`pilot_parameters_v8` and `semantic_alignment_guards_v0_30`; matching uses prompt
 `semantic_matching_v0_11`.
+
+An accepted model link identifies candidate lab records. A numerical
+criterion that explicitly applies to both material directions requires
+supported ranges for each named direction in the original declarations.
+Scope text on a model projection cannot supply a missing direction.
+Absolute pH and DC voltage use the existing range comparator after checking
+the scale or waveform in the source and the selected lab entry. A pH drift
+limit requires its own measurement capability.
+
+During fresh extraction, the postprocessor can recover an omitted lot count
+from an owned submission sentence at a verified PDF location. Source-backed
+allocation instructions and customer release approvals retain their provenance
+as planning information. They do not establish lab capacity.
 
 ## Review and presentation
 

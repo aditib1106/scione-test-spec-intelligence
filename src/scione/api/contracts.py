@@ -2,6 +2,7 @@
 
 from datetime import date
 from typing import Literal
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -133,6 +134,45 @@ class AssessmentReview(WriteModel):
     def explain_followup(self):
         if self.decision != "keep" and not self.note:
             raise ValueError("Add a note explaining the selected follow-up decision.")
+        return self
+
+
+class CheckDisposition(WriteModel):
+    comparison_id: str = Field(min_length=1, max_length=32)
+    input_fingerprint: str = Field(min_length=1, max_length=64)
+    requirement_id: str = Field(min_length=1, max_length=100)
+    check_id: str = Field(min_length=1, max_length=256)
+    expected_version: int = Field(ge=0)
+    client_request_id: UUID
+    disposition: Literal["clarified", "agreed_gap", "customer_waived", "reopened"]
+    note: str = Field(min_length=1, max_length=2000)
+
+
+class CustomerClarification(WriteModel):
+    comparison_id: str = Field(min_length=1, max_length=32)
+    input_fingerprint: str = Field(min_length=1, max_length=64)
+    requirement_id: str = Field(min_length=1, max_length=100)
+    expected_version: int = Field(ge=0)
+    client_request_id: UUID
+    event_kind: Literal["question", "customer_reply"]
+    text: str = Field(min_length=1, max_length=4000)
+    contact: str = Field(default="", max_length=300)
+    question_id: UUID | None = None
+    origin_scope: Literal["test", "check"] | None = None
+    check_id: str | None = Field(default=None, min_length=1, max_length=256)
+    check_index: int | None = Field(default=None, ge=0, strict=True)
+
+    @model_validator(mode="after")
+    def scoped_reply(self):
+        if self.event_kind == "customer_reply" and self.question_id is None:
+            raise ValueError("Choose the question this customer reply answers.")
+        if self.event_kind == "question" and self.question_id is not None:
+            raise ValueError("A new question cannot answer an earlier question.")
+        if self.event_kind == "customer_reply" and self.origin_scope is not None:
+            raise ValueError("A reply follows the original question.")
+        has_check = self.check_id is not None or self.check_index is not None
+        if has_check != (self.origin_scope == "check"):
+            raise ValueError("Provide a check reference only for a question about a requirement.")
         return self
 
 

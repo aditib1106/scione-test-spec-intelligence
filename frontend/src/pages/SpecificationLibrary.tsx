@@ -1,3 +1,4 @@
+import { reviewUrl } from "../specificationLinks";
 import { useEffect, useMemo, useState } from "react";
 import {
   Link as RouterLink,
@@ -20,6 +21,7 @@ import {
   IconButton,
   List,
   ListItemButton,
+  Menu,
   MenuItem,
   Paper,
   Select,
@@ -36,6 +38,7 @@ import {
   TextField,
   Typography,
   Tooltip,
+  useMediaQuery,
 } from "@mui/material";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
@@ -44,37 +47,56 @@ import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
-import UploadFileOutlinedIcon from "@mui/icons-material/UploadFileOutlined";
-import DocumentScannerOutlinedIcon from "@mui/icons-material/DocumentScannerOutlined";
 import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
 import AssessmentOutlinedIcon from "@mui/icons-material/AssessmentOutlined";
+import MoreHorizRoundedIcon from "@mui/icons-material/MoreHorizRounded";
+import HistoryRoundedIcon from "@mui/icons-material/HistoryRounded";
+import ChevronRightRoundedIcon from "@mui/icons-material/ChevronRightRounded";
 import { ApiError, request, useResource } from "../api";
 import { useAuth } from "../auth";
 import {
   compareSpecificationDates,
   specificationVersionLabel,
 } from "../specificationDates";
+import SpecificationDetailsDialog from "../components/SpecificationDetailsDialog";
+import { useSpecificationLibrary } from "../useSpecificationLibrary";
 import FactSummary from "../components/FactSummary";
 import DocumentRevisionNotice from "../components/DocumentRevisionNotice";
-import type { PageProps, SpecificationUploadReceipt } from "../types";
+import { identifierMatcher } from "../identifierSearch";
+import type { PageProps } from "../types";
 import type {
   LibraryDetail,
   LibraryClaim,
   LibraryDocument,
-  LibraryMetadata,
 } from "../libraryTypes";
-
-const emptyMetadata = (): LibraryMetadata => ({
-  company_name: "",
-  specification_id: "",
-  title: "",
-  revision: "",
-  specification_date: null,
-  family_id: null,
-});
 
 function documentTitle(document: LibraryDocument) {
   return document.title || document.specification_id || document.original_name;
+}
+
+function LibraryStatus({
+  document,
+  canDevelop,
+}: {
+  document: LibraryDocument;
+  canDevelop: boolean;
+}) {
+  const label =
+    canDevelop && document.provider === "manual_reference"
+      ? "Prepared example"
+      : !document.run_id
+        ? "Ready to analyze"
+        : document.review_count > 0
+          ? `${document.review_count} to review`
+          : "Extracted";
+  return (
+    <Chip
+      size="small"
+      variant="outlined"
+      color={document.review_count > 0 ? "warning" : "default"}
+      label={label}
+    />
+  );
 }
 
 function dateLabel(value: string) {
@@ -122,41 +144,27 @@ function requirementValue(value: string, unit: string | null) {
     : value;
 }
 
-function reviewUrl(
-  documentId: string,
-  requirementId?: string,
-  page?: number | null,
-) {
-  const query = new URLSearchParams({ document: documentId });
-  if (requirementId) query.set("requirement", requirementId);
-  if (page) query.set("page", String(page));
-  return `/specifications?${query}`;
-}
-
 export default function SpecificationLibrary({
   workspace,
   onRefresh,
 }: PageProps) {
   const { canDevelop } = useAuth();
+  const compactList = useMediaQuery("(max-width:599px)");
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
-  const library = useResource<{ documents: LibraryDocument[] }>("/api/library");
-  const documents = library.data?.documents ?? [];
+  const { library, documents, versionGroups, families } =
+    useSpecificationLibrary();
   const [query, setQuery] = useState("");
   const [company, setCompany] = useState("");
+  const [listPage, setListPage] = useState(0);
+  const [listRowsPerPage, setListRowsPerPage] = useState(10);
   const selectedId = params.get("document") || "";
+  const requestedTestId = params.get("test") || "";
   const detail = useResource<LibraryDetail>(
     selectedId ? `/api/library/${encodeURIComponent(selectedId)}` : null,
   );
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<LibraryDocument | null>(null);
-  const [metadata, setMetadata] = useState<LibraryMetadata>(emptyMetadata);
-  const [file, setFile] = useState<File | null>(null);
-  const [uploadedId, setUploadedId] = useState<string | null>(null);
-  const [uploadReceipt, setUploadReceipt] =
-    useState<SpecificationUploadReceipt | null>(null);
-  const [saving, setSaving] = useState(false);
-  const [saveError, setSaveError] = useState("");
   const [notice, setNotice] = useState("");
   const [selectedTestId, setSelectedTestId] = useState("");
   const [detailTab, setDetailTab] = useState("tests");
@@ -167,17 +175,22 @@ export default function SpecificationLibrary({
   const [removeBusy, setRemoveBusy] = useState(false);
   const [removeError, setRemoveError] = useState("");
   const [removeStale, setRemoveStale] = useState(false);
+  const [specificationActions, setSpecificationActions] =
+    useState<HTMLElement | null>(null);
+  const [versionsFamilyId, setVersionsFamilyId] = useState<string | null>(null);
 
   useEffect(() => {
     library.refresh();
   }, [workspace.documents, library.refresh]);
 
   useEffect(() => {
-    setSelectedTestId("");
+    setSelectedTestId(requestedTestId);
     setDetailTab("tests");
     setRecordQuery("");
     setRecordPage(0);
-  }, [selectedId]);
+    setSpecificationActions(null);
+    setVersionsFamilyId(null);
+  }, [selectedId, requestedTestId]);
 
   useEffect(() => {
     setRecordPage(0);
@@ -210,17 +223,21 @@ export default function SpecificationLibrary({
     0,
   );
 
-  const families = useMemo(() => {
-    const latest = new Map<string, LibraryDocument>();
-    for (const document of documents) {
-      const current = latest.get(document.family_id);
-      if (!current || compareSpecificationDates(document, current) < 0)
-        latest.set(document.family_id, document);
-    }
-    return [...latest.values()].sort((a, b) =>
-      b.updated_at.localeCompare(a.updated_at),
-    );
-  }, [documents]);
+  const versionChoices = useMemo(() => {
+    if (!versionsFamilyId) return [];
+    const detailed =
+      detail.data?.document.document_id === selectedId &&
+      detail.data.document.family_id === versionsFamilyId
+        ? detail.data.versions
+        : undefined;
+    return [...(detailed ?? versionGroups.get(versionsFamilyId) ?? [])]
+      .filter((document) => document.family_id === versionsFamilyId)
+      .sort(compareSpecificationDates);
+  }, [versionsFamilyId, versionGroups, detail.data, selectedId]);
+  const versionFamily = versionChoices[0];
+  useEffect(() => {
+    if (versionsFamilyId && !versionChoices.length) setVersionsFamilyId(null);
+  }, [versionsFamilyId, versionChoices]);
 
   const companies = useMemo(
     () =>
@@ -232,29 +249,68 @@ export default function SpecificationLibrary({
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase();
-    return families.filter((document) => {
-      const companyMatches =
-        !company ||
+    const matchesIdentifier = identifierMatcher(needle);
+    const hits: {
+      document: LibraryDocument;
+      test?: NonNullable<LibraryDocument["search_tests"]>[number];
+    }[] = [];
+    for (const family of families) {
+      if (
+        company &&
         (company === "__unassigned__"
-          ? !document.company_name
-          : document.company_name === company);
-      return (
-        companyMatches &&
-        [
-          document.company_name,
-          document.specification_id,
-          document.title,
-          document.original_name,
-          document.revision,
-          document.specification_date,
-        ]
-          .filter(Boolean)
-          .join(" ")
-          .toLocaleLowerCase()
-          .includes(needle)
-      );
-    });
-  }, [families, query, company]);
+          ? Boolean(family.company_name)
+          : family.company_name !== company)
+      )
+        continue;
+      for (const document of versionGroups.get(family.family_id) ?? [family]) {
+        const metadataMatches =
+          !needle ||
+          matchesIdentifier(document.specification_id) ||
+          matchesIdentifier(document.original_name) ||
+          [
+            document.company_name,
+            document.specification_id,
+            document.title,
+            document.original_name,
+            document.revision,
+            document.specification_date,
+            specificationVersionLabel(document),
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLocaleLowerCase()
+            .includes(needle);
+        const test =
+          !metadataMatches &&
+          document.search_tests?.find(
+            (row) =>
+              row.test_name.toLocaleLowerCase().includes(needle) ||
+              row.methods.some(
+                (method) =>
+                  method.toLocaleLowerCase().includes(needle) ||
+                  matchesIdentifier(method),
+              ),
+          );
+        if (metadataMatches || test) {
+          hits.push({ document, test: test || undefined });
+          break;
+        }
+      }
+    }
+    return hits;
+  }, [families, versionGroups, query, company]);
+
+  useEffect(() => {
+    setListPage(0);
+  }, [query, company, listRowsPerPage]);
+  const visibleListPage = Math.min(
+    listPage,
+    Math.max(0, Math.ceil(filtered.length / listRowsPerPage) - 1),
+  );
+  const visibleFamilies = filtered.slice(
+    visibleListPage * listRowsPerPage,
+    (visibleListPage + 1) * listRowsPerPage,
+  );
 
   const current = detail.data?.document;
   const selectedTest =
@@ -268,125 +324,12 @@ export default function SpecificationLibrary({
 
   const openAdd = () => {
     setEditing(null);
-    setMetadata(emptyMetadata());
-    setFile(null);
-    setUploadedId(null);
-    setUploadReceipt(null);
-    setSaveError("");
     setDialogOpen(true);
   };
 
   const openEdit = (document: LibraryDocument) => {
     setEditing(document);
-    setMetadata({
-      company_name: document.company_name ?? "",
-      specification_id: document.specification_id ?? "",
-      title: document.title ?? "",
-      revision: document.revision ?? "",
-      specification_date: document.specification_date ?? null,
-      family_id: document.family_id,
-    });
-    setFile(null);
-    setUploadedId(null);
-    setUploadReceipt(null);
-    setSaveError("");
     setDialogOpen(true);
-  };
-
-  const chooseFamily = (familyId: string) => {
-    const family = families.find((item) => item.family_id === familyId);
-    setMetadata((previous) => ({
-      ...previous,
-      family_id: familyId || null,
-      ...(family
-        ? {
-            company_name: family.company_name ?? "",
-            specification_id: family.specification_id ?? "",
-            title: family.title ?? "",
-          }
-        : {}),
-    }));
-  };
-
-  const save = async () => {
-    if (saving) return;
-    setSaveError("");
-    if (!editing && !uploadedId && !file) {
-      setSaveError("Choose the specification PDF first.");
-      return;
-    }
-    if (file && file.size > 25 * 1024 * 1024) {
-      setSaveError("Choose a PDF smaller than 25 MB.");
-      return;
-    }
-    setSaving(true);
-    try {
-      let documentId = editing?.document_id || uploadedId;
-      let receipt = uploadReceipt;
-      if (!documentId && file) {
-        const body = new FormData();
-        body.append("file", file);
-        const uploaded = await request<SpecificationUploadReceipt>(
-          "/api/specifications",
-          { method: "POST", body },
-        );
-        documentId = uploaded.document_id;
-        receipt = uploaded;
-        setUploadReceipt(uploaded);
-        setUploadedId(documentId);
-        onRefresh();
-      }
-      if (!documentId) throw new Error("Choose the specification PDF first.");
-      const saved = await request<LibraryDetail>(
-        `/api/library/${encodeURIComponent(documentId)}`,
-      );
-      if (!editing && (receipt?.reused || saved.document.version > 0)) {
-        // Preserve existing company/version metadata when the saved content is reopened.
-        setDialogOpen(false);
-        library.refresh();
-        onRefresh();
-        navigate(reviewUrl(documentId), { state: { uploadReceipt: receipt } });
-        return;
-      }
-      await request(`/api/library/${encodeURIComponent(documentId)}/metadata`, {
-        method: "PUT",
-        body: JSON.stringify({
-          ...metadata,
-          // An unassigned PDF may already have been analyzed in PDF & review.
-          // Leaving Add fields blank should keep those known source details.
-          specification_id: editing
-            ? metadata.specification_id
-            : metadata.specification_id ||
-              saved.document.specification_id ||
-              "",
-          title: editing
-            ? metadata.title
-            : metadata.title || saved.document.title || "",
-          revision: editing
-            ? metadata.revision
-            : metadata.revision || saved.document.revision || "",
-          specification_date: metadata.specification_date || null,
-          expected_version: editing?.version ?? saved.document.version,
-        }),
-      });
-      setDialogOpen(false);
-      library.refresh();
-      detail.refresh();
-      onRefresh();
-      if (editing) {
-        setNotice("Specification details saved.");
-      } else {
-        navigate(reviewUrl(documentId), { state: { uploadReceipt: receipt } });
-      }
-    } catch (error) {
-      setSaveError(
-        error instanceof Error
-          ? error.message
-          : "The specification could not be saved. Please try again.",
-      );
-    } finally {
-      setSaving(false);
-    }
   };
 
   const removeSpecification = async () => {
@@ -478,58 +421,66 @@ export default function SpecificationLibrary({
         </Alert>
       )}
 
-      {!selectedId && (
-        <Paper variant="outlined" sx={{ overflow: "hidden", mb: 3 }}>
-          <Stack
-            direction={{ xs: "column", sm: "row" }}
-            spacing={1.5}
-            alignItems={{ sm: "center" }}
-            sx={{ p: 2 }}
-          >
-            <TextField
-              placeholder="Search company, specification or file"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              inputProps={{ "aria-label": "Search specification library" }}
-              sx={{ flex: 1 }}
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <SearchRoundedIcon fontSize="small" />
-                  </InputAdornment>
-                ),
-              }}
-            />
-            <FormControl size="small" sx={{ minWidth: 190 }}>
-              <InputLabel id="library-company-label">
-                Customer company
-              </InputLabel>
-              <Select
-                labelId="library-company-label"
-                label="Customer company"
-                value={company}
-                onChange={(event) => setCompany(event.target.value)}
-              >
-                <MenuItem value="">All companies</MenuItem>
-                {companies.map((name) => (
-                  <MenuItem value={name} key={name}>
-                    {name}
-                  </MenuItem>
-                ))}
-                <MenuItem value="__unassigned__">Not assigned yet</MenuItem>
-              </Select>
-            </FormControl>
-            <Typography
-              variant="caption"
-              color="text.secondary"
-              sx={{ whiteSpace: "nowrap" }}
+      {!selectedId && (!library.error || library.data) && (
+        <Paper
+          variant="outlined"
+          role="region"
+          aria-label="Saved specification list"
+          sx={{ overflow: "hidden", mb: 3 }}
+        >
+          {documents.length > 0 && (
+            <Stack
+              direction={{ xs: "column", sm: "row" }}
+              spacing={1.5}
+              alignItems={{ sm: "center" }}
+              sx={{ p: 2 }}
             >
-              {families.length} specification{families.length === 1 ? "" : "s"}
-              {" · "}
-              {documents.length} saved version
-              {documents.length === 1 ? "" : "s"}
-            </Typography>
-          </Stack>
+              <TextField
+                placeholder="Search company, specification, test or method"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                inputProps={{ "aria-label": "Search specification library" }}
+                sx={{ flex: 1, minWidth: 0 }}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <SearchRoundedIcon fontSize="small" />
+                    </InputAdornment>
+                  ),
+                }}
+              />
+              <FormControl size="small" sx={{ minWidth: 190 }}>
+                <InputLabel id="library-company-label">
+                  Customer company
+                </InputLabel>
+                <Select
+                  labelId="library-company-label"
+                  label="Customer company"
+                  value={company}
+                  onChange={(event) => setCompany(event.target.value)}
+                >
+                  <MenuItem value="">All companies</MenuItem>
+                  {companies.map((name) => (
+                    <MenuItem value={name} key={name}>
+                      {name}
+                    </MenuItem>
+                  ))}
+                  <MenuItem value="__unassigned__">Not assigned yet</MenuItem>
+                </Select>
+              </FormControl>
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                sx={{ whiteSpace: "nowrap" }}
+              >
+                {families.length} specification
+                {families.length === 1 ? "" : "s"}
+                {" · "}
+                {documents.length} saved version
+                {documents.length === 1 ? "" : "s"}
+              </Typography>
+            </Stack>
+          )}
 
           {library.loading && !library.data ? (
             <Box sx={{ py: 6, textAlign: "center" }}>
@@ -539,7 +490,7 @@ export default function SpecificationLibrary({
             <Box
               sx={{
                 px: 3,
-                py: 6,
+                py: { xs: 4, sm: 5 },
                 textAlign: "center",
                 borderTop: "1px solid",
                 borderColor: "divider",
@@ -555,118 +506,213 @@ export default function SpecificationLibrary({
                 color="text.secondary"
                 sx={{ mt: 0.75, maxWidth: 430, mx: "auto" }}
               >
-                Add a PDF to extract its test requirements. Save it under a
-                customer company so you can find it again when a new version
-                arrives.
+                Choose Add specification to upload a customer PDF and review its
+                tests.
               </Typography>
-              <Button
-                component={RouterLink}
-                to="/specifications"
-                sx={{ mt: 2 }}
-                endIcon={<ArrowForwardRoundedIcon />}
-              >
-                Open PDF review
-              </Button>
             </Box>
+          ) : !filtered.length ? (
+            <Stack alignItems="center" spacing={1} sx={{ px: 2, py: 4 }}>
+              <Typography>No specifications match this search.</Typography>
+              <Button
+                onClick={() => {
+                  setQuery("");
+                  setCompany("");
+                }}
+              >
+                Clear filters
+              </Button>
+            </Stack>
           ) : (
             <TableContainer
-              sx={{ maxHeight: "calc(100dvh - 280px)", minHeight: 240 }}
+              role="region"
+              aria-label="Specification table scroll area"
+              tabIndex={0}
+              sx={{ maxHeight: "min(760px, calc(100dvh - 280px))" }}
             >
               <Table
                 stickyHeader
                 size="small"
                 aria-label="Saved customer specifications"
                 sx={{
+                  minWidth: compactList ? 0 : 960,
+                  tableLayout: "fixed",
                   "& th": {
                     bgcolor: "#f5f7fb",
                     color: "#53647b",
                     fontWeight: 650,
                   },
                   "& td": { py: 1.75, borderColor: "#e6ebf2" },
+                  "& tbody tr:last-child td": { borderBottom: 0 },
                 }}
               >
+                {compactList ? (
+                  <colgroup>
+                    <col />
+                    <col style={{ width: 84 }} />
+                  </colgroup>
+                ) : (
+                  <colgroup>
+                    <col style={{ width: 144 }} />
+                    <col />
+                    <col style={{ width: 132 }} />
+                    <col style={{ width: 60 }} />
+                    <col style={{ width: 140 }} />
+                    <col style={{ width: 116 }} />
+                    <col style={{ width: 88 }} />
+                  </colgroup>
+                )}
                 <TableHead>
                   <TableRow>
-                    <TableCell>Customer</TableCell>
+                    {!compactList && <TableCell>Customer</TableCell>}
                     <TableCell>Specification</TableCell>
-                    <TableCell>Spec date</TableCell>
-                    <TableCell align="right">Tests</TableCell>
-                    <TableCell>Status</TableCell>
-                    <TableCell>Updated</TableCell>
+                    {!compactList && (
+                      <>
+                        <TableCell>Spec date</TableCell>
+                        <TableCell align="right">Tests</TableCell>
+                        <TableCell>Status</TableCell>
+                        <TableCell>Updated</TableCell>
+                      </>
+                    )}
                     <TableCell align="right">Actions</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {filtered.map((document) => (
+                  {visibleFamilies.map(({ document, test }) => (
                     <TableRow
                       key={document.family_id}
                       selected={document.family_id === selectedFamily}
                       sx={{ "&.Mui-selected": { bgcolor: "#f0f5ff" } }}
                     >
-                      <TableCell
-                        sx={{
-                          color: document.company_name
-                            ? "text.primary"
-                            : "text.secondary",
-                        }}
-                      >
-                        {document.company_name || "Not assigned"}
-                      </TableCell>
-                      <TableCell sx={{ minWidth: 220 }}>
+                      {!compactList && (
+                        <TableCell
+                          sx={{
+                            color: document.company_name
+                              ? "text.primary"
+                              : "text.secondary",
+                            overflowWrap: "anywhere",
+                          }}
+                        >
+                          {document.company_name || "Not assigned"}
+                        </TableCell>
+                      )}
+                      <TableCell>
                         <Button
                           onClick={() =>
-                            setParams({ document: document.document_id })
+                            setParams({
+                              document: document.document_id,
+                              ...(test ? { test: test.requirement_id } : {}),
+                            })
                           }
                           sx={{
                             px: 0,
                             minWidth: 0,
                             textAlign: "left",
                             justifyContent: "flex-start",
+                            lineHeight: 1.5,
+                            overflowWrap: "anywhere",
                           }}
                         >
                           {documentTitle(document)}
                         </Button>
+                        {compactList && (
+                          <Stack
+                            direction="row"
+                            alignItems="baseline"
+                            flexWrap="wrap"
+                            columnGap={0.75}
+                            sx={{
+                              color: "text.secondary",
+                              overflowWrap: "anywhere",
+                            }}
+                          >
+                            <Typography variant="caption">
+                              {document.company_name || "Unassigned customer"}
+                            </Typography>
+                            <Typography variant="caption">
+                              {specificationVersionLabel(document)}
+                            </Typography>
+                          </Stack>
+                        )}
                         <Typography
                           variant="caption"
                           color="text.secondary"
                           display="block"
+                          sx={{ overflowWrap: "anywhere" }}
                         >
                           {document.specification_id && document.title
                             ? `${document.specification_id} · `
                             : ""}
                           {document.original_name}
                         </Typography>
+                        {test && (
+                          <Typography
+                            variant="caption"
+                            color="text.secondary"
+                            display="block"
+                            sx={{ overflowWrap: "anywhere" }}
+                          >
+                            Test: {test.test_name}
+                            {test.methods.length
+                              ? ` · ${test.methods.join(" · ")}`
+                              : ""}
+                          </Typography>
+                        )}
+                        <Stack
+                          direction="row"
+                          alignItems="center"
+                          flexWrap="wrap"
+                          columnGap={1}
+                          rowGap={0.5}
+                          sx={{ mt: compactList ? 0.5 : 0 }}
+                        >
+                          {compactList && (
+                            <LibraryStatus
+                              document={document}
+                              canDevelop={canDevelop}
+                            />
+                          )}
+                          {(versionGroups.get(document.family_id)?.length ??
+                            0) > 1 && (
+                            <Button
+                              size="small"
+                              startIcon={
+                                <HistoryRoundedIcon sx={{ fontSize: 15 }} />
+                              }
+                              onClick={() =>
+                                setVersionsFamilyId(document.family_id)
+                              }
+                              sx={{ mt: 0.25, p: 0, minWidth: 0, fontSize: 12 }}
+                            >
+                              {versionGroups.get(document.family_id)!.length}{" "}
+                              versions
+                            </Button>
+                          )}
+                        </Stack>
                       </TableCell>
-                      <TableCell>
-                        {specificationVersionLabel(document)}
-                      </TableCell>
-                      <TableCell align="right">
-                        {document.run_id ? document.requirement_count : "—"}
-                      </TableCell>
-                      <TableCell>
-                        <Chip
-                          size="small"
-                          variant="outlined"
-                          color={
-                            document.review_count > 0 ? "warning" : "default"
-                          }
-                          label={
-                            canDevelop &&
-                            document.provider === "manual_reference"
-                              ? "Prepared example"
-                              : !document.run_id
-                                ? "Ready to analyze"
-                                : document.review_count > 0
-                                  ? `${document.review_count} to review`
-                                  : "Extracted"
-                          }
-                        />
-                      </TableCell>
-                      <TableCell
-                        sx={{ whiteSpace: "nowrap", color: "text.secondary" }}
-                      >
-                        {dateLabel(document.updated_at)}
-                      </TableCell>
+                      {!compactList && (
+                        <>
+                          <TableCell>
+                            {specificationVersionLabel(document)}
+                          </TableCell>
+                          <TableCell align="right">
+                            {document.run_id ? document.requirement_count : "—"}
+                          </TableCell>
+                          <TableCell>
+                            <LibraryStatus
+                              document={document}
+                              canDevelop={canDevelop}
+                            />
+                          </TableCell>
+                          <TableCell
+                            sx={{
+                              whiteSpace: "nowrap",
+                              color: "text.secondary",
+                            }}
+                          >
+                            {dateLabel(document.updated_at)}
+                          </TableCell>
+                        </>
+                      )}
                       <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>
                         <Tooltip title="Review PDF">
                           <IconButton
@@ -694,23 +740,37 @@ export default function SpecificationLibrary({
                       </TableCell>
                     </TableRow>
                   ))}
-                  {filtered.length === 0 && (
-                    <TableRow>
-                      <TableCell
-                        colSpan={7}
-                        sx={{
-                          py: 4,
-                          textAlign: "center",
-                          color: "text.secondary",
-                        }}
-                      >
-                        No specifications match this search.
-                      </TableCell>
-                    </TableRow>
-                  )}
                 </TableBody>
               </Table>
             </TableContainer>
+          )}
+          {filtered.length > 10 && (
+            <TablePagination
+              component="div"
+              count={filtered.length}
+              page={visibleListPage}
+              rowsPerPage={listRowsPerPage}
+              rowsPerPageOptions={[10, 25, 50]}
+              labelRowsPerPage="Specifications per page"
+              onPageChange={(_event, value) => setListPage(value)}
+              onRowsPerPageChange={(event) =>
+                setListRowsPerPage(Number(event.target.value))
+              }
+              sx={{
+                borderTop: "1px solid",
+                borderColor: "divider",
+                "& .MuiTablePagination-toolbar": {
+                  flexWrap: "wrap",
+                  justifyContent: "flex-end",
+                  px: { xs: 1, sm: 2 },
+                  py: { xs: 0.5, sm: 0 },
+                },
+                "& .MuiTablePagination-spacer": {
+                  display: { xs: "none", sm: "block" },
+                },
+                "& .MuiTablePagination-actions": { ml: { xs: 1, sm: 2 } },
+              }}
+            />
           )}
         </Paper>
       )}
@@ -772,25 +832,13 @@ export default function SpecificationLibrary({
                   {` · ${specificationVersionLabel(current)}`}
                 </Typography>
               </Box>
-              <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-                <Tooltip title="Remove from library">
-                  <IconButton
-                    aria-label="Remove specification"
-                    onClick={() => {
-                      setRemoving(current);
-                      setRemoveError("");
-                      setRemoveStale(false);
-                    }}
-                  >
-                    <DeleteOutlineRoundedIcon fontSize="small" />
-                  </IconButton>
-                </Tooltip>
-                <Button
-                  startIcon={<EditOutlinedIcon />}
-                  onClick={() => openEdit(current)}
-                >
-                  Edit details
-                </Button>
+              <Stack
+                direction="row"
+                spacing={1}
+                flexWrap="wrap"
+                useFlexGap
+                sx={{ flexShrink: 0 }}
+              >
                 <Button
                   component={RouterLink}
                   to={reviewUrl(
@@ -799,7 +847,7 @@ export default function SpecificationLibrary({
                       ? selectedTest?.requirement_id
                       : selectedTestId || undefined,
                   )}
-                  variant="outlined"
+                  variant="contained"
                   endIcon={<ArrowForwardRoundedIcon />}
                 >
                   Read PDF & review
@@ -808,9 +856,60 @@ export default function SpecificationLibrary({
                   component={RouterLink}
                   to={`/reports?document=${encodeURIComponent(current.document_id)}`}
                   startIcon={<AssessmentOutlinedIcon />}
+                  variant="outlined"
                 >
                   Gap report
                 </Button>
+                <Tooltip title="Specification actions">
+                  <IconButton
+                    id="specification-actions-button"
+                    aria-label="Specification actions"
+                    aria-haspopup="menu"
+                    aria-expanded={Boolean(specificationActions)}
+                    aria-controls={
+                      specificationActions
+                        ? "specification-actions-menu"
+                        : undefined
+                    }
+                    onClick={(event) =>
+                      setSpecificationActions(event.currentTarget)
+                    }
+                  >
+                    <MoreHorizRoundedIcon />
+                  </IconButton>
+                </Tooltip>
+                <Menu
+                  id="specification-actions-menu"
+                  anchorEl={specificationActions}
+                  open={Boolean(specificationActions)}
+                  onClose={() => setSpecificationActions(null)}
+                  slotProps={{
+                    list: {
+                      "aria-labelledby": "specification-actions-button",
+                    },
+                  }}
+                >
+                  <MenuItem
+                    onClick={() => {
+                      setSpecificationActions(null);
+                      openEdit(current);
+                    }}
+                  >
+                    <EditOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
+                    Edit details
+                  </MenuItem>
+                  <MenuItem
+                    onClick={() => {
+                      setSpecificationActions(null);
+                      setRemoving(current);
+                      setRemoveError("");
+                      setRemoveStale(false);
+                    }}
+                  >
+                    <DeleteOutlineRoundedIcon fontSize="small" sx={{ mr: 1 }} />
+                    Remove from library
+                  </MenuItem>
+                </Menu>
               </Stack>
             </Stack>
             <Stack
@@ -820,33 +919,15 @@ export default function SpecificationLibrary({
               sx={{ mt: 2 }}
             >
               {detail.data.versions.length > 1 && (
-                <FormControl size="small" sx={{ minWidth: 240 }}>
-                  <InputLabel id="library-version-label">
-                    Specification date
-                  </InputLabel>
-                  <Select
-                    labelId="library-version-label"
-                    label="Specification date"
-                    value={current.document_id}
-                    onChange={(event) =>
-                      setParams({ document: event.target.value })
-                    }
-                  >
-                    {[...detail.data.versions]
-                      .sort(compareSpecificationDates)
-                      .map((version) => (
-                        <MenuItem
-                          key={version.document_id}
-                          value={version.document_id}
-                        >
-                          {specificationVersionLabel(version)}
-                          {!version.specification_date
-                            ? ` · ${version.original_name}`
-                            : ""}
-                        </MenuItem>
-                      ))}
-                  </Select>
-                </FormControl>
+                <Button
+                  size="small"
+                  variant="outlined"
+                  startIcon={<HistoryRoundedIcon fontSize="small" />}
+                  onClick={() => setVersionsFamilyId(current.family_id)}
+                  sx={{ alignSelf: "flex-start", flexShrink: 0 }}
+                >
+                  Versions ({detail.data.versions.length})
+                </Button>
               )}
               <Typography variant="caption" color="text.secondary">
                 {current.original_name} · {current.page_count} pages ·{" "}
@@ -859,16 +940,10 @@ export default function SpecificationLibrary({
               <Typography fontWeight={600}>
                 No extracted requirements yet
               </Typography>
-              <Typography color="text.secondary" sx={{ mt: 0.5, mb: 1 }}>
-                The PDF is saved. Open it to extract its test requirements.
+              <Typography color="text.secondary" sx={{ mt: 0.5 }}>
+                The PDF is saved. Choose Read PDF &amp; review above to extract
+                its test requirements.
               </Typography>
-              <Button
-                component={RouterLink}
-                to={reviewUrl(current.document_id)}
-                endIcon={<ArrowForwardRoundedIcon />}
-              >
-                Analyze this specification
-              </Button>
             </Box>
           ) : (
             <>
@@ -1000,7 +1075,7 @@ export default function SpecificationLibrary({
                         {(
                           [
                             ["condition", "Conditions and scope"],
-                            ["criterion", "Acceptance criteria / reporting"],
+                            ["criterion", "Test specification"],
                           ] as const
                         ).map(([kind, label]) => {
                           const claims = selectedTest.claims.filter((claim) =>
@@ -1304,6 +1379,97 @@ export default function SpecificationLibrary({
       )}
 
       <Dialog
+        open={Boolean(versionsFamilyId && versionFamily)}
+        onClose={() => setVersionsFamilyId(null)}
+        maxWidth="sm"
+        fullWidth
+        scroll="paper"
+        aria-labelledby="specification-versions-title"
+      >
+        <DialogTitle id="specification-versions-heading">
+          <Box component="span" id="specification-versions-title">
+            Specification versions
+          </Box>
+          {versionFamily && (
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              sx={{ mt: 0.5, overflowWrap: "anywhere" }}
+            >
+              {versionFamily.company_name || "Customer not assigned"} ·{" "}
+              {documentTitle(versionFamily)}
+            </Typography>
+          )}
+        </DialogTitle>
+        <DialogContent dividers sx={{ p: 0 }}>
+          <List disablePadding aria-label="Saved specification versions">
+            {versionChoices.map((version) => (
+              <ListItemButton
+                key={version.document_id}
+                selected={version.document_id === selectedId}
+                aria-label={`Open version ${specificationVersionLabel(version)}: ${version.original_name}`}
+                onClick={() => {
+                  setVersionsFamilyId(null);
+                  if (version.document_id !== selectedId)
+                    setParams({ document: version.document_id });
+                }}
+                sx={{
+                  px: 2.5,
+                  py: 1.75,
+                  gap: 1.25,
+                  borderBottom: "1px solid",
+                  borderColor: "divider",
+                  alignItems: "center",
+                }}
+              >
+                <Box sx={{ flex: 1, minWidth: 0 }}>
+                  <Stack
+                    direction="row"
+                    alignItems="center"
+                    gap={0.75}
+                    useFlexGap
+                    flexWrap="wrap"
+                  >
+                    <Typography variant="body2" fontWeight={650}>
+                      {specificationVersionLabel(version)}
+                    </Typography>
+                    {version.document_id === selectedId && (
+                      <Chip
+                        size="small"
+                        label="Viewing"
+                        color="primary"
+                        variant="outlined"
+                        sx={{ height: 20, fontSize: 11 }}
+                      />
+                    )}
+                  </Stack>
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                    sx={{ mt: 0.5, overflowWrap: "anywhere" }}
+                  >
+                    {version.original_name}
+                  </Typography>
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
+                    sx={{ display: "block", mt: 0.25 }}
+                  >
+                    {version.run_id
+                      ? `${version.requirement_count} tests · ${version.review_count ? `${version.review_count} to review` : "Extracted"}`
+                      : "Ready to analyze"}
+                  </Typography>
+                </Box>
+                <ChevronRightRoundedIcon fontSize="small" color="action" />
+              </ListItemButton>
+            ))}
+          </List>
+        </DialogContent>
+        <DialogActions sx={{ px: 2.5, py: 1.5 }}>
+          <Button onClick={() => setVersionsFamilyId(null)}>Close</Button>
+        </DialogActions>
+      </Dialog>
+      <Dialog
         open={Boolean(removing)}
         onClose={() => {
           if (!removeBusy) setRemoving(null);
@@ -1358,171 +1524,27 @@ export default function SpecificationLibrary({
           </Button>
         </DialogActions>
       </Dialog>
-      <Dialog
-        open={dialogOpen}
-        onClose={() => {
-          if (!saving) setDialogOpen(false);
-        }}
-        maxWidth="sm"
-      >
-        <DialogTitle>
-          {editing ? "Specification details" : "Add customer specification"}
-        </DialogTitle>
-        <DialogContent>
-          <Stack spacing={2.25} sx={{ pt: 0.75 }}>
-            {!editing && (
-              <Box>
-                <Stack direction="row" gap={1} useFlexGap flexWrap="wrap">
-                  <Button
-                    component="label"
-                    variant="outlined"
-                    startIcon={<UploadFileOutlinedIcon />}
-                    disabled={saving || Boolean(uploadedId)}
-                  >
-                    {file ? "Change PDF" : "Choose PDF"}
-                    <input
-                      type="file"
-                      hidden
-                      accept="application/pdf,.pdf"
-                      onChange={(event) => {
-                        setFile(event.target.files?.[0] ?? null);
-                        event.currentTarget.value = "";
-                      }}
-                    />
-                  </Button>
-                  <Tooltip title="Scan and handwriting support is coming soon.">
-                    <span>
-                      <Button
-                        disabled
-                        startIcon={<DocumentScannerOutlinedIcon />}
-                        sx={{
-                          color: "#566476 !important",
-                          bgcolor: "#e6eaf0 !important",
-                          border: "1px solid #d2d9e3",
-                        }}
-                      >
-                        OCR · coming soon
-                      </Button>
-                    </span>
-                  </Tooltip>
-                </Stack>
-                <Typography
-                  variant="body2"
-                  color="text.secondary"
-                  sx={{ mt: 0.75 }}
-                >
-                  {file?.name || "Text PDF, up to 25 MB"}
-                </Typography>
-              </Box>
-            )}
-            {!editing && (
-              <FormControl fullWidth size="small">
-                <InputLabel id="spec-family-label">Save under</InputLabel>
-                <Select
-                  labelId="spec-family-label"
-                  label="Save under"
-                  value={metadata.family_id ?? ""}
-                  disabled={saving}
-                  onChange={(event) => chooseFamily(event.target.value)}
-                >
-                  <MenuItem value="">A new specification</MenuItem>
-                  {families.map((family) => (
-                    <MenuItem key={family.family_id} value={family.family_id}>
-                      {family.company_name || "Not assigned"} ·{" "}
-                      {family.specification_id || documentTitle(family)}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            )}
-            <TextField
-              label="Customer company"
-              value={metadata.company_name}
-              onChange={(event) =>
-                setMetadata({ ...metadata, company_name: event.target.value })
-              }
-              disabled={saving}
-              fullWidth
-              helperText="Use the customer's company name. You can add it later if unknown."
-            />
-            <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-              <TextField
-                label="Specification number"
-                value={metadata.specification_id}
-                onChange={(event) =>
-                  setMetadata({
-                    ...metadata,
-                    specification_id: event.target.value,
-                  })
-                }
-                disabled={saving}
-                fullWidth
-                placeholder="e.g. CSP-EN-301"
-              />
-              <TextField
-                label="Specification date"
-                type="date"
-                value={metadata.specification_date ?? ""}
-                onChange={(event) =>
-                  setMetadata({
-                    ...metadata,
-                    specification_date: event.target.value || null,
-                  })
-                }
-                disabled={saving}
-                fullWidth
-                slotProps={{ inputLabel: { shrink: true } }}
-                helperText="Use the date printed on the specification. Leave blank if unknown."
-              />
-            </Stack>
-            <TextField
-              label="Specification title"
-              value={metadata.title}
-              onChange={(event) =>
-                setMetadata({ ...metadata, title: event.target.value })
-              }
-              disabled={saving}
-              fullWidth
-            />
-            {editing?.revision && (
-              <Typography variant="caption" color="text.secondary">
-                Original source revision: {editing.revision}
-              </Typography>
-            )}
-            <Typography variant="caption" color="text.secondary">
-              {editing
-                ? "These details organize the saved customer specification. Earlier versions remain available."
-                : "Choose an existing specification to save a new version. Earlier PDFs and extracted requirements are kept."}
-            </Typography>
-            {saveError && (
-              <Alert severity="error">
-                {saveError}
-                {uploadedId && (
-                  <Typography
-                    variant="caption"
-                    display="block"
-                    sx={{ mt: 0.5 }}
-                  >
-                    Upload complete. Retry to finish saving these details.
-                  </Typography>
-                )}
-              </Alert>
-            )}
-          </Stack>
-        </DialogContent>
-        <DialogActions sx={{ px: 3, pb: 2.5 }}>
-          <Button disabled={saving} onClick={() => setDialogOpen(false)}>
-            Cancel
-          </Button>
-          <Button
-            variant="contained"
-            disabled={saving}
-            onClick={() => void save()}
-          >
-            {saving ? "Saving…" : editing ? "Save details" : "Save & open PDF"}
-          </Button>
-        </DialogActions>
-      </Dialog>
+      {dialogOpen && (
+        <SpecificationDetailsDialog
+          editing={editing}
+          families={families}
+          familiesReady={Boolean(library.data)}
+          familiesError={library.error}
+          onRetryFamilies={library.refresh}
+          onRefresh={onRefresh}
+          onClose={() => setDialogOpen(false)}
+          onSaved={(documentId, receipt) => {
+            setDialogOpen(false);
+            library.refresh();
+            detail.refresh();
+            if (editing) setNotice("Specification details saved.");
+            else
+              navigate(reviewUrl(documentId), {
+                state: { uploadReceipt: receipt },
+              });
+          }}
+        />
+      )}
     </Box>
   );
 }

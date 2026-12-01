@@ -32,11 +32,18 @@ def _count(raw: str) -> Decimal | None:
     return value if value >= 0 and value == value.to_integral_value() else None
 
 
+def planning_count_literal(raw: str) -> Decimal | None:
+    """Read one stated whole-number token, including the planning grammar's number words."""
+    number = _text(raw)
+    return _count(number) if re.fullmatch(r"\d+", number) else None
+
+
 def planning_quantities(raw: str) -> list[dict]:
     """Read complete closed planning clauses, never partial operating prose."""
     text = _text(raw)
     if submission := re.fullmatch(
-        rf"Submit (?P<count>{NUMBER}) (?P<scope>(?:independently mixed )?"
+        rf"(?:please )?(?:submit|provide|supply) (?P<count>{NUMBER}) "
+        r"(?P<scope>(?:independently mixed )?"
         r"(?:(?:topcoat|coating|sample|test) )?lots?)",
         text,
         re.I,

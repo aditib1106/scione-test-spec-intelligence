@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   Link as RouterLink,
   useLocation,
@@ -7,6 +7,7 @@ import {
 } from "react-router-dom";
 import {
   Alert,
+  Autocomplete,
   Box,
   Button,
   Chip,
@@ -20,12 +21,15 @@ import {
   Menu,
   MenuItem,
   Paper,
+  Popover,
   Select,
   Snackbar,
   Stack,
   Tab,
   Tabs,
   TextField,
+  ToggleButton,
+  ToggleButtonGroup,
   Tooltip,
   Typography,
   useMediaQuery,
@@ -41,23 +45,51 @@ import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import CompareArrowsOutlinedIcon from "@mui/icons-material/CompareArrowsOutlined";
 import PictureAsPdfOutlinedIcon from "@mui/icons-material/PictureAsPdfOutlined";
 import MoreHorizRoundedIcon from "@mui/icons-material/MoreHorizRounded";
-import { apiFetch, useResource } from "../api";
+import { identifierMatcher } from "../identifierSearch";
+import FilterListRoundedIcon from "@mui/icons-material/FilterListRounded";
+import FormatListBulletedRoundedIcon from "@mui/icons-material/FormatListBulletedRounded";
+import { apiFetch, request, useResource } from "../api";
+import {
+  manualAssessmentKey,
+  canRecordCustomerQuestion,
+  manualReviewIsBehind,
+  sameManualAssessment,
+} from "../manualReviewVersions";
 import { useAuth } from "../auth";
 import PdfPageViewer from "../components/PdfPageViewer";
 import ReportGenerationControls from "../components/ReportGenerationControls";
 import ReportDimensions, {
+  reportDimension,
   type ReportDimension,
+  type ReportFindingHandle,
 } from "../components/ReportDimensions";
+import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
+import ReportIssues from "../components/ReportIssues";
+import CheckFollowUp from "../components/CheckFollowUp";
+import {
+  canRecordOutcome,
+  checkDisposition,
+  isHandled,
+} from "../checkDispositions";
+import CustomerClarifications from "../components/CustomerClarifications";
+import { findingConversation, findingQuestionLabel } from "../findingQuestions";
+import ReportCapabilityAction from "../components/ReportCapabilityAction";
 import ReportScopeControls from "../components/ReportScopeControls";
 import ReportAssessmentReview from "../components/ReportAssessmentReview";
+import ReportReviewSummary, {
+  type ReviewSummarySelection,
+} from "../components/ReportReviewSummary";
 import DocumentRevisionNotice from "../components/DocumentRevisionNotice";
 import SourceCoverageNotice from "../components/SourceCoverageNotice";
 import DocumentNotes from "../components/DocumentNotes";
 import ComparisonCheckSummary from "../components/ComparisonCheckSummary";
+import { isExcludedFromReport } from "../reviewSummary";
+import { reviewUrl } from "../specificationLinks";
 import { specificationVersionLabel } from "../specificationDates";
-import type { PageProps } from "../types";
+import type { DocumentSummary, PageProps } from "../types";
 import type { LibraryDocument } from "../libraryTypes";
 import type {
+  ComparisonCheck,
   ComparisonData,
   ComparisonRequirement,
   ComparisonStatus,
@@ -112,14 +144,8 @@ interface ReportView {
   query: string;
   order: string;
 }
-const emptyView: ReportView = {
-  selectedId: "",
-  filter: "all",
-  query: "",
-  order: "priority",
-};
 const viewKey = "scione.report.views";
-function readViews(): Record<string, ReportView> {
+function readViews(): Record<string, Partial<ReportView>> {
   try {
     const saved = JSON.parse(sessionStorage.getItem(viewKey) || "{}");
     return saved && typeof saved === "object" && !Array.isArray(saved)
@@ -129,8 +155,19 @@ function readViews(): Record<string, ReportView> {
     return {};
   }
 }
+
+function needsAttention(item: ComparisonRequirement) {
+  const status = item.comparison.status;
+  return (
+    status === "partially_matched" ||
+    status === "not_matched" ||
+    status === "needs_information"
+  );
+}
+
 function selectRequirements(report: ComparisonData | null, view: ReportView) {
   const needle = view.query.trim().toLocaleLowerCase();
+  const matchesIdentifier = identifierMatcher(needle);
   const items = (report?.requirements ?? []).filter(
     (item) =>
       (view.filter === "all" ||
@@ -142,16 +179,13 @@ function selectRequirements(report: ComparisonData | null, view: ReportView) {
             ? report?.assessment_reviews?.[item.requirement_id]
                 ?.review_status === "accepted"
             : view.filter === "attention"
-              ? [
-                  "partially_matched",
-                  "not_matched",
-                  "needs_information",
-                ].includes(item.comparison.status)
+              ? needsAttention(item)
               : item.comparison.status === view.filter)) &&
-      [item.test_name, ...item.methods]
+      ([item.test_name, ...item.methods]
         .join(" ")
         .toLocaleLowerCase()
-        .includes(needle),
+        .includes(needle) ||
+        item.methods.some(matchesIdentifier)),
   );
   return view.order === "source"
     ? items
@@ -180,64 +214,64 @@ function statusStyle(status: ComparisonStatus) {
     "& .MuiChip-label": { px: 1 },
   };
 }
-function sourceUrl(documentId: string, requirementId: string) {
-  return `/specifications?${new URLSearchParams({ document: documentId, requirement: requirementId })}`;
+
+function canDraftCapability(requirement: ComparisonRequirement) {
+  return (
+    !requirement.capability_id &&
+    requirement.comparison.checks.some(
+      (check) =>
+        check.status === "gap" &&
+        (check.kind === "method" || check.parameter_id === "test_method"),
+    )
+  );
 }
+
 function nextActions(documentId: string, requirement: ComparisonRequirement) {
   const unknown = requirement.comparison.checks.filter(
     (check) => check.status === "unknown",
   );
+  type Check = ComparisonRequirement["comparison"]["checks"][number];
+  const isSourceCheck = (check: Check) =>
+    check.kind === "source" ||
+    check.parameter_id === "source_review" ||
+    !check.parameter_id ||
+    check.requirement_claim?.normalization_state === "unresolved";
+  const isMethodCheck = (check: Check) =>
+    check.kind === "method" || check.parameter_id === "test_method";
   const sourceQuestion =
     requirement.source_review_state === "needs_attention" ||
     requirement.source_review_state === "needs_review" ||
-    unknown.some(
-      (check) =>
-        check.kind === "source" ||
-        check.parameter_id === "source_review" ||
-        !check.parameter_id ||
-        check.requirement_claim?.normalization_state === "unresolved",
-    );
-  const methodQuestion = unknown.some(
-    (check) => check.kind === "method" || check.parameter_id === "test_method",
+    unknown.some(isSourceCheck);
+  const methodQuestion = unknown.some(isMethodCheck);
+  const labQuestions = unknown.filter(
+    (check) => !isSourceCheck(check) && !isMethodCheck(check),
   );
   const actions: { label: string; to: string; description: string }[] = [];
   if (sourceQuestion)
     actions.push({
       label: "Review extracted details",
-      to: sourceUrl(documentId, requirement.requirement_id),
+      to: reviewUrl(documentId, requirement.requirement_id),
       description:
         "Check the source text and any unclear requirements before reassessing this test.",
     });
   if (methodQuestion && !sourceQuestion)
     actions.push({
       label: "Review test and method",
-      to: sourceUrl(documentId, requirement.requirement_id),
+      to: reviewUrl(documentId, requirement.requirement_id),
       description:
         "Check the requested test and method against the original source.",
     });
-  const methodGap = requirement.comparison.checks.some(
-    (check) =>
-      check.status === "gap" &&
-      (check.kind === "method" || check.parameter_id === "test_method"),
-  );
-  if (!requirement.capability_id && methodGap)
-    actions.push({
-      label: "Add a lab capability",
-      to: "/my-lab",
-      description:
-        "This method is not listed. Add a declaration if your lab can offer it.",
-    });
-  if (unknown.length && requirement.capability_id)
+  if (labQuestions.length && requirement.capability_id)
     actions.push({
       label: "Update lab information",
       to: `/my-lab?${new URLSearchParams({ capability: requirement.capability_id })}`,
       description:
-        "Add the missing lab details, then recompare without analyzing the customer PDF again.",
+        "Check the lab declaration for these requirements and update it if needed.",
     });
   return actions;
 }
 
-export default function Comparison({ workspace }: PageProps) {
+export default function Comparison({ workspace, onRefresh }: PageProps) {
   const { canDevelop } = useAuth();
   const desktopPreview = useMediaQuery("(min-width:900px)");
   const [params, setParams] = useSearchParams();
@@ -299,20 +333,53 @@ export default function Comparison({ workspace }: PageProps) {
       : null,
   );
   const library = useResource<{ documents: LibraryDocument[] }>("/api/library");
+  const libraryDocuments = useMemo(
+    () =>
+      new Map(
+        (library.data?.documents ?? []).map((document) => [
+          document.document_id,
+          document,
+        ]),
+      ),
+    [library.data?.documents],
+  );
   const [views, setViews] = useState(readViews);
+  const report =
+    data.data?.document.document_id === documentId ? data.data : null;
+  const reportChecks = useMemo(
+    () =>
+      (report?.requirements ?? [])
+        .filter((item) => !isExcludedFromReport(item))
+        .flatMap((item) => item.comparison.checks)
+        .filter((check) => check.status !== "informational"),
+    [report?.requirements],
+  );
+  const counts = useMemo(() => {
+    const totals: Record<string, number> = { attention: 0 };
+    for (const item of report?.requirements ?? []) {
+      const status = item.comparison.status;
+      totals[status] = (totals[status] ?? 0) + 1;
+      if (needsAttention(item)) totals.attention++;
+    }
+    return totals;
+  }, [report?.requirements]);
+  const attentionCount = counts.attention;
   const saved = views[documentId];
   const view: ReportView = {
     selectedId: typeof saved?.selectedId === "string" ? saved.selectedId : "",
-    filter: filters.some((item) => item.value === saved?.filter)
-      ? saved.filter
-      : "all",
+    filter:
+      saved?.filter && filters.some((item) => item.value === saved.filter)
+        ? saved.filter
+        : attentionCount > 0
+          ? "attention"
+          : "all",
     query: typeof saved?.query === "string" ? saved.query : "",
     order: saved?.order === "source" ? "source" : "priority",
   };
   const updateView = (changes: Partial<ReportView>) =>
     setViews((current) => ({
       ...current,
-      [documentId]: { ...emptyView, ...current[documentId], ...changes },
+      [documentId]: { ...current[documentId], ...changes },
     }));
   useEffect(() => {
     try {
@@ -321,8 +388,239 @@ export default function Comparison({ workspace }: PageProps) {
       /* Preferences are optional. */
     }
   }, [views]);
-  const report =
-    data.data?.document.document_id === documentId ? data.data : null;
+  // Update synchronously, including between two write callbacks batched by React.
+  const latestManualView = useRef({ documentId, report });
+  latestManualView.current = { documentId, report };
+  const manualRead = useRef<AbortController | null>(null);
+  const manualSequence = useRef(0);
+  const manualViewAlive = useRef(true);
+  useEffect(() => {
+    manualViewAlive.current = true;
+    return () => {
+      manualViewAlive.current = false;
+    };
+  }, []);
+  const [manualSyncIssue, setManualSyncIssue] = useState<string | null>(null);
+  const currentManualKey = report ? manualAssessmentKey(report) : null;
+  const [question, setQuestion] = useState<{
+    assessmentKey: string;
+    requirementId: string;
+    index: number;
+    trigger: HTMLButtonElement;
+  } | null>(null);
+  useEffect(() => {
+    setQuestion((current) =>
+      current?.assessmentKey === currentManualKey ? current : null,
+    );
+  }, [currentManualKey]);
+  function closeFindingQuestion(refreshReport = false) {
+    setQuestion(null);
+    const trigger = question?.trigger;
+    requestAnimationFrame(() => {
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
+    });
+    if (refreshReport) void reloadSavedReport();
+  }
+  useEffect(() => {
+    setManualSyncIssue(null);
+    return () => {
+      manualRead.current?.abort();
+      manualSequence.current += 1;
+    };
+  }, [documentId, currentManualKey]);
+
+  function applyManualReview(updated: ComparisonData) {
+    if (!manualViewAlive.current) return;
+    const current = latestManualView.current;
+    if (
+      !current.report ||
+      current.documentId !== updated.document?.document_id ||
+      !sameManualAssessment(current.report, updated)
+    )
+      return;
+    manualRead.current?.abort();
+    const sequence = ++manualSequence.current;
+    if (!manualReviewIsBehind(current.report, updated)) {
+      latestManualView.current = { ...current, report: updated };
+      setManualSyncIssue(null);
+      data.setData(updated);
+      return;
+    }
+    // Do not merge overlays: an export ID belongs to one exact saved snapshot.
+    const controller = new AbortController();
+    manualRead.current = controller;
+    const key = manualAssessmentKey(current.report);
+    void request<ComparisonData>(
+      `/api/comparisons/${encodeURIComponent(current.documentId)}`,
+      { signal: controller.signal },
+    )
+      .then((fresh) => {
+        if (controller.signal.aborted || manualSequence.current !== sequence)
+          return;
+        const latest = latestManualView.current;
+        if (!latest.report || manualAssessmentKey(latest.report) !== key)
+          return;
+        if (
+          !sameManualAssessment(latest.report, fresh) ||
+          manualReviewIsBehind(latest.report, fresh)
+        )
+          throw new Error("The current saved review changed.");
+        latestManualView.current = { ...latest, report: fresh };
+        setManualSyncIssue(null);
+        data.setData(fresh);
+      })
+      .catch(() => {
+        if (
+          !controller.signal.aborted &&
+          manualSequence.current === sequence &&
+          latestManualView.current.report &&
+          manualAssessmentKey(latestManualView.current.report) === key
+        )
+          setManualSyncIssue(key);
+      });
+  }
+  async function reloadSavedReport() {
+    const key = latestManualView.current.report
+      ? manualAssessmentKey(latestManualView.current.report)
+      : null;
+    const loaded = await data.refresh();
+    if (loaded) setManualSyncIssue((saved) => (saved === key ? null : saved));
+  }
+  function addCapabilityAction(requirement: ComparisonRequirement) {
+    return (
+      report && (
+        <ReportCapabilityAction
+          key={`${report.comparison_id}:${requirement.requirement_id}`}
+          workspace={workspace}
+          requirement={requirement}
+          reportLabVersion={report.lab_version}
+          onRefresh={onRefresh}
+          onSaved={() =>
+            setNotice(
+              "Lab capability saved. Check for updates to compare it with this report.",
+            )
+          }
+        />
+      )
+    );
+  }
+  function findingActions(
+    requirement: ComparisonRequirement,
+    check: ComparisonCheck,
+  ) {
+    if (
+      !report ||
+      isExcludedFromReport(requirement) ||
+      !["gap", "unknown"].includes(check.status)
+    )
+      return null;
+    const editable = canRecordCustomerQuestion(report);
+    const needsSource =
+      check.kind === "source" ||
+      check.parameter_id === "source_review" ||
+      check.requirement_claim?.normalization_state === "unresolved";
+    const labDestination = requirement.capability_id
+      ? `/my-lab?${new URLSearchParams({ capability: requirement.capability_id })}`
+      : reportDimension(check) === "method" && check.status === "gap"
+        ? "/my-lab"
+        : "";
+    if (!editable && !needsSource) return null;
+    const allowOutcome =
+      editable && canRecordOutcome(report, requirement, check);
+    const checks = requirement.comparison.checks;
+    const index = checks.indexOf(check);
+    const conversation = findingConversation(
+      report.customer_clarifications?.[requirement.requirement_id]?.events ??
+        [],
+      report,
+      requirement.requirement_id,
+      checks,
+      index,
+    );
+    const relatedActions = (
+      <div className="finding-followup__related">
+        {editable && (
+          <Button
+            variant={allowOutcome ? "text" : "outlined"}
+            size="small"
+            disabled={index < 0}
+            aria-haspopup="dialog"
+            onClick={(event) => {
+              if (currentManualKey)
+                setQuestion({
+                  assessmentKey: currentManualKey,
+                  requirementId: requirement.requirement_id,
+                  index,
+                  trigger: event.currentTarget,
+                });
+            }}
+          >
+            {findingQuestionLabel(conversation)}
+          </Button>
+        )}
+        {needsSource ? (
+          <Button
+            component={RouterLink}
+            size="small"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Review source PDF in a new tab"
+            endIcon={<OpenInNewRoundedIcon fontSize="small" />}
+            to={reviewUrl(
+              documentId,
+              requirement.requirement_id,
+              check.source_pages.find(
+                (page) => Number.isInteger(page) && page > 0,
+              ),
+            )}
+          >
+            Review source PDF
+          </Button>
+        ) : editable && labDestination === "/my-lab" ? (
+          addCapabilityAction(requirement)
+        ) : editable && labDestination ? (
+          <Button
+            component={RouterLink}
+            size="small"
+            target="_blank"
+            rel="noopener noreferrer"
+            endIcon={<OpenInNewRoundedIcon fontSize="small" />}
+            to={labDestination}
+          >
+            {requirement.capability_id
+              ? "Review lab capability"
+              : "View lab capabilities"}
+          </Button>
+        ) : null}
+      </div>
+    );
+    return (
+      <section
+        className="finding-followup"
+        aria-label="Follow-up for this finding"
+      >
+        <h3 className="finding-followup__heading">Requirement follow-up</h3>
+        {allowOutcome ? (
+          <CheckFollowUp
+            key={JSON.stringify([
+              currentManualKey,
+              requirement.requirement_id,
+              check.id,
+            ])}
+            report={report}
+            requirement={requirement}
+            check={check}
+            onSaved={applyManualReview}
+            onRefresh={reloadSavedReport}
+          >
+            {relatedActions}
+          </CheckFollowUp>
+        ) : (
+          relatedActions
+        )}
+      </section>
+    );
+  }
   const recentJob = operationStatus.data?.recent_job;
   const lastObserved = operationStatus.data?.latest;
   const failedAt = Date.parse(recentJob?.started_at ?? "");
@@ -348,6 +646,11 @@ export default function Comparison({ workspace }: PageProps) {
   const selected =
     visible.find((item) => item.requirement_id === view.selectedId) ||
     visible[0];
+  const query = view.query.trim();
+  const matchingElsewhere =
+    !visible.length && query && view.filter !== "all"
+      ? selectRequirements(report, { ...view, filter: "all" }).length
+      : 0;
   // Commit the visible selection. A previously hidden ID must not reappear when
   // a filter is cleared or a saved comparison is refreshed.
   useEffect(() => {
@@ -355,7 +658,6 @@ export default function Comparison({ workspace }: PageProps) {
       setViews((current) => ({
         ...current,
         [documentId]: {
-          ...emptyView,
           ...current[documentId],
           selectedId: selected.requirement_id,
         },
@@ -375,10 +677,124 @@ export default function Comparison({ workspace }: PageProps) {
     Record<string, Partial<Record<ReportDimension, boolean>>>
   >({});
   const selectedKey = `${documentId}:${selected?.requirement_id ?? ""}`;
+  const selectedHandled = new Set(
+    selected && report
+      ? selected.comparison.checks.filter((check) =>
+          isHandled(checkDisposition(report, selected, check)),
+        )
+      : [],
+  );
   const [tab, setTab] = useState("comparison");
+  const [issuesVisited, setIssuesVisited] = useState(false);
+  const issuesTab = useRef<HTMLButtonElement>(null);
+  const finding = useRef<ReportFindingHandle>(null);
+  const [issueEntry, setIssueEntry] = useState({
+    snapshot: "",
+    test: "",
+    visit: 0,
+    handled: false,
+  });
+  const issueSnapshot = JSON.stringify([documentId, report?.comparison_id]);
+
+  useEffect(() => {
+    setIssueEntry((last) =>
+      last.snapshot && last.snapshot !== issueSnapshot
+        ? { snapshot: "", test: "", visit: 0, handled: false }
+        : last,
+    );
+  }, [issueSnapshot]);
+
+  function showTestIssues(
+    requirement: ComparisonRequirement,
+    trigger: HTMLButtonElement,
+    handled = false,
+  ) {
+    const open = requirement.comparison.checks.filter(
+      (check) =>
+        (check.status === "gap" || check.status === "unknown") &&
+        selectedHandled.has(check) === handled,
+    );
+    if (open.length === 1) {
+      finding.current?.openCheck(open[0], trigger);
+      return;
+    }
+    setIssueEntry((last) => ({
+      snapshot: issueSnapshot,
+      test: requirement.requirement_id,
+      visit: last.visit + 1,
+      handled,
+    }));
+    setIssuesVisited(true);
+    setTab("issues");
+    issuesTab.current?.focus({ preventScroll: true });
+  }
+
+  const [focusCheck, setFocusCheck] = useState<ComparisonCheck | null>(null);
+  const issueRow = useRef<HTMLTableRowElement>(null);
+
+  function inspectInComparison(requirementId: string, check: ComparisonCheck) {
+    const item = report?.requirements.find(
+      (row) => row.requirement_id === requirementId,
+    );
+    if (
+      !item ||
+      !item.comparison.checks.includes(check) ||
+      item.comparison.status === "excluded"
+    )
+      return;
+    const includesTest = (candidate: ReportView) =>
+      selectRequirements(report, candidate).some(
+        (row) => row.requirement_id === requirementId,
+      );
+    const filter = includesTest({ ...view, query: "" }) ? view.filter : "all";
+    updateView({
+      selectedId: requirementId,
+      filter,
+      query: includesTest({ ...view, filter }) ? view.query : "",
+    });
+    const key = `${documentId}:${requirementId}`;
+    setExpanded((current) => ({
+      ...current,
+      [key]: { ...current[key], [reportDimension(check)]: true },
+    }));
+    setFocusCheck(check);
+    setTab("comparison");
+  }
+  useLayoutEffect(() => {
+    if (!focusCheck) return;
+    const row = issueRow.current;
+    if (row) {
+      const target = row.querySelector<HTMLElement>(".field-verdict") ?? row;
+      target.focus({ preventScroll: true });
+      row.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+    setFocusCheck(null);
+  }, [focusCheck]);
   const [notice, setNotice] = useState("");
   const [toolsAnchor, setToolsAnchor] = useState<HTMLElement | null>(null);
+  const [summarySelection, setSummarySelection] =
+    useState<ReviewSummarySelection | null>(null);
+  const openReviewSummary = () => {
+    if (!report?.export_snapshot_id) return;
+    setToolsAnchor(null);
+    setSummarySelection({
+      documentId,
+      comparisonId: report.comparison_id,
+      exportSnapshotId: report.export_snapshot_id,
+      sourceRunId: report.source_run_id,
+      inputFingerprint: report.report_input_fingerprint,
+    });
+  };
+  useEffect(() => {
+    setSummarySelection(null);
+  }, [documentId, report?.comparison_id]);
+  const [filterAnchor, setFilterAnchor] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    setFilterAnchor(null);
+    setToolsAnchor(null);
+  }, [documentId]);
   const detailPane = useRef<HTMLDivElement>(null);
+  const testPicker = useRef<HTMLElement>(null);
   const previousWorkspace = useRef({
     labVersion: workspace.lab.version,
     documents: workspace.documents,
@@ -456,7 +872,7 @@ export default function Comparison({ workspace }: PageProps) {
     ? [
         sourceAction ?? {
           label: "Review source PDF",
-          to: sourceUrl(documentId, selected.requirement_id),
+          to: reviewUrl(documentId, selected.requirement_id),
           description:
             "View this test in the specification and correct extracted information if needed.",
         },
@@ -465,16 +881,8 @@ export default function Comparison({ workspace }: PageProps) {
         ),
       ]
     : [];
-  const counts = Object.fromEntries(
-    filters.map(({ value }) => [
-      value,
-      selectRequirements(report, { ...emptyView, filter: value }).length,
-    ]),
-  );
   const docTitle = (id: string, fallback: string) => {
-    const document = library.data?.documents.find(
-      (item) => item.document_id === id,
-    );
+    const document = libraryDocuments.get(id);
     return document
       ? [
           document.company_name,
@@ -499,19 +907,359 @@ export default function Comparison({ workspace }: PageProps) {
         : next[Math.min(Math.max(oldIndex, 0), next.length - 1)]
             ?.requirement_id || "",
     });
+    latestManualView.current = { documentId, report: updated };
+    manualRead.current?.abort();
+    manualSequence.current += 1;
     data.setData(updated);
     setNotice(
       selected?.report_scope_exclusion
         ? "Test restored to this report."
-        : "Test removed from this report. You can restore it here.",
+        : "Test removed from this report. Select it in All tests to restore it.",
     );
   };
+  const documentNotesControl = report?.document_notes_review ? (
+    <DocumentNotes
+      key={`document-notes-${documentId}`}
+      documentId={documentId}
+      presentation="dialog"
+      review={report.document_notes_review}
+      sourceReviewUrl={`/specifications?${new URLSearchParams({ document: documentId })}`}
+      onUpdated={(notes) => {
+        const saved = latestManualView.current.report;
+        if (
+          !saved ||
+          !sameManualAssessment(saved, report) ||
+          saved.document_notes_review?.source_fingerprint !==
+            notes.source_fingerprint ||
+          (saved.document_notes_review?.version ?? 0) > notes.version
+        )
+          return;
+        const updated = { ...saved, document_notes_review: notes };
+        latestManualView.current = { documentId, report: updated };
+        data.setData(updated);
+      }}
+    />
+  ) : null;
+
+  const testNavigator = report && tab === "comparison" && (
+    <Paper
+      variant="outlined"
+      component="nav"
+      ref={testPicker}
+      id="report-test-picker"
+      tabIndex={-1}
+      aria-label="Requested tests"
+      sx={{
+        overflow: "hidden",
+        display: "flex",
+        flexDirection: "column",
+        minHeight: 0,
+        maxHeight: { xs: "min(75svh, 520px)", md: "100%" },
+        alignSelf: "start",
+        scrollMarginTop: "calc(var(--workspace-header-height, 64px) + 8px)",
+      }}
+    >
+      <Box
+        sx={{
+          p: 1.5,
+          borderBottom: "1px solid",
+          borderColor: "divider",
+          flexShrink: 0,
+        }}
+      >
+        <Stack
+          direction="row"
+          justifyContent="space-between"
+          alignItems="baseline"
+          sx={{ mb: 1.25 }}
+        >
+          <Typography
+            variant="subtitle1"
+            sx={{ fontSize: 15, fontWeight: 700 }}
+          >
+            Test items
+          </Typography>
+          <Typography variant="caption" color="text.secondary">
+            {visible.length} of {report.requirements.length}
+          </Typography>
+        </Stack>
+        <TextField
+          fullWidth
+          size="small"
+          placeholder="Search test or method"
+          value={view.query}
+          onChange={(event) => changeView({ query: event.target.value })}
+          inputProps={{
+            "aria-label": "Search requested tests",
+            "data-report-focus": true,
+          }}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <SearchRoundedIcon fontSize="small" />
+              </InputAdornment>
+            ),
+          }}
+        />
+        <Stack direction="row" spacing={0.5} sx={{ mt: 1.25 }}>
+          <ToggleButtonGroup
+            exclusive
+            size="small"
+            value={view.filter}
+            aria-label="Report list view"
+            onChange={(_, filter: string | null) => {
+              if (filter) changeView({ filter });
+            }}
+            sx={{
+              flex: 1,
+              "& .MuiToggleButton-root": {
+                flex: 1,
+                px: 0.75,
+                py: 0.75,
+                fontSize: 12,
+                lineHeight: 1.4,
+                textTransform: "none",
+              },
+              "& .MuiToggleButton-root:first-of-type": {
+                flex: 1.8,
+              },
+            }}
+          >
+            <ToggleButton value="attention" aria-label="Needs attention">
+              Needs attention ({attentionCount})
+            </ToggleButton>
+            <ToggleButton value="all" aria-label="All tests">
+              All tests
+            </ToggleButton>
+          </ToggleButtonGroup>
+          <Tooltip title="Filter and sort tests">
+            <IconButton
+              size="small"
+              aria-label="Filter and sort tests"
+              aria-haspopup="dialog"
+              aria-expanded={Boolean(filterAnchor)}
+              color={
+                !["all", "attention"].includes(view.filter) ||
+                view.order !== "priority"
+                  ? "primary"
+                  : "default"
+              }
+              onClick={(event) => setFilterAnchor(event.currentTarget)}
+            >
+              <FilterListRoundedIcon fontSize="small" />
+            </IconButton>
+          </Tooltip>
+        </Stack>
+        {!["all", "attention"].includes(view.filter) && (
+          <Typography
+            variant="caption"
+            color="text.secondary"
+            sx={{ mt: 0.75, display: "block" }}
+          >
+            Showing: {filters.find((item) => item.value === view.filter)?.label}
+          </Typography>
+        )}
+        <Popover
+          open={Boolean(filterAnchor)}
+          anchorEl={filterAnchor}
+          onClose={() => setFilterAnchor(null)}
+          anchorOrigin={{
+            vertical: "bottom",
+            horizontal: "right",
+          }}
+          transformOrigin={{
+            vertical: "top",
+            horizontal: "right",
+          }}
+          slotProps={{
+            paper: {
+              role: "dialog",
+              "aria-label": "Filter and sort tests",
+              sx: { p: 2, width: 290 },
+            },
+          }}
+        >
+          <Stack gap={1.75}>
+            <Typography variant="subtitle2">Filter and sort tests</Typography>
+            <FormControl size="small" sx={{ flex: 1, minWidth: 0 }}>
+              <InputLabel id="comparison-result-label">Show</InputLabel>
+              <Select
+                labelId="comparison-result-label"
+                label="Show"
+                value={view.filter}
+                onChange={(event) => {
+                  changeView({ filter: event.target.value });
+                  setFilterAnchor(null);
+                }}
+              >
+                {filters.map(({ value, label }) => (
+                  <MenuItem key={value} value={value}>
+                    {label}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+            <FormControl size="small" sx={{ width: "100%" }}>
+              <InputLabel id="comparison-order-label">Order</InputLabel>
+              <Select
+                labelId="comparison-order-label"
+                label="Order"
+                value={view.order}
+                renderValue={(value) =>
+                  value === "source" ? "Source" : "Priority"
+                }
+                sx={{
+                  fontSize: 13,
+                  "& .MuiSelect-select": {
+                    pl: 1,
+                    pr: "24px !important",
+                  },
+                  "& .MuiSelect-icon": {
+                    right: 3,
+                    fontSize: 20,
+                  },
+                }}
+                onChange={(event) => {
+                  changeView({ order: event.target.value });
+                  setFilterAnchor(null);
+                }}
+              >
+                <MenuItem value="priority">Priority</MenuItem>
+                <MenuItem value="source">Source order</MenuItem>
+              </Select>
+            </FormControl>
+          </Stack>
+        </Popover>
+      </Box>
+      <List
+        disablePadding
+        sx={{
+          flex: 1,
+          overflowY: "auto",
+          overflowAnchor: "none",
+          scrollbarGutter: "stable",
+          minHeight: 100,
+        }}
+      >
+        {visible.map((requirement) => (
+          <ListItemButton
+            key={requirement.requirement_id}
+            selected={selected?.requirement_id === requirement.requirement_id}
+            aria-label={requirement.test_name}
+            aria-current={
+              selected?.requirement_id === requirement.requirement_id
+                ? "true"
+                : undefined
+            }
+            onClick={() => {
+              updateView({
+                selectedId: requirement.requirement_id,
+              });
+              if (detailPane.current) detailPane.current.scrollTop = 0;
+              if (!desktopPreview) {
+                detailPane.current?.focus({ preventScroll: true });
+                detailPane.current?.scrollIntoView({ block: "start" });
+              }
+            }}
+            sx={{
+              display: "block",
+              px: 1.5,
+              py: 1.25,
+              borderBottom: "1px solid",
+              borderColor: "divider",
+              borderLeft: "3px solid transparent",
+              "&.Mui-selected": {
+                bgcolor: "#f1f5fc",
+                borderLeftColor: "primary.main",
+              },
+              "&.Mui-selected:hover": { bgcolor: "#e4edff" },
+            }}
+          >
+            <Typography
+              variant="body2"
+              fontWeight={700}
+              sx={{
+                overflowWrap: "anywhere",
+                mb: 0.5,
+                fontSize: 14,
+                lineHeight: 1.45,
+              }}
+            >
+              {requirement.test_name}
+            </Typography>
+            <Typography
+              variant="caption"
+              color="text.secondary"
+              sx={{
+                display: "block",
+                mb: 0.75,
+                overflowWrap: "anywhere",
+              }}
+            >
+              {requirement.methods.join(" · ") || "Method not specified"}
+            </Typography>
+            <Stack
+              direction="row"
+              gap={0.75}
+              alignItems="center"
+              flexWrap="wrap"
+            >
+              <Typography
+                variant="caption"
+                fontWeight={650}
+                sx={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 0.75,
+                  color: resultLabel(requirement.comparison.status).tone,
+                  "&::before": {
+                    content: '""',
+                    width: 7,
+                    height: 7,
+                    borderRadius: "50%",
+                    bgcolor: "currentColor",
+                    flexShrink: 0,
+                  },
+                }}
+              >
+                {resultLabel(requirement.comparison.status).label}
+              </Typography>
+              {report.assessment_reviews?.[requirement.requirement_id]
+                ?.review_status === "accepted" && (
+                <Typography variant="caption" color="text.secondary">
+                  Reviewed
+                </Typography>
+              )}
+            </Stack>
+            {requirement.comparison.status !== "excluded" && (
+              <Box sx={{ mt: 0.45 }}>
+                <ComparisonCheckSummary
+                  label={`${requirement.test_name}: comparison checks`}
+                  checks={requirement.comparison.checks}
+                  quiet
+                />
+              </Box>
+            )}
+          </ListItemButton>
+        ))}
+        {!visible.length && (
+          <Typography variant="body2" color="text.secondary" sx={{ p: 2 }}>
+            {query
+              ? "No results in this list."
+              : view.filter === "attention"
+                ? "No tests need attention."
+                : "No tests match this filter."}
+          </Typography>
+        )}
+      </List>
+    </Paper>
+  );
 
   return (
     <Box
       sx={{
         px: { xs: 2, md: 2.5 },
-        py: 1.5,
+        py: 1.25,
         maxWidth: 1800,
         mx: "auto",
         height: {
@@ -524,61 +1272,97 @@ export default function Comparison({ workspace }: PageProps) {
       }}
     >
       <Stack
-        direction={{ xs: "column", lg: "row" }}
+        direction={{ xs: "column", md: "row" }}
         justifyContent="space-between"
-        alignItems={{ lg: "center" }}
-        spacing={1.5}
+        alignItems={{ md: "center" }}
+        spacing={1}
         sx={{ mb: 0.75, flexShrink: 0, minWidth: 0 }}
       >
-        <Typography
-          variant="h5"
-          sx={{ fontSize: 25, lineHeight: 1.25, whiteSpace: "nowrap" }}
+        <Stack
+          direction="row"
+          alignItems="center"
+          justifyContent="space-between"
+          gap={1}
         >
-          Gap report
-        </Typography>
+          <Typography
+            variant="h5"
+            sx={{ fontSize: 24, lineHeight: 1.25, whiteSpace: "nowrap" }}
+          >
+            Gap report
+          </Typography>
+          {!desktopPreview && report && tab === "comparison" && (
+            <Button
+              variant="outlined"
+              size="small"
+              startIcon={<FormatListBulletedRoundedIcon />}
+              aria-controls="report-test-picker"
+              sx={{ flexShrink: 0 }}
+              onClick={() => {
+                testPicker.current?.focus({ preventScroll: true });
+                testPicker.current?.scrollIntoView({ block: "start" });
+              }}
+            >
+              Choose test
+            </Button>
+          )}
+        </Stack>
         <Stack
           direction="row"
           spacing={1}
           alignItems="center"
           useFlexGap
           flexWrap={{ xs: "wrap", sm: "nowrap" }}
-          sx={{ minWidth: 0, flex: 1, justifyContent: { lg: "flex-end" } }}
+          sx={{ minWidth: 0, flex: 1, justifyContent: { md: "flex-end" } }}
         >
           {docs.length > 0 && (
-            <FormControl
+            <Autocomplete<DocumentSummary, false, boolean, false>
               size="small"
+              disableClearable
+              options={docs}
+              value={docs.find((doc) => doc.document_id === documentId) ?? null}
+              getOptionKey={(doc) => doc.document_id}
+              getOptionLabel={(doc) =>
+                docTitle(doc.document_id, doc.original_name)
+              }
+              isOptionEqualToValue={(option, value) =>
+                option.document_id === value.document_id
+              }
+              filterOptions={(options, { inputValue }) => {
+                const needle = inputValue.trim().toLocaleLowerCase();
+                return options.filter((doc) => {
+                  const saved = libraryDocuments.get(doc.document_id);
+                  return [
+                    doc.original_name,
+                    docTitle(doc.document_id, doc.original_name),
+                    saved?.title,
+                    saved?.specification_date,
+                  ]
+                    .filter(Boolean)
+                    .join(" ")
+                    .toLocaleLowerCase()
+                    .includes(needle);
+                });
+              }}
+              onChange={(_, document) => {
+                if (document && document.document_id !== documentId)
+                  setParams({ document: document.document_id });
+              }}
+              noOptionsText="No specification matches this search."
               sx={{
                 flex: { xs: "1 1 100%", sm: "1 1 240px", lg: "0 1 360px" },
                 minWidth: { sm: 220 },
                 maxWidth: { lg: 360 },
+                bgcolor: "background.paper",
               }}
-            >
-              <InputLabel id="comparison-document-label">
-                Customer specification
-              </InputLabel>
-              <Select
-                labelId="comparison-document-label"
-                label="Customer specification"
-                value={
-                  docs.some((item) => item.document_id === documentId)
-                    ? documentId
-                    : ""
-                }
-                onChange={(event) =>
-                  setParams({ document: event.target.value })
-                }
-                sx={{ bgcolor: "background.paper", fontSize: 14 }}
-              >
-                {docs.map((document) => (
-                  <MenuItem
-                    key={document.document_id}
-                    value={document.document_id}
-                  >
-                    {docTitle(document.document_id, document.original_name)}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
+              renderInput={(input) => (
+                <TextField
+                  {...input}
+                  label="Customer specification"
+                  placeholder="Search customer, specification or PDF"
+                  sx={{ fontSize: 14 }}
+                />
+              )}
+            />
           )}
           {report && (
             <ReportGenerationControls
@@ -616,50 +1400,34 @@ export default function Comparison({ workspace }: PageProps) {
           report. No automatic retry was made.
         </Alert>
       )}
-      {report && report.comparison_engine !== "ai_semantic_matching" && (
-        <Typography variant="caption" color="text.secondary" sx={{ mb: 0.75 }}>
-          Generate a report to compare these requirements with your saved lab
-          information using AI.
-        </Typography>
-      )}
       {report && !report.document_notes_review && (
         <DocumentRevisionNotice
           issues={report.document.document_review_issues}
           sourceReviewUrl={`/specifications?${new URLSearchParams({ document: documentId })}`}
         />
       )}
-      {report?.document_notes_review ? (
-        <DocumentNotes
-          key={`document-notes-${documentId}`}
-          documentId={documentId}
-          review={report.document_notes_review}
+      {!report?.document_notes_review && report && (
+        <SourceCoverageNotice
+          key={`coverage-${documentId}`}
+          issues={report.source_coverage_issues ?? []}
           sourceReviewUrl={`/specifications?${new URLSearchParams({ document: documentId })}`}
-          onUpdated={(notes) =>
-            data.setData((saved) =>
-              saved?.comparison_id === report.comparison_id
-                ? { ...saved, document_notes_review: notes }
-                : saved,
-            )
-          }
         />
-      ) : (
-        report && (
-          <SourceCoverageNotice
-            key={`coverage-${documentId}`}
-            issues={report.source_coverage_issues ?? []}
-            sourceReviewUrl={`/specifications?${new URLSearchParams({ document: documentId })}`}
-          />
-        )
       )}
       <Menu
         anchorEl={toolsAnchor}
         open={Boolean(toolsAnchor)}
         onClose={() => setToolsAnchor(null)}
       >
+        {tab !== "report" && report?.export_snapshot_id && (
+          <MenuItem onClick={openReviewSummary}>
+            <DescriptionOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
+            Review summary
+          </MenuItem>
+        )}
         <MenuItem
           onClick={() => {
             setToolsAnchor(null);
-            data.refresh();
+            void reloadSavedReport();
           }}
           disabled={data.loading}
         >
@@ -676,6 +1444,16 @@ export default function Comparison({ workspace }: PageProps) {
           </MenuItem>
         )}
       </Menu>
+      {report &&
+        summarySelection?.documentId === documentId &&
+        summarySelection.comparisonId === report.comparison_id && (
+          <ReportReviewSummary
+            key={`${documentId}-${summarySelection.comparisonId}-${summarySelection.exportSnapshotId}`}
+            selection={summarySelection}
+            latestExportSnapshotId={report.export_snapshot_id}
+            onClose={() => setSummarySelection(null)}
+          />
+        )}
       {!documentId ? (
         <Paper variant="outlined" sx={{ p: 5, textAlign: "center" }}>
           <Typography variant="h6">
@@ -696,6 +1474,23 @@ export default function Comparison({ workspace }: PageProps) {
         </Paper>
       ) : (
         <>
+          {manualSyncIssue === currentManualKey && manualSyncIssue && (
+            <Alert
+              severity="info"
+              sx={{ mb: 1.5 }}
+              action={
+                <Button
+                  disabled={data.loading}
+                  onClick={() => void reloadSavedReport()}
+                >
+                  Reload saved report
+                </Button>
+              }
+            >
+              Your changes were saved, but the latest combined review could not
+              be loaded. Your saved records have been kept.
+            </Alert>
+          )}
           {data.error && (
             <Alert
               severity="error"
@@ -716,28 +1511,39 @@ export default function Comparison({ workspace }: PageProps) {
           {report && (
             <>
               <Stack
-                direction={{ xs: "column", sm: "row" }}
-                spacing={1}
-                alignItems={{ sm: "center" }}
+                direction="row"
+                gap={1}
+                useFlexGap
+                flexWrap="wrap"
+                alignItems="center"
                 justifyContent="space-between"
                 sx={{ mb: 1, flexShrink: 0, minHeight: 34 }}
               >
                 <Tabs
                   value={tab}
-                  onChange={(_, value: string) => setTab(value)}
+                  onChange={(_, value: string) => {
+                    if (value === "issues") setIssuesVisited(true);
+                    setTab(value);
+                  }}
                   aria-label="Gap report views"
                   sx={{
-                    minHeight: 40,
+                    minHeight: 36,
+                    minWidth: 0,
+                    maxWidth: "100%",
                     p: 0.5,
                     bgcolor: "#eaf0fa",
                     border: "1px solid #dce5f1",
                     borderRadius: 1.5,
                     "& .MuiTabs-indicator": { display: "none" },
                     "& .MuiTab-root": {
-                      minHeight: 34,
-                      px: 1.25,
+                      minHeight: 30,
+                      minWidth: 0,
+                      px: { xs: 0.85, sm: 1.25 },
                       py: 0.5,
-                      fontSize: 14,
+                      fontSize: { xs: 13, sm: 14 },
+                      "& .MuiTab-icon": {
+                        display: { xs: "none", sm: "inline-block" },
+                      },
                       borderRadius: 1,
                       "&.Mui-selected": {
                         bgcolor: "#fff",
@@ -754,330 +1560,152 @@ export default function Comparison({ workspace }: PageProps) {
                     iconPosition="start"
                   />
                   <Tab
+                    component="button"
+                    ref={issuesTab}
+                    label="Open issues"
+                    value="issues"
+                    icon={
+                      <FormatListBulletedRoundedIcon sx={{ fontSize: 18 }} />
+                    }
+                    iconPosition="start"
+                  />
+                  <Tab
                     label="PDF & download"
                     value="report"
                     icon={<PictureAsPdfOutlinedIcon sx={{ fontSize: 18 }} />}
                     iconPosition="start"
                   />
                 </Tabs>
+
+                {documentNotesControl}
+              </Stack>
+              <Stack
+                direction="row"
+                alignItems="center"
+                columnGap={1.75}
+                rowGap={0.65}
+                useFlexGap
+                flexWrap="wrap"
+                sx={{
+                  mb: 1.25,
+                  flexShrink: 0,
+                  display: tab === "issues" ? "none" : "flex",
+                }}
+              >
                 <Stack
                   direction="row"
-                  spacing={{ xs: 1.5, md: 2.25 }}
+                  columnGap={1.25}
+                  useFlexGap
+                  flexWrap="wrap"
                   alignItems="center"
                   aria-label="Report summary"
-                  sx={{ overflowX: "auto", minWidth: 0, pb: 0.25 }}
+                  sx={{ minWidth: 0, rowGap: 0.25 }}
                 >
+                  <Typography
+                    variant="caption"
+                    fontWeight={650}
+                    color="text.secondary"
+                  >
+                    Tests
+                  </Typography>
                   {(
                     [
-                      ["fully_matched", "Matched"],
+                      ["fully_matched", "Fully matched"],
                       ["partially_matched", "Partial"],
-                      ["not_matched", "Gap"],
+                      ["not_matched", "Not matched"],
                       ["needs_information", "Needs information"],
                       ...(counts.excluded ? [["excluded", "Excluded"]] : []),
                     ] as [ComparisonStatus, string][]
-                  ).map(([status, label]) => (
-                    <Stack
-                      key={status}
-                      direction="row"
-                      spacing={0.65}
-                      alignItems="baseline"
-                      sx={{ flexShrink: 0 }}
-                    >
-                      <Typography
-                        component="span"
-                        sx={{
-                          fontSize: 20,
-                          fontWeight: 750,
-                          lineHeight: 1,
-                          color: resultLabel(status).tone,
-                        }}
+                  )
+                    .filter(
+                      ([status]) =>
+                        status === "fully_matched" || counts[status] > 0,
+                    )
+                    .map(([status, label]) => (
+                      <Stack
+                        key={status}
+                        direction="row"
+                        spacing={0.4}
+                        alignItems="baseline"
+                        sx={{ flexShrink: 0 }}
                       >
-                        {counts[status] ?? 0}
-                      </Typography>
-                      <Typography
-                        component="span"
-                        sx={{ fontSize: 13, color: "text.secondary" }}
-                      >
-                        {label}
-                      </Typography>
-                    </Stack>
-                  ))}
+                        <Typography
+                          component="span"
+                          sx={{
+                            fontSize: 15,
+                            fontWeight: 750,
+                            lineHeight: 1,
+                            color: counts[status]
+                              ? resultLabel(status).tone
+                              : "text.secondary",
+                            fontVariantNumeric: "tabular-nums",
+                          }}
+                        >
+                          {counts[status] ?? 0}
+                        </Typography>
+                        <Typography
+                          component="span"
+                          variant="caption"
+                          color="text.secondary"
+                        >
+                          {label}
+                        </Typography>
+                      </Stack>
+                    ))}
                 </Stack>
-              </Stack>
-              {tab === "comparison" && (
-                <>
+                {tab === "comparison" && reportChecks.length > 0 && (
                   <Stack
                     direction="row"
+                    columnGap={1}
+                    rowGap={0.25}
                     alignItems="center"
-                    gap={1.5}
                     useFlexGap
                     flexWrap="wrap"
-                    sx={{ mb: 1.25, px: 0.5, flexShrink: 0 }}
+                    sx={{
+                      borderInlineStart: { md: "1px solid" },
+                      borderColor: { md: "divider" },
+                      pl: { md: 1.75 },
+                    }}
                   >
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography
+                      variant="caption"
+                      color="text.secondary"
+                      fontWeight={650}
+                    >
                       Requirement checks
                     </Typography>
                     <ComparisonCheckSummary
                       label="Requirement check totals"
-                      checks={report.requirements
-                        .filter((item) => item.comparison.status !== "excluded")
-                        .flatMap((item) => item.comparison.checks)}
+                      checks={reportChecks}
                     />
-                    <Typography variant="caption" color="text.secondary">
-                      A test is fully matched only when all required checks are
-                      resolved.
-                    </Typography>
                   </Stack>
+                )}
+              </Stack>
+              {tab === "comparison" && (
+                <>
                   <Box
                     sx={{
                       display: "grid",
                       gridTemplateColumns: {
                         xs: "minmax(0,1fr)",
-                        md: "clamp(260px, 29%, 300px) minmax(0,1fr)",
-                        lg: "clamp(300px, 28%, 340px) minmax(0,1fr)",
-                        xl: "clamp(320px, 26%, 360px) minmax(0,1fr)",
+                        md: "clamp(220px, 23%, 270px) minmax(0,1fr)",
+                        xl: "clamp(250px, 22%, 290px) minmax(0,1fr)",
                       },
-                      gap: { xs: 1.5, md: 2 },
+                      gridTemplateRows: { md: "minmax(0, 1fr)" },
+                      gap: { xs: 1.5, md: 1.5 },
                       flex: 1,
                       minHeight: 0,
                     }}
                   >
+                    {desktopPreview && testNavigator}
                     <Paper
                       variant="outlined"
-                      component="nav"
-                      aria-label="Requested tests"
-                      sx={{
-                        overflow: "hidden",
-                        display: "flex",
-                        flexDirection: "column",
-                        minHeight: 0,
-                        maxHeight: { xs: 320, sm: 300, md: "none" },
-                      }}
-                    >
-                      <Box
-                        sx={{
-                          p: 1.5,
-                          borderBottom: "1px solid",
-                          borderColor: "divider",
-                          flexShrink: 0,
-                        }}
-                      >
-                        <Stack
-                          direction="row"
-                          justifyContent="space-between"
-                          alignItems="baseline"
-                          sx={{ mb: 1.25 }}
-                        >
-                          <Typography
-                            variant="subtitle1"
-                            sx={{ fontSize: 15, fontWeight: 700 }}
-                          >
-                            Test items
-                          </Typography>
-                          <Typography variant="caption" color="text.secondary">
-                            {visible.length} of {report.requirements.length}
-                          </Typography>
-                        </Stack>
-                        <TextField
-                          fullWidth
-                          size="small"
-                          placeholder="Search tests"
-                          value={view.query}
-                          onChange={(event) =>
-                            changeView({ query: event.target.value })
-                          }
-                          inputProps={{
-                            "aria-label": "Search requested tests",
-                            "data-report-focus": true,
-                          }}
-                          InputProps={{
-                            startAdornment: (
-                              <InputAdornment position="start">
-                                <SearchRoundedIcon fontSize="small" />
-                              </InputAdornment>
-                            ),
-                          }}
-                        />
-                        <Stack direction="row" spacing={0.75} sx={{ mt: 1.25 }}>
-                          <FormControl
-                            size="small"
-                            sx={{ flex: 1, minWidth: 0 }}
-                          >
-                            <InputLabel id="comparison-result-label">
-                              Show
-                            </InputLabel>
-                            <Select
-                              labelId="comparison-result-label"
-                              label="Show"
-                              value={view.filter}
-                              onChange={(event) =>
-                                changeView({ filter: event.target.value })
-                              }
-                            >
-                              {filters.map(({ value, label }) => (
-                                <MenuItem key={value} value={value}>
-                                  {label}
-                                </MenuItem>
-                              ))}
-                            </Select>
-                          </FormControl>
-                          <FormControl
-                            size="small"
-                            sx={{ width: 108, flexShrink: 0 }}
-                          >
-                            <InputLabel id="comparison-order-label">
-                              Order
-                            </InputLabel>
-                            <Select
-                              labelId="comparison-order-label"
-                              label="Order"
-                              value={view.order}
-                              renderValue={(value) =>
-                                value === "source" ? "Source" : "Priority"
-                              }
-                              sx={{
-                                fontSize: 13,
-                                "& .MuiSelect-select": {
-                                  pl: 1,
-                                  pr: "24px !important",
-                                },
-                                "& .MuiSelect-icon": {
-                                  right: 3,
-                                  fontSize: 20,
-                                },
-                              }}
-                              onChange={(event) =>
-                                changeView({ order: event.target.value })
-                              }
-                            >
-                              <MenuItem value="priority">Priority</MenuItem>
-                              <MenuItem value="source">Source order</MenuItem>
-                            </Select>
-                          </FormControl>
-                        </Stack>
-                      </Box>
-                      <List
-                        disablePadding
-                        sx={{
-                          flex: 1,
-                          overflowY: "auto",
-                          overflowAnchor: "none",
-                          scrollbarGutter: "stable",
-                          minHeight: 100,
-                        }}
-                      >
-                        {visible.map((requirement) => (
-                          <ListItemButton
-                            key={requirement.requirement_id}
-                            selected={
-                              selected?.requirement_id ===
-                              requirement.requirement_id
-                            }
-                            aria-label={requirement.test_name}
-                            aria-current={
-                              selected?.requirement_id ===
-                              requirement.requirement_id
-                                ? "true"
-                                : undefined
-                            }
-                            onClick={() => {
-                              updateView({
-                                selectedId: requirement.requirement_id,
-                              });
-                              if (detailPane.current)
-                                detailPane.current.scrollTop = 0;
-                            }}
-                            sx={{
-                              display: "block",
-                              px: 1.5,
-                              py: 1.75,
-                              borderBottom: "1px solid",
-                              borderColor: "divider",
-                              borderLeft: "3px solid transparent",
-                              "&.Mui-selected": {
-                                bgcolor: "#edf3ff",
-                                borderLeftColor: "primary.main",
-                              },
-                              "&.Mui-selected:hover": { bgcolor: "#e4edff" },
-                            }}
-                          >
-                            <Typography
-                              variant="body2"
-                              fontWeight={700}
-                              sx={{
-                                overflowWrap: "anywhere",
-                                mb: 0.5,
-                                fontSize: 14,
-                                lineHeight: 1.45,
-                              }}
-                            >
-                              {requirement.test_name}
-                            </Typography>
-                            <Typography
-                              variant="caption"
-                              color="text.secondary"
-                              sx={{
-                                display: "block",
-                                mb: 0.75,
-                                overflowWrap: "anywhere",
-                              }}
-                            >
-                              {requirement.methods.join(" · ") ||
-                                "Customer procedure"}
-                            </Typography>
-                            <Stack
-                              direction="row"
-                              gap={0.75}
-                              alignItems="center"
-                              flexWrap="wrap"
-                            >
-                              <Chip
-                                size="small"
-                                sx={statusStyle(requirement.comparison.status)}
-                                label={
-                                  resultLabel(requirement.comparison.status)
-                                    .label
-                                }
-                              />
-                              {report.assessment_reviews?.[
-                                requirement.requirement_id
-                              ]?.review_status === "accepted" && (
-                                <Typography
-                                  variant="caption"
-                                  color="success.main"
-                                  fontWeight={650}
-                                >
-                                  Reviewed
-                                </Typography>
-                              )}
-                            </Stack>
-                            {requirement.comparison.status !== "excluded" && (
-                              <Box sx={{ mt: 1 }}>
-                                <ComparisonCheckSummary
-                                  label={`${requirement.test_name}: comparison checks`}
-                                  checks={requirement.comparison.checks}
-                                  showBar
-                                />
-                              </Box>
-                            )}
-                          </ListItemButton>
-                        ))}
-                        {!visible.length && (
-                          <Typography
-                            variant="body2"
-                            color="text.secondary"
-                            sx={{ p: 2 }}
-                          >
-                            No tests match this filter.
-                          </Typography>
-                        )}
-                      </List>
-                    </Paper>
-                    <Paper
-                      variant="outlined"
+                      data-testid="report-comparison-panel"
                       sx={{
                         minWidth: 0,
                         minHeight: { xs: 380, md: 0 },
+                        alignSelf: "start",
+                        maxHeight: { md: "100%" },
                         display: "flex",
                         flexDirection: "column",
                         overflow: "hidden",
@@ -1090,8 +1718,10 @@ export default function Comparison({ workspace }: PageProps) {
                         aria-label="Selected test details"
                         tabIndex={-1}
                         sx={{
-                          flex: 1,
+                          flex: "0 1 auto",
                           minHeight: 0,
+                          scrollMarginTop:
+                            "calc(var(--workspace-header-height, 64px) + 8px)",
                           overflowY: { md: "auto" },
                           overflowAnchor: "none",
                           scrollbarGutter: "stable",
@@ -1103,8 +1733,8 @@ export default function Comparison({ workspace }: PageProps) {
                             <Box
                               sx={{
                                 px: 2,
-                                py: 1.75,
-                                borderBottom: "1px solid #e3e9ee",
+                                pt: { xs: 1.5, sm: 2 },
+                                pb: 1,
                                 bgcolor: "background.paper",
                               }}
                             >
@@ -1126,6 +1756,23 @@ export default function Comparison({ workspace }: PageProps) {
                                 >
                                   {selected.test_name}
                                 </Typography>
+                                <ReportScopeControls
+                                  key={`${documentId}-${report.comparison_id}-${selected.requirement_id}`}
+                                  documentId={documentId}
+                                  report={report}
+                                  requirement={selected}
+                                  onSaved={scopeSaved}
+                                />
+                              </Stack>
+                              <Stack
+                                direction="row"
+                                alignItems="center"
+                                useFlexGap
+                                flexWrap="wrap"
+                                columnGap={1.5}
+                                rowGap={0.5}
+                                sx={{ mt: 1 }}
+                              >
                                 <Chip
                                   size="small"
                                   sx={statusStyle(selected.comparison.status)}
@@ -1134,32 +1781,42 @@ export default function Comparison({ workspace }: PageProps) {
                                       .label
                                   }
                                 />
-                              </Stack>
-                              {selected.comparison.status !== "excluded" &&
-                                selected.comparison.checks.length > 0 && (
-                                  <Box sx={{ mt: 1 }}>
-                                    <ComparisonCheckSummary
-                                      label="Comparison checks"
-                                      checks={selected.comparison.checks}
-                                    />
-                                  </Box>
+
+                                {!isExcludedFromReport(selected) && (
+                                  <ComparisonCheckSummary
+                                    label="Comparison checks"
+                                    checks={selected.comparison.checks.filter(
+                                      (check) => !selectedHandled.has(check),
+                                    )}
+                                    onOpenIssues={(trigger) =>
+                                      showTestIssues(selected, trigger)
+                                    }
+                                  />
                                 )}
-                              {["needs_attention", "needs_review"].includes(
-                                selected.source_review_state,
-                              ) && (
-                                <Alert severity="warning" sx={{ mt: 1.5 }}>
-                                  Source details need review.
-                                </Alert>
-                              )}
+                                {selectedHandled.size > 0 && (
+                                  <Button
+                                    size="small"
+                                    onClick={(event) =>
+                                      showTestIssues(
+                                        selected,
+                                        event.currentTarget,
+                                        true,
+                                      )
+                                    }
+                                  >
+                                    {selectedHandled.size} handled
+                                  </Button>
+                                )}
+                              </Stack>
                             </Box>
                             <Box
                               component="section"
                               aria-label="Source and lab details"
                               sx={{
-                                px: { xs: 2, sm: 2.5 },
-                                py: 1,
-                                borderBottom: "1px solid #e3e9ee",
-                                bgcolor: "#fbfcfe",
+                                px: 2,
+                                pb: 1,
+                                borderBottom: "1px solid",
+                                borderColor: "divider",
                               }}
                             >
                               <Stack
@@ -1169,13 +1826,17 @@ export default function Comparison({ workspace }: PageProps) {
                                 useFlexGap
                                 flexWrap="wrap"
                               >
-                                <Typography
-                                  variant="caption"
-                                  color="text.secondary"
-                                  fontWeight={650}
-                                >
-                                  Source and lab details
-                                </Typography>
+                                {["needs_attention", "needs_review"].includes(
+                                  selected.source_review_state,
+                                ) && (
+                                  <Typography
+                                    variant="caption"
+                                    fontWeight={600}
+                                    color="warning.dark"
+                                  >
+                                    Source check needed
+                                  </Typography>
+                                )}
                                 {detailActions.map((action) => (
                                   <Tooltip
                                     key={action.label}
@@ -1197,19 +1858,31 @@ export default function Comparison({ workspace }: PageProps) {
                                       }
                                       sx={{
                                         px: 0.5,
-                                        fontSize: 12,
                                         minHeight: 30,
+                                        fontSize: 13,
+                                        fontWeight: 500,
                                       }}
                                     >
                                       {action.label}
                                     </Button>
                                   </Tooltip>
                                 ))}
+                                {canDraftCapability(selected) &&
+                                  addCapabilityAction(selected)}
                               </Stack>
                             </Box>
                             {selected.comparison.status !== "excluded" ? (
                               <ReportDimensions
+                                key={`${currentManualKey}:${selectedKey}:${view.filter}`}
+                                findingRef={finding}
+                                documentId={documentId}
+                                attentionOnly={view.filter === "attention"}
+                                focusCheck={focusCheck}
+                                focusRef={issueRow}
                                 requirement={selected}
+                                renderCheckActions={(check) =>
+                                  findingActions(selected, check)
+                                }
                                 reasonSources={
                                   report.explanation_sources?.[
                                     selected.requirement_id
@@ -1236,19 +1909,6 @@ export default function Comparison({ workspace }: PageProps) {
                                 Its source requirements remain saved.
                               </Typography>
                             )}
-                            <ReportAssessmentReview
-                              key={`${report.comparison_id}-${selected.requirement_id}`}
-                              documentId={documentId}
-                              report={report}
-                              requirement={selected}
-                              onSaved={(updated) => data.setData(updated)}
-                            />
-                            <ReportScopeControls
-                              documentId={documentId}
-                              report={report}
-                              requirement={selected}
-                              onSaved={scopeSaved}
-                            />
                           </>
                         ) : (
                           <Stack
@@ -1257,20 +1917,33 @@ export default function Comparison({ workspace }: PageProps) {
                             sx={{ minHeight: 320, height: "100%", p: 3 }}
                           >
                             <Typography variant="subtitle1">
-                              No tests in this view
+                              {query
+                                ? "No matching tests in this view"
+                                : view.filter === "attention"
+                                  ? "No tests need attention"
+                                  : "No tests in this view"}
                             </Typography>
                             <Typography
                               variant="body2"
                               color="text.secondary"
                               sx={{ mt: 0.75, textAlign: "center" }}
                             >
-                              Your filter is still applied. Change it or clear
-                              the search to see other tests.
+                              {matchingElsewhere
+                                ? `${matchingElsewhere} ${matchingElsewhere === 1 ? "test matches" : "tests match"} your search in All tests.`
+                                : query
+                                  ? "Try a different test name or method."
+                                  : view.filter === "attention"
+                                    ? "You can still inspect every test in All tests."
+                                    : "Choose All tests to see the rest of this report."}
                             </Typography>
                             <Button
                               sx={{ mt: 1 }}
                               onClick={() => {
-                                changeView({ filter: "all", query: "" });
+                                changeView(
+                                  query && !matchingElsewhere
+                                    ? { query: "" }
+                                    : { filter: "all" },
+                                );
                                 requestAnimationFrame(() =>
                                   document
                                     .querySelector<HTMLElement>(
@@ -1280,14 +1953,58 @@ export default function Comparison({ workspace }: PageProps) {
                                 );
                               }}
                             >
-                              Show all tests
+                              {matchingElsewhere
+                                ? "Show matching tests"
+                                : query
+                                  ? "Clear search"
+                                  : "Show all tests"}
                             </Button>
                           </Stack>
                         )}
                       </Box>
+                      {selected && (
+                        <ReportAssessmentReview
+                          key={`${report.comparison_id}-${selected.requirement_id}`}
+                          documentId={documentId}
+                          report={report}
+                          requirement={selected}
+                          onSaved={applyManualReview}
+                          onViewCheck={inspectInComparison}
+                        />
+                      )}
                     </Paper>
+                    {!desktopPreview && testNavigator}
                   </Box>
                 </>
+              )}
+              {issuesVisited && (
+                <Box
+                  hidden={tab !== "issues"}
+                  sx={{
+                    display: tab === "issues" ? "flex" : "none",
+                    flexDirection: "column",
+                    minHeight: 0,
+                    flex: 1,
+                  }}
+                >
+                  <ReportIssues
+                    key={`${issueSnapshot}:${issueEntry.visit}`}
+                    initialBucket={
+                      issueEntry.snapshot === issueSnapshot &&
+                      issueEntry.handled
+                        ? "handled"
+                        : "open"
+                    }
+                    initialTest={
+                      issueEntry.snapshot === issueSnapshot
+                        ? issueEntry.test
+                        : ""
+                    }
+                    report={report}
+                    renderCheckActions={findingActions}
+                    onInspect={inspectInComparison}
+                  />
+                </Box>
               )}
               {tab === "report" && (
                 <Box
@@ -1319,11 +2036,17 @@ export default function Comparison({ workspace }: PageProps) {
                       <Box>
                         <Typography variant="h6">Draft gap report</Typography>
                         <Typography variant="body2" color="text.secondary">
-                          Current comparison and saved review decisions. Draft
-                          for lab review.
+                          Includes the latest saved review decisions in this
+                          report.
                         </Typography>
                       </Box>
-                      <Stack direction="row" spacing={1}>
+                      <Stack
+                        direction="row"
+                        gap={1}
+                        useFlexGap
+                        flexWrap="wrap"
+                        alignItems="center"
+                      >
                         <Button
                           component="a"
                           href={`${reportBase}/pdf?download=true`}
@@ -1333,11 +2056,20 @@ export default function Comparison({ workspace }: PageProps) {
                         >
                           Download PDF
                         </Button>
+                        {report.export_snapshot_id && (
+                          <Button
+                            variant="outlined"
+                            startIcon={<DescriptionOutlinedIcon />}
+                            onClick={openReviewSummary}
+                          >
+                            Review summary &amp; CSV
+                          </Button>
+                        )}
                         <Button
                           component="a"
                           href={`${reportBase}/json`}
                           download
-                          variant="outlined"
+                          variant="text"
                         >
                           JSON
                         </Button>
@@ -1400,6 +2132,32 @@ export default function Comparison({ workspace }: PageProps) {
           )}
         </>
       )}
+      {report &&
+        question &&
+        question.assessmentKey === currentManualKey &&
+        report.requirements.some(
+          (test) =>
+            test.requirement_id === question.requirementId &&
+            !isExcludedFromReport(test),
+        ) && (
+          <CustomerClarifications
+            documentId={documentId}
+            report={report}
+            requirementId={question.requirementId}
+            findingQuestion={{
+              index: question.index,
+              onClose: closeFindingQuestion,
+            }}
+            onSaved={(updated, kind) => {
+              applyManualReview(updated);
+              setNotice(
+                kind === "customer_reply"
+                  ? "Customer reply saved."
+                  : "Question saved in Customer clarifications for this test.",
+              );
+            }}
+          />
+        )}
       <Snackbar
         open={Boolean(notice)}
         autoHideDuration={6500}

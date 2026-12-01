@@ -1,3 +1,4 @@
+import { documentAction } from "./workspaceActions";
 import { expect, test } from "@playwright/test";
 import type { SpecificationData } from "../src/types";
 
@@ -42,7 +43,14 @@ test("saved uploads are explicit and review notes stay compact above the PDF", a
     }),
   );
   let modelPosts = 0;
+  let uploads = 0;
   page.on("request", (sent) => {
+    if (
+      sent.method() === "POST" &&
+      new URL(sent.url()).pathname === "/api/specifications"
+    ) {
+      uploads++;
+    }
     if (
       sent.method() === "POST" &&
       /\/api\/specifications\/[^/]+\/(analysis|matching)$/.test(
@@ -59,9 +67,8 @@ test("saved uploads are explicit and review notes stay compact above the PDF", a
   await expect(
     page.getByText("Extracted requirements", { exact: true }),
   ).toHaveCount(0);
-  await expect(
-    page.getByRole("button", { name: "Analyze again", exact: true }),
-  ).toBeVisible();
+  await expect(await documentAction(page, "Analyze again")).toBeVisible();
+  await page.keyboard.press("Escape");
   if (page.viewportSize()!.width >= 900) {
     const sourcePanel = page.getByText("Source document", { exact: true });
     expect((await sourcePanel.boundingBox())!.y).toBeLessThan(450);
@@ -70,11 +77,26 @@ test("saved uploads are explicit and review notes stay compact above the PDF", a
   await expect(page.getByText(sourceCheck, { exact: true })).toBeVisible();
   await expect(page.getByText(documentNote, { exact: true })).toBeVisible();
   await summary.click();
-  await page.locator('input[type="file"]').setInputFiles({
+  const add = page.getByRole("button", { name: "Add PDF", exact: true });
+  const dialog = page.getByRole("dialog", {
+    name: "Add customer specification",
+  });
+  const file = {
     name: "renamed-copy.pdf",
     mimeType: "application/pdf",
     buffer: pdf,
-  });
+  };
+  await add.click();
+  await dialog.locator('input[type="file"]').setInputFiles(file);
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+  await expect(dialog).not.toBeVisible();
+  await expect(
+    page.getByRole("combobox", { name: "Saved specification" }),
+  ).toHaveValue(source.original_name);
+  expect(uploads).toBe(0);
+  await add.click();
+  await dialog.locator('input[type="file"]').setInputFiles(file);
+  await dialog.getByRole("button", { name: "Save & open PDF" }).click();
   await expect(
     page.getByText(
       "Opened saved analysis for this file in your lab. No new analysis started.",
@@ -83,11 +105,12 @@ test("saved uploads are explicit and review notes stay compact above the PDF", a
   ).toBeVisible();
   await expect(
     page.getByRole("combobox", { name: "Saved specification" }),
-  ).toContainText(source.original_name);
+  ).toHaveValue(source.original_name);
   await expect(
     page.getByText("Saved as renamed-copy.pdf.", { exact: false }),
   ).toHaveCount(0);
   expect(modelPosts).toBe(0);
+  expect(uploads).toBe(1);
 });
 
 test("adding an existing file through the library preserves metadata and explains saved analysis", async ({
@@ -141,6 +164,12 @@ test("adding an existing file through the library preserves metadata and explain
   await dialog
     .getByRole("button", { name: "Save & open PDF", exact: true })
     .click();
+  const duplicate = page.getByRole("dialog", {
+    name: "This PDF is already saved",
+  });
+  await expect(duplicate).toBeVisible();
+  expect(metadataWrites).toBe(0);
+  await duplicate.getByRole("button", { name: "Open saved PDF" }).click();
   await expect(page).toHaveURL(new RegExp(`/specifications\\?document=${id}$`));
   await expect(
     page.getByText(

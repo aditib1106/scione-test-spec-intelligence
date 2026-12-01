@@ -13,7 +13,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
-REGISTRY_VERSION = "pilot_parameters_v7"
+REGISTRY_VERSION = "pilot_parameters_v8"
 ValueKind = Literal["number", "category", "set", "boolean"]
 ComparisonRule = Literal[
     "operating_range",
@@ -167,6 +167,24 @@ _DEFINITIONS = (
         unit="mm",
         dimension="length",
         subject="specimen",
+    ),
+    _number(
+        "scribe_length",
+        "Scribe length",
+        "Length of a cut through the coating, independent of specimen dimensions.",
+        ("through-film scribe length", "through-film cut length"),
+        unit="mm",
+        dimension="length",
+        subject="scribe",
+    ),
+    _number(
+        "mapping_section_length",
+        "Thickness mapping section length",
+        "Length of a separate section reserved for thickness mapping.",
+        ("length of section for thickness mapping",),
+        unit="mm",
+        dimension="length",
+        subject="mapping section",
     ),
     _number(
         "load",

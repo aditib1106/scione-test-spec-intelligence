@@ -34,6 +34,7 @@ from scione.specifications.review_audits import (
     has_explicit_measurement_request,
     native_scientific_review_reason,
     nonblocking_shared_clause_issues,
+    outstanding_source_issues,
     scoped_specimen_review_reasons,
 )
 from scione.specifications.review_comments import (
@@ -44,7 +45,7 @@ from scione.specifications.revision_notes import source_revision_notes
 from scione.specifications.store import RequirementReviewSet
 from scione.specifications.summary_reconciliation import source_summary_reconciliation
 
-REVIEW_POLICY_VERSION = "0.21"
+REVIEW_POLICY_VERSION = "0.23"
 
 RequirementState = Literal["needs_attention", "ready", "confirmed", "excluded"]
 _REQUIREMENT_ID = re.compile(
@@ -392,14 +393,11 @@ def assess_requirements(
     views, proofs = physical_parameter_views(requirements, document, pdf_bytes=pdf_bytes)
     scoped_conditions = scoped_specimen_review_reasons(list(views.values()), document)
 
-    coverage_issues = {
-        requirement.id: normalize_requirement(
-            views[requirement.id], source_unit_proofs=proofs[requirement.id], native_first=True
-        ).review_issues
-        for requirement in requirements
-    }
     for requirement in requirements:
         requirement = views[requirement.id]
+        normalized = normalize_requirement(
+            requirement, source_unit_proofs=proofs[requirement.id], native_first=True
+        )
         row_reasons = reasons[requirement.id]
         if any(
             action.get("requires_review")
@@ -415,7 +413,7 @@ def assess_requirements(
         # Preserve their stable audit IDs and original clauses in the derived
         # normalization artifact while showing the actionable issue once here.
         row_reasons.extend(
-            issue for issue in coverage_issues.get(requirement.id, ())
+            issue for issue in outstanding_source_issues(requirement, normalized, document)
             if "_source_audit_" in issue and issue not in row_reasons
         )
         if requirement.id in scoped_conditions:

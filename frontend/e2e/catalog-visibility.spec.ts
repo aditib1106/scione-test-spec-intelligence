@@ -95,13 +95,23 @@ test("catalog distinguishes shared tests from private tests and attached private
     .getByRole("button", { name: "Pencil hardness", exact: true })
     .click();
   const details = page.getByRole("dialog");
-  await expect(details).toContainText(
-    "Private methods are visible only within your lab.",
-  );
+  await expect(details).toContainText("Other methods are shared.");
   const sharedMethodRow = details
     .getByRole("row")
     .filter({ hasText: sharedMethod.identifier });
-  await expect(sharedMethodRow).toContainText("Shared reference");
+  await expect(sharedMethodRow).not.toContainText("Shared reference");
+  const methodTable = details.getByRole("table", {
+    name: "Selected test methods",
+  });
+  await expect
+    .poll(() =>
+      methodTable.evaluate(
+        (table) =>
+          table.getBoundingClientRect().width -
+          table.parentElement!.clientWidth,
+      ),
+    )
+    .toBeLessThanOrEqual(1);
   const privateMethodRow = details
     .getByRole("row")
     .filter({ hasText: "Lab surface fixture check" });
@@ -113,9 +123,7 @@ test("catalog distinguishes shared tests from private tests and attached private
       exact: true,
     })
     .click();
-  await expect(details).toContainText(
-    "This test is visible only within your lab.",
-  );
+  await expect(details).toContainText("Private to this lab");
   await expect(details).toContainText("No method is recorded for this test.");
   await details.getByRole("button", { name: "Close", exact: true }).click();
   await page

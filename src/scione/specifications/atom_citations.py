@@ -127,7 +127,7 @@ def _matches(text: str, fragment: str) -> list[tuple[int, int]]:
     return [span] if span is not None else []
 
 
-def _document_matches(pages: dict[int, str], fragment: str) -> list[_Span]:
+def literal_document_spans(pages: dict[int, str], fragment: str) -> list[_Span]:
     return [
         _Span(page, start, end)
         for page, text in pages.items()
@@ -196,7 +196,7 @@ def _identity_is_anchored(
     for value in _identity_values(requirement):
         if len("".join(value.split())) < 5 or " ".join(value.split()) in others:
             continue
-        matches = _document_matches(pages, value)
+        matches = literal_document_spans(pages, value)
         if len(matches) == 1 and any(
             quote.page == matches[0].page
             and quote.start <= matches[0].start
@@ -262,14 +262,14 @@ def enrich_atom_citations(
                 span
                 for other in others
                 for value in _identity_values(other)
-                for span in _document_matches(pages, value)
+                for span in literal_document_spans(pages, value)
             ],
         ]
         for claim in requirement.atomic_claims:
             raw = claim.raw_text
             if not _meaningful(raw) or not any(_matches(value, raw) for value in fields):
                 continue
-            found = _document_matches(pages, raw)
+            found = literal_document_spans(pages, raw)
             if len(found) != 1:
                 continue
             span = found[0]
