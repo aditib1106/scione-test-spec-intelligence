@@ -62,6 +62,12 @@ def test_verdict_comes_from_the_claim_counts_not_the_typed_limit_field():
     """A method listed in-house is only 'covered' once every claim is met."""
     from types import SimpleNamespace
 
+    import pytest
+
+    # This is the one test that needs the product package, because verdict_of
+    # follows the report's own statuses. Everything else here is arithmetic and
+    # runs without it, so skip rather than fail where the product is absent.
+    pytest.importorskip("scione", reason="the product package is not installed")
     from scione_eval.run_comparison import verdict_of
 
     line = SimpleNamespace(status="in_house", operation_assessment="unknown")
