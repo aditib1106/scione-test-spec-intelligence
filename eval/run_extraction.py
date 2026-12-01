@@ -22,6 +22,8 @@ import re
 import sys
 from pathlib import Path
 
+from pydantic import ValidationError
+
 from scione.config import ConfigurationError, Settings
 from scione.ingestion import IngestionError, PyMuPDFTextIngestor
 from scione.providers.factory import create_configured_provider
@@ -38,6 +40,47 @@ def spec_id_of(pdf: Path) -> str:
             f"{pdf.name}: the spec id has to be in the filename, e.g. CSP-EN-301.pdf"
         )
     return match.group(0).upper()
+
+
+def _record_failure(out: Path, spec: str, error: BaseException) -> None:
+    """Write down exactly why a document failed, not just that it did.
+
+    "4 validation errors" is not actionable. The product keeps the offending
+    model output on the exception for inspection, and the ValidationError it
+    was raised from names every field that was wrong, so both are saved here.
+    That turns a failure into something the extraction team can fix.
+
+    The file holds raw model output, so it is written beside the predictions
+    and should not be committed.
+    """
+    detail: dict = {"spec_id": spec, "error": str(error),
+                    "error_type": type(error).__name__}
+    code = getattr(error, "error_code", None)
+    if code:
+        detail["error_code"] = code
+
+    cause = error.__cause__
+    if isinstance(cause, ValidationError):
+        detail["validation_errors"] = [
+            {"field": ".".join(str(part) for part in item.get("loc", ())),
+             "problem": item.get("msg"), "type": item.get("type"),
+             "received": repr(item.get("input"))[:300]}
+            for item in cause.errors()
+        ]
+
+    raw = getattr(error, "raw_response", None)
+    if raw:
+        detail["raw_response"] = raw
+
+    path = out / f"{spec}.failure.json"
+    try:
+        out.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(detail, indent=1, ensure_ascii=False),
+                        encoding="utf-8")
+        print(f"{spec}: wrote the failure detail to {path}", flush=True)
+    except OSError as problem:
+        # A diagnostic that cannot be saved must not mask the real failure.
+        print(f"{spec}: could not save the failure detail ({problem})", flush=True)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -82,6 +125,7 @@ def main(argv: list[str] | None = None) -> int:
         except (IngestionError, CustomerExtractionError, ValueError) as error:
             print(f"{spec}: FAILED - {error}", flush=True)
             failed.append((spec, str(error)))
+            _record_failure(args.out, spec, error)
             continue
 
         destination = args.out / f"{spec}.json"
@@ -113,6 +157,8 @@ def main(argv: list[str] | None = None) -> int:
         for spec, error in failed:
             print(f"  {spec}: {error}")
         print("\nRe-run just those with --only " + " ".join(spec for spec, _ in failed))
+        print("Each failure's detail, including the fields the model got wrong, is in "
+              f"{args.out}\\<SPEC>.failure.json")
     return 1 if failed and not written else 0
 
 
