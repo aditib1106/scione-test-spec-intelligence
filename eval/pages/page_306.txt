@@ -1,0 +1,100 @@
+ CSP-EN-306 | CUSTOMER SPECIFICATION
+
+ Control Cable - Electrical Screening Addendum
+ Quality agreement exhibit / water exposure and spark-through strength
+
+
+   Document                        CSP-EN-306 / Issue A
+
+   Issued                          20 October 2026
+
+   Customer owner                  Industrial Automation Component Quality
+
+   Covered supply                  Extruded insulating polymer specimen from control-cable jacket
+
+   Acceptance status               Pre-production qualification / customer sign-off required
+
+
+
+
+ 1. Scope of the trial
+ We have received a proposal to reduce jacket thickness on the multi-core control lead. Before authorizing the
+ change, we require evidence that the insulator still withstands an electrical field and remains sufficiently
+ resistive when damp. Test cut-outs must come from trial-extruded production cable rather than separately
+ moulded plaques. This document applies bank-listed breakdown and insulation-resistance methods
+ to the two electrical test items; water-soak history and pass limits remain purchaser requirements.
+
+
+ 2. Specimen preparation and the water hold
+ From three extrusion runs take ten straight, undamaged jacket sections per run, each at least 200 mm long, and
+ preserve a matching 300 mm section for thickness mapping. Mark location, extrusion direction, melt
+ temperature, cooling bath temperature and nominal wall thickness. Measure jacket thickness at eight
+ circumferential positions with a calibrated gauge; use the smallest intact wall thickness for the electrical-field
+ calculation. Half of the sections are kept dry at 23 ± 2 °C; the other half are immersed in deionized water at 40
+ ± 2 °C for 168 hours and surface-dried for only one minute before testing.
+
+
+
+    Bank alignment note
+
+    ELE-03 Dielectric breakdown strength: the method cited in Section 3.
+    ELE-04 Insulation resistance: ISO 60465:2019; cable insulation specimen.
+    Water soak is a buyer adaptation; tracking and splits are post-test observations.
+    Method IDs are synthetic; the 180 MOhm and other limits are buyer-set.
+
+
+
+
+CSP-EN-306 | CUSTOMER QUALITY DOCUMENT | SYNTHETIC BENCHMARK SAMPLE                                                   1
+ 3. How easily does voltage punch through?
+ Determine the electrical field at failure with reference to ISO 60967:2026, including the electrode
+ configuration used by the testing laboratory. Increase the applied voltage at a controlled ramp agreed with us
+ in advance, and log the first sustained breakdown voltage Vb in kV, not the setting at which the power supply
+ trips after failure. Report E = Vb / t, where t is the minimum measured wall thickness in mm, so E is expressed
+ in kV/mm. The report shall identify whether damage initiated from a cut edge; edge-initiated failures must be
+ assessed, not silently deleted.
+
+
+ 4. Damp-leakage behaviour
+ For matched water-aged cable insulation, apply the megohmmeter method represented by
+ ISO 60465:2019 (ELE-04). Connect the conductor and 100 mm contact wrap, apply 500 V DC,
+ and read after 60 s; report MOhm and elapsed time since removal from water. The 168 h water hold
+ is a buyer adaptation to the bank's humidity-conditioned route, not an identical condition.
+ Flag damaged specimens for review; replacement requires the buyer's written consent.
+
+
+ Buyer acceptance summary
+
+   Electrical finding                                                 Customer limit
+
+   Field to breakdown, dry                                            >=24 kV/mm individually
+
+   Field to breakdown, after 168 h soak                               >=19 kV/mm individually
+
+   Resistance after soak, at 60 s                                     >=180 MΩ
+
+   Tracking or longitudinal split                                     Not permitted
+
+
+
+
+ 5. Pass or hold
+ Every dry specimen shall exhibit at least 24 kV/mm and every water-aged specimen at least 19 kV/mm before
+ sustained breakdown. Each resistance observation after soaking must be not less than 180 MΩ at the specified
+ voltage and period. Any visible longitudinal split or carbon tracking is a failure even if a calculated field exceeds
+ the limit. Include individual breakdown voltages, thickness maps, resistance values, photos, water temperature
+ trace and a signed deviation log for the lot review.
+
+
+ For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing. Only the
+ customer-defined limits in this document govern this fictional purchase decision.
+
+
+ Prepared for synthetic extraction and normalization benchmarking. All customer entities, acceptance limits and cited test-method
+ designations in this document are fictional; no method is asserted to be a published or officially equivalent standard.
+
+
+
+
+CSP-EN-306 | CUSTOMER QUALITY DOCUMENT | SYNTHETIC BENCHMARK SAMPLE                                                                       2
+

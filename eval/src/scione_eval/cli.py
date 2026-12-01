@@ -29,6 +29,8 @@ def main(argv: list[str] | None = None) -> int:
     cm = sub.add_parser("compare", help="run the product's gap report and score the verdicts")
     cm.add_argument("--key", required=True)
     cm.add_argument("--verdict-key", default=None)
+    cm.add_argument("--pages", default=None,
+                    help="folder of page_<nnn>.txt files from the specification PDFs")
     cm.add_argument("--out", required=True)
     cv = sub.add_parser("coverage", help="can the product's registry express the key at all?")
     cv.add_argument("--key", required=True)
@@ -37,7 +39,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     if a.cmd == "compare":
         from .run_comparison import run as run_comparison
-        summary, rows = run_comparison(a.key, a.verdict_key)
+        summary, rows = run_comparison(a.key, a.verdict_key, pages_dir=a.pages)
         out = Path(a.out)
         out.mkdir(parents=True, exist_ok=True)
         (out / "comparison_summary.json").write_text(

@@ -107,7 +107,7 @@
     }
   },
   "registry": {
-    "parameters": 42
+    "parameters": 40
   },
   "reading": "'absent' and 'unknown_unit' facts cannot be compared by the product today, whatever the extraction does. 'expressible' is a naming difference between the answer key and the registry, not a product error. 'qualitative' facts are not judged here."
 }

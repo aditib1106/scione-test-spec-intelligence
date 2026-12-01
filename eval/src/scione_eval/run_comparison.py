@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -55,7 +56,7 @@ VERDICT_OF_STATUS = {
 }
 
 
-def _claims(req: Req) -> list[dict]:
+def _claims(req: Req) -> list[dict]:  # noqa: C901
     """The key's facts as the extraction contract sees them.
 
     A fact whose parameter has no registry mapping is still passed through, but
@@ -66,13 +67,20 @@ def _claims(req: Req) -> list[dict]:
     out = []
     for i, f in enumerate(req.facts, 1):
         pid, stage, mapped = map_parameter(f.parameter)
-        c = {"id": f"{req.ident}_c{i}", "parameter_id": pid, "label": f.parameter,
+        grounded = mapped and bool(f.quote)
+        c = {"id": f"{req.ident}_c{i}", "parameter_id": pid if grounded else None,
+             "label": f.parameter,
              "kind": _KIND.get(f.kind or "cond", "condition"),
              "stage": stage or "general",
-             "normalization_state": "reviewed" if mapped else "unresolved",
+             "normalization_state": "reviewed" if grounded else "unresolved",
              "unit": f.unit,
              "source_pages": [f.page] if f.page else [],
-             "raw_text": f"{f.parameter} {f.operator} {f.value} {f.unit or ''}".strip()}
+             # The source sentence is the claim's own text. Without it the
+             # product cannot ground the claim and will refuse to compare it,
+             # so a fact with no quote is passed through unresolved rather
+             # than given invented text that would never match the page.
+             "raw_text": f.quote or (
+                 f"{f.parameter} {f.operator} {f.value} {f.unit or ''}".strip())}
         v = f.value
         if f.operator == "between" and isinstance(v, list):
             c.update(operator="range", minimum=Decimal(str(v[0])), maximum=Decimal(str(v[1])))
@@ -86,25 +94,56 @@ def _claims(req: Req) -> list[dict]:
 
 def build_requirement(req: Req, index: int) -> CustomerRequirement:
     """One answer-key requirement as the extraction contract sees it."""
+    # One evidence entry per distinct source sentence. The product grounds a
+    # claim by finding its own text inside the requirement's evidence, so a
+    # requirement whose facts come from several sentences needs all of them:
+    # keeping one quote per page silently ungrounds every other fact.
+    seen: set[tuple[int, str]] = set()
+    evidence: list[dict] = []
+    for f in req.facts:
+        if f.quote and f.page and (f.page, f.quote) not in seen:
+            seen.add((f.page, f.quote))
+            evidence.append({"page": f.page, "quote": f.quote})
+    for page in (req.pages or [1]):
+        if not any(e["page"] == page for e in evidence):
+            evidence.append({"page": page, "quote": req.item})
     return CustomerRequirement.model_validate({
         "id": f"req_{index:03d}",
         "original_test_name": req.item,
         # Every method the document lists is passed through; the report decides
         # identity. Parenthetical reviewer notes in the key are not method text.
         "requested_methods": [{"code": m.split(" (")[0].strip()} for m in req.methods],
-        "evidence": [{"page": p, "quote": req.item} for p in (req.pages or [1])],
+        "evidence": evidence,
         "atomic_claims": _claims(req),
     })
 
 
-def _report_inputs(requirements: list[CustomerRequirement], spec_id: str, lab, catalog):
+def _page_text(pages_dir: Path | None, spec_id: str) -> list[str]:
+    """The specification's own page text, or a stub when it is not available.
+
+    The product checks every claim against this text, so the real pages have to
+    be supplied for a comparison to mean anything.
+    """
+    if pages_dir is None:
+        return [spec_id]
+    path = Path(pages_dir) / f"page_{spec_id[-3:]}.txt"
+    if not path.exists():
+        return [spec_id]
+    raw = path.read_text(encoding="utf-8")
+    pages = [re.sub(r"\s+", " ", chunk).strip() for chunk in raw.split("\f")]
+    return [p for p in pages if p] or [spec_id]
+
+
+def _report_inputs(requirements: list[CustomerRequirement], spec_id: str, lab, catalog,
+                   pages_dir: Path | None = None):
     doc_id = hashlib.sha256(spec_id.encode()).hexdigest()[:16]
-    text = spec_id
+    texts = _page_text(pages_dir, spec_id)
     source = IngestedDocument(
         document_id=doc_id, file_name=f"{spec_id}.pdf",
-        sha256=hashlib.sha256(spec_id.encode()).hexdigest(), page_count=1,
-        pages=[DocumentPage(page_number=1, text=text, character_count=len(text),
-                            non_whitespace_character_count=len(text.replace(" ", "")))],
+        sha256=hashlib.sha256(spec_id.encode()).hexdigest(), page_count=len(texts),
+        pages=[DocumentPage(page_number=i, text=t, character_count=len(t),
+                            non_whitespace_character_count=len(t.replace(" ", "")))
+               for i, t in enumerate(texts, 1)],
         text_reading_order=TextReadingOrder.CONTENT_STREAM,
         extraction_status=TextExtractionStatus.READY,
     )
@@ -147,7 +186,7 @@ def verdict_of(line, comparison=None) -> str:
 
 
 def run(key_path: str | Path, verdict_key: str | Path | None = None,
-        lab=None) -> tuple[dict, list[dict]]:
+        lab=None, pages_dir: str | Path | None = None) -> tuple[dict, list[dict]]:
     key = load_key(key_path)
     lab = lab or development_lab_baseline()
     catalog = load_reference_catalog()
@@ -156,7 +195,8 @@ def run(key_path: str | Path, verdict_key: str | Path | None = None,
     rows: list[dict] = []
     for spec_id, reqs in key.items():
         requirements = [build_requirement(r, i) for i, r in enumerate(reqs, 1)]
-        snapshot = build_report(*_report_inputs(requirements, spec_id, lab, catalog))
+        snapshot = build_report(
+            *_report_inputs(requirements, spec_id, lab, catalog, pages_dir))
         for req, line in zip(reqs, snapshot.lines):
             # The condition-level comparison, as the workspace runs it: method
             # identity first, then each requested claim against the lab's own
@@ -205,6 +245,9 @@ def run(key_path: str | Path, verdict_key: str | Path | None = None,
         "lab": lab.id, "lab_fingerprint": lab_fingerprint(lab),
         "catalog_synthetic": catalog.synthetic,
         "answer_key": Path(key_path).name,
+        "page_text": "the specification PDFs" if pages_dir else "not supplied",
+        "facts_with_a_source_quote": sum(
+            1 for reqs in key.values() for r in reqs for f in r.facts if f.quote),
         "requirement_source": "hand-written answer key (clean input, no model called)",
         "report_path": "scione.reports.matching.build_report",
     }

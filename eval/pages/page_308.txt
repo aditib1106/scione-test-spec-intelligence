@@ -1,0 +1,100 @@
+ CSP-EN-308 | CUSTOMER SPECIFICATION
+
+ Sensor Cover - Drawing Revision Acceptance Note
+ Pilot tooling instruction / stiffness in heat and resistance to sudden knocks
+
+
+   Document                        CSP-EN-308 / Issue A
+
+   Issued                          20 October 2026
+
+   Customer owner                  Consumer Sensor Design Assurance
+
+   Covered supply                  Injection-moulded ABS sensor enclosure covers
+
+   Acceptance status               Pre-production qualification / customer sign-off required
+
+
+
+
+ 1. Reason for the drawing change
+ The proposed sensor cover has a shallower retention clip and a thinner roof than our current design. We need
+ to understand thermal softening and notched-bar impact response of the production ABS.
+ Use the bank-listed impact and heat-deflection methods on the moulded ABS bars. The whole covers are
+ retained for drawing review, not a separate thermal test. Conditions and release limits in this memo remain
+ purchaser-defined; a resin data sheet cannot release this part.
+
+
+ 2. What material we will accept for the trial
+ Use black production ABS with the intended masterbatch at the actual production dosage. Mould ten notched
+ bars, six rectangular flexural bars and six whole covers from each of three independent tool runs. Record part
+ mass, moisture history, melt temperature, mould temperature and the cavity used. Bars shall be 3.2 ± 0.2 mm
+ thick; measure the actual width and ligament thickness beside the notch for every bar. All samples are held for
+ 48 hours at 23 ± 2 °C before allocation to either the cold-drop or hot-bending check.
+
+
+
+    Applicable synthetic test-method references
+
+    PLR-03 Izod impact resistance: ASTM D1012-17.
+    PLR-06 Heat deflection temperature: ISO 60221:2017.
+    Whole covers are archive samples, not a separate sag test.
+    Method IDs are fictional; test conditions and limits are buyer-set.
+
+
+
+
+CSP-EN-308 | CUSTOMER QUALITY DOCUMENT | SYNTHETIC BENCHMARK SAMPLE                                                1
+ 3. How brittle does the part become?
+ A pendulum impact is to strike each vertically mounted notched bar once. For each run, cool five bars at -10 ±
+ 2 °C for four hours and test the other five at 23 ± 2 °C. Record incident pendulum energy, residual swing
+ energy and the energy absorbed by the specimen; normalize the absorbed energy to the measured
+ cross-section at the notch and report kJ/m². No cold bar may measure below 5.5 kJ/m², no room-temperature
+ bar below 8.5 kJ/m², and a break that starts outside the notch must be separately photographed and explained
+ rather than counted as a passing result.
+
+
+ 4. What happens when the dashboard gets hot?
+ Place each injection-moulded ABS beam under 0.45 MPa flexural stress in the HDT bath, using ISO
+ 60221:2017 (PLR-06). Raise temperature at 2 ± 0.2 °C/min while logging midpoint deflection. Report the
+ temperature at 0.25 mm additional deflection from loaded start, in °C, for every beam; each result must be at
+ least 87 °C. Retain beam dimensions and raw traces. No whole-cover roof-sag measurement is included in this
+ bank-aligned test schedule.
+
+
+
+
+ 5. Sample disposition
+ The impact and HDT evidence shall travel with the tooling submission. Evaluate by tool run, not as a pooled
+ set. One HDT result below 87 °C or one unacceptable impact result places the run on hold. Include raw
+ pendulum energies, cross-section calculations, thermal-deflection traces, beam photographs, tool settings and
+ corrective action. An alternative fixture requires prior buyer approval with a side-by-side pilot comparison.
+
+
+
+
+ Acceptance summary for the receiving report
+
+   Customer property description                                      Acceptance
+
+   Notch-strike response, cold                                        >=5.5 kJ/m² individually
+
+   Notch-strike response, room temp.                                  >=8.5 kJ/m² individually
+
+   Loaded-beam softening point                                        >=87 °C
+
+   HDT trace and beam dimensions                                      Complete for each beam
+
+
+ For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing. Only the
+ customer-defined limits in this document govern this fictional purchase decision.
+
+
+ Prepared for synthetic extraction and normalization benchmarking. All customer entities, acceptance limits and cited test-method
+ designations in this document are fictional; no method is asserted to be a published or officially equivalent standard.
+
+
+
+
+CSP-EN-308 | CUSTOMER QUALITY DOCUMENT | SYNTHETIC BENCHMARK SAMPLE                                                                       2
+

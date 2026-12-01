@@ -71,10 +71,76 @@ MAPPING: dict[str, tuple[str, str | None]] = {
     "transfer_time_from_chamber": ("duration", "measurement"),
     "specimen_count": ("specimen_count", None),
     "bar_thickness": ("specimen_length", None),
+
+    # ---- durations, by the stage they belong to
+    "interruption_logging_threshold": ("duration", "exposure"),
+    "conditioning": ("duration", "conditioning"),
+    "oven_ageing_duration": ("duration", "oven_ageing"),
+    "water_soak_duration": ("duration", "soak"),
+    "surface_dry_before_test": ("duration", "drying"),
+    "reading_time": ("duration", "measurement"),
+    "cold_hold_time": ("duration", "cold"),
+    "pre_test_hold": ("duration", "conditioning"),
+    "final_hold_duration": ("duration", "final_hold"),
+    "dwell_time": ("duration", "measurement"),
+
+    # ---- temperatures, by the stage and the medium
+    "oven_ageing_temperature": ("temperature", "oven_ageing"),
+    "water_soak_temperature": ("water_temperature", "soak"),
+    "wash_temperature": ("water_temperature", "wash"),
+    "dry_conditioning_temperature": ("air_temperature", "conditioning"),
+    "measurement_temperature": ("temperature", "measurement"),
+    "sample_storage_temperature": ("temperature", "storage"),
+    "cold_temperature": ("temperature", "cold"),
+    "room_temperature": ("air_temperature", "measurement"),
+    "final_hold_temperature": ("temperature", "final_hold"),
+    "measure_after_cooling_to": ("temperature", "measurement"),
+
+    # ---- lengths the document measures along a specimen
+    "track_length": ("distance", None),
+    "contact_wrap_length": ("distance", None),
+    "reference_length": ("specimen_length", None),
+    "gauge_line_length": ("specimen_length", None),
+
+    # ---- forces, energies, hardness
+    "rub_force": ("force", None),
+    "bracket_set_mean_absorbed_energy": ("impact_energy", None),
+    "lowest_individual_bar": ("impact_energy", None),
+    "hardness_traverse": ("vickers_hardness", None),
+
+    # ---- counts and equipment
+    "temperature_cycles": ("cycles", "thermal_cycle"),
+    "instrument": ("equipment", None),
+
+    # ---- film thickness reported
+    "flag_any_point_below": ("film_thickness", None),
 }
 
-#: Key names deliberately left unmapped, with the reason. These are facts the
-#: product cannot carry today; they belong in the coverage report, not here.
+#: Key names left unmapped because the registry has no parameter that MEANS
+#: this, even though it has one with the same unit. Mapping on the unit alone
+#: would assert a false identity: a compression set is not a gloss retention,
+#: and a crack length is not a coating creep. The product cannot carry these
+#: facts today, and that belongs in the coverage report, not in a mapping.
+NO_REGISTRY_PARAMETER: dict[str, str] = {
+    "compression_set_lot_mean": "Compression set; the only % parameters are gloss "
+                                "retention, detached grid area and elongation.",
+    "compression_set_any_specimen": "Compression set; see above.",
+    "aged_compression_set_lot_mean": "Compression set; see above.",
+    "aged_compression_set_any_coupon": "Compression set; see above.",
+    "dimensional_change_warp_and_weft": "Textile dimensional change has no parameter.",
+    "md_retention": "Tensile retention after ageing has no parameter.",
+    "td_retention": "Tensile retention after ageing has no parameter.",
+    "retention_upper_limit": "Tensile retention after ageing has no parameter.",
+    "flexural_stress": "Flexural stress is not the registry's `pressure`.",
+    "deflection_criterion": "Deflection under load has no parameter.",
+    "crack_length_limit": "A crack length is not a coating creep or a thickness.",
+    "edge_curl_above_level_plate": "Edge curl has no parameter.",
+    "blistering_distance_from_panel_edge": "`distance` is a condition; this is a limit.",
+    "as_received_thickness": "`film_thickness` is a reporting parameter; this is "
+                             "a preparation measurement.",
+}
+
+#: Key names left unmapped because they are wording, not a quantity.
 UNMAPPED: dict[str, str] = {
     "timing": "A wording requirement ('before and after cycling'), not a quantity.",
     "full_flake_lifting_at_scored_square": "Qualitative acceptance wording.",
@@ -92,3 +158,8 @@ def apply(parameter: str) -> tuple[str | None, str | None, bool]:
         pid, stage = MAPPING[parameter]
         return pid, stage, True
     return None, None, False
+
+
+def why_unmapped(parameter: str) -> str | None:
+    """Why this parameter carries no registry identity, where that is known."""
+    return NO_REGISTRY_PARAMETER.get(parameter) or UNMAPPED.get(parameter)

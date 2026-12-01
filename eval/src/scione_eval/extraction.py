@@ -37,6 +37,10 @@ class Fact:
     unit: str | None
     page: int | None
     ident: str = ""
+    #: The sentence on the cited page that states this fact, where the key
+    #: carries one. The product refuses to compare a claim it cannot find in
+    #: the page text, so a fact without a quote cannot be matched at all.
+    quote: str | None = None
 
 
 @dataclass
@@ -80,6 +84,7 @@ def load_key(path: str | Path) -> dict[str, list[Req]]:
                     unit=_split_unit(f.get("unit")),
                     page=f.get("page"),
                     ident=f["fact_id"],
+                    quote=f.get("quote"),
                 )
                 for f in r["facts"]
             ]

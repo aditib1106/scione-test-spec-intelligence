@@ -21,10 +21,10 @@
     "excluded": 0
   },
   "review_burden": {
-    "checks": 186,
-    "flagged_for_a_human": 168,
-    "rate": 0.9032258064516129,
-    "asserted_without_review": 18
+    "checks": 189,
+    "flagged_for_a_human": 155,
+    "rate": 0.8201058201058201,
+    "asserted_without_review": 34
   },
   "flag_accuracy": {
     "checks_on_reviewed_rows": 0,
@@ -36,7 +36,9 @@
     "lab": "development_lab",
     "lab_fingerprint": "c41cbba23b4d170544ade2ff216dfb57b87eb60108fa833c09d1c99438c1ec5b",
     "catalog_synthetic": true,
-    "answer_key": "answer_key_extraction_v2.json",
+    "answer_key": "answer_key_extraction_v3.json",
+    "page_text": "the specification PDFs",
+    "facts_with_a_source_quote": 153,
     "requirement_source": "hand-written answer key (clean input, no model called)",
     "report_path": "scione.reports.matching.build_report"
   }

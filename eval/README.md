@@ -50,3 +50,20 @@ can always be traced back to the row that produced it.
   they were run against. Both are stamped into every summary.
 - `key_vocabulary.py` maps the answer key's parameter names onto the product's
   parameter registry. Those lines are drafts until the data team reviews them.
+
+## Source quotes
+
+The product refuses to compare a fact it cannot find in the requirement's own
+evidence, so each fact in the answer key carries the sentence that states it.
+`find_quotes.py` locates those sentences and `pages/` holds the page text they
+were taken from (`pdftotext -layout`, whitespace collapsed).
+
+A quote is only accepted when it is a verbatim sentence from the cited page that
+contains the fact's value and, where the fact has one, its unit. The fact's kind
+decides between two sentences carrying the same number: a limit fact takes the
+sentence stating a limit, a condition fact the one stating the condition. Where
+nothing qualifies the fact is reported unquoted; no quote is ever invented.
+
+153 of 161 facts carry a quote. None has been reviewed by a second person, and
+102 have a value that appears more than once on its page, so those are the rows
+to check first (`to_review.json`).
