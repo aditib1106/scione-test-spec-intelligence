@@ -86,7 +86,7 @@ test("a completed review follows a test switch without moving the current select
   await page.goto(`/reports?document=${id}`);
   await select(page, target);
   await page
-    .getByRole("button", { name: "Accept assessment", exact: true })
+    .getByRole("button", { name: "Mark test as reviewed", exact: true })
     .click();
   try {
     await expect.poll(() => committed).toBe(true);
@@ -109,14 +109,12 @@ test("a completed review follows a test switch without moving the current select
       .getByRole("heading", { name: other.test_name, exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole("button", { name: "Accept assessment", exact: true }),
+    page.getByRole("button", { name: "Mark test as reviewed", exact: true }),
   ).toBeVisible();
   await targetRow.click();
+  await expect(page.getByText("Test reviewed", { exact: true })).toBeVisible();
   await expect(
-    page.getByText("Assessment reviewed", { exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Accept assessment", exact: true }),
+    page.getByRole("button", { name: "Mark test as reviewed", exact: true }),
   ).toHaveCount(0);
   const saved = (await (await request.get(path)).json()) as ComparisonData;
   expect(saved.assessment_reviews![target.requirement_id].version).toBe(1);
@@ -204,7 +202,7 @@ test("a completed review from the previous specification is ignored after select
   await page.goto(`/reports?document=${id}`);
   await select(page, target);
   await page
-    .getByRole("button", { name: "Accept assessment", exact: true })
+    .getByRole("button", { name: "Mark test as reviewed", exact: true })
     .click();
   try {
     await expect.poll(() => committed).toBe(true);
@@ -235,11 +233,9 @@ test("a completed review from the previous specification is ignored after select
       exact: true,
     }),
   ).toBeVisible();
+  await expect(page.getByText("Test reviewed", { exact: true })).toHaveCount(0);
   await expect(
-    page.getByText("Assessment reviewed", { exact: true }),
-  ).toHaveCount(0);
-  await expect(
-    page.getByRole("button", { name: "Accept assessment", exact: true }),
+    page.getByRole("button", { name: "Mark test as reviewed", exact: true }),
   ).toBeVisible();
   expect(
     (await (await request.get(path)).json()).assessment_reviews[
@@ -306,7 +302,7 @@ for (const failRead of [false, true]) {
     await page.goto(`/reports?document=${id}`);
     await select(page, target);
     await page
-      .getByRole("button", { name: "Accept assessment", exact: true })
+      .getByRole("button", { name: "Mark test as reviewed", exact: true })
       .click();
     await expect.poll(() => committed).toBe(true);
     await page
@@ -374,7 +370,7 @@ for (const failRead of [false, true]) {
       .getByRole("button", { name: "Close", exact: true })
       .click();
     await expect(
-      page.getByText("Assessment reviewed", { exact: true }),
+      page.getByText("Test reviewed", { exact: true }),
     ).toBeVisible();
     await page
       .getByRole("button", { name: "Report options", exact: true })
@@ -457,12 +453,10 @@ test("an incomparable full save response uses the authoritative snapshot instead
   await page.goto(`/reports?document=${id}`);
   await select(page, target);
   await page
-    .getByRole("button", { name: "Accept assessment", exact: true })
+    .getByRole("button", { name: "Mark test as reviewed", exact: true })
     .click();
   await expect.poll(() => rereads).toBe(1);
-  await expect(
-    page.getByText("Assessment reviewed", { exact: true }),
-  ).toBeVisible();
+  await expect(page.getByText("Test reviewed", { exact: true })).toBeVisible();
   await page
     .getByRole("button", { name: "Customer clarifications", exact: true })
     .click();

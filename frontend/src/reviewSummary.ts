@@ -2,6 +2,7 @@ import { reviewerLabel } from "./reviewerLabels";
 import type {
   AssessmentReview,
   ComparisonData,
+  ComparisonRequirement,
   ComparisonStatus,
   CustomerClarificationEvent,
 } from "./comparisonTypes";
@@ -33,6 +34,14 @@ export interface ReviewSummaryData {
     notReviewed: number;
     excluded: number;
   };
+}
+
+export function isExcludedFromReport(requirement: ComparisonRequirement) {
+  return (
+    requirement.comparison.status === "excluded" ||
+    requirement.source_review_state === "excluded" ||
+    Boolean(requirement.report_scope_exclusion)
+  );
 }
 
 function scopedEvents(
@@ -76,10 +85,7 @@ export function buildReviewSummary(
     );
 
   const rows = report.requirements.map((requirement): ReviewSummaryRow => {
-    const excluded =
-      requirement.comparison.status === "excluded" ||
-      requirement.source_review_state === "excluded" ||
-      Boolean(requirement.report_scope_exclusion);
+    const excluded = isExcludedFromReport(requirement);
     const saved = report.assessment_reviews?.[requirement.requirement_id];
     const valid =
       saved &&
@@ -154,6 +160,16 @@ function csvCell(value: string | number | null | undefined): string {
   return `"${text.replaceAll('"', '""')}"`;
 }
 
+export function spreadsheetCsv(
+  rows: (string | number | null | undefined)[][],
+): string {
+  return (
+    "\uFEFF" +
+    rows.map((row) => row.map(csvCell).join(",")).join("\r\n") +
+    "\r\n"
+  );
+}
+
 /** Export every saved snapshot row, independent of the page's result filters. */
 export function reviewSummaryCsv(
   report: FrozenReviewComparison,
@@ -224,11 +240,5 @@ export function reviewSummaryCsv(
       report.comparison_id,
     ];
   });
-  return (
-    "\uFEFF" +
-    [headers, ...records]
-      .map((cells) => cells.map(csvCell).join(","))
-      .join("\r\n") +
-    "\r\n"
-  );
+  return spreadsheetCsv([headers, ...records]);
 }

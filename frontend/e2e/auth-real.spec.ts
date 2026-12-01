@@ -198,13 +198,11 @@ test("a lab can review the report, export PDF, and exclude then restore a test",
     page.getByRole("heading", { name: "Gap report", exact: true }),
   ).toBeVisible();
   const accept = page.getByRole("button", {
-    name: "Accept assessment",
+    name: "Mark test as reviewed",
     exact: true,
   });
   if (await accept.count()) await accept.click();
-  await expect(
-    page.getByText("Assessment reviewed", { exact: true }),
-  ).toBeVisible();
+  await expect(page.getByText("Test reviewed", { exact: true })).toBeVisible();
   await page.getByRole("tab", { name: "PDF & download", exact: true }).click();
   const download = page.getByRole("link", {
     name: "Download PDF",

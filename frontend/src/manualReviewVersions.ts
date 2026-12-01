@@ -1,5 +1,13 @@
 import type { ComparisonData } from "./comparisonTypes";
 
+export function canRecordCustomerQuestion(report: ComparisonData): boolean {
+  return Boolean(
+    report.source_run_id &&
+    report.report_input_fingerprint &&
+    report.comparison_id,
+  );
+}
+
 export function manualAssessmentKey(report: ComparisonData): string {
   return JSON.stringify([
     report.document.document_id,
@@ -45,6 +53,17 @@ export function manualReviewIsBehind(
       version(incoming.customer_clarifications?.[id]?.version)
     )
       return true;
+  }
+  for (const [testId, checks] of Object.entries(
+    current.check_dispositions ?? {},
+  )) {
+    for (const [checkId, event] of Object.entries(checks)) {
+      if (
+        version(event.version) >
+        version(incoming.check_dispositions?.[testId]?.[checkId]?.version)
+      )
+        return true;
+    }
   }
   const notes = current.document_notes_review;
   if (notes) {

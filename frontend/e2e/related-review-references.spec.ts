@@ -105,7 +105,7 @@ async function openHistory(page: Page, target: ComparisonRequirement) {
   await page
     .getByRole("button", { name: "Review history", exact: true })
     .click();
-  return page.getByRole("dialog", { name: "Review history", exact: true });
+  return page.getByRole("dialog", { name: "Test review history", exact: true });
 }
 
 test("past decisions are read on demand with old evidence, without applying them to the current report", async ({

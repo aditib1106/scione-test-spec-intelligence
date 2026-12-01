@@ -21,6 +21,10 @@
   background: #fff;
   line-height: 1.5;
 }
+.comparison-reading-table .reading-row:focus-within {
+  outline: 2px solid #5278b2;
+  outline-offset: -2px;
+}
 .comparison-reading-table .reading-row > .field-lab {
   background: #f7f9fb;
   border-inline-start: 1px solid #e5ebf0;
@@ -191,5 +195,187 @@
 @container (max-width: 440px) {
   .comparison-reading-table .prose-row {
     grid-template-areas: "name result" "request request" "lab lab";
+  }
+}
+
+.result-explanation {
+  container-type: inline-size;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.check-detail {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  color: #223449;
+  overflow-wrap: anywhere;
+}
+.check-detail + .check-detail {
+  border-top: 1px solid #dce4ec;
+}
+.check-detail-heading,
+.check-heading-name {
+  display: flex;
+  align-items: baseline;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+}
+.check-detail-heading {
+  justify-content: space-between;
+}
+.check-heading-name {
+  flex: 1 1 130px;
+  min-width: 0;
+}
+.check-detail-heading h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 650;
+}
+.check-reason {
+  font-size: 15px;
+  line-height: 1.56;
+}
+.check-reason .MuiChip-root {
+  vertical-align: 0.1em;
+  margin-inline-end: 7px;
+}
+.check-reason p {
+  display: inline;
+  margin: 0;
+  white-space: pre-line;
+}
+.check-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 11px 14px;
+  border-radius: 7px;
+  background: #f3f6f9;
+}
+.check-values > div {
+  min-width: 0;
+}
+.check-values > div + div {
+  border-inline-start: 1px solid #d4dfe8;
+  margin-inline-start: 10px;
+  padding-inline-start: 13px;
+}
+.check-values dt,
+.check-caption {
+  font-size: 12px;
+  color: #52667b;
+  line-height: 1.4;
+}
+.check-values dd {
+  margin: 3px 0 0;
+  line-height: 1.5;
+  font-size: 14px;
+  white-space: pre-line;
+  font-variant-numeric: tabular-nums;
+}
+.check-support {
+  min-width: 0;
+  border-block: 1px solid #e1e7ee;
+}
+.check-support summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-block: 10px;
+  color: #345c89;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.4;
+  list-style: none;
+}
+.check-support summary::-webkit-details-marker {
+  display: none;
+}
+.check-support[open] summary > svg {
+  transform: rotate(90deg);
+}
+.check-support summary:focus-visible,
+.finding-test-link:focus-visible {
+  outline: 2px solid #3869a5;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.check-support-body {
+  display: grid;
+  gap: 12px;
+  padding: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.check-support-body .check-values {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.check-support-body .check-values > div + div {
+  border-inline-start: 0;
+  margin: 0;
+  padding: 8px 0 0;
+  border-top: 1px solid #dbe3ec;
+}
+.check-support-body h4 {
+  margin: 0 0 5px;
+  font-weight: 650;
+  font-size: 13px;
+}
+.check-support-body p {
+  margin: 0 0 4px;
+}
+.check-support-body ul {
+  margin: 2px 0;
+  padding-inline-start: 20px;
+}
+.check-support-body blockquote {
+  margin: 0;
+  padding: 3px 0 3px 12px;
+  border-inline-start: 3px solid #cbd9e7;
+  color: #40586f;
+  white-space: pre-line;
+}
+.check-source-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+}
+.check-source-links a,
+.finding-test-link {
+  color: #345c89;
+  text-underline-offset: 3px;
+}
+.finding-test-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-top: 3px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  cursor: pointer;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.finding-test-link svg {
+  flex: none;
+}
+.finding-test-link:hover {
+  text-decoration: underline;
+}
+@container (max-width: 390px) {
+  .check-detail {
+    padding: 16px;
+    gap: 12px;
   }
 }

@@ -320,9 +320,31 @@ for (const scenario of [
       route.fulfill({ json: comparison }),
     );
     await page.goto(`${base}/reports?document=source-b`);
-    await expect(
-      page.getByRole("link", { name: scenario.label, exact: true }),
-    ).toHaveAttribute("href", scenario.destination);
+    if (scenario.label === "Add a lab capability") {
+      const writes: string[] = [];
+      page.on("request", (sent) => {
+        if (sent.method() === "POST") writes.push(sent.url());
+      });
+      await page
+        .getByRole("button", { name: scenario.label, exact: true })
+        .click();
+      const draft = page.getByRole("dialog", { name: /Add lab capability/ });
+      await expect(draft.getByLabel(/^Custom test name/)).toHaveValue(
+        "Specular gloss",
+      );
+      await expect(draft.getByText(/Requested in this report/)).toContainText(
+        "ASTM D1627-16",
+      );
+      await expect(draft.getByLabel("Price", { exact: true })).toBeEmpty();
+      await draft.getByRole("button", { name: "Cancel" }).click();
+      await expect(draft).not.toBeVisible();
+      await expect(page).toHaveURL(/\/reports\?document=source-b$/);
+      expect(writes.filter((url) => url.includes("/api/lab/"))).toEqual([]);
+    } else {
+      await expect(
+        page.getByRole("link", { name: scenario.label, exact: true }),
+      ).toHaveAttribute("href", scenario.destination);
+    }
     if (scenario.label !== "Update lab information")
       await expect(
         page.getByRole("link", { name: "Update lab information", exact: true }),

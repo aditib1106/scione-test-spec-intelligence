@@ -1,13 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   Alert,
   Box,
   Button,
-  Chip,
+  Checkbox,
   Dialog,
   DialogActions,
   DialogContent,
   DialogTitle,
+  FormControlLabel,
+  Menu,
   MenuItem,
   Stack,
   TextField,
@@ -15,11 +17,14 @@ import {
 } from "@mui/material";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import ArrowDropDownRoundedIcon from "@mui/icons-material/ArrowDropDownRounded";
+import { narrowReportDialog } from "./reportDialogLayout";
 import ReportReviewHistory from "./ReportReviewHistory";
 import CustomerClarifications from "./CustomerClarifications";
 import { ApiError, request } from "../api";
 import type {
   AssessmentReview,
+  ComparisonCheck,
   ComparisonData,
   ComparisonRequirement,
 } from "../comparisonTypes";
@@ -36,15 +41,26 @@ export default function ReportAssessmentReview({
   report,
   requirement,
   onSaved,
+  onViewCheck,
 }: {
   documentId: string;
   report: ComparisonData;
   requirement: ComparisonRequirement;
   onSaved: (updated: ComparisonData) => void;
+  onViewCheck: (requirementId: string, check: ComparisonCheck) => void;
 }) {
+  const titleId = useId();
   const current = report.assessment_reviews?.[requirement.requirement_id];
   const accepted = current?.review_status === "accepted";
+  const hasPlan =
+    current && (current.decision !== "keep" || Boolean(current.note));
   const [open, setOpen] = useState(false);
+  const [statusAnchor, setStatusAnchor] = useState<HTMLElement | null>(null);
+  const openedVersion = useRef(0);
+  const currentVersion = current?.version ?? 0;
+  const statusMenuOpen = Boolean(
+    statusAnchor && accepted && openedVersion.current === currentVersion,
+  );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [decision, setDecision] = useState<AssessmentReview["decision"]>(
@@ -52,8 +68,12 @@ export default function ReportAssessmentReview({
   );
   const [reviewStatus, setReviewStatus] = useState<
     AssessmentReview["review_status"]
-  >(current?.review_status ?? "accepted");
+  >(current?.review_status ?? "pending");
   const [note, setNote] = useState(current?.note ?? "");
+  const draftChanged =
+    reviewStatus !== (current?.review_status ?? "pending") ||
+    decision !== (current?.decision ?? "keep") ||
+    note.trim() !== (current?.note ?? "").trim();
   const mounted = useRef(true);
   const submitting = useRef(false);
   useEffect(() => {
@@ -68,10 +88,10 @@ export default function ReportAssessmentReview({
     requirement.comparison.status === "excluded"
   )
     return null;
-  async function save(quick = false) {
+  async function save(statusOnly?: AssessmentReview["review_status"]) {
     if (submitting.current) return;
-    if (!quick && decision !== "keep" && !note.trim()) {
-      setError("Add a short note about this follow-up decision.");
+    if (!statusOnly && decision !== "keep" && !note.trim()) {
+      setError("Add a short note about the next step for this test.");
       return;
     }
     submitting.current = true;
@@ -86,10 +106,13 @@ export default function ReportAssessmentReview({
             comparison_id: report.comparison_id,
             input_fingerprint: report.report_input_fingerprint,
             requirement_id: requirement.requirement_id,
-            expected_version: current?.version ?? 0,
-            review_status: quick ? "accepted" : reviewStatus,
-            decision: quick ? (current?.decision ?? "keep") : decision,
-            note: quick ? (current?.note ?? "") : note.trim(),
+            expected_version:
+              statusOnly === "accepted"
+                ? currentVersion
+                : openedVersion.current,
+            review_status: statusOnly ?? reviewStatus,
+            decision: statusOnly ? (current?.decision ?? "keep") : decision,
+            note: statusOnly ? (current?.note ?? "") : note.trim(),
           }),
         },
       );
@@ -117,7 +140,7 @@ export default function ReportAssessmentReview({
     <>
       <Box
         component="section"
-        aria-label="Your assessment review"
+        aria-label="Test review"
         sx={{
           px: { xs: 2, sm: 2.5 },
           py: 1.25,
@@ -127,63 +150,119 @@ export default function ReportAssessmentReview({
         }}
       >
         <Stack
-          direction="row"
-          gap={1.5}
-          alignItems="center"
+          direction={{ xs: "column", md: "row" }}
+          gap={1.25}
+          alignItems={{ xs: "stretch", md: "flex-start" }}
           justifyContent="space-between"
           flexWrap="wrap"
         >
-          <Stack direction="row" gap={1} alignItems="center" flexWrap="wrap">
-            <Typography variant="subtitle2" fontWeight={700} sx={{ mr: 0.5 }}>
-              Your review
-            </Typography>
-            {accepted ? (
-              <Chip
-                icon={<CheckRoundedIcon />}
-                size="small"
-                variant="outlined"
-                label="Assessment reviewed"
-                sx={{
-                  bgcolor: "#f1f5fa",
-                  color: "#52677f",
-                  borderColor: "#dce5ef",
-                  "& .MuiChip-icon": { color: "#4166a3" },
-                }}
-              />
-            ) : (
+          <Box
+            sx={{
+              minWidth: 0,
+              flex: "1 1 340px",
+              maxWidth: "100%",
+              flexBasis: { xs: "auto", md: 340 },
+            }}
+          >
+            <Stack
+              direction="row"
+              gap={0.75}
+              alignItems="center"
+              flexWrap="wrap"
+              sx={{ "& > .MuiButton-root": { px: { xs: 1, sm: 1.5 } } }}
+            >
+              <Typography
+                variant="subtitle2"
+                fontWeight={700}
+                sx={{ mr: 0.5, width: { xs: "100%", sm: "auto" } }}
+              >
+                Test review
+              </Typography>
               <Button
                 size="medium"
-                variant="contained"
+                variant={accepted ? "outlined" : "contained"}
+                color={accepted ? "inherit" : "primary"}
                 startIcon={<CheckRoundedIcon />}
+                endIcon={accepted && <ArrowDropDownRoundedIcon />}
+                aria-haspopup={accepted ? "menu" : undefined}
+                aria-expanded={accepted ? statusMenuOpen : undefined}
                 disabled={busy}
-                onClick={() => void save(true)}
+                onClick={(event) => {
+                  if (accepted) {
+                    openedVersion.current = currentVersion;
+                    setStatusAnchor(event.currentTarget);
+                  } else {
+                    void save("accepted");
+                  }
+                }}
               >
-                {busy ? "Saving…" : "Accept assessment"}
+                {busy
+                  ? "Saving…"
+                  : accepted
+                    ? "Test reviewed"
+                    : "Mark test as reviewed"}
               </Button>
+              <Menu
+                anchorEl={statusAnchor}
+                open={statusMenuOpen}
+                onClose={() => setStatusAnchor(null)}
+              >
+                <MenuItem
+                  onClick={() => {
+                    setStatusAnchor(null);
+                    void save("pending");
+                  }}
+                >
+                  Return test to review
+                </MenuItem>
+              </Menu>
+              <Button
+                size="medium"
+                variant="outlined"
+                startIcon={<EditOutlinedIcon />}
+                disabled={busy}
+                onClick={() => {
+                  openedVersion.current = currentVersion;
+                  setDecision(current?.decision ?? "keep");
+                  setReviewStatus(current?.review_status ?? "pending");
+                  setNote(current?.note ?? "");
+                  setError("");
+                  setOpen(true);
+                }}
+              >
+                {hasPlan ? "Edit next step" : "Set next step"}
+              </Button>
+            </Stack>
+            {current && current.decision !== "keep" && (
+              <Typography variant="body2" fontWeight={600} sx={{ mt: 0.75 }}>
+                {decisions[current.decision]}
+              </Typography>
             )}
-            <Button
-              size="medium"
-              variant="outlined"
-              startIcon={<EditOutlinedIcon />}
-              disabled={busy}
-              onClick={() => {
-                setDecision(current?.decision ?? "keep");
-                setReviewStatus(current?.review_status ?? "accepted");
-                setNote(current?.note ?? "");
-                setError("");
-                setOpen(true);
-              }}
-            >
-              Edit decision
-            </Button>
-          </Stack>
+            {current?.note && (
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                title={current.note}
+                sx={{
+                  mt: 0.25,
+                  overflowWrap: "anywhere",
+                  display: "-webkit-box",
+                  WebkitLineClamp: 2,
+                  WebkitBoxOrient: "vertical",
+                  overflow: "hidden",
+                }}
+              >
+                {current.note}
+              </Typography>
+            )}
+          </Box>
           <Stack
             direction="row"
             gap={0.5}
             flexWrap="wrap"
             role="group"
             aria-label="Review records"
-            sx={{ pl: { sm: 1.5 }, borderLeft: { sm: "1px solid #d7e1ef" } }}
+            sx={{ pl: { md: 1.5 }, borderLeft: { md: "1px solid #d7e1ef" } }}
           >
             <ReportReviewHistory
               documentId={documentId}
@@ -195,37 +274,10 @@ export default function ReportAssessmentReview({
               report={report}
               requirementId={requirement.requirement_id}
               onSaved={onSaved}
+              onViewCheck={onViewCheck}
             />
           </Stack>
         </Stack>
-        {(!accepted || (current && current.decision !== "keep")) && (
-          <Typography
-            variant="caption"
-            color="text.secondary"
-            display="block"
-            sx={{ mt: 0.75 }}
-          >
-            {current && current.decision !== "keep"
-              ? decisions[current.decision]
-              : "Accept records your review; comparison findings stay unchanged."}
-          </Typography>
-        )}
-        {current?.note && (
-          <Typography
-            variant="body2"
-            title={current.note}
-            sx={{
-              mt: 0.5,
-              overflowWrap: "anywhere",
-              display: "-webkit-box",
-              WebkitLineClamp: 2,
-              WebkitBoxOrient: "vertical",
-              overflow: "hidden",
-            }}
-          >
-            {current.note}
-          </Typography>
-        )}
         {error && !open && (
           <Alert severity="error" sx={{ mt: 1 }}>
             {error}
@@ -233,6 +285,9 @@ export default function ReportAssessmentReview({
         )}
       </Box>
       <Dialog
+        aria-labelledby={titleId}
+        aria-describedby={titleId + "-test"}
+        PaperProps={{ sx: narrowReportDialog }}
         open={open}
         onClose={(_, reason) => {
           if (!busy && reason !== "backdropClick") setOpen(false);
@@ -241,11 +296,20 @@ export default function ReportAssessmentReview({
         maxWidth="sm"
         fullWidth
       >
-        <DialogTitle>Review decision</DialogTitle>
-        <DialogContent>
-          <Typography fontWeight={650} sx={{ mb: 2 }}>
+        <DialogTitle id={titleId + "-heading"} component="div">
+          <Typography id={titleId} component="h2" variant="h6">
+            Next step for this test
+          </Typography>
+          <Typography
+            id={titleId + "-test"}
+            variant="body2"
+            color="text.secondary"
+            sx={{ mt: 0.5, overflowWrap: "anywhere" }}
+          >
             {requirement.test_name}
           </Typography>
+        </DialogTitle>
+        <DialogContent dividers sx={{ py: 2 }}>
           <Stack
             component="fieldset"
             disabled={busy}
@@ -256,7 +320,8 @@ export default function ReportAssessmentReview({
             {error && <Alert severity="error">{error}</Alert>}
             <TextField
               select
-              label="Follow-up decision"
+              label="Next step"
+              size="small"
               value={decision}
               onChange={(event) =>
                 setDecision(event.target.value as AssessmentReview["decision"])
@@ -271,7 +336,8 @@ export default function ReportAssessmentReview({
             </TextField>
             <TextField
               multiline
-              minRows={3}
+              size="small"
+              minRows={2}
               maxRows={6}
               label={
                 decision === "keep"
@@ -291,30 +357,41 @@ export default function ReportAssessmentReview({
               }}
               helperText={
                 decision === "clarify_customer"
-                  ? "Records follow-up needed; no customer message is sent."
+                  ? "To log a question or reply, open Customer clarifications."
                   : decision === "outsource"
                     ? "Records a plan. Partner availability and price still need confirmation."
                     : undefined
               }
             />
-            <TextField
-              select
-              label="Review status"
-              value={reviewStatus}
-              onChange={(event) =>
-                setReviewStatus(
-                  event.target.value as AssessmentReview["review_status"],
-                )
-              }
-              fullWidth
-            >
-              <MenuItem value="accepted">Reviewed</MenuItem>
-              <MenuItem value="pending">Needs review</MenuItem>
-            </TextField>
-            <Typography variant="caption" color="text.secondary">
-              The comparison findings stay unchanged. Use the source or lab
-              links in this report to correct the underlying information.
-            </Typography>
+            <Box sx={{ pt: 1, borderTop: "1px solid", borderColor: "divider" }}>
+              <FormControlLabel
+                sx={{ m: 0, gap: 0.5 }}
+                control={
+                  <Checkbox
+                    size="small"
+                    checked={reviewStatus === "accepted"}
+                    onChange={(event) =>
+                      setReviewStatus(
+                        event.target.checked ? "accepted" : "pending",
+                      )
+                    }
+                  />
+                }
+                label={
+                  <Typography variant="body2" fontWeight={600}>
+                    Mark test as reviewed
+                  </Typography>
+                }
+              />
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                display="block"
+                sx={{ ml: 4.75 }}
+              >
+                Individual findings are tracked in Open issues.
+              </Typography>
+            </Box>
           </Stack>
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>
@@ -323,10 +400,10 @@ export default function ReportAssessmentReview({
           </Button>
           <Button
             variant="contained"
-            disabled={busy}
+            disabled={busy || !draftChanged}
             onClick={() => void save()}
           >
-            {busy ? "Saving…" : "Save review"}
+            {busy ? "Saving…" : "Save test review"}
           </Button>
         </DialogActions>
       </Dialog>

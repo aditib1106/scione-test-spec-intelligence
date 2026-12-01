@@ -1,3 +1,4 @@
+import { narrowReportDialog } from "./reportDialogLayout";
 import { useEffect, useId, useRef, useState } from "react";
 import { Link as RouterLink } from "react-router-dom";
 import {
@@ -197,6 +198,8 @@ export default function ReportScopeControls({
           if (!busy && reason !== "backdropClick") close();
         }}
         maxWidth="sm"
+        fullWidth
+        PaperProps={{ sx: narrowReportDialog }}
       >
         <DialogTitle id={dialogTitleId}>
           {excluded
@@ -204,7 +207,10 @@ export default function ReportScopeControls({
             : "Remove this test from the report?"}
         </DialogTitle>
         <DialogContent>
-          <Typography variant="subtitle1" sx={{ mb: 1 }}>
+          <Typography
+            variant="subtitle1"
+            sx={{ mb: 1, overflowWrap: "anywhere" }}
+          >
             {requirement.test_name}
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
@@ -247,6 +253,7 @@ export default function ReportScopeControls({
           </Button>
           <Button
             variant="contained"
+            color={excluded ? "primary" : "error"}
             disabled={busy}
             onClick={save}
             startIcon={busy ? <CircularProgress size={15} /> : undefined}

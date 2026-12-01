@@ -118,6 +118,12 @@ test("customer questions and manually recorded replies load on demand and preser
     .getByRole("button", { name: "Record question", exact: true })
     .click();
   let form = panel.getByRole("form", { name: "Record question", exact: true });
+  await expect(
+    panel.getByText("No customer questions recorded for this test yet."),
+  ).toHaveCount(0);
+  await expect(
+    panel.getByRole("button", { name: "Close", exact: true }),
+  ).toHaveCount(0);
   await expect(form.getByLabel("Question", { exact: false })).toBeFocused();
   await expect(form.getByLabel("Question", { exact: false })).toBeInViewport();
   await form
@@ -170,6 +176,7 @@ test("customer questions and manually recorded replies load on demand and preser
     .click();
   await expect(form).not.toBeVisible();
   await expect(panel).toBeVisible();
+  await expect(panel.getByText("Whole test", { exact: true })).toBeVisible();
   await expect(
     panel.getByText("Can the customer confirm the required reporting stage?", {
       exact: true,
@@ -201,6 +208,8 @@ test("customer questions and manually recorded replies load on demand and preser
     )
   ).json()) as CustomerClarificationThread;
   expect(saved.version).toBe(2);
+  expect(saved.events[0].origin).toEqual({ scope: "test" });
+  expect(saved.events[1].question_id).toBe(saved.events[0].event_id);
   expect(saved.events.map((event) => event.event_kind)).toEqual([
     "question",
     "customer_reply",
@@ -229,9 +238,7 @@ test("customer questions and manually recorded replies load on demand and preser
   await expect(
     page.getByRole("region", { name: "Customer clarification details" }),
   ).toHaveCount(0);
-  await expect(
-    page.getByRole("region", { name: "Your assessment review" }),
-  ).toBeVisible();
+  await expect(page.getByRole("region", { name: "Test review" })).toBeVisible();
 });
 
 test("recording controls remain discoverable in a long conversation and focus the requested input", async ({
@@ -307,7 +314,7 @@ test("recording controls remain discoverable in a long conversation and focus th
     content.getByRole("button", { name: "Record question", exact: true }),
   ).toBeInViewport();
   await expect(content).toContainText(
-    "Lab staff can record questions and replies from email or phone calls.",
+    "Log questions and replies from your email or phone conversations with the customer.",
   );
   await expect(dialog.getByRole("listitem")).toHaveCount(12);
   await record.click();
@@ -328,12 +335,30 @@ test("recording controls remain discoverable in a long conversation and focus th
   });
   await expect(reply).toContainText(`Reply to: ${questions[11].text}`);
   await expect(
+    content.getByRole("list", { name: "Recorded customer questions" }),
+  ).toBeHidden();
+  await content.getByText("View recorded conversation (12 questions)").click();
+  await expect(
+    content.getByRole("list", { name: "Recorded customer questions" }),
+  ).toBeVisible();
+  await expect(
+    content.getByRole("button", { name: /^Record reply to question/ }),
+  ).toHaveCount(0);
+  await content.getByText("View recorded conversation (12 questions)").click();
+  await reply.getByLabel("Customer reply", { exact: false }).focus();
+  await expect(
     reply.getByLabel("Customer reply", { exact: false }),
   ).toBeFocused();
   await expect(
     reply.getByLabel("Customer reply", { exact: false }),
   ).toBeInViewport();
   await reply.getByRole("button", { name: "Cancel", exact: true }).click();
+  await expect(
+    dialog.getByRole("button", {
+      name: "Record reply to question 12",
+      exact: true,
+    }),
+  ).toBeFocused();
   expect(writes).toBe(0);
   expect(reads).toBe(1);
   await dialog.getByRole("button", { name: "Close", exact: true }).click();
@@ -670,6 +695,41 @@ test("clarifications reject another source run and identify earlier-assessment r
     requirement_id: target.requirement_id,
   };
   earlier.question_id = earlier.event_id;
+  const priorCheck = target.comparison.checks[0];
+  const linkedId = randomUUID();
+  const earlierParameter: CustomerClarificationEvent = {
+    ...earlier,
+    version: 2,
+    event_id: linkedId,
+    question_id: linkedId,
+    comparison_id: report.comparison_id,
+    text: "Which result should we use?",
+    origin: {
+      scope: "check",
+      check_index: 0,
+      check_id: priorCheck.id,
+      label: "Temperature",
+      context: "Cold conditioning",
+      requested: "−20 °C",
+    },
+  };
+  const wording =
+    "Measure the total dry film and separate topcoat thickness after conditioning each witness panel for the required time and record each panel separately.";
+  const wordingId = randomUUID();
+  const wordingQuestion: CustomerClarificationEvent = {
+    ...earlier,
+    event_id: wordingId,
+    question_id: wordingId,
+    version: 3,
+    text: "Can you confirm the sampling interval?",
+    origin: {
+      scope: "check",
+      check_index: 1,
+      label: "Source detail",
+      context: "",
+      requested: wording,
+    },
+  };
   await page.route(`**${path}/clarifications?**`, (route) => {
     reads++;
     const value: CustomerClarificationThread = {
@@ -678,8 +738,8 @@ test("clarifications reject another source run and identify earlier-assessment r
       comparison_id: report.comparison_id,
       input_fingerprint: report.report_input_fingerprint!,
       requirement_id: target.requirement_id,
-      version: 1,
-      events: [earlier],
+      version: 3,
+      events: [earlier, earlierParameter, wordingQuestion],
     };
     if (reads === 1)
       return route.fulfill({
@@ -712,9 +772,33 @@ test("clarifications reject another source run and identify earlier-assessment r
   ).toHaveCount(0);
   await panel.getByRole("button", { name: "Retry", exact: true }).click();
   await expect(panel.getByText(earlier.text, { exact: true })).toBeVisible();
+  const longQuestion = panel
+    .getByRole("listitem")
+    .filter({ hasText: wordingQuestion.text });
   await expect(
-    panel.getByText("From an earlier assessment of this source extraction.", {
-      exact: true,
-    }),
+    longQuestion.getByText(/^Requirement · Measure the total dry film.*…$/),
+  ).toBeVisible();
+  await longQuestion.getByText("Requirement details", { exact: true }).click();
+  await expect(longQuestion.getByText(wording, { exact: true })).toBeVisible();
+  await expect(
+    panel.getByText("Origin not recorded", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    panel.getByRole("button", { name: /^View requirement:/ }),
+  ).toHaveCount(0);
+  const historical = panel
+    .getByRole("listitem")
+    .filter({ hasText: earlierParameter.text });
+  await expect(
+    historical.getByText("Requirement · Temperature", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    historical.getByText("Cold conditioning · −20 °C", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    historical.getByText(
+      "From an earlier assessment of this source extraction.",
+      { exact: true },
+    ),
   ).toBeVisible();
 });

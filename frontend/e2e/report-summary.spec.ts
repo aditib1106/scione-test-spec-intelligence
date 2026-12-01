@@ -455,10 +455,13 @@ test("result explanations show recorded evidence and distinguish AI assistance f
     exact: true,
   });
   await expect(rating.getByText("AI-assisted", { exact: true })).toBeVisible();
+  const note = rating.getByText(checks[3].comparison_metadata[0].reason!, {
+    exact: true,
+  });
+  await expect(note).toBeHidden();
+  await rating.locator("summary").click();
   await expect(rating.getByText("AI", { exact: true })).toBeVisible();
-  await expect(
-    rating.getByText(checks[3].comparison_metadata[0].reason!, { exact: true }),
-  ).toBeVisible();
+  await expect(note).toBeVisible();
   await page.keyboard.press("Escape");
 
   await page
@@ -471,9 +474,10 @@ test("result explanations show recorded evidence and distinguish AI assistance f
   await expect(
     duration.getByText("No matching lab declaration recorded", { exact: true }),
   ).toBeVisible();
-  await expect(
-    duration.getByText("Related lab information", { exact: true }),
-  ).toBeVisible();
+  const candidates = duration.getByText("Related lab information", {
+    exact: true,
+  });
+  await expect(candidates).toBeHidden();
   await expect(duration.getByText("System", { exact: true })).toBeVisible();
   await expect(
     duration.getByText(
@@ -487,6 +491,8 @@ test("result explanations show recorded evidence and distinguish AI assistance f
       { exact: true },
     ),
   ).toHaveCount(0);
+  await duration.locator("summary").click();
+  await expect(candidates).toBeVisible();
   await expect(
     duration.getByText("Conditioning duration: 60 s · Dry nitrogen", {
       exact: true,
@@ -532,7 +538,10 @@ test("expanded specification evidence scrolls inside the explanation and keeps a
     exact: true,
   });
   await expect(explanation.getByText("System", { exact: true })).toBeVisible();
-  await expect(explanation.getByText("AI", { exact: true })).toBeVisible();
+  const aiNote = explanation.getByText(check.comparison_metadata[0].reason!, {
+    exact: true,
+  });
+  await expect(aiNote).toBeHidden();
   await expect(
     explanation.getByText("AI-assisted", { exact: true }),
   ).toBeVisible();
@@ -542,6 +551,8 @@ test("expanded specification evidence scrolls inside the explanation and keeps a
   await explanation
     .getByText("Specification evidence · Page 2", { exact: true })
     .click();
+  await expect(explanation.getByText("AI", { exact: true })).toBeVisible();
+  await expect(aiNote).toBeVisible();
   const scrollArea = explanation.getByRole("region", {
     name: "Result explanation details",
   });
@@ -988,7 +999,7 @@ for (const viewport of [
       exact: true,
     });
     const review = page.getByRole("region", {
-      name: "Your assessment review",
+      name: "Test review",
       exact: true,
     });
     await expect(
@@ -998,10 +1009,13 @@ for (const viewport of [
       tools.getByRole("link", { name: "Update lab information", exact: true }),
     ).toHaveAttribute("href", "/my-lab?capability=cap_water");
     await expect(
-      review.getByRole("button", { name: "Accept assessment", exact: true }),
+      review.getByRole("button", {
+        name: "Mark test as reviewed",
+        exact: true,
+      }),
     ).toHaveClass(/MuiButton-contained/);
     await expect(
-      review.getByRole("button", { name: "Edit decision", exact: true }),
+      review.getByRole("button", { name: "Set next step", exact: true }),
     ).toHaveClass(/MuiButton-outlined/);
     if (viewport.width < 600) {
       const method = pane.getByRole("row", { name: /Method.*ISO/ }).first();

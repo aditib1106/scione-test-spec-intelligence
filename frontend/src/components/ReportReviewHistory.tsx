@@ -1,9 +1,9 @@
+import { narrowReportDialog } from "./reportDialogLayout";
 import { useEffect, useId, useMemo, useState } from "react";
 import {
   Alert,
   Box,
   Button,
-  Chip,
   CircularProgress,
   Dialog,
   DialogActions,
@@ -24,6 +24,7 @@ import { useAuth } from "../auth";
 import type { AssessmentReview, ComparisonData } from "../comparisonTypes";
 import RelatedReviewReferences from "./RelatedReviewReferences";
 import { reviewerLabel } from "../reviewerLabels";
+import "./ReportReviewHistory.css";
 
 interface Props {
   documentId: string;
@@ -60,6 +61,59 @@ function dateLabel(value: string) {
         hour: "numeric",
         minute: "2-digit",
       });
+}
+
+const statusLabels: Record<AssessmentReview["review_status"], string> = {
+  accepted: "Reviewed",
+  pending: "Awaiting review",
+};
+
+function historyChange(event: HistoryEntry, previous?: HistoryEntry) {
+  const plan = decisionLabels[event.decision];
+  const status = statusLabels[event.review_status];
+  const marked = event.review_status === "accepted";
+  const first = event.version === 1 && !event.carried_from_review_id;
+  const adjacent =
+    previous &&
+    !event.carried_from_review_id &&
+    previous.version + 1 === event.version &&
+    Boolean(decisionLabels[previous.decision] && plan) &&
+    statusLabels[previous.review_status] &&
+    status &&
+    typeof previous.note === "string" &&
+    typeof event.note === "string";
+  if (!adjacent) {
+    // The earliest available record might be a copied or incomplete snapshot.
+    // In that case its fields describe a state, not a transition.
+    let title = "Test review recorded";
+    if (event.carried_from_review_id) title = "Review carried forward";
+    else if (first && marked) title = "Marked test as reviewed";
+    else if (first && plan && event.decision !== "keep")
+      title = "Set next step";
+    return {
+      title,
+      step: first && event.decision === "keep" ? undefined : plan,
+      status: first && marked ? undefined : status,
+      note: event.note,
+    };
+  }
+
+  const statusChanged = previous.review_status !== event.review_status;
+  const planChanged = previous.decision !== event.decision;
+  const noteChanged = previous.note !== event.note;
+  let title = "Test review saved";
+  if (statusChanged)
+    title = marked ? "Marked test as reviewed" : "Returned test to review";
+  else if (planChanged) title = "Changed next step";
+  else if (noteChanged)
+    title = event.note ? "Updated review note" : "Removed review note";
+  return {
+    title,
+    step: planChanged ? plan : undefined,
+    status: undefined,
+    note: noteChanged ? event.note : undefined,
+    clearedNote: noteChanged && !event.note && (statusChanged || planChanged),
+  };
 }
 
 /** Remount the panel on context changes so no old lab/document history can flash. */
@@ -130,13 +184,7 @@ function HistoryPanel({ documentId, report, requirementId }: Props) {
           throw new Error(
             "The saved assessment changed. Refresh the report before viewing its review history.",
           );
-        setEvents(
-          [...history.events].sort(
-            (a, b) =>
-              (Date.parse(b.created_at) || 0) -
-                (Date.parse(a.created_at) || 0) || b.version - a.version,
-          ),
-        );
+        setEvents(history.events);
         setLoadedRevision(revision);
       })
       .catch((reason) => {
@@ -160,12 +208,34 @@ function HistoryPanel({ documentId, report, requirementId }: Props) {
     historyTab,
   ]);
 
-  const visible =
-    loadedRevision === revision
-      ? events?.filter(
-          (event) => !requirementId || event.requirement_id === requirementId,
-        )
-      : null;
+  const timeline = useMemo(() => {
+    if (!events || loadedRevision !== revision) return [];
+    const visible = events.filter(
+      (event) => !requirementId || event.requirement_id === requirementId,
+    );
+    // Versions are consecutive per test. Sorting or comparing by the rendered
+    // minute can give the wrong sequence when several decisions are saved at once.
+    const versions = new Map(
+      visible.map((event) => [
+        JSON.stringify([event.requirement_id, event.version]),
+        event,
+      ]),
+    );
+    visible.sort((a, b) =>
+      requirementId
+        ? b.version - a.version
+        : (Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0) ||
+          b.version - a.version,
+    );
+    return visible.map((event) => ({
+      event,
+      ...historyChange(
+        event,
+        versions.get(JSON.stringify([event.requirement_id, event.version - 1])),
+      ),
+    }));
+  }, [events, loadedRevision, revision, requirementId]);
+  const latest = requirementId ? timeline[0]?.event : undefined;
   const pending =
     loading || (expanded && !error && loadedRevision !== revision);
   return (
@@ -191,7 +261,11 @@ function HistoryPanel({ documentId, report, requirementId }: Props) {
         maxWidth={historyTab === "related" ? "md" : "sm"}
         PaperProps={{
           id: `${panelId}-dialog`,
-          sx: { maxHeight: "min(80dvh, 720px)", borderRadius: 2.5 },
+          sx: {
+            maxHeight: "min(80dvh, 720px)",
+            borderRadius: 2.5,
+            ...narrowReportDialog,
+          },
         }}
       >
         <DialogTitle
@@ -219,7 +293,7 @@ function HistoryPanel({ documentId, report, requirementId }: Props) {
                 id={`${panelId}-title`}
                 sx={{ fontSize: 20, fontWeight: 700 }}
               >
-                Review history
+                Test review history
               </Box>
               <Typography
                 id={`${panelId}-subtitle`}
@@ -330,172 +404,71 @@ function HistoryPanel({ documentId, report, requirementId }: Props) {
                 >
                   {error}
                 </Alert>
-              ) : visible?.length ? (
+              ) : timeline.length ? (
                 <>
-                  <Typography
-                    variant="caption"
-                    color="text.secondary"
-                    sx={{ display: "block", mb: 2.5 }}
-                  >
-                    {visible.length} saved{" "}
-                    {visible.length === 1 ? "decision" : "decisions"} · Newest
+                  {latest && (
+                    <div className="review-history-current">
+                      <strong>Current test review</strong>
+                      <span>
+                        {[
+                          statusLabels[latest.review_status],
+                          latest.decision !== "keep" &&
+                            decisionLabels[latest.decision],
+                        ]
+                          .filter(Boolean)
+                          .join(" · ") || "Recorded"}
+                      </span>
+                    </div>
+                  )}
+                  <Typography variant="caption" color="text.secondary">
+                    {timeline.length}{" "}
+                    {timeline.length === 1 ? "update" : "updates"} · Newest
                     first
                   </Typography>
-                  <Box
-                    component="ol"
+                  <ol
+                    className="test-review-timeline"
                     aria-label="Saved assessment review entries"
-                    sx={{
-                      m: 0,
-                      p: 0,
-                      listStyle: "none",
-                      display: "grid",
-                    }}
                   >
-                    {visible.map((event, index) => (
-                      <Box
-                        component="li"
-                        key={event.review_id}
-                        sx={{
-                          display: "grid",
-                          gridTemplateColumns: "18px minmax(0, 1fr)",
-                          gap: 1.5,
-                          overflowWrap: "anywhere",
-                        }}
-                      >
-                        <Box
-                          aria-hidden="true"
-                          sx={{
-                            position: "relative",
-                            pt: 0.5,
-                            "&::after":
-                              index < visible.length - 1
-                                ? {
-                                    content: '""',
-                                    position: "absolute",
-                                    width: "1px",
-                                    bgcolor: "#dce4ee",
-                                    top: 18,
-                                    bottom: 0,
-                                    left: 6,
-                                  }
-                                : {},
-                          }}
-                        >
-                          <Box
-                            sx={{
-                              width: 13,
-                              height: 13,
-                              borderRadius: "50%",
-                              bgcolor: index === 0 ? "#4775b8" : "#fff",
-                              border: "2px solid",
-                              borderColor: index === 0 ? "#4775b8" : "#c2cedd",
-                            }}
-                          />
-                        </Box>
-                        <Box
-                          sx={{
-                            minWidth: 0,
-                            pb: index < visible.length - 1 ? 3 : 0,
-                          }}
-                        >
+                    {timeline.map(
+                      ({ event, title, step, status, note, clearedNote }) => (
+                        <li key={event.review_id}>
                           {!requirementId && (
-                            <Typography variant="body2" fontWeight={650}>
+                            <strong>
                               {names.get(event.requirement_id) ?? "Saved test"}
-                            </Typography>
+                            </strong>
                           )}
-                          <Stack
-                            direction="row"
-                            alignItems="flex-start"
-                            justifyContent="space-between"
-                            gap={1}
-                          >
-                            <Box sx={{ minWidth: 0 }}>
-                              <Typography
-                                variant="body2"
-                                fontWeight={700}
-                                sx={{ fontSize: 14, lineHeight: 1.5 }}
-                              >
-                                {decisionLabels[event.decision] ??
-                                  "Saved decision"}
-                              </Typography>
-                              {index === 0 && (
-                                <Typography
-                                  variant="caption"
-                                  color="primary.main"
-                                  fontWeight={650}
-                                >
-                                  Latest
-                                </Typography>
-                              )}
-                            </Box>
-                            <Chip
-                              size="small"
-                              label={
-                                event.review_status === "accepted"
-                                  ? "Reviewed"
-                                  : "Needs review"
-                              }
-                              sx={{
-                                height: 23,
-                                fontSize: 11,
-                                flexShrink: 0,
-                                bgcolor:
-                                  event.review_status === "accepted"
-                                    ? "#eaf5ef"
-                                    : "#fff3db",
-                                color:
-                                  event.review_status === "accepted"
-                                    ? "#2c6b4e"
-                                    : "#936315",
-                                "& .MuiChip-label": { px: 1 },
-                              }}
-                            />
-                          </Stack>
-                          <Typography
-                            variant="caption"
-                            color="text.secondary"
-                            display="block"
-                            sx={{ mt: 0.75, lineHeight: 1.5 }}
-                          >
-                            <Box component="span" title={event.actor}>
+                          <div className="test-review-event-title">{title}</div>
+                          {status && (
+                            <div className="test-review-event-detail">
+                              Status · {status}
+                            </div>
+                          )}
+                          {step && (
+                            <div className="test-review-event-detail">
+                              Next step · {step}
+                            </div>
+                          )}
+                          {note && (
+                            <p className="test-review-event-note">{note}</p>
+                          )}
+                          {clearedNote && (
+                            <p className="test-review-event-detail">
+                              Review note removed
+                            </p>
+                          )}
+                          <div className="test-review-event-meta">
+                            <span title={event.actor}>
                               {reviewerLabel(event, session?.user)}
-                            </Box>
+                            </span>
                             {" · "}
-                            <Box component="time" dateTime={event.created_at}>
+                            <time dateTime={event.created_at}>
                               {dateLabel(event.created_at)}
-                            </Box>
-                          </Typography>
-                          {event.note && (
-                            <Typography
-                              variant="body2"
-                              sx={{
-                                mt: 1,
-                                px: 1.5,
-                                py: 1.25,
-                                borderRadius: 1.25,
-                                bgcolor: "#f5f7fa",
-                                whiteSpace: "pre-wrap",
-                                lineHeight: 1.65,
-                              }}
-                            >
-                              {event.note}
-                            </Typography>
-                          )}
-                          {event.carried_from_review_id && (
-                            <Typography
-                              variant="caption"
-                              color="text.secondary"
-                              display="block"
-                              sx={{ mt: 0.5 }}
-                            >
-                              Review carried forward from a compatible saved
-                              assessment.
-                            </Typography>
-                          )}
-                        </Box>
-                      </Box>
-                    ))}
-                  </Box>
+                            </time>
+                          </div>
+                        </li>
+                      ),
+                    )}
+                  </ol>
                 </>
               ) : (
                 <Box sx={{ py: 4, textAlign: "center" }}>

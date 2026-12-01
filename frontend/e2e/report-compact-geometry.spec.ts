@@ -99,7 +99,7 @@ for (const viewport of [
       exact: true,
     });
     const review = page.getByRole("region", {
-      name: "Your assessment review",
+      name: "Test review",
       exact: true,
     });
     const conditions = pane.getByRole("button", {
@@ -114,7 +114,10 @@ for (const viewport of [
     await expect(conditions).toHaveAttribute("aria-expanded", "false");
     await expect(specification).toHaveAttribute("aria-expanded", "false");
     await expect(
-      review.getByRole("button", { name: "Accept assessment", exact: true }),
+      review.getByRole("button", {
+        name: "Mark test as reviewed",
+        exact: true,
+      }),
     ).toBeVisible();
     const tableBox = (await comparison.boundingBox())!;
     const reviewBox = (await review.boundingBox())!;
@@ -164,14 +167,14 @@ for (const viewport of [
       await review.scrollIntoViewIfNeeded();
     }
     await expect(
-      review.getByRole("button", { name: "Edit decision", exact: true }),
+      review.getByRole("button", { name: "Set next step", exact: true }),
     ).toBeInViewport();
     const scrollBeforeDialog = await pane.evaluate((node) => node.scrollTop);
     await review
       .getByRole("button", { name: "Review history", exact: true })
       .click();
     const history = page.getByRole("dialog", {
-      name: "Review history",
+      name: "Test review history",
       exact: true,
     });
     await expect(history).toBeVisible();

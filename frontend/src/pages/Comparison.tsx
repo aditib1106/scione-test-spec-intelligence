@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   Link as RouterLink,
   useLocation,
@@ -51,6 +51,7 @@ import FormatListBulletedRoundedIcon from "@mui/icons-material/FormatListBullete
 import { apiFetch, request, useResource } from "../api";
 import {
   manualAssessmentKey,
+  canRecordCustomerQuestion,
   manualReviewIsBehind,
   sameManualAssessment,
 } from "../manualReviewVersions";
@@ -58,8 +59,21 @@ import { useAuth } from "../auth";
 import PdfPageViewer from "../components/PdfPageViewer";
 import ReportGenerationControls from "../components/ReportGenerationControls";
 import ReportDimensions, {
+  reportDimension,
   type ReportDimension,
+  type ReportFindingHandle,
 } from "../components/ReportDimensions";
+import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
+import ReportIssues from "../components/ReportIssues";
+import CheckFollowUp from "../components/CheckFollowUp";
+import {
+  canRecordOutcome,
+  checkDisposition,
+  isHandled,
+} from "../checkDispositions";
+import CustomerClarifications from "../components/CustomerClarifications";
+import { findingConversation, findingQuestionLabel } from "../findingQuestions";
+import ReportCapabilityAction from "../components/ReportCapabilityAction";
 import ReportScopeControls from "../components/ReportScopeControls";
 import ReportAssessmentReview from "../components/ReportAssessmentReview";
 import ReportReviewSummary, {
@@ -69,10 +83,13 @@ import DocumentRevisionNotice from "../components/DocumentRevisionNotice";
 import SourceCoverageNotice from "../components/SourceCoverageNotice";
 import DocumentNotes from "../components/DocumentNotes";
 import ComparisonCheckSummary from "../components/ComparisonCheckSummary";
+import { isExcludedFromReport } from "../reviewSummary";
+import { reviewUrl } from "../specificationLinks";
 import { specificationVersionLabel } from "../specificationDates";
 import type { DocumentSummary, PageProps } from "../types";
 import type { LibraryDocument } from "../libraryTypes";
 import type {
+  ComparisonCheck,
   ComparisonData,
   ComparisonRequirement,
   ComparisonStatus,
@@ -197,9 +214,18 @@ function statusStyle(status: ComparisonStatus) {
     "& .MuiChip-label": { px: 1 },
   };
 }
-function sourceUrl(documentId: string, requirementId: string) {
-  return `/specifications?${new URLSearchParams({ document: documentId, requirement: requirementId })}`;
+
+function canDraftCapability(requirement: ComparisonRequirement) {
+  return (
+    !requirement.capability_id &&
+    requirement.comparison.checks.some(
+      (check) =>
+        check.status === "gap" &&
+        (check.kind === "method" || check.parameter_id === "test_method"),
+    )
+  );
 }
+
 function nextActions(documentId: string, requirement: ComparisonRequirement) {
   const unknown = requirement.comparison.checks.filter(
     (check) => check.status === "unknown",
@@ -224,26 +250,16 @@ function nextActions(documentId: string, requirement: ComparisonRequirement) {
   if (sourceQuestion)
     actions.push({
       label: "Review extracted details",
-      to: sourceUrl(documentId, requirement.requirement_id),
+      to: reviewUrl(documentId, requirement.requirement_id),
       description:
         "Check the source text and any unclear requirements before reassessing this test.",
     });
   if (methodQuestion && !sourceQuestion)
     actions.push({
       label: "Review test and method",
-      to: sourceUrl(documentId, requirement.requirement_id),
+      to: reviewUrl(documentId, requirement.requirement_id),
       description:
         "Check the requested test and method against the original source.",
-    });
-  const methodGap = requirement.comparison.checks.some(
-    (check) => check.status === "gap" && isMethodCheck(check),
-  );
-  if (!requirement.capability_id && methodGap)
-    actions.push({
-      label: "Add a lab capability",
-      to: "/my-lab",
-      description:
-        "This method is not listed. Add a declaration if your lab can offer it.",
     });
   if (labQuestions.length && requirement.capability_id)
     actions.push({
@@ -255,7 +271,7 @@ function nextActions(documentId: string, requirement: ComparisonRequirement) {
   return actions;
 }
 
-export default function Comparison({ workspace }: PageProps) {
+export default function Comparison({ workspace, onRefresh }: PageProps) {
   const { canDevelop } = useAuth();
   const desktopPreview = useMediaQuery("(min-width:900px)");
   const [params, setParams] = useSearchParams();
@@ -333,7 +349,7 @@ export default function Comparison({ workspace }: PageProps) {
   const reportChecks = useMemo(
     () =>
       (report?.requirements ?? [])
-        .filter((item) => item.comparison.status !== "excluded")
+        .filter((item) => !isExcludedFromReport(item))
         .flatMap((item) => item.comparison.checks)
         .filter((check) => check.status !== "informational"),
     [report?.requirements],
@@ -386,6 +402,25 @@ export default function Comparison({ workspace }: PageProps) {
   }, []);
   const [manualSyncIssue, setManualSyncIssue] = useState<string | null>(null);
   const currentManualKey = report ? manualAssessmentKey(report) : null;
+  const [question, setQuestion] = useState<{
+    assessmentKey: string;
+    requirementId: string;
+    index: number;
+    trigger: HTMLButtonElement;
+  } | null>(null);
+  useEffect(() => {
+    setQuestion((current) =>
+      current?.assessmentKey === currentManualKey ? current : null,
+    );
+  }, [currentManualKey]);
+  function closeFindingQuestion(refreshReport = false) {
+    setQuestion(null);
+    const trigger = question?.trigger;
+    requestAnimationFrame(() => {
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
+    });
+    if (refreshReport) void reloadSavedReport();
+  }
   useEffect(() => {
     setManualSyncIssue(null);
     return () => {
@@ -451,6 +486,141 @@ export default function Comparison({ workspace }: PageProps) {
     const loaded = await data.refresh();
     if (loaded) setManualSyncIssue((saved) => (saved === key ? null : saved));
   }
+  function addCapabilityAction(requirement: ComparisonRequirement) {
+    return (
+      report && (
+        <ReportCapabilityAction
+          key={`${report.comparison_id}:${requirement.requirement_id}`}
+          workspace={workspace}
+          requirement={requirement}
+          reportLabVersion={report.lab_version}
+          onRefresh={onRefresh}
+          onSaved={() =>
+            setNotice(
+              "Lab capability saved. Check for updates to compare it with this report.",
+            )
+          }
+        />
+      )
+    );
+  }
+  function findingActions(
+    requirement: ComparisonRequirement,
+    check: ComparisonCheck,
+  ) {
+    if (
+      !report ||
+      isExcludedFromReport(requirement) ||
+      !["gap", "unknown"].includes(check.status)
+    )
+      return null;
+    const editable = canRecordCustomerQuestion(report);
+    const needsSource =
+      check.kind === "source" ||
+      check.parameter_id === "source_review" ||
+      check.requirement_claim?.normalization_state === "unresolved";
+    const labDestination = requirement.capability_id
+      ? `/my-lab?${new URLSearchParams({ capability: requirement.capability_id })}`
+      : reportDimension(check) === "method" && check.status === "gap"
+        ? "/my-lab"
+        : "";
+    if (!editable && !needsSource) return null;
+    const allowOutcome =
+      editable && canRecordOutcome(report, requirement, check);
+    const checks = requirement.comparison.checks;
+    const index = checks.indexOf(check);
+    const conversation = findingConversation(
+      report.customer_clarifications?.[requirement.requirement_id]?.events ??
+        [],
+      report,
+      requirement.requirement_id,
+      checks,
+      index,
+    );
+    const relatedActions = (
+      <div className="finding-followup__related">
+        {editable && (
+          <Button
+            variant={allowOutcome ? "text" : "outlined"}
+            size="small"
+            disabled={index < 0}
+            aria-haspopup="dialog"
+            onClick={(event) => {
+              if (currentManualKey)
+                setQuestion({
+                  assessmentKey: currentManualKey,
+                  requirementId: requirement.requirement_id,
+                  index,
+                  trigger: event.currentTarget,
+                });
+            }}
+          >
+            {findingQuestionLabel(conversation)}
+          </Button>
+        )}
+        {needsSource ? (
+          <Button
+            component={RouterLink}
+            size="small"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Review source PDF in a new tab"
+            endIcon={<OpenInNewRoundedIcon fontSize="small" />}
+            to={reviewUrl(
+              documentId,
+              requirement.requirement_id,
+              check.source_pages.find(
+                (page) => Number.isInteger(page) && page > 0,
+              ),
+            )}
+          >
+            Review source PDF
+          </Button>
+        ) : editable && labDestination === "/my-lab" ? (
+          addCapabilityAction(requirement)
+        ) : editable && labDestination ? (
+          <Button
+            component={RouterLink}
+            size="small"
+            target="_blank"
+            rel="noopener noreferrer"
+            endIcon={<OpenInNewRoundedIcon fontSize="small" />}
+            to={labDestination}
+          >
+            {requirement.capability_id
+              ? "Review lab capability"
+              : "View lab capabilities"}
+          </Button>
+        ) : null}
+      </div>
+    );
+    return (
+      <section
+        className="finding-followup"
+        aria-label="Follow-up for this finding"
+      >
+        <h3 className="finding-followup__heading">Requirement follow-up</h3>
+        {allowOutcome ? (
+          <CheckFollowUp
+            key={JSON.stringify([
+              currentManualKey,
+              requirement.requirement_id,
+              check.id,
+            ])}
+            report={report}
+            requirement={requirement}
+            check={check}
+            onSaved={applyManualReview}
+            onRefresh={reloadSavedReport}
+          >
+            {relatedActions}
+          </CheckFollowUp>
+        ) : (
+          relatedActions
+        )}
+      </section>
+    );
+  }
   const recentJob = operationStatus.data?.recent_job;
   const lastObserved = operationStatus.data?.latest;
   const failedAt = Date.parse(recentJob?.started_at ?? "");
@@ -507,7 +677,99 @@ export default function Comparison({ workspace }: PageProps) {
     Record<string, Partial<Record<ReportDimension, boolean>>>
   >({});
   const selectedKey = `${documentId}:${selected?.requirement_id ?? ""}`;
+  const selectedHandled = new Set(
+    selected && report
+      ? selected.comparison.checks.filter((check) =>
+          isHandled(checkDisposition(report, selected, check)),
+        )
+      : [],
+  );
   const [tab, setTab] = useState("comparison");
+  const [issuesVisited, setIssuesVisited] = useState(false);
+  const issuesTab = useRef<HTMLButtonElement>(null);
+  const finding = useRef<ReportFindingHandle>(null);
+  const [issueEntry, setIssueEntry] = useState({
+    snapshot: "",
+    test: "",
+    visit: 0,
+    handled: false,
+  });
+  const issueSnapshot = JSON.stringify([documentId, report?.comparison_id]);
+
+  useEffect(() => {
+    setIssueEntry((last) =>
+      last.snapshot && last.snapshot !== issueSnapshot
+        ? { snapshot: "", test: "", visit: 0, handled: false }
+        : last,
+    );
+  }, [issueSnapshot]);
+
+  function showTestIssues(
+    requirement: ComparisonRequirement,
+    trigger: HTMLButtonElement,
+    handled = false,
+  ) {
+    const open = requirement.comparison.checks.filter(
+      (check) =>
+        (check.status === "gap" || check.status === "unknown") &&
+        selectedHandled.has(check) === handled,
+    );
+    if (open.length === 1) {
+      finding.current?.openCheck(open[0], trigger);
+      return;
+    }
+    setIssueEntry((last) => ({
+      snapshot: issueSnapshot,
+      test: requirement.requirement_id,
+      visit: last.visit + 1,
+      handled,
+    }));
+    setIssuesVisited(true);
+    setTab("issues");
+    issuesTab.current?.focus({ preventScroll: true });
+  }
+
+  const [focusCheck, setFocusCheck] = useState<ComparisonCheck | null>(null);
+  const issueRow = useRef<HTMLTableRowElement>(null);
+
+  function inspectInComparison(requirementId: string, check: ComparisonCheck) {
+    const item = report?.requirements.find(
+      (row) => row.requirement_id === requirementId,
+    );
+    if (
+      !item ||
+      !item.comparison.checks.includes(check) ||
+      item.comparison.status === "excluded"
+    )
+      return;
+    const includesTest = (candidate: ReportView) =>
+      selectRequirements(report, candidate).some(
+        (row) => row.requirement_id === requirementId,
+      );
+    const filter = includesTest({ ...view, query: "" }) ? view.filter : "all";
+    updateView({
+      selectedId: requirementId,
+      filter,
+      query: includesTest({ ...view, filter }) ? view.query : "",
+    });
+    const key = `${documentId}:${requirementId}`;
+    setExpanded((current) => ({
+      ...current,
+      [key]: { ...current[key], [reportDimension(check)]: true },
+    }));
+    setFocusCheck(check);
+    setTab("comparison");
+  }
+  useLayoutEffect(() => {
+    if (!focusCheck) return;
+    const row = issueRow.current;
+    if (row) {
+      const target = row.querySelector<HTMLElement>(".field-verdict") ?? row;
+      target.focus({ preventScroll: true });
+      row.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+    setFocusCheck(null);
+  }, [focusCheck]);
   const [notice, setNotice] = useState("");
   const [toolsAnchor, setToolsAnchor] = useState<HTMLElement | null>(null);
   const [summarySelection, setSummarySelection] =
@@ -610,7 +872,7 @@ export default function Comparison({ workspace }: PageProps) {
     ? [
         sourceAction ?? {
           label: "Review source PDF",
-          to: sourceUrl(documentId, selected.requirement_id),
+          to: reviewUrl(documentId, selected.requirement_id),
           description:
             "View this test in the specification and correct extracted information if needed.",
         },
@@ -934,7 +1196,7 @@ export default function Comparison({ workspace }: PageProps) {
                 overflowWrap: "anywhere",
               }}
             >
-              {requirement.methods.join(" · ") || "Customer procedure"}
+              {requirement.methods.join(" · ") || "Method not specified"}
             </Typography>
             <Stack
               direction="row"
@@ -1259,10 +1521,15 @@ export default function Comparison({ workspace }: PageProps) {
               >
                 <Tabs
                   value={tab}
-                  onChange={(_, value: string) => setTab(value)}
+                  onChange={(_, value: string) => {
+                    if (value === "issues") setIssuesVisited(true);
+                    setTab(value);
+                  }}
                   aria-label="Gap report views"
                   sx={{
                     minHeight: 36,
+                    minWidth: 0,
+                    maxWidth: "100%",
                     p: 0.5,
                     bgcolor: "#eaf0fa",
                     border: "1px solid #dce5f1",
@@ -1270,9 +1537,13 @@ export default function Comparison({ workspace }: PageProps) {
                     "& .MuiTabs-indicator": { display: "none" },
                     "& .MuiTab-root": {
                       minHeight: 30,
-                      px: 1.25,
+                      minWidth: 0,
+                      px: { xs: 0.85, sm: 1.25 },
                       py: 0.5,
-                      fontSize: 14,
+                      fontSize: { xs: 13, sm: 14 },
+                      "& .MuiTab-icon": {
+                        display: { xs: "none", sm: "inline-block" },
+                      },
                       borderRadius: 1,
                       "&.Mui-selected": {
                         bgcolor: "#fff",
@@ -1286,6 +1557,16 @@ export default function Comparison({ workspace }: PageProps) {
                     label="Comparison"
                     value="comparison"
                     icon={<CompareArrowsOutlinedIcon sx={{ fontSize: 18 }} />}
+                    iconPosition="start"
+                  />
+                  <Tab
+                    component="button"
+                    ref={issuesTab}
+                    label="Open issues"
+                    value="issues"
+                    icon={
+                      <FormatListBulletedRoundedIcon sx={{ fontSize: 18 }} />
+                    }
                     iconPosition="start"
                   />
                   <Tab
@@ -1305,7 +1586,11 @@ export default function Comparison({ workspace }: PageProps) {
                 rowGap={0.65}
                 useFlexGap
                 flexWrap="wrap"
-                sx={{ mb: 1.25, flexShrink: 0 }}
+                sx={{
+                  mb: 1.25,
+                  flexShrink: 0,
+                  display: tab === "issues" ? "none" : "flex",
+                }}
               >
                 <Stack
                   direction="row"
@@ -1497,11 +1782,30 @@ export default function Comparison({ workspace }: PageProps) {
                                   }
                                 />
 
-                                {selected.comparison.status !== "excluded" && (
+                                {!isExcludedFromReport(selected) && (
                                   <ComparisonCheckSummary
                                     label="Comparison checks"
-                                    checks={selected.comparison.checks}
+                                    checks={selected.comparison.checks.filter(
+                                      (check) => !selectedHandled.has(check),
+                                    )}
+                                    onOpenIssues={(trigger) =>
+                                      showTestIssues(selected, trigger)
+                                    }
                                   />
+                                )}
+                                {selectedHandled.size > 0 && (
+                                  <Button
+                                    size="small"
+                                    onClick={(event) =>
+                                      showTestIssues(
+                                        selected,
+                                        event.currentTarget,
+                                        true,
+                                      )
+                                    }
+                                  >
+                                    {selectedHandled.size} handled
+                                  </Button>
                                 )}
                               </Stack>
                             </Box>
@@ -1563,13 +1867,22 @@ export default function Comparison({ workspace }: PageProps) {
                                     </Button>
                                   </Tooltip>
                                 ))}
+                                {canDraftCapability(selected) &&
+                                  addCapabilityAction(selected)}
                               </Stack>
                             </Box>
                             {selected.comparison.status !== "excluded" ? (
                               <ReportDimensions
-                                key={`${selectedKey}:${view.filter}`}
+                                key={`${currentManualKey}:${selectedKey}:${view.filter}`}
+                                findingRef={finding}
+                                documentId={documentId}
                                 attentionOnly={view.filter === "attention"}
+                                focusCheck={focusCheck}
+                                focusRef={issueRow}
                                 requirement={selected}
+                                renderCheckActions={(check) =>
+                                  findingActions(selected, check)
+                                }
                                 reasonSources={
                                   report.explanation_sources?.[
                                     selected.requirement_id
@@ -1656,12 +1969,42 @@ export default function Comparison({ workspace }: PageProps) {
                           report={report}
                           requirement={selected}
                           onSaved={applyManualReview}
+                          onViewCheck={inspectInComparison}
                         />
                       )}
                     </Paper>
                     {!desktopPreview && testNavigator}
                   </Box>
                 </>
+              )}
+              {issuesVisited && (
+                <Box
+                  hidden={tab !== "issues"}
+                  sx={{
+                    display: tab === "issues" ? "flex" : "none",
+                    flexDirection: "column",
+                    minHeight: 0,
+                    flex: 1,
+                  }}
+                >
+                  <ReportIssues
+                    key={`${issueSnapshot}:${issueEntry.visit}`}
+                    initialBucket={
+                      issueEntry.snapshot === issueSnapshot &&
+                      issueEntry.handled
+                        ? "handled"
+                        : "open"
+                    }
+                    initialTest={
+                      issueEntry.snapshot === issueSnapshot
+                        ? issueEntry.test
+                        : ""
+                    }
+                    report={report}
+                    renderCheckActions={findingActions}
+                    onInspect={inspectInComparison}
+                  />
+                </Box>
               )}
               {tab === "report" && (
                 <Box
@@ -1789,6 +2132,32 @@ export default function Comparison({ workspace }: PageProps) {
           )}
         </>
       )}
+      {report &&
+        question &&
+        question.assessmentKey === currentManualKey &&
+        report.requirements.some(
+          (test) =>
+            test.requirement_id === question.requirementId &&
+            !isExcludedFromReport(test),
+        ) && (
+          <CustomerClarifications
+            documentId={documentId}
+            report={report}
+            requirementId={question.requirementId}
+            findingQuestion={{
+              index: question.index,
+              onClose: closeFindingQuestion,
+            }}
+            onSaved={(updated, kind) => {
+              applyManualReview(updated);
+              setNotice(
+                kind === "customer_reply"
+                  ? "Customer reply saved."
+                  : "Question saved in Customer clarifications for this test.",
+              );
+            }}
+          />
+        )}
       <Snackbar
         open={Boolean(notice)}
         autoHideDuration={6500}

@@ -39,7 +39,7 @@ for (const viewport of [
       exact: true,
     });
     const review = page.getByRole("region", {
-      name: "Your assessment review",
+      name: "Test review",
       exact: true,
     });
     const list = page.getByRole("navigation", {
@@ -48,7 +48,10 @@ for (const viewport of [
     });
     await expect(comparison).toBeVisible();
     await expect(
-      review.getByRole("button", { name: "Accept assessment", exact: true }),
+      review.getByRole("button", {
+        name: "Mark test as reviewed",
+        exact: true,
+      }),
     ).toBeVisible();
     const body = await comparison.boundingBox();
     const items = await list.boundingBox();

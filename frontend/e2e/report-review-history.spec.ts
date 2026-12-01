@@ -102,7 +102,7 @@ test("saved review history is loaded on demand and explains who decided what wit
     exact: true,
   });
   const dialog = page.getByRole("dialog", {
-    name: "Review history",
+    name: "Test review history",
     exact: true,
   });
   await expect(dialog).toBeVisible();
@@ -115,7 +115,10 @@ test("saved review history is loaded on demand and explains who decided what wit
     }),
   ).toBeVisible();
   await expect(
-    panel.getByText("Ask the customer to clarify", { exact: false }),
+    panel
+      .getByRole("listitem")
+      .first()
+      .getByText("Next step · Ask the customer to clarify", { exact: true }),
   ).toBeVisible();
   await expect(dialog.getByText(target.test_name, { exact: true })).toHaveCount(
     1,
@@ -164,12 +167,132 @@ test("saved review history is loaded on demand and explains who decided what wit
       animations: "disabled",
     });
     await page
-      .getByRole("dialog", { name: "Review history", exact: true })
+      .getByRole("dialog", { name: "Test review history", exact: true })
       .screenshot({
         path: testInfo.outputPath("review-history-dialog.png"),
         animations: "disabled",
       });
   }
+});
+
+test("test review changes distinguish reopening from a new plan or note", async ({
+  page,
+  request,
+}, testInfo) => {
+  const { id, path, initial, target } = await prepareHistory(request);
+  const sameNote = "Customer clarification is still needed.";
+  for (const [version, review_status, decision, note] of [
+    [2, "accepted", "clarify_customer", sameNote],
+    [3, "pending", "clarify_customer", sameNote],
+    [4, "pending", "outsource", "Request a quote from the partner lab."],
+    [5, "accepted", "outsource", "Customer approved the partner quote."],
+  ] as const) {
+    expect(
+      (
+        await request.post(`${path}/reviews`, {
+          data: {
+            comparison_id: initial.comparison_id,
+            input_fingerprint: initial.report_input_fingerprint,
+            requirement_id: target.requirement_id,
+            expected_version: version,
+            review_status,
+            decision,
+            note,
+          },
+        })
+      ).ok(),
+    ).toBeTruthy();
+  }
+  await page.goto(`/reports?document=${id}`);
+  await selectTest(page, target);
+  await page
+    .getByRole("button", { name: "Review history", exact: true })
+    .click();
+  const history = page.getByRole("dialog", {
+    name: "Test review history",
+    exact: true,
+  });
+  const entries = history.getByRole("listitem");
+  await expect(entries).toHaveCount(6);
+  await expect(
+    history.getByText("Reviewed · Plan to outsource this test", {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(entries.nth(0)).toContainText("Marked test as reviewed");
+  await expect(entries.nth(0)).toContainText(
+    "Customer approved the partner quote.",
+  );
+  await expect(entries.nth(1)).toContainText("Changed next step");
+  await expect(entries.nth(1)).toContainText("Plan to outsource this test");
+  await expect(entries.nth(2)).toContainText("Returned test to review");
+  await expect(entries.nth(3)).toContainText("Marked test as reviewed");
+  await expect(entries.nth(2)).not.toContainText(sameNote);
+  await expect(entries.nth(3)).not.toContainText("Ask the customer to clarify");
+  await expect(history.getByText(sameNote, { exact: true })).toHaveCount(1);
+  await history.screenshot({
+    path: testInfo.outputPath("test-review-changes.png"),
+    animations: "disabled",
+  });
+});
+
+test("history uses the saved per-test versions even when timestamps or older records are incomplete", async ({
+  page,
+  request,
+}) => {
+  const { id, path, target, history } = await prepareHistory(request);
+  const old = history.events[0];
+  const retained = (
+    version: number,
+    seconds: number,
+    rest: Partial<AssessmentReview>,
+  ) => ({
+    ...old,
+    version,
+    review_id: `past-review-${version}`,
+    created_at: new Date(Date.UTC(2026, 0, 1, 0, 0, seconds)).toISOString(),
+    ...rest,
+  });
+  await page.route(`**${path}/reviews`, (route) =>
+    route.fulfill({
+      json: {
+        ...history,
+        events: [
+          retained(5, 7, { review_status: "accepted", note: "" }),
+          retained(3, 9, {
+            review_status: "accepted",
+            note: "Reference retained.",
+          }),
+          {
+            ...retained(1, 8, {
+              review_status: "pending",
+              note: "Copied from a compatible report.",
+            }),
+            carried_from_review_id: "old-record",
+          },
+          retained(4, 8, {
+            review_status: "accepted",
+            note: "Reference retained.",
+          }),
+        ],
+      },
+    }),
+  );
+  await page.goto(`/reports?document=${id}`);
+  await selectTest(page, target);
+  await page
+    .getByRole("button", { name: "Review history", exact: true })
+    .click();
+  const entries = page
+    .getByRole("dialog", { name: "Test review history", exact: true })
+    .getByRole("listitem");
+  await expect(entries).toHaveCount(4);
+  await expect(entries.nth(0)).toContainText("Removed review note");
+  await expect(entries.nth(1)).toContainText("Test review saved");
+  await expect(entries.nth(2)).toContainText("Test review recorded");
+  await expect(entries.nth(2)).toContainText("Reference retained.");
+  await expect(entries.nth(2)).not.toContainText("Marked test as reviewed");
+  await expect(entries.nth(3)).toContainText("Review carried forward");
 });
 
 test("review history retries only the read and rejects an obsolete assessment response", async ({

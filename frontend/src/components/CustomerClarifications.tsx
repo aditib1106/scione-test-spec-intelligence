@@ -1,3 +1,9 @@
+import {
+  findingConversation,
+  linkedCheck,
+  sameAssessment,
+} from "../findingQuestions";
+import { narrowReportDialog } from "./reportDialogLayout";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import {
   Alert,
@@ -14,19 +20,31 @@ import {
   Typography,
 } from "@mui/material";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
+import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import QuestionAnswerOutlinedIcon from "@mui/icons-material/QuestionAnswerOutlined";
 import { ApiError, request } from "../api";
 import type {
+  ComparisonCheck,
   ComparisonData,
   CustomerClarificationEvent,
   CustomerClarificationThread,
+  CustomerQuestionOrigin,
 } from "../comparisonTypes";
+import { isGenericCheckLabel } from "./ReportDimensions";
 
 interface Props {
   documentId: string;
   report: ComparisonData;
   requirementId: string;
-  onSaved: (updated: ComparisonData) => void;
+  onSaved: (
+    updated: ComparisonData,
+    kind: CustomerClarificationEvent["event_kind"],
+  ) => void;
+  findingQuestion?: {
+    index: number;
+    onClose: (refreshReport?: boolean) => void;
+  };
+  onViewCheck?: (requirementId: string, check: ComparisonCheck) => void;
 }
 
 interface Draft {
@@ -34,11 +52,58 @@ interface Draft {
   question_id?: string;
   text: string;
   contact: string;
+  origin?: CustomerQuestionOrigin;
 }
 
 function dateLabel(value: string) {
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? value : date.toLocaleString();
+}
+
+function questionForFinding(index: number, checks: ComparisonCheck[]): Draft {
+  const check = checks[index];
+  if (!check) return { event_kind: "question", text: "", contact: "" };
+  const context = [
+    ...new Set(
+      [
+        check.stage && check.stage !== "general"
+          ? check.stage.replaceAll("_", " ")
+          : "",
+        check.requirement_claim?.sequence != null
+          ? `Step ${check.requirement_claim.sequence}`
+          : "",
+        check.requirement_claim?.configuration,
+        check.requirement_claim?.source_context,
+      ].filter(Boolean),
+    ),
+  ].join(" · ");
+  const wording =
+    check.requested?.trim() || check.requirement_claim?.raw_text?.trim() || "";
+  const stableId =
+    check.id &&
+    check.id === check.id.trim() &&
+    check.id.length <= 256 &&
+    checks.filter((entry) => entry.id === check.id).length === 1
+      ? check.id
+      : undefined;
+  const reference = [check.label, context, wording].filter(Boolean).join(" · ");
+  const excerpt =
+    reference.length > 600
+      ? reference.slice(0, 600).trimEnd() + "…"
+      : reference;
+  return {
+    event_kind: "question",
+    text: `Could you clarify this requirement?\n\n${excerpt}`,
+    contact: "",
+    origin: {
+      scope: "check",
+      check_index: index,
+      check_id: stableId,
+      label: check.label,
+      context,
+      requested: wording,
+    },
+  };
 }
 
 /** Keep drafts and late responses confined to one source, test and assessment. */
@@ -62,9 +127,11 @@ function ClarificationPanel({
   report,
   requirementId,
   onSaved,
+  findingQuestion,
+  onViewCheck,
 }: Props) {
   const panelId = useId();
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(Boolean(findingQuestion));
   const [thread, setThread] = useState<CustomerClarificationThread | null>(
     null,
   );
@@ -72,12 +139,19 @@ function ClarificationPanel({
   const [readError, setReadError] = useState("");
   const [writeError, setWriteError] = useState("");
   const [reload, setReload] = useState(0);
+  const selectedTest = report.requirements.find(
+    (item) => item.requirement_id === requirementId,
+  );
+  const checks = selectedTest?.comparison.checks ?? [];
   const [draft, setDraft] = useState<Draft | null>(null);
+  const initialFindingRead = useRef(true);
   const [busy, setBusy] = useState(false);
   const mounted = useRef(true);
   const submitting = useRef(false);
   const writeController = useRef<AbortController | null>(null);
   const formRef = useRef<HTMLFormElement | null>(null);
+  const cancelFocus = useRef<string | null>(null);
+  const pendingVisit = useRef<CustomerClarificationEvent | null>(null);
   const textInputRef = useRef<HTMLInputElement | HTMLTextAreaElement | null>(
     null,
   );
@@ -115,7 +189,14 @@ function ClarificationPanel({
   }, []);
 
   useLayoutEffect(() => {
-    if (!expanded || !draft) return;
+    if (!expanded) return;
+    if (!draft) {
+      if (cancelFocus.current) {
+        document.getElementById(cancelFocus.current)?.focus();
+        cancelFocus.current = null;
+      }
+      return;
+    }
     // Set initial focus before the form is usable, so a quick move into
     // Contact cannot be interrupted by a later focus change.
     formRef.current?.scrollIntoView({ block: "start", behavior: "auto" });
@@ -142,7 +223,25 @@ function ClarificationPanel({
           throw new Error(
             "The assessment changed. Refresh the report to view its clarifications.",
           );
+        if (value.version < revision)
+          throw new Error(
+            "This conversation has a newer saved version. Try loading it again.",
+          );
         setThread(value);
+        // Only the first fresh read chooses between the saved conversation and a new draft.
+        // Retry and conflict reads must leave an employee's edits in place.
+        if (findingQuestion && initialFindingRead.current) {
+          initialFindingRead.current = false;
+          const existing = findingConversation(
+            value.events,
+            report,
+            requirementId,
+            checks,
+            findingQuestion.index,
+          );
+          if (!existing.length)
+            setDraft(questionForFinding(findingQuestion.index, checks));
+        }
       })
       .catch((reason) => {
         if (!controller.signal.aborted)
@@ -170,12 +269,25 @@ function ClarificationPanel({
   function begin(question?: CustomerClarificationEvent) {
     attempt.current = null;
     setWriteError("");
+    if (!question && findingQuestion) {
+      setDraft(questionForFinding(findingQuestion.index, checks));
+      return;
+    }
     setDraft({
       event_kind: question ? "customer_reply" : "question",
-      ...(question ? { question_id: question.event_id } : {}),
+      ...(question
+        ? { question_id: question.event_id }
+        : { origin: { scope: "test" } }),
       text: "",
       contact: question?.contact ?? "",
     });
+  }
+
+  function close() {
+    if (submitting.current) return;
+    if (findingQuestion)
+      findingQuestion.onClose(Boolean(thread && thread.version > revision));
+    else setExpanded(false);
   }
 
   function updateDraft(field: "text" | "contact", value: string) {
@@ -187,6 +299,7 @@ function ClarificationPanel({
 
   async function save() {
     if (submitting.current || !thread || !draft || loading) return;
+    if (draft.event_kind === "question" && !draft.origin) return;
     if (!draft.text.trim()) {
       setWriteError(
         draft.event_kind === "question"
@@ -220,6 +333,12 @@ function ClarificationPanel({
           event_kind: draft.event_kind,
           text: draft.text.trim(),
           contact: draft.contact.trim(),
+          ...(draft.origin ? { origin_scope: draft.origin.scope } : {}),
+          ...(draft.origin?.scope === "check"
+            ? draft.origin.check_id
+              ? { check_id: draft.origin.check_id }
+              : { check_index: draft.origin.check_index }
+            : {}),
           ...(draft.question_id ? { question_id: draft.question_id } : {}),
         }),
       });
@@ -238,7 +357,8 @@ function ClarificationPanel({
       setThread(updated);
       setDraft(null);
       attempt.current = null;
-      onSaved(updated.comparison);
+      onSaved(updated.comparison, draft.event_kind);
+      findingQuestion?.onClose();
     } catch (reason) {
       if (!mounted.current || controller.signal.aborted) return;
       if (reason instanceof ApiError && reason.status === 409) {
@@ -262,31 +382,132 @@ function ClarificationPanel({
     }
   }
 
-  const events = [...(thread?.events ?? [])].sort(
-    (a, b) => a.version - b.version,
-  );
+  const threadEvents = thread?.events ?? [];
+  const visibleEvents = findingQuestion
+    ? findingConversation(
+        threadEvents,
+        report,
+        requirementId,
+        checks,
+        findingQuestion.index,
+      )
+    : threadEvents;
+  const events = [...visibleEvents].sort((a, b) => a.version - b.version);
   const questions = events.filter((event) => event.event_kind === "question");
   const selectedQuestion = draft?.question_id
     ? questions.find((question) => question.event_id === draft.question_id)
     : null;
+  const conversation = (
+    <Box
+      component="ol"
+      aria-label="Recorded customer questions"
+      sx={{
+        m: 0,
+        p: 0,
+        listStyle: "none",
+        display: "grid",
+        gap: 1.5,
+      }}
+    >
+      {questions.map((question) => (
+        <Box
+          component="li"
+          key={question.event_id}
+          sx={{
+            p: 1.75,
+            border: "1px solid",
+            borderColor: "divider",
+            borderRadius: 2,
+            bgcolor: "#f8faff",
+            overflowWrap: "anywhere",
+          }}
+        >
+          <EventDetails
+            event={question}
+            showOrigin={!findingQuestion}
+            earlier={!sameAssessment(question, report)}
+            onView={
+              !findingQuestion &&
+              !draft &&
+              onViewCheck &&
+              linkedCheck(question, report, checks)
+                ? () => {
+                    pendingVisit.current = question;
+                    setExpanded(false);
+                  }
+                : undefined
+            }
+          />
+          {events
+            .filter(
+              (event) =>
+                event.event_kind === "customer_reply" &&
+                event.question_id === question.event_id,
+            )
+            .map((reply) => (
+              <Box
+                key={reply.event_id}
+                sx={{
+                  mt: 1.25,
+                  ml: { xs: 0, sm: 1 },
+                  p: 1.5,
+                  borderLeft: "3px solid #94b7a6",
+                  borderRadius: 1,
+                  bgcolor: "#edf6f1",
+                }}
+              >
+                <EventDetails
+                  event={reply}
+                  earlier={!sameAssessment(reply, report)}
+                />
+              </Box>
+            ))}
+          {!draft && (
+            <Button
+              size="small"
+              sx={{ mt: 0.75 }}
+              disabled={busy}
+              onClick={() => begin(question)}
+              id={`${panelId}-reply-${question.event_id}`}
+              aria-label={`Record reply to question ${question.version}`}
+            >
+              Record reply
+            </Button>
+          )}
+        </Box>
+      ))}
+    </Box>
+  );
   return (
     <>
-      <Button
-        size="small"
-        color="inherit"
-        aria-haspopup="dialog"
-        aria-expanded={expanded}
-        aria-controls={`${panelId}-dialog`}
-        startIcon={<QuestionAnswerOutlinedIcon fontSize="small" />}
-        onClick={() => setExpanded(true)}
-        sx={{ color: "text.secondary", whiteSpace: "nowrap" }}
-      >
-        Customer clarifications
-      </Button>
+      {!findingQuestion && (
+        <Button
+          size="small"
+          color="inherit"
+          aria-haspopup="dialog"
+          aria-expanded={expanded}
+          aria-controls={`${panelId}-dialog`}
+          startIcon={<QuestionAnswerOutlinedIcon fontSize="small" />}
+          onClick={() => setExpanded(true)}
+          sx={{ color: "text.secondary", whiteSpace: "nowrap" }}
+        >
+          Customer clarifications
+        </Button>
+      )}
       <Dialog
         open={expanded}
+        slotProps={{
+          transition: {
+            onExited: () => {
+              const event = pendingVisit.current;
+              pendingVisit.current = null;
+              const check = event && linkedCheck(event, report, checks);
+              if (check) onViewCheck?.(requirementId, check);
+            },
+          },
+        }}
         onClose={(_, reason) => {
-          if (!busy && reason !== "backdropClick") setExpanded(false);
+          if (reason !== "backdropClick") close();
         }}
         disableEscapeKeyDown={busy}
         aria-labelledby={`${panelId}-title`}
@@ -295,7 +516,7 @@ function ClarificationPanel({
         fullWidth
         PaperProps={{
           id: `${panelId}-dialog`,
-          sx: { maxHeight: "min(85dvh, 800px)" },
+          sx: { maxHeight: "min(85dvh, 800px)", ...narrowReportDialog },
         }}
       >
         <DialogTitle id={`${panelId}-heading`} sx={{ pr: 7, pb: 1.5 }}>
@@ -305,7 +526,7 @@ function ClarificationPanel({
           <IconButton
             aria-label="Close customer clarifications"
             disabled={busy}
-            onClick={() => setExpanded(false)}
+            onClick={close}
             sx={{ position: "absolute", right: 16, top: 16 }}
           >
             <CloseRoundedIcon />
@@ -314,11 +535,9 @@ function ClarificationPanel({
             id={`${panelId}-subtitle`}
             variant="body2"
             color="text.secondary"
-            sx={{ mt: 0.75 }}
+            sx={{ mt: 0.75, overflowWrap: "anywhere" }}
           >
-            {report.requirements.find(
-              (item) => item.requirement_id === requirementId,
-            )?.test_name ?? "Selected test"}
+            {selectedTest?.test_name ?? "Selected test"}
           </Typography>
         </DialogTitle>
         <DialogContent
@@ -328,17 +547,159 @@ function ClarificationPanel({
           dividers
           sx={{ px: { xs: 2, sm: 3 }, py: 2, overscrollBehavior: "contain" }}
         >
-          <Typography
-            variant="caption"
-            color="text.secondary"
-            display="block"
-            sx={{ mb: 1 }}
-          >
-            Lab staff can record questions and replies from email or phone
-            calls. Nothing is sent from here, and recorded replies do not change
-            the comparison.
-          </Typography>
-          {loading ? (
+          {findingQuestion && !draft && questions.length > 0 && (
+            <Box sx={{ mb: 1.5 }}>
+              <QuestionOrigin origin={questions[0].origin} />
+            </Box>
+          )}
+          {!findingQuestion && !draft && (
+            <Typography
+              variant="caption"
+              color="text.secondary"
+              display="block"
+              sx={{ mb: 1 }}
+            >
+              Log questions and replies from your email or phone conversations
+              with the customer.
+            </Typography>
+          )}
+          {draft && (
+            <Box
+              component="form"
+              ref={formRef}
+              aria-label={
+                draft.event_kind === "question"
+                  ? "Record question"
+                  : "Record customer reply"
+              }
+              onSubmit={(event) => {
+                event.preventDefault();
+                void save();
+              }}
+              sx={{
+                minWidth: 0,
+              }}
+            >
+              <Typography variant="subtitle2" fontWeight={700} sx={{ mb: 1.5 }}>
+                {draft.event_kind === "question"
+                  ? "Record a question"
+                  : "Record the customer's reply"}
+              </Typography>
+              {draft.event_kind === "question" && (
+                <Box sx={{ mb: 1.5 }}>
+                  {draft.origin ? (
+                    <QuestionOrigin origin={draft.origin} />
+                  ) : (
+                    <Alert severity="warning">
+                      This requirement changed. Reopen it in the comparison to
+                      record your question.
+                    </Alert>
+                  )}
+                </Box>
+              )}
+              {selectedQuestion && (
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  display="block"
+                  sx={{
+                    mb: 1.5,
+                    pl: 1.5,
+                    borderLeft: "2px solid",
+                    borderColor: "divider",
+                    overflowWrap: "anywhere",
+                  }}
+                >
+                  Reply to: {selectedQuestion.text}
+                </Typography>
+              )}
+              <Stack
+                component="fieldset"
+                disabled={busy}
+                inert={busy}
+                gap={1.5}
+                sx={{ m: 0, p: 0, border: 0, minWidth: 0 }}
+              >
+                {writeError && <Alert severity="warning">{writeError}</Alert>}
+                <TextField
+                  inputRef={textInputRef}
+                  autoFocus={Boolean(findingQuestion)}
+                  label={
+                    draft.event_kind === "question"
+                      ? "Question"
+                      : "Customer reply"
+                  }
+                  helperText={
+                    findingQuestion && draft.event_kind === "question"
+                      ? "Contact the customer separately."
+                      : undefined
+                  }
+                  value={draft.text}
+                  onChange={(event) => updateDraft("text", event.target.value)}
+                  multiline
+                  minRows={2}
+                  maxRows={5}
+                  required
+                  fullWidth
+                  size="small"
+                  inputProps={{ maxLength: 4000 }}
+                />
+                <TextField
+                  label="Contact (optional)"
+                  value={draft.contact}
+                  onChange={(event) =>
+                    updateDraft("contact", event.target.value)
+                  }
+                  fullWidth
+                  size="small"
+                  inputProps={{ maxLength: 300 }}
+                />
+              </Stack>
+              <Stack
+                direction="row"
+                justifyContent="flex-end"
+                gap={1}
+                sx={{ mt: 1 }}
+              >
+                <Button
+                  disabled={busy}
+                  onClick={() => {
+                    if (findingQuestion && !questions.length) {
+                      close();
+                      return;
+                    }
+                    cancelFocus.current = draft.question_id
+                      ? `${panelId}-reply-${draft.question_id}`
+                      : `${panelId}-record`;
+                    setDraft(null);
+                    attempt.current = null;
+                    setWriteError("");
+                  }}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  type="submit"
+                  variant="contained"
+                  size="small"
+                  disabled={
+                    busy ||
+                    loading ||
+                    !thread ||
+                    !draft.text.trim() ||
+                    (draft.event_kind === "question" && !draft.origin)
+                  }
+                >
+                  {busy
+                    ? "Saving…"
+                    : draft.event_kind === "question"
+                      ? "Save question"
+                      : "Save reply"}
+                </Button>
+              </Stack>
+            </Box>
+          )}
+          {loading || (!thread && !readError) ? (
             <Stack
               direction="row"
               alignItems="center"
@@ -391,78 +752,41 @@ function ClarificationPanel({
                         size="small"
                         variant="contained"
                         disabled={busy || !thread}
+                        id={`${panelId}-record`}
                         onClick={() => begin()}
                       >
-                        Record question
+                        {findingQuestion
+                          ? "Record another question"
+                          : "Record question"}
                       </Button>
                     </Stack>
                   )}
-                  <Box
-                    component="ol"
-                    aria-label="Recorded customer questions"
-                    sx={{
-                      m: 0,
-                      p: 0,
-                      listStyle: "none",
-                      display: "grid",
-                      gap: 1.5,
-                    }}
-                  >
-                    {questions.map((question) => (
-                      <Box
-                        component="li"
-                        key={question.event_id}
-                        sx={{
-                          p: 1.75,
-                          border: "1px solid",
-                          borderColor: "divider",
-                          borderRadius: 2,
-                          bgcolor: "#f8faff",
-                          overflowWrap: "anywhere",
-                        }}
+                  {draft ? (
+                    <Box
+                      component="details"
+                      open={Boolean(writeError) || undefined}
+                      sx={{
+                        mt: 2,
+                        borderTop: "1px solid",
+                        borderColor: "divider",
+                      }}
+                    >
+                      <Typography
+                        component="summary"
+                        variant="body2"
+                        color="primary.main"
+                        sx={{ py: 1.25, cursor: "pointer" }}
                       >
-                        <EventDetails
-                          event={question}
-                          comparisonId={report.comparison_id}
-                        />
-                        {events
-                          .filter(
-                            (event) =>
-                              event.event_kind === "customer_reply" &&
-                              event.question_id === question.event_id,
-                          )
-                          .map((reply) => (
-                            <Box
-                              key={reply.event_id}
-                              sx={{
-                                mt: 1.25,
-                                ml: { xs: 0, sm: 1 },
-                                p: 1.5,
-                                borderLeft: "3px solid #94b7a6",
-                                borderRadius: 1,
-                                bgcolor: "#edf6f1",
-                              }}
-                            >
-                              <EventDetails
-                                event={reply}
-                                comparisonId={report.comparison_id}
-                              />
-                            </Box>
-                          ))}
-                        <Button
-                          size="small"
-                          sx={{ mt: 0.75 }}
-                          disabled={busy || Boolean(draft)}
-                          onClick={() => begin(question)}
-                          aria-label={`Record reply to question ${question.version}`}
-                        >
-                          Record reply
-                        </Button>
-                      </Box>
-                    ))}
-                  </Box>
+                        View recorded conversation ({questions.length}{" "}
+                        {questions.length === 1 ? "question" : "questions"})
+                      </Typography>
+                      {conversation}
+                    </Box>
+                  ) : (
+                    conversation
+                  )}
                 </>
-              ) : (
+              ) : !draft ? (
                 <Box
                   sx={{
                     p: 2,
@@ -479,147 +803,132 @@ function ClarificationPanel({
                   >
                     No customer questions recorded for this test yet.
                   </Typography>
-                  {!draft && (
-                    <Button
-                      size="small"
-                      variant="contained"
-                      disabled={busy || !thread}
-                      onClick={() => begin()}
-                    >
-                      Record question
-                    </Button>
-                  )}
+                  <Button
+                    size="small"
+                    variant="contained"
+                    disabled={busy || !thread}
+                    id={`${panelId}-record`}
+                    onClick={() => begin()}
+                  >
+                    Record question
+                  </Button>
                 </Box>
-              )}
+              ) : null}
             </>
           )}
-          {draft && (
-            <Box
-              component="form"
-              ref={formRef}
-              aria-label={
-                draft.event_kind === "question"
-                  ? "Record question"
-                  : "Record customer reply"
-              }
-              onSubmit={(event) => {
-                event.preventDefault();
-                void save();
-              }}
-              sx={{
-                mt: 2,
-                p: 2,
-                border: "1px solid",
-                borderColor: "#c8d8ed",
-                borderRadius: 2,
-                bgcolor: "#f8faff",
-              }}
-            >
-              <Typography variant="subtitle2" fontWeight={700} sx={{ mb: 1.5 }}>
-                {draft.event_kind === "question"
-                  ? "Record a question"
-                  : "Record the customer's reply"}
-              </Typography>
-              {selectedQuestion && (
-                <Typography
-                  variant="caption"
-                  color="text.secondary"
-                  display="block"
-                  sx={{ mb: 1, overflowWrap: "anywhere" }}
-                >
-                  Reply to: {selectedQuestion.text}
-                </Typography>
-              )}
-              <Stack
-                component="fieldset"
-                disabled={busy}
-                inert={busy}
-                gap={1.5}
-                sx={{ m: 0, p: 0, border: 0, minWidth: 0 }}
-              >
-                {writeError && <Alert severity="warning">{writeError}</Alert>}
-                <TextField
-                  inputRef={textInputRef}
-                  label={
-                    draft.event_kind === "question"
-                      ? "Question"
-                      : "Customer reply"
-                  }
-                  value={draft.text}
-                  onChange={(event) => updateDraft("text", event.target.value)}
-                  multiline
-                  minRows={2}
-                  maxRows={5}
-                  required
-                  fullWidth
-                  size="small"
-                  inputProps={{ maxLength: 4000 }}
-                />
-                <TextField
-                  label="Contact (optional)"
-                  value={draft.contact}
-                  onChange={(event) =>
-                    updateDraft("contact", event.target.value)
-                  }
-                  fullWidth
-                  size="small"
-                  inputProps={{ maxLength: 300 }}
-                />
-              </Stack>
-              <Stack
-                direction="row"
-                justifyContent="flex-end"
-                gap={1}
-                sx={{ mt: 1 }}
-              >
-                <Button
-                  disabled={busy}
-                  onClick={() => {
-                    setDraft(null);
-                    attempt.current = null;
-                    setWriteError("");
-                  }}
-                >
-                  Cancel
-                </Button>
-                <Button
-                  type="submit"
-                  variant="contained"
-                  size="small"
-                  disabled={busy || loading || !thread || !draft.text.trim()}
-                >
-                  {busy
-                    ? "Saving…"
-                    : draft.event_kind === "question"
-                      ? "Save question"
-                      : "Save reply"}
-                </Button>
-              </Stack>
-            </Box>
-          )}
         </DialogContent>
-        <DialogActions sx={{ px: 3, py: 1.5 }}>
-          <Button disabled={busy} onClick={() => setExpanded(false)}>
-            Close
-          </Button>
-        </DialogActions>
+        {!draft && (
+          <DialogActions sx={{ px: 3, py: 1.5 }}>
+            <Button disabled={busy} onClick={close}>
+              Close
+            </Button>
+          </DialogActions>
+        )}
       </Dialog>
     </>
   );
 }
 
+function QuestionOrigin({
+  origin,
+  onView,
+}: {
+  origin?: CustomerQuestionOrigin | null;
+  onView?: () => void;
+}) {
+  if (origin?.scope !== "check")
+    return (
+      <Typography variant="caption" color="text.secondary">
+        {origin?.scope === "test" ? "Whole test" : "Origin not recorded"}
+      </Typography>
+    );
+  const generic = isGenericCheckLabel(origin.label);
+  const identity = generic
+    ? (origin.context && origin.context.length <= 72 && origin.context) ||
+      origin.requested ||
+      origin.context ||
+      origin.label
+    : origin.label;
+  const title =
+    generic && identity.length > 72
+      ? (identity
+          .slice(0, 72)
+          .replace(/\s+\S*$/u, "")
+          .trimEnd() || identity.slice(0, 72)) + "…"
+      : identity || "Requirement";
+  const details = [
+    ...new Set(
+      [origin.context, origin.requested].filter(
+        (value) => value && value !== title,
+      ),
+    ),
+  ].join(" · ");
+  return (
+    <Box sx={{ minWidth: 0 }}>
+      {onView ? (
+        <Button
+          size="small"
+          onClick={onView}
+          aria-label={`View requirement: ${title}`}
+          endIcon={<ArrowForwardRoundedIcon fontSize="inherit" />}
+          sx={{
+            p: 0,
+            textAlign: "left",
+            justifyContent: "flex-start",
+            minWidth: 0,
+            overflowWrap: "anywhere",
+          }}
+        >
+          Requirement · {title}
+        </Button>
+      ) : (
+        <Typography variant="body2" fontWeight={650}>
+          Requirement · {title}
+        </Typography>
+      )}
+      {details && (
+        <Typography
+          variant="caption"
+          color="text.secondary"
+          component="div"
+          sx={{ overflowWrap: "anywhere" }}
+        >
+          {details.length <= 120 ? (
+            details
+          ) : (
+            <details>
+              <summary style={{ cursor: "pointer" }}>
+                Requirement details
+              </summary>
+              <span>{details}</span>
+            </details>
+          )}
+        </Typography>
+      )}
+    </Box>
+  );
+}
+
 function EventDetails({
   event,
-  comparisonId,
+  earlier,
+  onView,
+  showOrigin = true,
 }: {
+  showOrigin?: boolean;
   event: CustomerClarificationEvent;
-  comparisonId: string;
+  earlier: boolean;
+  onView?: () => void;
 }) {
   return (
     <>
-      <Typography variant="body2" fontWeight={650}>
-        {event.event_kind === "question" ? "Question" : "Customer reply"}
-      </Typography>
+      {event.event_kind === "question" ? (
+        showOrigin && <QuestionOrigin origin={event.origin} onView={onView} />
+      ) : (
+        <Typography variant="body2" fontWeight={650}>
+          Customer reply
+        </Typography>
+      )}
       <Typography variant="body2" sx={{ mt: 0.25, whiteSpace: "pre-wrap" }}>
         {event.text}
       </Typography>
@@ -640,7 +949,7 @@ function EventDetails({
           Contact: {event.contact}
         </Typography>
       )}
-      {event.comparison_id !== comparisonId && (
+      {earlier && (
         <Typography variant="caption" color="text.secondary" display="block">
           From an earlier assessment of this source extraction.
         </Typography>
