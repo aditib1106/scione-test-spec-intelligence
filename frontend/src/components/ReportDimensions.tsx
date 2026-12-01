@@ -1,7 +1,8 @@
-import { Fragment, useRef, useState } from "react";
+import { Fragment, useId, useRef, useState, type ReactNode } from "react";
 import {
   Box,
   Divider,
+  Button,
   ButtonBase,
   Chip,
   IconButton,
@@ -12,7 +13,6 @@ import {
   TableCell,
   TableContainer,
   TableHead,
-  Tooltip,
   TableRow,
   Typography,
 } from "@mui/material";
@@ -29,13 +29,14 @@ import type {
 } from "../comparisonTypes";
 import type { PopoverActions } from "@mui/material";
 import ComparisonCheckSummary from "./ComparisonCheckSummary";
+import "./ReportDimensions.css";
 
 export type ReportDimension = "method" | "condition" | "criterion";
 type ResultState = "match" | "partial" | "gap" | "unknown" | "note" | "empty";
 
 const resultStyles = {
   match: { label: "Match", color: "#24745a", background: "#eaf5ee" },
-  partial: { label: "Partial match", color: "#a56817", background: "#fff2d7" },
+  partial: { label: "Partial match", color: "#815112", background: "#fff2d7" },
   gap: { label: "Gap", color: "#b34552", background: "#fdecef" },
   unknown: {
     label: "Needs information",
@@ -193,7 +194,11 @@ function ResultBadge({ state }: { state: ResultState }) {
   );
 }
 
-function contextLabel(check: ComparisonCheck, siblings: ComparisonCheck[]) {
+function contextLabel(
+  check: ComparisonCheck,
+  siblings: ComparisonCheck[],
+  sectionStage?: string | null,
+) {
   const phase =
     !check.stage || ["general", "measurement"].includes(check.stage)
       ? ""
@@ -228,7 +233,7 @@ function contextLabel(check: ComparisonCheck, siblings: ComparisonCheck[]) {
   return [
     ...new Set(
       [
-        phase,
+        check.stage === sectionStage ? "" : phase,
         step,
         temperatures.length === 1 ? temperatures[0] : "",
         claim?.configuration,
@@ -238,17 +243,131 @@ function contextLabel(check: ComparisonCheck, siblings: ComparisonCheck[]) {
   ].join(" · ");
 }
 
+// Long passages have one disclosure per parameter. Never shorten a confirmed gap:
+// the explanation of the limitation belongs beside the customer's requirement.
+function wordingPreview(text: string) {
+  if (text.length <= 165) return text;
+  const boundary = text.slice(0, 146).search(/\s+\S*$/u);
+  return boundary < 60 ? text : `${text.slice(0, boundary).trimEnd()}…`;
+}
+
+function ParameterRow({
+  check,
+  context,
+  outcome,
+}: {
+  check: ComparisonCheck;
+  context: string;
+  outcome: ReactNode;
+}) {
+  const [full, setFull] = useState(false);
+  const id = useId();
+  const candidates = check.declared ? [] : (check.candidate_lab_entries ?? []);
+  const texts = [
+    check.requested,
+    context,
+    check.declared ?? "",
+    ...candidates.flatMap((entry) => [entry.value, entry.context ?? ""]),
+  ];
+  const canShorten =
+    check.status !== "gap" &&
+    (candidates.length > 1 ||
+      texts.some((text) => wordingPreview(text) !== text));
+  const shorten = canShorten && !full;
+  const show = (text: string) => (shorten ? wordingPreview(text) : text);
+  const longPair = [
+    check.requested,
+    check.declared,
+    ...candidates.map((entry) => entry.value),
+  ].some((text) => text && text.length > 76);
+
+  return (
+    <TableRow
+      className={`reading-row${longPair ? " prose-row" : ""}`}
+      data-finding={check.status}
+    >
+      <TableCell className="field-name">
+        <Typography component="span" className="parameter-name">
+          {check.label}
+        </Typography>
+        {context && (
+          <Typography component="span" className="parameter-context">
+            {show(context)}
+          </Typography>
+        )}
+        {canShorten && (
+          <Button
+            size="small"
+            variant="text"
+            aria-expanded={full}
+            aria-controls={id + "-request " + id + "-lab"}
+            aria-label={`${full ? "Shorten" : "Show full"} wording for ${check.label}`}
+            onClick={() => setFull((value) => !value)}
+            sx={{ minHeight: 26, mt: 0.25, px: 0, fontSize: 12 }}
+          >
+            {full ? "Show less" : "Full wording"}
+          </Button>
+        )}
+      </TableCell>
+      <TableCell className="field-request" id={id + "-request"}>
+        <span className="mobile-column">Customer specification</span>
+        <span className="field-value">{show(check.requested)}</span>
+      </TableCell>
+      <TableCell className="field-lab" id={id + "-lab"}>
+        <span className="mobile-column">Lab capability</span>
+        {check.declared ? (
+          <span className="field-value">{show(check.declared)}</span>
+        ) : candidates.length ? (
+          <Stack gap={0.65}>
+            <Typography
+              component="span"
+              variant="caption"
+              fontWeight={600}
+              color="warning.dark"
+            >
+              Lab information to review
+            </Typography>
+            {(shorten ? candidates.slice(0, 1) : candidates).map((entry) => (
+              <Box key={entry.claim_id}>
+                <span className="field-value">{show(entry.value)}</span>
+                {entry.context && (
+                  <span className="parameter-context">
+                    {show(entry.context)}
+                  </span>
+                )}
+              </Box>
+            ))}
+            {shorten && candidates.length > 1 && (
+              <span className="parameter-context">
+                +{candidates.length - 1} more
+              </span>
+            )}
+          </Stack>
+        ) : (
+          <span className="missing-value">Not recorded</span>
+        )}
+      </TableCell>
+      <TableCell className="field-result">{outcome}</TableCell>
+    </TableRow>
+  );
+}
+
 export default function ReportDimensions({
   requirement,
+  attentionOnly,
   reasonSources,
   expanded,
   onToggle,
 }: {
   requirement: ComparisonRequirement;
+  attentionOnly: boolean;
   reasonSources?: Record<string, ReasonSource>;
   expanded: Partial<Record<ReportDimension, boolean>>;
   onToggle: (group: ReportDimension, open: boolean) => void;
 }) {
+  const [showOther, setShowOther] = useState<
+    Partial<Record<ReportDimension, boolean>>
+  >({});
   const [explanation, setExplanation] = useState<{
     anchor: HTMLElement;
     checks: ComparisonCheck[];
@@ -277,173 +396,52 @@ export default function ReportDimensions({
     });
   };
 
-  function reasonButton(checks: ComparisonCheck[]) {
-    if (!checks.some((check) => check.reason)) return null;
+  function resultControl(state: ResultState, checks: ComparisonCheck[]) {
+    const style = resultStyles[state];
+    if (!checks.some((check) => check.reason))
+      return <ResultBadge state={state} />;
     return (
-      <IconButton
-        size="small"
+      <ButtonBase
         aria-label={`Reason for ${checks.length === 1 ? checks[0].label : "method comparison"}`}
+        aria-description={style.label}
         title="Why this result?"
         onClick={(event) =>
           setExplanation({ anchor: event.currentTarget, checks })
         }
+        className="field-verdict"
         sx={{
-          color: "#456b93",
-          p: 0.6,
-          flexShrink: 0,
-          "&:hover": { bgcolor: "#edf3fb", color: "primary.main" },
+          color: style.color,
+          textAlign: "left",
+          justifyContent: "flex-start",
+          fontSize: 12.5,
+          fontWeight: 650,
+          gap: 0.65,
+          minHeight: 30,
+          borderRadius: 1,
+          "&:hover, &.Mui-focusVisible": { bgcolor: style.background },
+          "&.Mui-focusVisible": { outline: "2px solid", outlineOffset: 2 },
         }}
       >
-        <InfoOutlinedIcon sx={{ fontSize: 18 }} />
-      </IconButton>
+        <span>{style.label}</span>
+        <InfoOutlinedIcon aria-hidden sx={{ fontSize: 16, flexShrink: 0 }} />
+      </ButtonBase>
     );
-  }
-
-  function parameterRows(checks: ComparisonCheck[]) {
-    return checks.map((check, index) => {
-      const context = contextLabel(check, requirement.comparison.checks);
-      const candidates = check.candidate_lab_entries ?? [];
-      return (
-        <TableRow
-          key={`${check.parameter_id}-${index}`}
-          sx={{
-            display: { xs: "grid", sm: "table-row" },
-            gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)",
-            gap: { xs: 1.5, sm: 0 },
-            p: { xs: 2, sm: 0 },
-            bgcolor: check.status === "gap" ? "#fff8f3" : "#fbfcfe",
-            "& > td": { borderBottom: "1px solid #e8edf2" },
-          }}
-        >
-          <TableCell
-            sx={{
-              gridColumn: { xs: "1 / -1", sm: "auto" },
-              pl: { sm: "32px !important" },
-            }}
-          >
-            <Typography fontSize={13} fontWeight={600} lineHeight={1.55}>
-              {check.label}
-            </Typography>
-            {context && (
-              <Typography
-                fontSize={11.5}
-                color="text.secondary"
-                sx={{ mt: 0.5 }}
-              >
-                {context}
-              </Typography>
-            )}
-          </TableCell>
-          <TableCell>
-            <Typography
-              fontSize={11}
-              color="text.secondary"
-              sx={{ display: { xs: "block", sm: "none" }, mb: 0.5 }}
-            >
-              Customer specification
-            </Typography>
-            <Typography fontSize={13} lineHeight={1.6}>
-              {check.requested}
-            </Typography>
-          </TableCell>
-          <TableCell>
-            <Typography
-              fontSize={11}
-              color="text.secondary"
-              sx={{ display: { xs: "block", sm: "none" }, mb: 0.5 }}
-            >
-              Lab capability
-            </Typography>
-            {check.declared ? (
-              <Typography fontSize={13} lineHeight={1.6}>
-                {check.declared}
-              </Typography>
-            ) : candidates.length ? (
-              <Stack gap={0.75}>
-                {candidates.map((entry) => (
-                  <Box key={entry.claim_id}>
-                    <Typography fontSize={13} lineHeight={1.6}>
-                      {entry.value}
-                    </Typography>
-                    {entry.context && (
-                      <Typography variant="caption" color="text.secondary">
-                        {entry.context}
-                      </Typography>
-                    )}
-                  </Box>
-                ))}
-                <Tooltip title="Your lab has recorded this value, but its application to this requirement has not been confirmed. Open the result explanation for details.">
-                  <Typography
-                    component="span"
-                    variant="caption"
-                    tabIndex={0}
-                    sx={{
-                      color: "#946018",
-                      width: "fit-content",
-                      textDecoration: "underline dotted",
-                      textUnderlineOffset: 3,
-                      cursor: "help",
-                    }}
-                  >
-                    Lab information to review
-                  </Typography>
-                </Tooltip>
-              </Stack>
-            ) : (
-              <Typography fontSize={13} color="text.secondary">
-                Not recorded
-              </Typography>
-            )}
-          </TableCell>
-          <TableCell sx={{ gridColumn: { xs: "1 / -1", sm: "auto" } }}>
-            <Stack
-              direction="row"
-              gap={0.4}
-              alignItems="center"
-              sx={{ flexWrap: "nowrap" }}
-            >
-              <ResultBadge state={checkState(check)} />
-              {reasonButton([check])}
-            </Stack>
-          </TableCell>
-        </TableRow>
-      );
-    });
   }
 
   return (
     <>
-      <TableContainer sx={{ overflowX: "auto" }}>
+      <TableContainer sx={{ containerType: "inline-size" }}>
         <Table
           aria-label="Test capability comparison"
-          sx={{
-            display: { xs: "block", sm: "table" },
-            width: "100%",
-            tableLayout: "fixed",
-            "& th, & td": {
-              px: { xs: 0, sm: 2 },
-              py: { xs: 0.25, sm: 1.75 },
-              verticalAlign: "top",
-              borderColor: "#e3e9ee",
-              overflowWrap: "anywhere",
-            },
-            "& th": {
-              bgcolor: "#f6f8fb",
-              color: "#637487",
-              fontSize: 12,
-              fontWeight: 600,
-              py: 1.5,
-            },
-            "& td": { fontSize: 14, color: "#263747" },
-          }}
+          className="comparison-reading-table"
         >
           <colgroup>
             <col style={{ width: "22%" }} />
-            <col style={{ width: "28%" }} />
-            <col style={{ width: "28%" }} />
-            <col style={{ width: "22%" }} />
+            <col style={{ width: "29%" }} />
+            <col style={{ width: "29%" }} />
+            <col style={{ width: "var(--outcome-column)" }} />
           </colgroup>
-          <TableHead sx={{ display: { xs: "none", sm: "table-header-group" } }}>
+          <TableHead>
             <TableRow>
               <TableCell>Comparison</TableCell>
               <TableCell>Customer specification</TableCell>
@@ -451,63 +449,30 @@ export default function ReportDimensions({
               <TableCell>Result</TableCell>
             </TableRow>
           </TableHead>
-          <TableBody sx={{ display: { xs: "block", sm: "table-row-group" } }}>
-            <TableRow
-              sx={{
-                display: { xs: "grid", sm: "table-row" },
-                gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)",
-                gap: { xs: 1.5, sm: 0 },
-                p: { xs: 2, sm: 0 },
-              }}
-            >
-              <TableCell
-                sx={{
-                  gridColumn: { xs: "1 / -1", sm: "auto" },
-                  fontWeight: 650,
-                }}
-              >
-                Method
+          <TableBody>
+            <TableRow className="reading-row method-row">
+              <TableCell className="field-name">
+                <span className="parameter-name">Method</span>
               </TableCell>
-              <TableCell>
-                <Typography
-                  fontSize={11}
-                  color="text.secondary"
-                  sx={{ display: { xs: "block", sm: "none" }, mb: 0.5 }}
-                >
-                  Customer specification
-                </Typography>
-                <Box component="span">
+              <TableCell className="field-request">
+                <span className="mobile-column">Customer specification</span>
+                <span className="field-value">
                   {requestedMethods || "Not specified"}
-                </Box>
+                </span>
               </TableCell>
-              <TableCell>
-                <Typography
-                  fontSize={11}
-                  color="text.secondary"
-                  sx={{ display: { xs: "block", sm: "none" }, mb: 0.5 }}
+              <TableCell className="field-lab">
+                <span className="mobile-column">Lab capability</span>
+                <span
+                  className={declaredMethods ? "field-value" : "missing-value"}
                 >
-                  Lab capability
-                </Typography>
-                <Box component="span">
-                  {declaredMethods || (
-                    <Box component="span" sx={{ color: "text.secondary" }}>
-                      {methodState === "match"
-                        ? "Matching method listed"
-                        : "Not recorded"}
-                    </Box>
-                  )}
-                </Box>
+                  {declaredMethods ||
+                    (methodState === "match"
+                      ? "Matching method listed"
+                      : "Not recorded")}
+                </span>
               </TableCell>
-              <TableCell sx={{ gridColumn: { xs: "1 / -1", sm: "auto" } }}>
-                <Stack
-                  direction="row"
-                  gap={0.4}
-                  alignItems="center"
-                  sx={{ flexWrap: "nowrap" }}
-                >
-                  <ResultBadge state={methodState} />
-                  {reasonButton(methodChecks)}
-                </Stack>
+              <TableCell className="field-result">
+                {resultControl(methodState, methodChecks)}
               </TableCell>
             </TableRow>
           </TableBody>
@@ -516,74 +481,68 @@ export default function ReportDimensions({
               (check) => belongs(check) === key,
             );
             const open = Boolean(expanded[key]);
+            const firstStage = checks[0]?.stage;
+            const sectionStage =
+              checks.length > 1 &&
+              firstStage &&
+              !["general", "measurement"].includes(firstStage) &&
+              checks.every((check) => check.stage === firstStage)
+                ? firstStage
+                : null;
+            const actionable = checks.filter(
+              (check) => check.status === "gap" || check.status === "unknown",
+            );
+            const otherCount =
+              attentionOnly && actionable.length > 0
+                ? checks.length - actionable.length
+                : 0;
             const detailsId = `report-${requirement.requirement_id}-${key}-details`;
             return (
               <Fragment key={key}>
-                <TableBody
-                  sx={{ display: { xs: "block", sm: "table-row-group" } }}
-                >
-                  <TableRow
-                    sx={{
-                      display: { xs: "flex", sm: "table-row" },
-                      bgcolor: open ? "#f6f9fc" : "#fff",
-                    }}
-                  >
-                    <TableCell colSpan={3} sx={{ py: "0 !important", flex: 1 }}>
+                <TableBody>
+                  <TableRow>
+                    <TableCell className="dimension-cell" colSpan={4}>
                       <ButtonBase
                         aria-label={accessibleLabel}
                         aria-expanded={open}
                         aria-controls={detailsId}
                         onClick={() => onToggle(key, !open)}
-                        sx={{
-                          width: "100%",
-                          minHeight: 58,
-                          gap: 1,
-                          textAlign: "left",
-                          justifyContent: "flex-start",
-                          borderRadius: 1,
-                          "&.Mui-focusVisible": {
-                            outline: "2px solid #2456ca",
-                            outlineOffset: -3,
-                          },
-                        }}
+                        className="dimension-toggle"
                       >
-                        <ChevronRightRoundedIcon
-                          sx={{
-                            fontSize: 20,
-                            color: "#60758b",
-                            transform: open ? "rotate(90deg)" : undefined,
-                            transition: "transform 180ms ease",
-                          }}
-                        />
-                        <Box sx={{ py: 1 }}>
-                          <Typography fontSize={14} fontWeight={650}>
-                            {label}
-                          </Typography>
-                          {checks.length ? (
-                            <ComparisonCheckSummary
-                              label={`${label}: check breakdown`}
-                              checks={checks}
-                            />
-                          ) : (
+                        <Box className="dimension-heading">
+                          <ChevronRightRoundedIcon className="dimension-chevron" />
+                          <Box>
                             <Typography
-                              variant="caption"
-                              color="text.secondary"
+                              component="span"
+                              className="dimension-title"
                             >
-                              No requirements recorded
+                              {label}
+                              {open && sectionStage && (
+                                <span className="section-stage">
+                                  {" "}
+                                  · {sectionStage.replaceAll("_", " ")}
+                                </span>
+                              )}
                             </Typography>
-                          )}
+                            {checks.length ? (
+                              <ComparisonCheckSummary
+                                label={`${label}: check breakdown`}
+                                checks={checks}
+                              />
+                            ) : (
+                              <Typography
+                                variant="caption"
+                                color="text.secondary"
+                              >
+                                No requirements recorded
+                              </Typography>
+                            )}
+                          </Box>
+                        </Box>
+                        <Box className="dimension-outcome">
+                          <ResultBadge state={groupState(checks)} />
                         </Box>
                       </ButtonBase>
-                    </TableCell>
-                    <TableCell
-                      sx={{
-                        display: { xs: "flex", sm: "table-cell" },
-                        alignItems: "center",
-                        maxWidth: { xs: "52%", sm: "none" },
-                        py: "15px !important",
-                      }}
-                    >
-                      <ResultBadge state={groupState(checks)} />
                     </TableCell>
                   </TableRow>
                 </TableBody>
@@ -591,16 +550,56 @@ export default function ReportDimensions({
                   <TableBody
                     id={detailsId}
                     aria-label={`${requirement.test_name} ${accessibleLabel.toLowerCase()} comparison`}
-                    sx={{ display: { xs: "block", sm: "table-row-group" } }}
                   >
                     {checks.length ? (
-                      parameterRows(checks)
+                      checks.map((check, sourceIndex) => {
+                        if (
+                          otherCount &&
+                          !showOther[key] &&
+                          check.status !== "gap" &&
+                          check.status !== "unknown"
+                        )
+                          return null;
+                        return (
+                          <ParameterRow
+                            key={
+                              check.id ?? `${check.parameter_id}-${sourceIndex}`
+                            }
+                            check={check}
+                            context={contextLabel(
+                              check,
+                              requirement.comparison.checks,
+                              sectionStage,
+                            )}
+                            outcome={resultControl(checkState(check), [check])}
+                          />
+                        );
+                      })
                     ) : (
                       <TableRow>
                         <TableCell
                           colSpan={4}
                           sx={{ color: "text.secondary" }}
                         >{`No ${label.toLowerCase()} recorded for this test.`}</TableCell>
+                      </TableRow>
+                    )}
+                    {otherCount > 0 && (
+                      <TableRow>
+                        <TableCell colSpan={4}>
+                          <Button
+                            size="small"
+                            aria-expanded={Boolean(showOther[key])}
+                            onClick={() =>
+                              setShowOther((current) => ({
+                                ...current,
+                                [key]: !current[key],
+                              }))
+                            }
+                          >
+                            {showOther[key] ? "Hide" : "Show"} {otherCount}{" "}
+                            other {otherCount === 1 ? "check" : "checks"}
+                          </Button>
+                        </TableCell>
                       </TableRow>
                     )}
                   </TableBody>

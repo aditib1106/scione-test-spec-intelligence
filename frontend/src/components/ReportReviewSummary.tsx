@@ -21,6 +21,7 @@ import {
 } from "@mui/material";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import FileDownloadOutlinedIcon from "@mui/icons-material/FileDownloadOutlined";
+import { visuallyHidden } from "@mui/utils";
 import { request } from "../api";
 import {
   buildReviewSummary,
@@ -191,7 +192,13 @@ export default function ReportReviewSummary({
       maxWidth="lg"
       aria-labelledby={`${id}-title`}
       aria-describedby={`${id}-description`}
-      PaperProps={{ sx: { maxHeight: "90dvh" } }}
+      PaperProps={{
+        sx: {
+          maxHeight: "90dvh",
+          m: { xs: 1, sm: 4 },
+          width: { xs: "calc(100% - 16px)", sm: "calc(100% - 64px)" },
+        },
+      }}
     >
       <DialogTitle id={`${id}-heading`} sx={{ pr: 7 }}>
         <Box component="span" id={`${id}-title`}>
@@ -283,6 +290,7 @@ export default function ReportReviewSummary({
             </Stack>
             <TableContainer
               sx={{
+                containerType: "inline-size",
                 border: "1px solid",
                 borderColor: "divider",
                 borderRadius: 1.5,
@@ -295,6 +303,37 @@ export default function ReportReviewSummary({
                   minWidth: 800,
                   "& td": { verticalAlign: "top", py: 1.5 },
                   "& th": { bgcolor: "#f5f7fa", fontWeight: 700 },
+                  "@container (max-width: 799px)": {
+                    minWidth: 0,
+                    display: "block",
+                    "& thead": visuallyHidden,
+                    "& tbody": { display: "block" },
+                    "& tbody tr": {
+                      display: "grid",
+                      gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+                      gap: 1.25,
+                      p: 1.5,
+                      "&:not(:last-child)": {
+                        borderBottom: "1px solid",
+                        borderColor: "divider",
+                      },
+                    },
+                    "& tbody td": {
+                      minWidth: 0,
+                      maxWidth: "none",
+                      p: 0,
+                      border: 0,
+                      overflowWrap: "anywhere",
+                    },
+                    "& .summary-wide": { gridColumn: "1 / -1" },
+                    "& td[data-label]::before": {
+                      content: "attr(data-label)",
+                      display: "block",
+                      color: "text.secondary",
+                      typography: "caption",
+                      mb: 0.25,
+                    },
+                  },
                 }}
               >
                 <TableHead>
@@ -316,6 +355,7 @@ export default function ReportReviewSummary({
                       }}
                     >
                       <TableCell
+                        className="summary-wide"
                         sx={{
                           minWidth: 180,
                           maxWidth: 280,
@@ -329,7 +369,7 @@ export default function ReportReviewSummary({
                           {row.methods.join(" · ") || "Method not specified"}
                         </Typography>
                       </TableCell>
-                      <TableCell>
+                      <TableCell data-label="Finding">
                         <Chip
                           size="small"
                           label={findingLabels[row.machineStatus]}
@@ -345,7 +385,7 @@ export default function ReportReviewSummary({
                           variant="outlined"
                         />
                       </TableCell>
-                      <TableCell>
+                      <TableCell data-label="Your review">
                         <Typography variant="body2">
                           {row.inclusion === "excluded"
                             ? "Excluded from scope"
@@ -364,7 +404,11 @@ export default function ReportReviewSummary({
                           </Typography>
                         )}
                       </TableCell>
-                      <TableCell sx={{ minWidth: 150, maxWidth: 260 }}>
+                      <TableCell
+                        className="summary-wide"
+                        data-label="Follow-up"
+                        sx={{ minWidth: 150, maxWidth: 260 }}
+                      >
                         <Typography
                           variant="body2"
                           fontWeight={row.review ? 600 : 400}
@@ -389,7 +433,11 @@ export default function ReportReviewSummary({
                           </Typography>
                         )}
                       </TableCell>
-                      <TableCell sx={{ minWidth: 175 }}>
+                      <TableCell
+                        className="summary-wide"
+                        data-label="Customer clarifications"
+                        sx={{ minWidth: 175 }}
+                      >
                         <Typography
                           variant="body2"
                           color={

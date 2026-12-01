@@ -74,6 +74,7 @@ test("removing and restoring report scope persists without changing source extra
     await request.get(`/api/specifications/${id}`)
   ).json()) as SpecificationData;
   await page.goto(`/reports?document=${id}`);
+  await page.getByRole("button", { name: "All tests", exact: true }).click();
   const selected = page
     .getByRole("navigation", { name: "Requested tests" })
     .getByRole("button", { name: "Specular gloss", exact: true });
@@ -227,6 +228,7 @@ test("source-excluded tests link back to source review without offering a report
     if (request.method() === "POST") writes++;
   });
   await page.goto(`/reports?document=${id}`);
+  await page.getByRole("button", { name: "All tests", exact: true }).click();
   await page
     .getByRole("navigation", { name: "Requested tests" })
     .getByRole("button", { name: selected.test_name, exact: true })

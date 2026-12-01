@@ -131,6 +131,14 @@ test("saved review summary and CSV keep machine findings, exclusions and human d
   const reviewedRow = table
     .getByRole("row")
     .filter({ has: page.getByText(target.test_name, { exact: true }) });
+  if (info.project.name === "narrow") {
+    expect(
+      await table.evaluate((el) => {
+        const viewport = el.parentElement!;
+        return viewport.scrollWidth - viewport.clientWidth;
+      }),
+    ).toBeLessThanOrEqual(1);
+  }
   await expect(reviewedRow).toContainText("Reviewed");
   await expect(reviewedRow).toContainText("Ask customer");
   await expect(reviewedRow).toContainText(/awaiting.*reply/i);
@@ -168,6 +176,15 @@ test("saved review summary and CSV keep machine findings, exclusions and human d
     path: info.outputPath("saved-review-summary.png"),
     animations: "disabled",
   });
+  await dialog.getByRole("button", { name: "Close", exact: true }).click();
+  await page.getByRole("tab", { name: "PDF & download", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Review summary & CSV", exact: true })
+    .click();
+  await expect(dialog.getByRole("table").getByRole("row")).toHaveCount(
+    report.requirements.length + 1,
+  );
+  expect(writes).toBe(0);
 });
 
 test("summary rejects a foreign immutable snapshot without exposing or downloading it", async ({

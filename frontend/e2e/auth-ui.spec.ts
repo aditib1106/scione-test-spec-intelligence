@@ -180,7 +180,19 @@ test("lab review uses one analysis action and keeps model controls out of the in
     expect(route.request().postDataJSON().permission).toBe(true);
     await route.fulfill({ json: source });
   });
+  let showDocument!: () => void;
+  const initialDocument = new Promise<void>((resolve) => {
+    showDocument = resolve;
+  });
+  await page.route(`**/api/specifications/${id}`, async (route) => {
+    await initialDocument;
+    await route.fulfill({ json: source });
+  });
   await page.goto(`/specifications?document=${id}`);
+  await expect(
+    page.getByRole("button", { name: "Document actions", exact: true }),
+  ).toBeDisabled();
+  showDocument();
   await expect(await documentAction(page, "Analyze again")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(
@@ -199,6 +211,14 @@ test("lab review uses one analysis action and keeps model controls out of the in
   await expect.poll(() => analysisCalls).toBe(1);
   let reportReads = 0;
   let reportWrites = 0;
+  let showReport!: () => void;
+  const initialReport = new Promise<void>((resolve) => {
+    showReport = resolve;
+  });
+  await page.route(`**/api/comparisons/${id}`, async (route) => {
+    await initialReport;
+    await route.continue();
+  });
   page.on("request", (sent) => {
     const path = new URL(sent.url()).pathname;
     if (sent.method() === "GET" && path === `/api/comparisons/${id}`)
@@ -223,6 +243,8 @@ test("lab review uses one analysis action and keeps model controls out of the in
     name: "Reload saved report",
     exact: true,
   });
+  await expect(reloadSaved).toBeDisabled();
+  showReport();
   await expect(reloadSaved).toBeEnabled();
   await expect(
     page.getByText("Review test matching", { exact: true }),

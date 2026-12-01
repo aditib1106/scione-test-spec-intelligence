@@ -125,9 +125,29 @@ test("customer questions and manually recorded replies load on demand and preser
     .fill("Unsaved customer question");
   await form.getByRole("button", { name: "Cancel", exact: true }).click();
   expect(writes).toBe(0);
-  await panel
+  // A reviewer can tab into Contact immediately after the form mounts.
+  // Exercise that one-frame window before Playwright's action waiting.
+  const stayedInContact = await panel
     .getByRole("button", { name: "Record question", exact: true })
-    .click();
+    .evaluate((button) => {
+      const panel = button.closest('[role="dialog"]')!;
+      return new Promise<boolean>((resolve) => {
+        const observer = new MutationObserver(() => {
+          const contact = panel.querySelector<HTMLInputElement>("form input");
+          if (!contact) return;
+          observer.disconnect();
+          contact.focus();
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() =>
+              resolve(document.activeElement === contact),
+            ),
+          );
+        });
+        observer.observe(panel, { childList: true, subtree: true });
+        (button as HTMLButtonElement).click();
+      });
+    });
+  expect(stayedInContact).toBe(true);
   form = panel.getByRole("form", { name: "Record question", exact: true });
   await form
     .getByLabel("Question", { exact: false })
@@ -135,6 +155,12 @@ test("customer questions and manually recorded replies load on demand and preser
   await form
     .getByLabel("Contact (optional)", { exact: true })
     .fill("Customer materials engineer");
+  await expect(
+    form.getByLabel("Contact (optional)", { exact: true }),
+  ).toHaveValue("Customer materials engineer");
+  await expect(form.getByLabel("Question", { exact: false })).toHaveValue(
+    "Can the customer confirm the required reporting stage?",
+  );
   await form.screenshot({
     path: testInfo.outputPath("record-customer-question.png"),
     animations: "disabled",
@@ -179,6 +205,7 @@ test("customer questions and manually recorded replies load on demand and preser
     "question",
     "customer_reply",
   ]);
+  expect(saved.events[0].contact).toBe("Customer materials engineer");
   expect(saved.events[1].question_id).toBe(saved.events[0].event_id);
   const after = (await (await request.get(path)).json()) as ComparisonData;
   expect(after.requirements).toEqual(report.requirements);

@@ -12,11 +12,11 @@ const states = [
 export default function ComparisonCheckSummary({
   checks,
   label,
-  showBar = false,
+  quiet = false,
 }: {
   checks: ComparisonCheck[];
   label: string;
-  showBar?: boolean;
+  quiet?: boolean;
 }) {
   const counts = states.map((state) => ({
     ...state,
@@ -27,48 +27,43 @@ export default function ComparisonCheckSummary({
           !(state.status === "unknown" && check.kind === "source"),
     ).length,
   }));
-  const total = counts.reduce((sum, state) => sum + state.count, 0);
-  if (!total) return null;
+  const present = counts.filter((state) => state.count > 0);
+  if (!present.length) return null;
   return (
     <Box role="group" aria-label={label} sx={{ minWidth: 0 }}>
-      <Stack direction="row" gap={1.25} useFlexGap flexWrap="wrap">
-        {counts
-          .filter((state) => state.count > 0)
-          .map((state) => (
-            <Typography
-              key={state.status}
-              variant="caption"
-              sx={{ color: state.color, fontWeight: 650, lineHeight: 1.65 }}
-            >
-              {state.count}{" "}
-              {["gap", "source"].includes(state.status) && state.count !== 1
-                ? `${state.label}s`
-                : state.label}
-            </Typography>
-          ))}
+      <Stack
+        direction="row"
+        columnGap={quiet ? 0.75 : 1.25}
+        useFlexGap
+        flexWrap="wrap"
+      >
+        {present.map((state, index) => (
+          <Typography
+            key={state.status}
+            variant="caption"
+            sx={{
+              color: quiet ? "text.secondary" : state.color,
+              fontWeight: quiet ? 400 : 650,
+              fontVariantNumeric: "tabular-nums",
+              whiteSpace: "nowrap",
+              lineHeight: 1.55,
+              ...(quiet &&
+                index > 0 && {
+                  "&::before": {
+                    content: '"·"',
+                    mr: 0.75,
+                    color: "text.disabled",
+                  },
+                }),
+            }}
+          >
+            {state.count}{" "}
+            {["gap", "source"].includes(state.status) && state.count !== 1
+              ? `${state.label}s`
+              : state.label}
+          </Typography>
+        ))}
       </Stack>
-      {showBar && (
-        <Box
-          aria-hidden="true"
-          sx={{
-            display: "flex",
-            gap: "2px",
-            mt: 0.65,
-            height: 4,
-            borderRadius: 2,
-            overflow: "hidden",
-          }}
-        >
-          {counts
-            .filter((state) => state.count > 0)
-            .map((state) => (
-              <Box
-                key={state.status}
-                sx={{ flex: state.count, bgcolor: state.color }}
-              />
-            ))}
-        </Box>
-      )}
     </Box>
   );
 }

@@ -302,6 +302,77 @@ test("unconfirmed lab candidates are visible without being reported as matches",
   await expect(duration.getByText("Match", { exact: true })).toHaveCount(0);
 });
 
+test("long check wording stays available in place and a gap always shows the complete limitation", async ({
+  page,
+}, info) => {
+  const report = await mockReport(page, 0, true);
+  const [, gap, question] = report.requirements[0].comparison.checks;
+  gap.declared =
+    "The laboratory can prepare a panel with the customer's primer, record each conditioning step and supply an individual result for every marked position, but cannot operate the requested water jet above 50 °C.";
+  question.requested =
+    "Measure the exposure time for each panel after the jet stabilizes, record each individual reading with its specimen and lot identifier, and report the longest observed duration separately from the nominal setting.";
+  const full = question.requested;
+  const entries = question.candidate_lab_entries!;
+  entries.push({
+    ...entries[0],
+    claim_id: "different_stage",
+    value: "45 s",
+    context: "Air exposure",
+  });
+  const writes: string[] = [];
+  page.on("request", (req) => {
+    if (!["GET", "HEAD", "OPTIONS"].includes(req.method()))
+      writes.push(req.url());
+  });
+  await page.goto(`${base}/reports?document=summary-source`);
+  await page.getByRole("button", { name: "Conditions", exact: true }).click();
+  const group = page.getByRole("rowgroup", {
+    name: "Water jet adhesion conditions comparison",
+  });
+  await expect(group.getByText(gap.declared, { exact: true })).toBeVisible();
+  const row = group
+    .getByRole("row")
+    .filter({ has: page.getByText("Duration", { exact: true }) });
+  await expect(row.getByText(full, { exact: true })).toHaveCount(0);
+  await expect(
+    row.getByText("Lab information to review", { exact: true }),
+  ).toBeVisible();
+  const reveal = row.getByRole("button", {
+    name: "Show full wording for Duration",
+    exact: true,
+  });
+  await reveal.click();
+  await expect(row.getByText(full, { exact: true })).toBeVisible();
+  await expect(row.getByText("Air exposure", { exact: true })).toBeVisible();
+  const verdict = row.getByRole("button", {
+    name: "Reason for Duration",
+    exact: true,
+  });
+  await expect(verdict).toHaveText("Needs information");
+  await verdict.click();
+  await expect(
+    page.getByRole("dialog", { name: "Reason for Duration" }),
+  ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(verdict).toBeFocused();
+  await row
+    .getByRole("button", { name: "Shorten wording for Duration" })
+    .click();
+  await expect(reveal).toHaveAttribute("aria-expanded", "false");
+  await expect(row.getByText(full, { exact: true })).toHaveCount(0);
+  await group.scrollIntoViewIfNeeded();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth + 1,
+    ),
+  ).toBeTruthy();
+  await group.screenshot({
+    path: info.outputPath("long-comparison-reading.png"),
+    animations: "disabled",
+  });
+  expect(writes).toEqual([]);
+});
+
 test("result explanations show recorded evidence and distinguish AI assistance from field checks", async ({
   page,
 }, testInfo) => {
@@ -594,6 +665,7 @@ test("report expands conditions and criteria in their own groups", async ({
   await expect(conditionsButton).toHaveAttribute("aria-expanded", "true");
   await expect(criteriaButton).toHaveAttribute("aria-expanded", "true");
 
+  await page.getByRole("button", { name: "All tests", exact: true }).click();
   await list
     .getByRole("button", { name: "Specular gloss", exact: true })
     .click();
@@ -619,9 +691,7 @@ test("report expands conditions and criteria in their own groups", async ({
   await expect(
     page.getByRole("heading", { name: "Water jet adhesion", exact: true }),
   ).toHaveCount(0);
-  await page
-    .getByRole("button", { name: "Show all tests", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Clear search", exact: true }).click();
   await expect(list.getByRole("list").getByRole("button")).toHaveCount(2);
   await expect(search).toBeFocused();
   const widths = await page.evaluate(() => ({
@@ -852,6 +922,8 @@ test("refresh and result filtering preserve the review pane scroll position", as
   );
   await mockReport(page, 35);
   await page.goto(`${base}/reports?document=summary-source`);
+  // Use the full list of 35 conditions to exercise independent pane scrolling.
+  await page.getByRole("button", { name: "All tests", exact: true }).click();
   const conditions = page.getByRole("button", {
     name: "Conditions",
     exact: true,
@@ -931,6 +1003,21 @@ for (const viewport of [
     await expect(
       review.getByRole("button", { name: "Edit decision", exact: true }),
     ).toHaveClass(/MuiButton-outlined/);
+    if (viewport.width < 600) {
+      const method = pane.getByRole("row", { name: /Method.*ISO/ }).first();
+      await expect(method).toBeInViewport();
+      const choose = page.getByRole("button", {
+        name: "Choose test",
+        exact: true,
+      });
+      await choose.click();
+      await expect(list).toBeFocused();
+      await list
+        .getByRole("button", { name: "Water jet adhesion", exact: true })
+        .click();
+      await expect(pane).toBeFocused();
+      await expect(method).toBeInViewport();
+    }
     const scope = pane.getByRole("button", {
       name: "More test actions",
       exact: true,

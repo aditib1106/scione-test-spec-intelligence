@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import {
   Alert,
   Box,
@@ -114,13 +114,12 @@ function ClarificationPanel({
     };
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!expanded || !draft) return;
-    const frame = window.requestAnimationFrame(() => {
-      formRef.current?.scrollIntoView({ block: "start", behavior: "auto" });
-      textInputRef.current?.focus({ preventScroll: true });
-    });
-    return () => window.cancelAnimationFrame(frame);
+    // Set initial focus before the form is usable, so a quick move into
+    // Contact cannot be interrupted by a later focus change.
+    formRef.current?.scrollIntoView({ block: "start", behavior: "auto" });
+    textInputRef.current?.focus({ preventScroll: true });
   }, [expanded, draft?.event_kind, draft?.question_id]);
 
   useEffect(() => {
