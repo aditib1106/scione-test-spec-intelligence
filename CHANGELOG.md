@@ -7,6 +7,83 @@ the deployed commit and environment. Do not include credentials or private accou
 
 ## Unreleased
 
+### Reviewing a specification with the customer
+
+- **Open issues** groups identical wording shared by different tests on the
+  same page and at the same stage. Expand a passage to review each finding.
+  CSV export includes every filtered finding across all pages.
+- Finding details show the assessment reason first. Short values stay side by
+  side. Expand the evidence to read longer comparisons and open the cited PDF
+  page. The latest follow-up groups the decision, note and reviewer together.
+  Links to the customer conversation and lab record sit below the outcome action.
+- **Test review** records who reviewed a test and the lab's next step for it.
+  Staff can save a next step while the test is still awaiting review. Within
+  a finding, **Requirement follow-up** records questions and agreements about
+  just that requirement.
+- Questions logged from a finding keep its parameter and context in the test's
+  clarification log. Selecting the requirement returns to its row in the same
+  assessment. Reopening the finding gives access to its own questions and
+  replies. Questions from the test's log show **Whole test**.
+- **Review history** identifies changes to the test's status, plan and note.
+  **Test reviewed → Return test to review** reopens the test review with its
+  existing plan and individual agreements intact.
+- A reviewer can record a customer's waiver, an agreed gap or a clarification
+  for one finding. Recording and reopening an outcome now use a dialog with
+  the save and cancel actions in its footer. The Handled list, reopening, reviewer history and saved
+  exports keep that outcome tied to the assessment it came from. Technical
+  results and earlier exports retain their original meaning.
+- A missing method in the report can open a lab capability draft. Staff can
+  confirm the method and add the lab's actual conditions before saving.
+- Specification library search now includes extracted test names and method
+  codes. A match in an earlier version opens that version and test.
+
+### Specification uploads and capability forms
+
+- When a duplicate PDF has different details from those entered under **Save
+  under**, the form identifies the saved record and offers a choice. Its date,
+  version group, and previous reviews are preserved.
+- Lab capability validates a reference rate as one entry. Entering just a
+  currency or pricing basis now highlights the missing fields and keeps the
+  draft available for correction.
+- The PDF review editor now labels the customer requirement type **Test
+  specification**, matching the wording in the comparison.
+
+### PDF review reading space
+
+- The test selector searches the current review list by name or method code.
+  Selecting a result locates that test in the PDF.
+- Library and PDF review share the top navigation. The desktop sidebar is
+  narrower and can still collapse. Short test instructions and their acceptance
+  values can be read together, with the review buttons directly below them.
+- Longer tests retain the Conditions and Test specification tabs. Stage headings
+  group related measurements, and selecting a linked parameter locates its PDF
+  passage. Test name and method references are available under **View extraction evidence**.
+
+### Lab review dialogs and open issues
+
+- Open issues shows the visible range and page count, with Previous, Next and
+  direct page selection. In Comparison a single open finding opens its evidence
+  in place. Several open findings lead to that test’s filtered list.
+  A reviewer can record a question from the evidence panel and follow it up
+  in the test’s customer conversation. The saved comparison retains its findings.
+- Document notes link back to the cited PDF page. A failed test removal shows
+  the error in the dialog and keeps the draft available for retry.
+- The decision editor separates the follow-up plan from marking the assessment
+  reviewed. Customer questions and replies have a focused writing view with
+  the conversation available alongside the draft.
+- On phones, lab capability and catalog details show full values and context.
+  The removal confirmation identifies the method and rate of the selected entry.
+
+### Review meeting workflow
+
+- **Gap report → Open issues** brings gaps, clarification items and PDF checks
+  from all included tests into a filterable list. Open a finding to inspect the
+  saved customer requirement, lab declaration and reason, or jump to its exact
+  row in the comparison. Browsing the list uses the current report snapshot.
+- In PDF review, a linked parameter name locates its source passage. Multi-page
+  citations offer a page choice, and quoted passages from one page share one
+  page link. **Relocate** returns to the last selected citation.
+
 ### Lab workspace usability — 2026-11-30
 
 - PDF review shows the selected test and method together. Within a test,

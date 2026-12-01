@@ -1,8 +1,7 @@
 # Storage lifecycle and write amplification
 
-This describes the local November 24 update. It is not a record of deployment or
-production cleanup. Keep an independent backup of both MySQL and the application
-volume before deploying storage changes.
+This describes storage behavior through the December 1 local changes. Keep an
+independent backup of both MySQL and the application volume before deploying them.
 
 ## What is stored
 
@@ -15,6 +14,21 @@ the size of a developer's `local_data` directory is not the hosted MySQL size.
 Some information deliberately exists in several forms: the original source, a current
 queryable view and the historical inputs used by an assessment. Do not remove an old
 lab revision or machine assessment just because it is absent from the current UI.
+
+## Agreed actions on individual checks
+
+Each lab's business database has an append-only `check_disposition_events` table,
+installed by the additive `check_dispositions=1` migration. Each event records a
+specific frozen assessment, test and uniquely identified gap or unclear check.
+It stores the lab's decision, note, reviewer and UTC timestamp. Simultaneous edits
+use version checks. Retrying the same saved request returns the latest history.
+Reopening a check appends an event and preserves earlier decisions.
+
+The web report and its PDF and JSON exports show the latest manual outcome
+alongside the original technical finding. A changed assessment starts a separate
+decision history. Earlier export links continue to show the decisions captured
+when that export was saved. Each reviewed export freezes its manual data once and
+can share the same stored machine assessment. Its PDF is rendered on demand.
 
 ## Display-only capability chronology
 
@@ -75,6 +89,10 @@ an export-JSON measurement, not a claim that the whole MySQL volume shrinks by 9
 - Questions and replies are append-only records bound to the lab, document, extraction
   run and test. A reply cannot silently turn a gap into a match. Concurrent edits use
   thread versions; retrying the same save request does not insert another event.
+- Current question writers identify the whole test or a specific check. The server
+  resolves the check inside the saved assessment and stores its reference and a
+  short description in the existing event payload. Replies reference their original
+  question. Older payloads can have unknown origin. No backfill is required.
 - New assessment reviews capture a server-owned readable author label beside the
   stable actor ID. Existing review JSON is not backfilled, and carried-forward events
   retain their original label or absence. Renaming an account does not rewrite old

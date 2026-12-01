@@ -135,11 +135,21 @@ original model output. Changed source rows require fresh confirmation. Detailed 
 notes, sample plans and applicability are available on demand. The disabled OCR entry
 marks the future scanned-document adapter and makes no API call.
 
-**View extraction evidence** above the selected test opens saved PDF passages and
-sample instructions. In a gap report, the information icon beside a result opens
-**Why this result?** with the customer requirement, recorded lab capability, saved
-assessment reason and available source evidence. Recorded provenance identifies AI
-assistance or a field comparison when available. Opening these details does not run AI.
+In **PDF & review**, click the selected test name and type a name or method
+code to find another test. Search uses the current **Pending** or **All** list.
+Select a result to see its requirements. The PDF preview selects the test's
+first cited page when one is available.
+For a short instruction with just a few measurements, both appear together.
+Longer lists have separate tabs. Select **View extraction evidence** below the
+test name and method for their PDF references, saved passages and sample
+instructions. Select a linked parameter name to locate its passage.
+If the parameter cites several pages, select the page you want. **Relocate**
+returns to the selected citation after browsing the PDF.
+
+In a gap report, select the information icon beside a result to see its saved
+assessment reason. Short customer and lab values appear side by side. For longer
+passages, expand **Comparison & evidence** to read both values and follow the
+link to the cited PDF page. Labels identify the source of the reason when known.
 
 Gap report initially shows **Needs attention** when a specification has gaps
 or open questions. **All tests** includes the matched items. The report remembers
@@ -149,10 +159,60 @@ across those tests. Expand **Condition** or **Test specification** to compare th
 customer and lab values. Select **Full wording** for a shortened passage.
 On a phone, **Choose test** takes you to the list and selecting a test takes you
 back to its comparison.
-**Accept assessment** records the lab's review of the current findings.
-**Edit decision** records a follow-up plan and note, such as customer clarification,
-outsourcing or declining a test. Acceptance does not turn gaps or missing information
-into matches. Reviews belong to the exact saved assessment; changed inputs require a
+
+For a review meeting, open **Gap report → Open issues**. This lists individual
+gaps, requirements to clarify and source checks across the included tests.
+In **Comparison**, **View details** opens the one remaining check in place.
+When a test has several open checks, **View list** opens its filtered list.
+The **Open issues** tab also lets you browse the whole specification. Search by name
+or method code, or filter by test item, method and issue type. On a phone, tap
+**Filters** to see these choices. Each page lists up to ten entries. When different
+tests cite the same wording on the same PDF page and at the same stage, expand
+the passage to see each test and its own finding. **Next**,
+**Previous** and the page selector are above the list. **Clear filters** returns
+to the whole specification. **Review check** opens the saved evidence and available
+actions. On a current report, **Record question** opens an editable draft with the
+customer’s wording. **Save question** records it under that test’s **Customer
+clarifications**. Open the same finding again to see whether a question is
+awaiting a reply, record the customer's answer or ask another question about
+that requirement. A question opened from a requirement keeps its parameter,
+context and requested value even if you rewrite the question. Select its
+requirement link to return to the row in the current assessment. Earlier
+assessments keep their saved description. Questions entered directly in the test
+log are labelled **Whole test**. Older questions without a saved source show
+**Origin not recorded**. The lab contacts the customer separately and records the
+reply under the original question. Where a lab declaration is relevant, **Review
+lab capability** opens it in another tab. For a source check, **Review source PDF**
+opens the test in another tab and keeps your list in place. Select the test name
+at the top of the finding to open it in **Comparison**. Return to **Open issues** to resume the same filtered
+list. Recording a question or accepting a test-level assessment leaves the
+underlying finding visible.
+
+After discussing an individual finding, choose **Review check → Record agreed
+outcome**. Record what was clarified, waived for this job or accepted as a gap,
+and add the agreement note. The finding moves to **Handled**, where you can read
+the note, see who recorded it or reopen the follow-up. The technical comparison
+still describes the original request. **Export CSV** downloads one row per
+finding in the selected queue and filters, including rows on other pages. Use
+the Open list to prepare questions and the Handled list to hand off decisions.
+The saved PDF and JSON include the decisions recorded for that export.
+
+If a method is missing from the lab, **Add a lab capability** opens a draft with
+the requested test in view. Confirm the method and enter the settings or
+measurements your lab actually offers before saving. In **Specification library**
+you can also search a test name or method code and open the dated version where
+it was requested.
+
+Under **Test review**, choose **Mark test as reviewed** when you have read the
+selected test's assessment. Use **Set next step** to record what the lab plans
+to do with the whole test, such as contacting the customer or outsourcing it.
+You can save a plan while the test is still awaiting review. Choose **Edit next
+step** to update the plan. For an agreement about one requirement, open that
+finding and choose **Record agreed outcome** under **Requirement follow-up**.
+Select **Test reviewed → Return test to review** to revisit the test and retain
+its plan and notes. **Review history** shows when the review status, next step
+or note changed. To reopen one agreed finding, choose **Reopen follow-up** in
+that finding. Reviews belong to the exact saved assessment; changed inputs require a
 new review. Remove/restore changes report scope while keeping source data. Review
 history is a separate JSON export; the PDF remains an immutable assessment snapshot.
 **Review history → Related past reviews** looks up this lab's other documents with
@@ -171,12 +231,18 @@ material; a recorded resource alone does not establish method support. Test cata
 also offers a read-only **Methods** view for identifiers, aliases, editions and
 linked test items. Procedure/source files are shown as unrecorded when absent.
 
-Within one lab, uploading identical PDF bytes reopens its saved record using the
-current upload's filename, preserving company/version metadata and earlier analyses.
-**Analyze again** creates a new extraction run, not a customer revision. Save a new
-customer document under the existing specification family for revision history.
-Removing a version hides it from the normal Library; files and historical reports
-remain stored, and re-uploading the same PDF restores it.
+Each lab keeps one saved record per distinct PDF file content. When the same PDF
+is uploaded with a different family or specification date, the upload form shows
+the existing record so the reviewer can decide how to proceed. To correct a saved
+record, open it and choose **Edit details**. To add a customer revision, select
+the revised PDF and save it under the existing specification family.
+**Analyze again** creates another extraction run for the selected PDF.
+Removing a version hides it from the Library and preserves the file and its
+historical reports for restoration.
+
+A lab can leave a capability unpriced by leaving all three **Reference price**
+fields blank. To record a rate, enter the amount, currency and pricing basis
+together (for example, 125 USD per sample).
 
 Unknown prices, quantities, partner costs and lead times are not invented. A capability
 match means the lab can perform and assess the request; it does not predict whether

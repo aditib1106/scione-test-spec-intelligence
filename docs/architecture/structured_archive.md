@@ -18,6 +18,7 @@ repository behavior, not confirmation that an Unreleased change has been deploye
 | comparison_runs               | Immutable business assessment JSON and first-rendered PDF bytes                            |
 | assessment_review_events      | Append-only per-test processing decisions bound to an exact assessment and input fingerprint |
 | customer_clarification_events | Append-only questions and manually recorded replies, scoped to a lab, document, source run and test |
+| check_disposition_events | Versioned agreements and reopenings for a single gap or unclear check on one frozen lab assessment |
 | lab_workspaces                | Current SQL lab identity/version, scoped by a server-selected workspace ID                 |
 | lab_capability_entries        | Separate current capability/test/method/price declarations                                 |
 | lab_capability_creation       | Display-only first-known creation dates or undated removal markers; outside lab declarations |
@@ -292,7 +293,7 @@ resetting records or altering historical output.
 
 Schema versions are component-specific: the current archive uses `library=2` and
 `lab_storage=2`, with separate additive matching, reviewed-extraction, assessment-review,
-clarification and document-note components. Capability chronology adds only
+clarification, check-disposition and document-note components. Capability chronology adds only
 `lab_capability_creation=1`; its migration is included in `upgrade_lab_schema`, so the
 existing hosted startup, tenant-provisioning, CLI and local lazy-upgrade paths reach it.
 Run `scione database-upgrade` for a configured local business database before serving;
