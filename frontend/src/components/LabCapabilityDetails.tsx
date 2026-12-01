@@ -13,6 +13,7 @@ import {
   TableRow,
   Typography,
 } from "@mui/material";
+import "./LabReferenceDetails.css";
 import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
 import type { AtomicClaim, OperatingLimit } from "../types";
 
@@ -105,8 +106,9 @@ export default function LabCapabilityDetails({
             <Table
               size="small"
               aria-label={`${title} saved fields`}
+              className="lab-fields-detail"
               sx={{
-                minWidth: 560,
+                minWidth: { xs: 0, sm: 560 },
                 tableLayout: "fixed",
                 "& th": { bgcolor: "grey.50", py: 1.25 },
                 "& td": {
@@ -162,6 +164,7 @@ export default function LabCapabilityDetails({
                     <TableCell>
                       <Stack spacing={0.35}>
                         <Typography variant="body2">
+                          <span className="lab-stage-prefix">Applies to </span>
                           {claim.stage === "general"
                             ? "All stages"
                             : labelFor(claim.stage)}

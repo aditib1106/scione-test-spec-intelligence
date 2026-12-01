@@ -1,6 +1,6 @@
 import type { CatalogMethod } from "./types";
 
-function compactIdentifier(value: string) {
+export function compactIdentifier(value: string) {
   return value
     .normalize("NFKC")
     .toLowerCase()

@@ -1,5 +1,93 @@
 import { expect, test } from "@playwright/test";
-import type { CapabilitySubmission } from "../src/types";
+import type { CapabilitySubmission, LabProfile } from "../src/types";
+
+for (const firstField of ["Currency", "Pricing basis"] as const) {
+  test(`a lone ${firstField} stays in the pricing draft until completed or cleared`, async ({
+    page,
+    request,
+  }) => {
+    expect(
+      (
+        await request.post("/api/workspace/reset", {
+          data: { acknowledged: true },
+        })
+      ).ok(),
+    ).toBeTruthy();
+    await page.goto("/my-lab");
+    await page
+      .getByRole("button", { name: "Add a test", exact: true })
+      .first()
+      .click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("button", { name: "Create custom test" }).click();
+    await dialog.getByLabel(/^Custom test name/).fill("Reference rate fixture");
+    const price = dialog.getByLabel("Price", { exact: true });
+    const currency = dialog.getByLabel("Currency", { exact: true });
+    const basis = dialog.getByLabel("Pricing basis", { exact: true });
+    const first = firstField === "Currency" ? currency : basis;
+    const value = firstField === "Currency" ? "USD" : "per hour";
+    const save = dialog.getByRole("button", { name: "Save capability" });
+    const posts: CapabilitySubmission[] = [];
+    page.on("request", (sent) => {
+      if (
+        sent.method() === "POST" &&
+        new URL(sent.url()).pathname === "/api/lab/capabilities"
+      )
+        posts.push(sent.postDataJSON());
+    });
+    await first.fill(value);
+    for (const field of [price, currency, basis])
+      await expect(field).toHaveAttribute("required", "");
+    await save.click();
+    await expect(price).toBeFocused();
+    await expect(price).toHaveAttribute("aria-invalid", "true");
+    await expect(dialog.getByRole("alert")).toContainText("Add the price");
+    await expect(first).toHaveValue(value);
+    expect(posts).toHaveLength(0);
+
+    if (firstField === "Currency") {
+      await basis.fill("per hour");
+      await currency.fill("12");
+      for (const invalid of ["-1", "free"]) {
+        await price.fill(invalid);
+        await save.click();
+        await expect(dialog.getByRole("alert")).toContainText(
+          "non-negative price",
+        );
+        await expect(dialog.getByRole("alert")).toContainText(
+          "three-letter currency code",
+        );
+        await expect(price).toBeFocused();
+      }
+      expect(posts).toHaveLength(0);
+      await currency.fill("usd");
+      await price.fill("0");
+    } else {
+      await first.fill("");
+      await expect(dialog.getByRole("alert")).toHaveCount(0);
+      for (const field of [price, currency, basis])
+        await expect(field).not.toHaveAttribute("required");
+    }
+    await save.click();
+    await expect(dialog).not.toBeVisible();
+    const expectedRate =
+      firstField === "Currency"
+        ? { price: "0", currency: "USD", pricing_basis: "per hour" }
+        : { price: null, currency: null, pricing_basis: null };
+    expect(posts).toHaveLength(1);
+    expect(posts[0].capability).toMatchObject(expectedRate);
+    const savedLab: LabProfile = await (await request.get("/api/lab")).json();
+    const createdTest = savedLab.custom_tests?.find(
+      (test) => test.name === "Reference rate fixture",
+    );
+    expect(createdTest).toBeDefined();
+    expect(
+      savedLab.capabilities.find(
+        (entry) => entry.canonical_test_id === createdTest?.id,
+      ),
+    ).toMatchObject(expectedRate);
+  });
+}
 
 test("required markers follow declaration type without requiring both range bounds", async ({
   page,

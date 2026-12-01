@@ -36,6 +36,7 @@ import type {
 } from "../types";
 import { ApiError } from "../api";
 import { identifierMatcher } from "../identifierSearch";
+import type { ReportCapabilityDraft } from "../capabilityDraft";
 import CapabilityParameters from "../components/CapabilityParameters";
 import CapabilityResources from "../components/CapabilityResources";
 import { shortcutResources } from "../components/labResourceClaims";
@@ -125,6 +126,7 @@ interface Props {
   open: boolean;
   catalog: Catalog;
   initial?: Capability;
+  reportDraft?: ReportCapabilityDraft;
   onClose: () => void;
   onReload: () => void;
   onSave: (submission: CapabilitySubmission) => Promise<void>;
@@ -133,6 +135,7 @@ export default function CapabilityEditor({
   open,
   catalog,
   initial,
+  reportDraft,
   onClose,
   onReload,
   onSave,
@@ -152,6 +155,15 @@ export default function CapabilityEditor({
   const [price, setPrice] = useState("");
   const [currency, setCurrency] = useState("");
   const [basis, setBasis] = useState("");
+  const unchangedUnpricedRate =
+    initial != null &&
+    initial.price == null &&
+    !price.trim() &&
+    currency.trim() === (initial.currency ?? "") &&
+    basis.trim() === (initial.pricing_basis ?? "");
+  const pricingRequired =
+    !unchangedUnpricedRate &&
+    Boolean(price.trim() || currency.trim() || basis.trim());
   const [limitsEnabled, setLimitsEnabled] = useState(false);
   const [limits, setLimits] = useState<DraftLimit[]>([]);
   const [error, setError] = useState("");
@@ -191,6 +203,14 @@ export default function CapabilityEditor({
       delete next[key];
       return next;
     });
+  useEffect(() => {
+    if (pricingRequired) return;
+    setFieldErrors((current) => {
+      if (!current.price && !current.currency && !current.basis) return current;
+      const { price, currency, basis, ...remaining } = current;
+      return remaining;
+    });
+  }, [pricingRequired]);
   const clearMethodErrors = () =>
     setFieldErrors((current) =>
       Object.fromEntries(
@@ -225,18 +245,22 @@ export default function CapabilityEditor({
 
   useEffect(() => {
     if (!open) return;
-    const selectedTest = initial?.canonical_test_id ?? "";
+    const selectedTest =
+      initial?.canonical_test_id ?? reportDraft?.testId ?? "";
     const privateTest = catalog.tests.find(
-      (item) => item.id === selectedTest && item.id.startsWith("labtest_"),
+      (item) =>
+        initial && item.id === selectedTest && item.id.startsWith("labtest_"),
     );
     setTestId(selectedTest);
-    setCustomTest(Boolean(privateTest));
+    setCustomTest(Boolean(privateTest || reportDraft?.customName));
     setCustomTestId(privateTest?.id);
-    setCustomTestName(privateTest?.name ?? "");
+    setCustomTestName(privateTest?.name ?? reportDraft?.customName ?? "");
     setCustomTestDescription(privateTest?.description ?? "");
     setCustomTestAliases(privateTest?.aliases.map((alias) => alias.text) ?? []);
     setMethodIds(
-      initial?.method_ids.filter((id) => !id.startsWith("labmethod_")) ?? [],
+      initial?.method_ids.filter((id) => !id.startsWith("labmethod_")) ??
+        reportDraft?.methodIds ??
+        [],
     );
     setCustomMethods(
       catalog.methods
@@ -270,7 +294,7 @@ export default function CapabilityEditor({
     setSaving(false);
     submitting.current = false;
     // Refreshing workspace props must not erase an open draft; initialize by record ID.
-  }, [open, initial?.id]);
+  }, [open, initial?.id, reportDraft]);
 
   useEffect(() => {
     setDetailsReviewed(false);
@@ -355,11 +379,22 @@ export default function CapabilityEditor({
           `Field ${index + 1}: ${reason instanceof Error ? reason.message : "Check the conditions and measurements."}`;
       }
     });
-    if (Boolean(price.trim()) !== Boolean(currency.trim() && basis.trim())) {
+    if (pricingRequired) {
+      const amount = price.trim().replaceAll("_", "");
       if (!price.trim())
         problems.price = "Add the price, or clear the pricing fields.";
+      else if (
+        !/^[+-]?(?:\p{Nd}+(?:\.\p{Nd}*)?|\.\p{Nd}+)(?:e[+-]?\p{Nd}+)?$/iu.test(
+          amount,
+        ) ||
+        Number(amount) < 0
+      )
+        problems.price = "Enter a non-negative price, for example 125.50.";
       if (!currency.trim())
         problems.currency = "Add a currency with the price.";
+      else if (!/^[A-Z]{3}$/.test(currency.trim()))
+        problems.currency =
+          "Enter a three-letter currency code, for example USD.";
       if (!basis.trim()) problems.basis = "Add a pricing basis with the price.";
     }
     setFieldErrors(problems);
@@ -382,8 +417,8 @@ export default function CapabilityEditor({
       atomic_claims: atomicClaims,
       notes: notes.trim() || null,
       price: price.trim() || null,
-      currency: price.trim() ? currency.trim().toUpperCase() : null,
-      pricing_basis: price.trim() ? basis.trim() : null,
+      currency: currency.trim().toUpperCase() || null,
+      pricing_basis: basis.trim() || null,
     };
     try {
       await onSave({
@@ -439,9 +474,17 @@ export default function CapabilityEditor({
       scroll="paper"
     >
       <DialogTitle sx={{ pb: 1 }}>
-        {initial ? "Edit capability" : "Add a test"}
+        {initial
+          ? "Edit capability"
+          : reportDraft
+            ? "Add lab capability"
+            : "Add a test"}
         <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
-          Choose a test, then record what your lab can perform and report.
+          {reportDraft
+            ? `Requested in this report: ${[reportDraft.sourceName, ...reportDraft.requestedMethods].join(" · ")}`
+            : initial
+              ? "Update the methods, operating conditions and measurements for this test."
+              : "Choose a test, then record what your lab can perform and report."}
         </Typography>
       </DialogTitle>
       <DialogContent ref={contentRef} dividers sx={{ bgcolor: "grey.50" }}>
@@ -776,7 +819,6 @@ export default function CapabilityEditor({
               )}
             </Box>
           </Box>
-          <CapabilityResources claims={claims} onChange={updateClaims} />
           <CapabilityParameters
             claims={claims}
             onChange={updateClaims}
@@ -790,6 +832,7 @@ export default function CapabilityEditor({
               ]),
             )}
           />
+          <CapabilityResources claims={claims} onChange={updateClaims} />
           {declarationChanged && (
             <Alert
               severity={fieldErrors.details ? "error" : "warning"}
@@ -1059,7 +1102,7 @@ export default function CapabilityEditor({
             >
               <TextField
                 label="Price"
-                required={Boolean(currency.trim() && basis.trim())}
+                required={pricingRequired}
                 error={Boolean(fieldErrors.price)}
                 helperText={fieldErrors.price}
                 value={price}
@@ -1073,7 +1116,7 @@ export default function CapabilityEditor({
               />
               <TextField
                 label="Currency"
-                required={Boolean(price.trim())}
+                required={pricingRequired}
                 error={Boolean(fieldErrors.currency)}
                 helperText={fieldErrors.currency}
                 value={currency}
@@ -1087,7 +1130,7 @@ export default function CapabilityEditor({
               />
               <TextField
                 label="Pricing basis"
-                required={Boolean(price.trim())}
+                required={pricingRequired}
                 error={Boolean(fieldErrors.basis)}
                 helperText={fieldErrors.basis}
                 value={basis}

@@ -108,6 +108,9 @@ test("lab can create, edit and delete a private test without a standard code", a
     })
     .click();
   const confirmation = page.getByRole("dialog");
+  await expect(
+    confirmation.getByText("Internal mandrel procedure", { exact: true }),
+  ).toBeVisible();
   await expect(confirmation).toContainText(
     "Previously saved reports will be kept.",
   );

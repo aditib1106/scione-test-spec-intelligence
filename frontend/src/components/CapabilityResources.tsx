@@ -39,8 +39,7 @@ export default function CapabilityResources({
         color="text.secondary"
         sx={{ mt: 0.5, mb: 2 }}
       >
-        Available for this test. Equipment categories are enough; no vendor or
-        model needed.
+        List equipment by category and any supplies your lab provides.
       </Typography>
       <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
         {(["equipment", "supplies"] as CapabilityResource[]).map((type) => {
@@ -68,10 +67,10 @@ export default function CapabilityResources({
               }
               helperText={
                 multiple
-                  ? "Multiple entries are recorded in Operating conditions below."
+                  ? "Edit these entries individually under Operating conditions."
                   : type === "equipment"
                     ? "Separate categories with semicolons or new lines."
-                    : "Testing supplies, not the customer's specimen material. Clear to remove."
+                    : "Enter supplies your lab provides, such as test tape or deionized water."
               }
             />
           );

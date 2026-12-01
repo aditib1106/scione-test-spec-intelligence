@@ -23,7 +23,9 @@ import {
   ToggleButton,
   ToggleButtonGroup,
   Typography,
+  useMediaQuery,
 } from "@mui/material";
+import "../components/LabReferenceDetails.css";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import type { PageProps } from "../types";
 import { identifierMatcher } from "../identifierSearch";
@@ -68,6 +70,7 @@ function VisibilityBadge({
 
 export default function TestCatalog({ workspace }: PageProps) {
   const { catalog } = workspace;
+  const narrow = useMediaQuery("(max-width: 599px)");
   const [query, setQuery] = useState("");
   const [view, setView] = useState("all");
   const [catalogView, setCatalogView] = useState<"tests" | "methods">("tests");
@@ -152,7 +155,12 @@ export default function TestCatalog({ workspace }: PageProps) {
   const selected = catalog.tests.find((test) => test.id === selectedId);
   const selectedMethod = methodById.get(selectedMethodId ?? "");
   const selectedMethods =
-    selected?.method_ids.map((id) => methodById.get(id)).filter(Boolean) ?? [];
+    selected?.method_ids
+      .map((id) => methodById.get(id))
+      .filter((method) => method !== undefined) ?? [];
+  const privateMethodsInSelection = selectedMethods.some((method) =>
+    privateMethod(method.id),
+  );
 
   return (
     <Box sx={{ maxWidth: 1440, mx: "auto", px: { xs: 2, md: 4 }, py: 3 }}>
@@ -503,36 +511,26 @@ export default function TestCatalog({ workspace }: PageProps) {
       </Typography>
       <Dialog
         open={Boolean(selected)}
+        fullScreen={narrow}
         onClose={() => setSelectedId(null)}
         aria-labelledby="catalog-test-title"
         maxWidth="md"
         fullWidth
       >
         <DialogTitle id="catalog-test-heading" sx={{ pb: 1 }}>
-          <Typography variant="overline" color="text.secondary">
-            Test reference
-          </Typography>
+          <Stack direction="row" alignItems="center" gap={1}>
+            <Typography variant="overline" color="text.secondary">
+              Test reference
+            </Typography>
+            {selected && (
+              <VisibilityBadge isPrivate={privateTest(selected.id)} />
+            )}
+          </Stack>
           <Typography variant="h6" component="div" id="catalog-test-title">
             {selected?.name}
           </Typography>
         </DialogTitle>
         <DialogContent dividers>
-          {selected && (
-            <Stack
-              direction="row"
-              spacing={1}
-              alignItems="center"
-              flexWrap="wrap"
-              sx={{ mb: 2 }}
-            >
-              <VisibilityBadge isPrivate={privateTest(selected.id)} />
-              <Typography variant="body2" color="text.secondary">
-                {privateTest(selected.id)
-                  ? "This test is visible only within your lab."
-                  : "A shared reference test. Private methods are visible only within your lab."}
-              </Typography>
-            </Stack>
-          )}
           {selected?.description && (
             <Typography variant="body2" color="text.secondary" sx={{ mb: 2.5 }}>
               {selected.description}
@@ -559,11 +557,26 @@ export default function TestCatalog({ workspace }: PageProps) {
           <Typography variant="subtitle2" sx={{ mb: 1 }}>
             Associated methods
           </Typography>
+          {selectedMethods.length > 0 &&
+            ((selected && privateTest(selected.id)) ||
+              privateMethodsInSelection) && (
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                display="block"
+                sx={{ mb: 1 }}
+              >
+                {privateMethodsInSelection
+                  ? "Methods marked private are visible only within your lab. Other methods are shared."
+                  : "These methods are in the shared catalog."}
+              </Typography>
+            )}
           <TableContainer>
             <Table
               size="small"
               aria-label="Selected test methods"
-              sx={{ minWidth: 500 }}
+              className="catalog-methods-detail"
+              sx={{ minWidth: { xs: 0, sm: 500 } }}
             >
               <TableHead>
                 <TableRow>
@@ -573,26 +586,27 @@ export default function TestCatalog({ workspace }: PageProps) {
               </TableHead>
               <TableBody>
                 {selectedMethods.map((method) => (
-                  <TableRow key={method!.id}>
-                    <TableCell sx={{ verticalAlign: "top", minWidth: 165 }}>
+                  <TableRow key={method.id}>
+                    <TableCell
+                      sx={{
+                        verticalAlign: "top",
+                        minWidth: { xs: 0, sm: 165 },
+                      }}
+                    >
                       <Typography variant="body2" fontWeight={600}>
-                        {method!.identifier || method!.name}
+                        {method.identifier || method.name}
                       </Typography>
-                      <Box sx={{ mt: 0.75 }}>
-                        <VisibilityBadge
-                          isPrivate={privateMethod(method!.id)}
-                        />
-                      </Box>
+                      {privateMethod(method.id) && (
+                        <Box sx={{ mt: 0.5 }}>
+                          <VisibilityBadge isPrivate />
+                        </Box>
+                      )}
                     </TableCell>
                     <TableCell>
-                      <Typography variant="body2">{method!.name}</Typography>
+                      <Typography variant="body2">{method.name}</Typography>
                       <Typography variant="caption" color="text.secondary">
-                        {[
-                          ...new Set(
-                            method!.aliases.map((alias) => alias.text),
-                          ),
-                        ]
-                          .filter((text) => text !== method!.identifier)
+                        {[...new Set(method.aliases.map((alias) => alias.text))]
+                          .filter((text) => text !== method.identifier)
                           .join(" · ")}
                       </Typography>
                     </TableCell>

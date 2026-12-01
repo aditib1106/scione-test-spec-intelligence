@@ -802,6 +802,7 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
       <Dialog
         open={Boolean(viewed)}
         onClose={() => setViewingId(null)}
+        fullScreen={compact}
         maxWidth="md"
         fullWidth
       >
@@ -817,7 +818,14 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
             ? (tests.get(viewed.canonical_test_id)?.name ?? "Lab capability")
             : "Lab capability"}
         </DialogTitle>
-        <DialogContent dividers sx={{ bgcolor: "grey.50", py: 2.5 }}>
+        <DialogContent
+          dividers
+          sx={{
+            bgcolor: "grey.50",
+            px: { xs: 1.5, sm: 3 },
+            py: { xs: 1.5, sm: 2.5 },
+          }}
+        >
           {viewed && (
             <Stack spacing={1.75}>
               <Stack
@@ -1018,9 +1026,40 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
                 ? tests.get(deletingCapability.canonical_test_id)?.name
                 : ""}
             </Typography>
+            {deletingCapability && (
+              <Box
+                component="dl"
+                sx={{
+                  display: "grid",
+                  gridTemplateColumns: "auto 1fr",
+                  columnGap: 2,
+                  rowGap: 0.5,
+                  m: 0,
+                  "& dt": { color: "text.secondary", typography: "body2" },
+                  "& dd": {
+                    m: 0,
+                    typography: "body2",
+                    overflowWrap: "anywhere",
+                  },
+                }}
+              >
+                <Box component="dt">Method</Box>
+                <Box component="dd">
+                  {deletingCapability.method_ids
+                    .map(
+                      (id) =>
+                        methods.get(id)?.identifier || methods.get(id)?.name,
+                    )
+                    .filter(Boolean)
+                    .join(" · ") || "No method recorded"}
+                </Box>
+                <Box component="dt">Reference price</Box>
+                <Box component="dd">{referenceRate(deletingCapability)}</Box>
+              </Box>
+            )}
             <Typography variant="body2" color="text.secondary">
-              This removes the test from your current lab capability. Previously
-              saved reports will be kept.
+              This removes the selected entry from {lab.name}. Previously saved
+              reports will be kept.
             </Typography>
           </Stack>
         </DialogContent>
@@ -1069,12 +1108,14 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
             )}
             <TextField
               label="Lab name"
+              disabled={savingProfile}
               value={profileName}
               onChange={(e) => setProfileName(e.target.value)}
               required
             />
             <TextField
               label="Description"
+              disabled={savingProfile}
               value={profileDescription}
               onChange={(e) => setProfileDescription(e.target.value)}
               multiline

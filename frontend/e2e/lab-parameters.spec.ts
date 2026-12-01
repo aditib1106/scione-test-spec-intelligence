@@ -276,6 +276,15 @@ test("lab parameter edits persist and unrelated edits preserve declared facts", 
     name: "Operating conditions saved fields",
   });
   await expect(table.getByText("Cut spacing", { exact: true })).toBeVisible();
+  await expect
+    .poll(() =>
+      table.evaluate(
+        (element) =>
+          element.getBoundingClientRect().width -
+          element.parentElement!.clientWidth,
+      ),
+    )
+    .toBeLessThanOrEqual(1);
   await expect(table.getByText("1–7 mm", { exact: true })).toBeVisible();
   await expect(table.getByText("Steel panels", { exact: true })).toBeVisible();
   await expect(
