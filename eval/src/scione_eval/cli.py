@@ -35,6 +35,10 @@ def main(argv: list[str] | None = None) -> int:
     cv = sub.add_parser("coverage", help="can the product's registry express the key at all?")
     cv.add_argument("--key", required=True)
     cv.add_argument("--out", required=True)
+    st = sub.add_parser("stability", help="compare several runs of the same documents")
+    st.add_argument("--runs", required=True, nargs="+",
+                    help="two or more result folders from `extract`")
+    st.add_argument("--out", required=True)
 
     a = ap.parse_args(argv)
     if a.cmd == "compare":
@@ -49,6 +53,16 @@ def main(argv: list[str] | None = None) -> int:
         _write_csv(out / "comparison_checks.csv",
                    [{"spec": r["spec"], "req_id": r["req_id"], **c}
                     for r in rows for c in r["checks"]])
+        print(json.dumps(summary, indent=2, ensure_ascii=False))
+        return 0
+    if a.cmd == "stability":
+        from .stability import compare
+        summary = compare(a.runs)
+        out = Path(a.out)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "stability_summary.json").write_text(
+            json.dumps(summary, indent=2, ensure_ascii=False))
+        _write_csv(out / "stability_per_run.csv", summary["per_run"])
         print(json.dumps(summary, indent=2, ensure_ascii=False))
         return 0
     if a.cmd == "coverage":
