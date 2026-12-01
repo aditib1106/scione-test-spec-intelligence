@@ -278,13 +278,27 @@ class SpecResult:
     fact_rows: list[dict]
 
 
+def _cited_page(req: Req) -> int | None:
+    """The page this requirement points at: the one most of its facts cite.
+
+    The judge's page check opens this page and looks for the requirement, so a
+    requirement whose facts cite no page at all is not checkable and returns
+    None rather than a guess.
+    """
+    pages = [f.page for f in req.facts if f.page is not None]
+    if not pages:
+        return None
+    return max(sorted(set(pages)), key=pages.count)
+
+
 def score_spec(spec_id: str, pred: list[Req], key: list[Req]) -> SpecResult:
     req_rows, fact_rows = [], []
     ra = align(pred, key, _req_similarity, minimum=0.4)
     for p, e, sim in ra.pairs:
         req_rows.append({"spec": spec_id, "req": e.ident, "status": "found", "item": e.item,
                          "method_ok": method_ok(p.methods, e.methods), "pred_id": p.ident,
-                         "pred_methods": "; ".join(p.methods), "key_methods": "; ".join(e.methods)})
+                         "pred_methods": "; ".join(p.methods), "key_methods": "; ".join(e.methods),
+                         "pred_page": _cited_page(p)})
         fa = align(p.facts, e.facts, _fact_similarity, minimum=0.45)
         for pf, ef, _ in fa.pairs:
             row = {"spec": spec_id, "req": e.ident, "fact": ef.ident, "kind": ef.kind,
@@ -319,7 +333,8 @@ def score_spec(spec_id: str, pred: list[Req], key: list[Req]) -> SpecResult:
                               "note": "requirement not found"})
     for p in ra.unmatched_predicted:
         req_rows.append({"spec": spec_id, "req": p.ident, "status": "added", "item": p.item,
-                         "pred_methods": "; ".join(p.methods)})
+                         "pred_methods": "; ".join(p.methods),
+                         "pred_page": _cited_page(p)})
         for pf in p.facts:
             fact_rows.append({"spec": spec_id, "req": p.ident, "fact": pf.ident, "kind": pf.kind,
                               "parameter": "", "status": "added",
