@@ -98,3 +98,28 @@ def test_a_claim_with_no_usable_number_does_not_crash():
     claims = _claims(Req("R1", "t", ["M"], facts, [1]))
     assert [c["operator"] for c in claims] == ["text", "text"]
     assert claims[0]["text_value"] == "Hold the specimen."
+
+
+def test_end_to_end_rows_score_against_the_key_requirement_id():
+    """A reported requirement carries its own generated id. The verdict key is
+    keyed by the answer key's ids, so scoring has to follow key_req_id."""
+    from scione_eval.comparison import VerdictKey, score_rows
+
+    key = VerdictKey({"CSP-EN-301-R1": {"reviewed": True, "verdict": "covered"}})
+    rows = [{"req_id": "model_generated_7a3f", "key_req_id": "CSP-EN-301-R1",
+             "verdict": "covered", "direction": "agree", "checks": []}]
+    out = score_rows(rows, key)
+    assert out["requirements_scored"] == 1
+    assert out["requirements_unreviewed"] == 0
+    assert out["agreement"]["right"] == 1
+
+
+def test_a_requirement_never_reported_shows_in_the_verdict_mix():
+    from scione_eval.comparison import VerdictKey, score_rows
+
+    key = VerdictKey({"CSP-EN-301-R1": {"reviewed": True, "verdict": "covered"}})
+    rows = [{"req_id": "CSP-EN-301-R1", "verdict": "not_reported",
+             "direction": "not_reported", "checks": []}]
+    out = score_rows(rows, key)
+    assert out["verdict_mix"]["not_reported"] == 1
+    assert sum(out["verdict_mix"].values()) == out["requirements_seen"]

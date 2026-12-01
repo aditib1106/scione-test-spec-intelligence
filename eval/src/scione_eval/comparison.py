@@ -91,9 +91,22 @@ def direction(system: str, expected: str | None) -> str | None:
     return "disagree_other"
 
 
+def _key_id(row: dict) -> str:
+    """The answer key's id for this row.
+
+    Driven from the key the two are the same. End-to-end the row is a
+    requirement the system reported, carrying its own generated id, and the
+    verdict key knows nothing about that id: the key requirement it aligned to
+    is in `key_req_id`. Looking up the wrong one silently scores nothing, which
+    is what it did -- 1 of 28 rows, and that one only because it was a
+    requirement the system never reported.
+    """
+    return row.get("key_req_id") or row["req_id"]
+
+
 def score_rows(rows: list[dict], key: VerdictKey) -> dict:
     """rows: one per requirement, each with req_id, verdict, checks."""
-    scored = [r for r in rows if key.expected(r["req_id"]) is not None]
+    scored = [r for r in rows if key.expected(_key_id(r)) is not None]
     agree = sum(r["direction"] == "agree" for r in scored)
     counts = {d: sum(r["direction"] == d for r in scored)
               for d in ("agree", "abstained", "false_supported", "false_gap", "disagree_other")}
@@ -103,8 +116,8 @@ def score_rows(rows: list[dict], key: VerdictKey) -> dict:
     asserted = [c for c in checks if c["status"] == "supported"]
     # A flag is only useful if it was deserved. That needs the verdict key, so
     # it is reported for reviewed rows only.
-    reviewed_ids = {r["req_id"] for r in scored}
-    reviewed_checks = [c for r in rows if r["req_id"] in reviewed_ids for c in r["checks"]]
+    reviewed_ids = {_key_id(r) for r in scored}
+    reviewed_checks = [c for r in rows if _key_id(r) in reviewed_ids for c in r["checks"]]
 
     return {
         "requirements_seen": len(rows),
@@ -113,7 +126,12 @@ def score_rows(rows: list[dict], key: VerdictKey) -> dict:
         "agreement": {"right": agree, "of": len(scored),
                       "rate": (agree / len(scored)) if scored else None},
         "error_directions": counts,
-        "verdict_mix": {v: sum(r["verdict"] == v for r in rows) for v in VERDICTS},
+        # not_reported is only produced end-to-end, but it belongs in the mix:
+        # without it the verdicts do not add up to the requirements seen, and a
+        # requirement the system never reported would vanish from the report
+        # about the system.
+        "verdict_mix": {v: sum(r["verdict"] == v for r in rows)
+                        for v in (*VERDICTS, "not_reported")},
         "review_burden": {
             "checks": len(checks),
             "flagged_for_a_human": len(flagged),
