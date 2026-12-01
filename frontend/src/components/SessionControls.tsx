@@ -197,6 +197,7 @@ export default function SessionControls() {
           >
             <Box
               component="form"
+              sx={{ display: "flex", flexDirection: "column", minHeight: 0 }}
               onSubmit={async (event) => {
                 event.preventDefault();
                 if (busy) return;

@@ -51,13 +51,13 @@ export default function ExtractionEvidence({
   );
   const fold = (text: string) =>
     text.toLocaleLowerCase().replace(/\s+/g, " ").trim();
-  const excerpts = requirement.evidence.filter(
-    (item, index, all) =>
-      all.findIndex(
-        (other) =>
-          other.page === item.page && fold(other.quote) === fold(item.quote),
-      ) === index,
-  );
+  const quotesByPage = new Map<number, string[]>();
+  for (const { page, quote } of requirement.evidence) {
+    const quotes = quotesByPage.get(page);
+    if (!quotes) quotesByPage.set(page, [quote]);
+    else if (!quotes.some((other) => fold(other) === fold(quote)))
+      quotes.push(quote);
+  }
   const additionalWording = [
     ...requirement.conditions.map((item) => ({
       label: "Condition text",
@@ -70,7 +70,7 @@ export default function ExtractionEvidence({
   ].filter(
     (item, index, all) =>
       item.text.trim() &&
-      !excerpts.some((excerpt) =>
+      !requirement.evidence.some((excerpt) =>
         fold(excerpt.quote).includes(fold(item.text)),
       ) &&
       all.findIndex((other) => fold(other.text) === fold(item.text)) === index,
@@ -86,6 +86,15 @@ export default function ExtractionEvidence({
       !planning.some((claim) => fold(claim.raw_text) === fold(text)),
   );
   const hasInstructions = planning.length > 0 || instructions.length > 0;
+  const firstPage = requirement.evidence[0]?.page;
+  const namePage =
+    requirement.evidence.find(({ quote }) =>
+      quote.includes(requirement.original_test_name),
+    )?.page ?? firstPage;
+  const methodPage =
+    requirement.evidence.find(({ quote }) =>
+      requirement.requested_methods.some(({ code }) => quote.includes(code)),
+    )?.page ?? firstPage;
 
   return (
     <Accordion
@@ -133,7 +142,10 @@ export default function ExtractionEvidence({
                 variant="body2"
                 sx={{ mt: 0.5, overflowWrap: "anywhere" }}
               >
-                {reason.replace(/\breq_[A-Za-z0-9_-]+\b[: ]*/g, "")}
+                {reason ===
+                "No conditions or acceptance criteria were extracted; check the source."
+                  ? "No conditions or test specification were extracted. Check the PDF."
+                  : reason.replace(/\breq_[A-Za-z0-9_-]+\b[: ]*/g, "")}
               </Typography>
             ))}
           </Box>
@@ -157,38 +169,66 @@ export default function ExtractionEvidence({
         )}
         {tab === "evidence" ? (
           <Stack gap={1.5}>
-            <Typography variant="caption" color="text.secondary">
-              Saved passages used to extract this test. Select a page to locate
-              the text in the PDF.
-            </Typography>
-            {excerpts.map((evidence, index) => (
+            {namePage != null && (
+              <Stack
+                role="group"
+                aria-label="Test and method sources"
+                direction="row"
+                flexWrap="wrap"
+                columnGap={2}
+              >
+                <SourcePageReference
+                  compact
+                  page={namePage}
+                  label={`View name source on PDF page ${namePage}`}
+                  onClick={() => onSource("name", namePage)}
+                >
+                  {`Test name · page ${namePage}`}
+                </SourcePageReference>
+                {requirement.requested_methods.length > 0 &&
+                  methodPage != null && (
+                    <SourcePageReference
+                      compact
+                      page={methodPage}
+                      label={`View method source on PDF page ${methodPage}`}
+                      onClick={() => onSource("method", methodPage)}
+                    >
+                      {`Method · page ${methodPage}`}
+                    </SourcePageReference>
+                  )}
+              </Stack>
+            )}
+            {Array.from(quotesByPage, ([page, quotes]) => (
               <Box
-                key={`${evidence.page}-${index}`}
+                key={page}
                 sx={{
                   pl: 1.25,
                   borderLeft: "3px solid #c8d8ef",
                 }}
               >
                 <SourcePageReference
-                  page={evidence.page}
-                  label={`Locate extraction evidence on page ${evidence.page}`}
-                  onClick={() => onSource(null, evidence.page)}
+                  page={page}
+                  label={`Locate extraction evidence on PDF page ${page}`}
+                  onClick={() => onSource(null, page)}
                 />
-                <Typography
-                  component="blockquote"
-                  variant="body2"
-                  sx={{
-                    m: 0,
-                    mt: 0.5,
-                    whiteSpace: "pre-wrap",
-                    lineHeight: 1.65,
-                  }}
-                >
-                  {evidence.quote}
-                </Typography>
+                {quotes.map((quote) => (
+                  <Typography
+                    key={quote}
+                    component="blockquote"
+                    variant="body2"
+                    sx={{
+                      m: 0,
+                      mt: 0.5,
+                      whiteSpace: "pre-wrap",
+                      lineHeight: 1.65,
+                    }}
+                  >
+                    {quote}
+                  </Typography>
+                ))}
               </Box>
             ))}
-            {!excerpts.length && (
+            {quotesByPage.size === 0 && (
               <Typography variant="body2" color="text.secondary">
                 No PDF quotation was saved for this test.
               </Typography>
@@ -269,11 +309,11 @@ export default function ExtractionEvidence({
                     </Typography>
                   )}
                   <Stack direction="row" flexWrap="wrap" gap={0.25}>
-                    {claim.source_pages.map((page) => (
+                    {[...new Set(claim.source_pages)].map((page) => (
                       <SourcePageReference
                         key={page}
                         page={page}
-                        label={`View sample plan source on page ${page} for ${claim.label}`}
+                        label={`View sample plan source on PDF page ${page} for ${claim.label}`}
                         onClick={() => onSource(null, page, claim.id)}
                       />
                     ))}

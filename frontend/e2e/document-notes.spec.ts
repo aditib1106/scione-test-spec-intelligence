@@ -155,6 +155,19 @@ test("confirmed tests keep document notes separate and checked notes persist acr
       { exact: true },
     ),
   ).toBeVisible();
+  const pageLink = page.getByRole("link", {
+    name: "Open source PDF at page 1 in a new tab",
+  });
+  await expect(pageLink).toHaveAttribute(
+    "href",
+    `/api/specifications/${state.id}/pdf#page=1`,
+  );
+  await expect(pageLink).toHaveAttribute("target", "_blank");
+  const pdf = await request.get(`/api/specifications/${state.id}/pdf`);
+  expect(pdf.headers()["content-type"]).toBe("application/pdf");
+  await expect(
+    page.getByText("Check which tests use this material.", { exact: true }),
+  ).toBeVisible();
   const position = await page.evaluate(() => window.scrollY);
   await page.getByRole("button", { name: "Mark checked", exact: true }).click();
   let dialog = page.getByRole("dialog", { name: /Document notes/ });

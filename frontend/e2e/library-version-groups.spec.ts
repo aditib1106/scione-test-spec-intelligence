@@ -156,7 +156,7 @@ test("two real PDF uploads group through Save under and keep each dated source a
     .getByRole("textbox", { name: "Search specification library", exact: true })
     .fill("coating‑2026–11‑01.pdf");
   await expect(listing.getByRole("row")).toHaveCount(2);
-  await expect(listing).toContainText("coating-2026-11-24.pdf");
+  await expect(listing).toContainText("coating-2026-11-01.pdf");
   await listing
     .getByRole("button", { name: "2 versions", exact: true })
     .click();
@@ -229,4 +229,220 @@ test("two real PDF uploads group through Save under and keep each dated source a
     ).equals(secondPdf),
   ).toBe(true);
   expect(modelPosts).toBe(0);
+});
+
+test("duplicate with a different destination pauses and a revised PDF keeps the chosen family and date", async ({
+  page,
+  request,
+}) => {
+  expect(
+    (
+      await request.post("/api/workspace/reset", {
+        data: { acknowledged: true },
+      })
+    ).ok(),
+  ).toBeTruthy();
+  const bytes = pdf("Original coating requirement at 20 C");
+  const existingId = await uploadVersion(
+    page,
+    "original.pdf",
+    bytes,
+    "2026-11-01",
+  );
+  const original = (
+    await (await request.get(`/api/library/${existingId}`)).json()
+  ).document;
+
+  const targetUpload = await request.post("/api/specifications", {
+    multipart: {
+      file: {
+        name: "target-family.pdf",
+        mimeType: "application/pdf",
+        buffer: pdf("Independent target specification"),
+      },
+    },
+  });
+  expect(targetUpload.ok()).toBeTruthy();
+  const targetId = (await targetUpload.json()).document_id;
+  const target = (await (await request.get(`/api/library/${targetId}`)).json())
+    .document;
+  expect(
+    (
+      await request.put(`/api/library/${targetId}/metadata`, {
+        data: {
+          company_name: "Target Lab Customer",
+          specification_id: "TGT-101",
+          title: "Target specification",
+          specification_date: "2026-11-02",
+          expected_version: target.version,
+        },
+      })
+    ).ok(),
+  ).toBeTruthy();
+  await page.getByRole("button", { name: "Add PDF", exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("combobox", { name: "Save under" }).click();
+  await page
+    .getByRole("option", { name: "Target Lab Customer · TGT-101" })
+    .click();
+  await dialog
+    .getByLabel("Specification date", { exact: true })
+    .fill("2026-11-30");
+  await dialog.locator('input[type="file"]').setInputFiles({
+    name: "copy.pdf",
+    mimeType: "application/pdf",
+    buffer: bytes,
+  });
+  await dialog.getByRole("button", { name: "Save & open PDF" }).click();
+
+  await expect(
+    dialog.getByRole("heading", { name: "This PDF is already saved" }),
+  ).toBeVisible();
+  await expect(dialog.getByText("Versioning Customer · VER-201")).toBeVisible();
+  await expect(dialog.getByText("original.pdf · 2026-11-01")).toBeVisible();
+  expect(
+    (await (await request.get(`/api/library/${existingId}`)).json()).document,
+  ).toEqual(original);
+
+  const picker = page.waitForEvent("filechooser");
+  await dialog.getByRole("button", { name: "Choose a revised PDF" }).click();
+  await (
+    await picker
+  ).setFiles({
+    name: "revision.pdf",
+    mimeType: "application/pdf",
+    buffer: pdf("Revised coating requirement at 25 C"),
+  });
+  await expect(
+    dialog.getByLabel("Specification date", { exact: true }),
+  ).toHaveValue("2026-11-30");
+  await expect(
+    dialog.getByRole("combobox", { name: "Save under" }),
+  ).toContainText("TGT-101");
+  await dialog.getByRole("button", { name: "Save & open PDF" }).click();
+  await expect(dialog).toBeHidden();
+  const revisionId = new URL(page.url()).searchParams.get("document");
+  expect(revisionId).toBeTruthy();
+  expect(revisionId).not.toBe(existingId);
+  expect(
+    (await (await request.get(`/api/library/${revisionId}`)).json()).document,
+  ).toMatchObject({
+    family_id: target.family_id,
+    specification_date: "2026-11-30",
+  });
+  expect(
+    (await (await request.get(`/api/library/${existingId}`)).json()).document,
+  ).toEqual(original);
+
+  // The same filename and bytes with a new date also require a choice, even in the original family.
+  await page.goto("/specifications/library");
+  await page
+    .getByRole("button", { name: "Add specification", exact: true })
+    .click();
+  await dialog.getByRole("combobox", { name: "Save under" }).click();
+  await page
+    .getByRole("option", { name: "Versioning Customer · VER-201" })
+    .click();
+  await dialog
+    .getByLabel("Specification date", { exact: true })
+    .fill("2026-12-01");
+  await dialog.locator('input[type="file"]').setInputFiles({
+    name: "original.pdf",
+    mimeType: "application/pdf",
+    buffer: bytes,
+  });
+  await dialog.getByRole("button", { name: "Save & open PDF" }).click();
+  await dialog.getByRole("button", { name: "Open saved PDF" }).click();
+  await expect(page).toHaveURL(
+    new RegExp(`/specifications\\?document=${existingId}$`),
+  );
+  expect(
+    (await (await request.get(`/api/library/${existingId}`)).json()).document,
+  ).toEqual(original);
+});
+
+test("searching an extracted method opens its exact test in a matching earlier version", async ({
+  page,
+  request,
+}) => {
+  expect(
+    (
+      await request.post("/api/workspace/reset", {
+        data: { acknowledged: true },
+      })
+    ).ok(),
+  ).toBeTruthy();
+  const imported = await request.post("/api/specifications/worked-example");
+  expect(imported.ok()).toBeTruthy();
+  const oldId: string = (await imported.json()).document_id;
+  const oldPath = `/api/library/${oldId}`;
+  const oldDoc = (await (await request.get(oldPath)).json()).document;
+  const first = await request.put(oldPath + "/metadata", {
+    data: {
+      family_id: oldDoc.family_id,
+      title: "Coating quality",
+      specification_id: "COAT-14",
+      company_name: "Material Testing",
+      specification_date: "2026-09-01",
+      expected_version: oldDoc.version,
+    },
+  });
+  expect(first.ok()).toBe(true);
+  const current = await request.post("/api/specifications", {
+    multipart: {
+      file: {
+        name: "new-revision-no-tests.pdf",
+        mimeType: "application/pdf",
+        buffer: pdf("A more recent specification"),
+      },
+    },
+  });
+  expect(current.ok()).toBe(true);
+  const newId = (await current.json()).document_id;
+  const newPath = `/api/library/${newId}`;
+  const newDoc = (await (await request.get(newPath)).json()).document;
+  const saved = await request.put(newPath + "/metadata", {
+    data: {
+      family_id: oldDoc.family_id,
+      title: "Coating quality",
+      specification_id: "COAT-14",
+      company_name: "Material Testing",
+      specification_date: "2026-11-24",
+      expected_version: newDoc.version,
+    },
+  });
+  expect(saved.ok()).toBe(true);
+  const detail = await (await request.get(oldPath)).json();
+  const target = detail.requirements.find((item: { methods: string[] }) =>
+    item.methods.includes("ASTM D1627-16"),
+  );
+  expect(target).toBeTruthy();
+  const fetched: string[] = [];
+  page.on("request", (req) => {
+    const path = new URL(req.url()).pathname;
+    if (path.startsWith("/api/library/")) fetched.push(path);
+  });
+  await page.goto("/specifications/library");
+  const list = page.getByRole("table", {
+    name: "Saved customer specifications",
+  });
+  const search = page.getByRole("textbox", {
+    name: "Search specification library",
+  });
+  await expect(list).toContainText("new-revision-no-tests.pdf");
+  await search.fill(target.test_name);
+  await expect(list).toContainText("Sep 1, 2026");
+  await search.fill("astm d1627‑16");
+  await expect(list).toContainText(`Test: ${target.test_name}`);
+  await expect(list).not.toContainText("new-revision-no-tests.pdf");
+  expect(fetched).toEqual([]);
+  await list
+    .getByRole("button", { name: "Coating quality", exact: true })
+    .click();
+  await expect(page).toHaveURL(
+    new RegExp(`document=${oldId}&test=${target.requirement_id}`),
+  );
+  await expect(
+    page.getByRole("heading", { name: target.test_name, exact: true }),
+  ).toBeVisible();
 });

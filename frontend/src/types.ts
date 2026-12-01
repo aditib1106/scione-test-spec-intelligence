@@ -5,6 +5,7 @@ export interface SpecificationUploadReceipt {
   created?: boolean;
   reused?: boolean;
   restored?: boolean;
+  pending_reopen?: "restore" | "rename";
   has_saved_analysis?: boolean;
   original_name?: string;
 }

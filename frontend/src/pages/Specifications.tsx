@@ -11,7 +11,6 @@ import {
   Checkbox,
   Chip,
   CircularProgress,
-  Divider,
   Dialog,
   DialogActions,
   DialogContent,
@@ -39,7 +38,6 @@ import DocumentScannerOutlinedIcon from "@mui/icons-material/DocumentScannerOutl
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import MoreHorizRoundedIcon from "@mui/icons-material/MoreHorizRounded";
 import ExtractionEvidence from "../components/ExtractionEvidence";
-import SourcePageReference from "../components/SourcePageReference";
 import {
   ApiError,
   apiFetch,
@@ -54,6 +52,7 @@ import {
 } from "../components/InferenceActivity";
 import { useAuth } from "../auth";
 import PdfPageViewer from "../components/PdfPageViewer";
+import ReviewTestPicker from "../components/ReviewTestPicker";
 import SourceFactsEditor from "../components/SourceFactsEditor";
 import ExtractionReviewTable, {
   type SourceField,
@@ -166,8 +165,13 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
   const [pageImageKey, setPageImageKey] = useState("");
   const [pageError, setPageError] = useState("");
   const [pageLoading, setPageLoading] = useState(false);
-  const [sourceField, setSourceField] = useState<SourceField | null>(null);
-  const [sourceClaimId, setSourceClaimId] = useState<string | null>(null);
+  const [sourceTarget, setSourceTarget] = useState<{
+    field: SourceField | null;
+    page: number;
+    claimId?: string;
+  } | null>(null);
+  const sourceField = sourceTarget?.field ?? null;
+  const sourceClaimId = sourceTarget?.claimId;
   const [highlightScope, setHighlightScope] = useState("none");
   const [highlightFocus, setHighlightFocus] = useState<number | null>(null);
   const [sourceLocateRequest, setSourceLocateRequest] = useState<
@@ -177,8 +181,13 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
   const [sourceOpen, setSourceOpen] = useState(false);
   const sourcePreviewRef = useRef<HTMLDivElement>(null);
   const workbenchRef = useRef<HTMLDivElement>(null);
+  const selectedDetailsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    selectedDetailsRef.current?.scrollTo({ top: 0 });
+  }, [documentId, selectedId]);
   const [workbenchTop, setWorkbenchTop] = useState(220);
   const [removeOpen, setRemoveOpen] = useState(false);
+  const [removeError, setRemoveError] = useState("");
   const [removeReason, setRemoveReason] = useState("Not a requested test");
   const [removeNote, setRemoveNote] = useState("");
   const [note, setNote] = useState("");
@@ -541,8 +550,7 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
       (filter === "all" || statusOf(data!, item.id) === "needs_attention"),
   );
   useEffect(() => {
-    setSourceField(null);
-    setSourceClaimId(null);
+    setSourceTarget(null);
     setSourceLocateRequest(undefined);
   }, [
     documentId,
@@ -769,7 +777,11 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
   ) => {
     if (reviewSubmitting.current) return false;
     const fromBatchReview = batchOpen;
-    const showReviewError = fromBatchReview ? setBatchError : setError;
+    const showReviewError = fromBatchReview
+      ? setBatchError
+      : removeOpen
+        ? setRemoveError
+        : setError;
     if (
       !data?.run ||
       !data.review ||
@@ -1030,6 +1042,14 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
         <Button
           size="small"
           onClick={() => {
+            if (sourceTarget) {
+              locateSource(
+                sourceTarget.field,
+                sourceTarget.page,
+                sourceTarget.claimId,
+              );
+              return;
+            }
             const linkedPage = Number(requestedSourcePage);
             if (
               params.get("requirement") === selected.id &&
@@ -1038,15 +1058,14 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
               linkedPage <= (data?.document.page_count ?? 1) &&
               selected.evidence.some((item) => item.page === linkedPage)
             ) {
-              locateSource(sourceField, linkedPage, sourceClaimId ?? undefined);
+              locateSource(null, linkedPage);
               return;
             }
             const found = selected.evidence.find(
               (item) =>
                 item.page >= 1 && item.page <= (data?.document.page_count ?? 1),
             );
-            if (found)
-              locateSource(sourceField, found.page, sourceClaimId ?? undefined);
+            if (found) locateSource(null, found.page);
           }}
         >
           Relocate
@@ -1090,7 +1109,7 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
           {pageLoading
             ? "Locating the source…"
             : highlightScope === "none"
-              ? "Passage not located on this page. Select its source icon or open the original PDF."
+              ? "Passage not located on this page. Select a cited PDF page or open the original PDF."
               : highlightScope === "parameter"
                 ? "Highlighted: the selected parameter’s source."
                 : sourceField && highlightScope === "field"
@@ -1120,8 +1139,7 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
       targetKey === pageImageKey && !pageLoading && highlightFocus === null;
     if (field !== sourceField || sourcePage !== currentPage)
       setHighlightFocus(null);
-    setSourceField(field);
-    setSourceClaimId(claimId ?? null);
+    setSourceTarget({ field, page: sourcePage, claimId });
     setPage(sourcePage);
     setSourceLocateRequest(
       knownNoFocus ? undefined : ++sourceLocateSequence.current,
@@ -1171,25 +1189,6 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
   const sourceNotices = selected
     ? (data?.assessments[selected.id]?.notices ?? [])
     : [];
-  const identitySource = (field: "name" | "method") => {
-    if (!selected) return null;
-    const exact = selected.evidence.find((evidence) =>
-      field === "method"
-        ? selected.requested_methods.some((method) =>
-            evidence.quote.includes(method.code),
-          )
-        : evidence.quote.includes(selected.original_test_name),
-    );
-    const page = exact?.page ?? selected.evidence[0]?.page;
-    return page ? (
-      <SourcePageReference
-        compact
-        page={page}
-        label={`View ${field} source on page ${page}`}
-        onClick={() => locateSource(field, page)}
-      />
-    ) : null;
-  };
   const selectedStatusChip =
     selected && states[state] ? (
       <Chip
@@ -1908,10 +1907,13 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
               ref={workbenchRef}
               role="region"
               aria-label="Source review workbench"
-              direction={compact ? "column" : "row"}
-              spacing={2}
-              alignItems="stretch"
               sx={{
+                display: "grid",
+                gridTemplateColumns: compact
+                  ? "minmax(0, 1fr)"
+                  : "repeat(2, minmax(0, 1fr))",
+                gridTemplateRows: compact ? undefined : "minmax(0, 1fr)",
+                gap: { xs: 1, lg: 1.5 },
                 minWidth: 0,
                 height: compact
                   ? "auto"
@@ -1919,9 +1921,7 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
               }}
             >
               {!compact && (
-                <Box sx={{ flex: "0 0 49%", minWidth: 0, minHeight: 0 }}>
-                  {sourcePanel}
-                </Box>
+                <Box sx={{ minWidth: 0, minHeight: 0 }}>{sourcePanel}</Box>
               )}
               {compact && (
                 <Accordion
@@ -1949,187 +1949,102 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
                 aria-label="Extracted test review"
                 sx={{
                   ...panelSx,
-                  p: { xs: 1.25, sm: 1.75 },
-                  width: compact ? "100%" : undefined,
-                  flex: compact ? undefined : 1,
+                  alignSelf: "start",
                   minWidth: 0,
                   display: "flex",
                   flexDirection: "column",
-                  height: compact ? "auto" : "100%",
+                  maxHeight: compact ? undefined : "100%",
                   minHeight: 0,
                   overflow: "hidden",
                 }}
               >
                 {data.run ? (
                   <>
-                    <Box
+                    <Stack
+                      direction="row"
+                      flexWrap="wrap"
+                      alignItems="center"
+                      justifyContent="space-between"
+                      columnGap={1}
+                      rowGap={0.5}
                       sx={{
-                        display: "grid",
-                        gridTemplateColumns: "minmax(0,1fr) auto",
-                        alignItems: "center",
-                        columnGap: 0.75,
-                        rowGap: 0.35,
-                      }}
-                    >
-                      <Typography
-                        variant="subtitle1"
-                        fontWeight={650}
-                        lineHeight={1.35}
-                      >
-                        Test requirements
-                      </Typography>
-                      <Stack direction="row" gap={0.5} alignItems="center">
-                        <Stack
-                          role="group"
-                          aria-label="Review filter"
-                          direction="row"
-                          sx={{
-                            p: "2px",
-                            bgcolor: "#f2f5f9",
-                            border: "1px solid",
-                            borderColor: "divider",
-                            borderRadius: 1.5,
-                            "& .MuiButton-root": {
-                              minWidth: 44,
-                              minHeight: 28,
-                              px: 1,
-                              py: 0.25,
-                              fontSize: 12,
-                              color: "text.secondary",
-                            },
-                            '& .MuiButton-root[aria-pressed="true"]': {
-                              bgcolor: "#fff",
-                              color: "primary.dark",
-                              boxShadow: "0 1px 3px #152f511c",
-                            },
-                          }}
-                        >
-                          <Button
-                            size="small"
-                            aria-pressed={filter === "pending"}
-                            disabled={reviewBusy}
-                            onClick={() => setFilter("pending")}
-                          >
-                            Pending
-                          </Button>
-                          <Button
-                            size="small"
-                            aria-pressed={filter === "all"}
-                            disabled={reviewBusy}
-                            onClick={() => setFilter("all")}
-                          >
-                            All
-                          </Button>
-                        </Stack>
-                        <Tooltip title="More review actions">
-                          <IconButton
-                            size="small"
-                            aria-label="More review actions"
-                            disabled={reviewBusy}
-                            onClick={(event) =>
-                              setReviewActions(event.currentTarget)
-                            }
-                          >
-                            <MoreHorizRoundedIcon />
-                          </IconButton>
-                        </Tooltip>
-                      </Stack>
-                      <Stack
-                        direction="row"
-                        justifyContent="space-between"
-                        alignItems="center"
-                        useFlexGap
-                        flexWrap="wrap"
-                        gap={0.5}
-                        sx={{ gridColumn: "1 / -1" }}
-                      >
-                        <Typography variant="caption" color="text.secondary">
-                          {requirements.length}{" "}
-                          {requirements.length === 1 ? "test" : "tests"} ·{" "}
-                          {state === "needs_attention"
-                            ? `Pending item ${actionableIds.indexOf(selectedId) + 1} of ${actionableIds.length}`
-                            : `${actionableIds.length} ${actionableIds.length === 1 ? "needs" : "need"} your review`}
-                        </Typography>
-                        {selectedStatusChip}
-                      </Stack>
-                    </Box>
-                    <Box
-                      component="section"
-                      aria-label="Test and method"
-                      sx={{
-                        mt: 1.25,
-                        minWidth: 0,
-                        pb: 0.75,
+                        px: { xs: 1.25, sm: 1.75 },
+                        py: 0.75,
+                        flexShrink: 0,
+                        bgcolor: "#f6f8fb",
                         borderBottom: "1px solid",
                         borderColor: "divider",
                       }}
                     >
-                      <Stack direction="row" alignItems="center" gap={0.5}>
-                        <FormControl
-                          fullWidth
+                      <Stack
+                        role="group"
+                        aria-label="Review filter"
+                        direction="row"
+                        gap={0.25}
+                        sx={{
+                          "& .MuiButton-root": {
+                            minWidth: 0,
+                            minHeight: 30,
+                            px: 1,
+                            py: 0.25,
+                            fontSize: 12,
+                            color: "text.secondary",
+                          },
+                          '& .MuiButton-root[aria-pressed="true"]': {
+                            bgcolor: "#e3ecfb",
+                            color: "primary.dark",
+                          },
+                          "& .filter-count": {
+                            ml: 0.5,
+                            fontVariantNumeric: "tabular-nums",
+                          },
+                        }}
+                      >
+                        <Button
                           size="small"
-                          sx={{ minWidth: 0 }}
+                          aria-label="Pending"
+                          aria-description={`${actionableIds.length} pending review`}
+                          aria-pressed={filter === "pending"}
+                          disabled={reviewBusy}
+                          onClick={() => setFilter("pending")}
                         >
-                          <Select
-                            inputProps={{ "aria-label": "Selected test" }}
-                            value={selected?.id ?? ""}
-                            displayEmpty
-                            renderValue={() =>
-                              selected ? (
-                                <Typography
-                                  component="h2"
-                                  variant="subtitle1"
-                                  title={selected.original_test_name}
-                                  sx={{
-                                    fontSize: { xs: 15, md: 16 },
-                                    lineHeight: 1.36,
-                                    fontWeight: 650,
-                                    letterSpacing: "-.015em",
-                                    whiteSpace: "normal",
-                                    overflowWrap: "anywhere",
-                                    display: "-webkit-box",
-                                    WebkitLineClamp: 2,
-                                    WebkitBoxOrient: "vertical",
-                                    overflow: "hidden",
-                                  }}
-                                >
-                                  {displayTestName(selected)}
-                                </Typography>
-                              ) : (
-                                "Select a test"
-                              )
-                            }
-                            sx={{
-                              bgcolor:
-                                sourceField === "name"
-                                  ? "#edf4ff"
-                                  : "background.paper",
-                              "& .MuiSelect-select": { py: 0.7, pl: 1.1 },
-                            }}
-                            onChange={(event) =>
-                              selectRequirement(event.target.value)
-                            }
-                            disabled={!displayed.length || reviewBusy}
+                          Pending{" "}
+                          <span className="filter-count">
+                            {actionableIds.length}
+                          </span>
+                        </Button>
+                        <Button
+                          size="small"
+                          aria-label="All"
+                          aria-description={`${requirements.length} in total`}
+                          aria-pressed={filter === "all"}
+                          disabled={reviewBusy}
+                          onClick={() => setFilter("all")}
+                        >
+                          All{" "}
+                          <span className="filter-count">
+                            {requirements.length}
+                          </span>
+                        </Button>
+                      </Stack>
+                      <Stack
+                        direction="row"
+                        alignItems="center"
+                        gap={0.25}
+                        sx={{ ml: "auto" }}
+                      >
+                        {state === "needs_attention" && (
+                          <Typography
+                            variant="caption"
+                            color="text.secondary"
+                            sx={{ mr: 0.5 }}
                           >
-                            {displayed.map((item) => (
-                              <MenuItem key={item.id} value={item.id}>
-                                <Typography
-                                  variant="body2"
-                                  sx={{ whiteSpace: "normal" }}
-                                >
-                                  {displayTestName(item)}
-                                </Typography>
-                              </MenuItem>
-                            ))}
-                          </Select>
-                        </FormControl>
-                        {identitySource("name")}
-                        {actionableIds.length > 0 && (
-                          <Stack
-                            direction="row"
-                            spacing={0.25}
-                            alignItems="center"
-                          >
+                            Pending item {actionableIds.indexOf(selectedId) + 1}{" "}
+                            of {actionableIds.length}
+                          </Typography>
+                        )}
+                        {(previousPendingId || nextPendingId) && (
+                          <>
                             <Tooltip title="Previous pending test">
                               <span>
                                 <IconButton
@@ -2156,68 +2071,129 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
                                 </IconButton>
                               </span>
                             </Tooltip>
+                          </>
+                        )}
+                        <Tooltip title="More review actions">
+                          <IconButton
+                            size="small"
+                            aria-label="More review actions"
+                            disabled={reviewBusy}
+                            onClick={(event) =>
+                              setReviewActions(event.currentTarget)
+                            }
+                          >
+                            <MoreHorizRoundedIcon />
+                          </IconButton>
+                        </Tooltip>
+                      </Stack>
+                    </Stack>
+                    <Box
+                      role="region"
+                      aria-label="Selected test details"
+                      ref={selectedDetailsRef}
+                      sx={{
+                        minHeight: 0,
+                        overflowY: compact ? "visible" : "auto",
+                        overflowAnchor: "none",
+                        px: { xs: 1.25, sm: 1.75 },
+                        pt: 1.25,
+                      }}
+                    >
+                      <Box
+                        component="section"
+                        aria-label="Test and method"
+                        sx={{
+                          minWidth: 0,
+                          pb: 0.5,
+                        }}
+                      >
+                        <ReviewTestPicker
+                          key={JSON.stringify([
+                            documentId,
+                            data.run?.run_id,
+                            filter,
+                          ])}
+                          options={displayed}
+                          selected={selected}
+                          displayName={displayTestName}
+                          onSelect={selectRequirement}
+                          disabled={reviewBusy}
+                          highlighted={sourceField === "name"}
+                        />
+                        {selected && (
+                          <Stack
+                            direction="row"
+                            useFlexGap
+                            flexWrap="wrap"
+                            alignItems="center"
+                            columnGap={0.75}
+                            sx={{
+                              pt: 0.25,
+                              pl: 0.5,
+                              bgcolor:
+                                sourceField === "method"
+                                  ? "#edf4ff"
+                                  : undefined,
+                            }}
+                          >
+                            <Typography
+                              variant="caption"
+                              color="text.secondary"
+                            >
+                              Method
+                            </Typography>
+                            {selected.requested_methods.length > 0 ? (
+                              selected.requested_methods.map(
+                                (method, index) => (
+                                  <Tooltip
+                                    key={index}
+                                    title={
+                                      method.role
+                                        ? `Source use: ${method.role}`
+                                        : "Method stated in the specification"
+                                    }
+                                  >
+                                    <Typography
+                                      component="span"
+                                      variant="body2"
+                                      sx={{
+                                        fontWeight: 550,
+                                        overflowWrap: "anywhere",
+                                      }}
+                                    >
+                                      {index > 0 && (
+                                        <Box
+                                          component="span"
+                                          aria-hidden="true"
+                                          sx={{
+                                            mr: 0.65,
+                                            color: "text.disabled",
+                                          }}
+                                        >
+                                          ·
+                                        </Box>
+                                      )}
+                                      {method.code}
+                                      {method.revision
+                                        ? ` (${method.revision})`
+                                        : ""}
+                                    </Typography>
+                                  </Tooltip>
+                                ),
+                              )
+                            ) : (
+                              <Typography
+                                variant="body2"
+                                color="text.secondary"
+                              >
+                                No method number stated
+                              </Typography>
+                            )}
+                            <Box sx={{ ml: "auto" }}>{selectedStatusChip}</Box>
                           </Stack>
                         )}
-                      </Stack>
-                      {selected && (
-                        <Stack
-                          direction="row"
-                          useFlexGap
-                          flexWrap="wrap"
-                          alignItems="center"
-                          columnGap={0.75}
-                          sx={{
-                            pt: 0.6,
-                            pl: 0.3,
-                            bgcolor:
-                              sourceField === "method" ? "#edf4ff" : undefined,
-                          }}
-                        >
-                          <Typography variant="caption" color="text.secondary">
-                            Method
-                          </Typography>
-                          {selected.requested_methods.length > 0 ? (
-                            selected.requested_methods.map((method, index) => (
-                              <Tooltip
-                                key={index}
-                                title={
-                                  method.role
-                                    ? `Source use: ${method.role}`
-                                    : "Method stated in the specification"
-                                }
-                              >
-                                <Typography
-                                  component="span"
-                                  variant="body2"
-                                  sx={{
-                                    fontWeight: 550,
-                                    overflowWrap: "anywhere",
-                                  }}
-                                >
-                                  {index > 0 && (
-                                    <Box
-                                      component="span"
-                                      aria-hidden="true"
-                                      sx={{ mr: 0.65, color: "text.disabled" }}
-                                    >
-                                      ·
-                                    </Box>
-                                  )}
-                                  {method.code}
-                                  {method.revision
-                                    ? ` (${method.revision})`
-                                    : ""}
-                                </Typography>
-                              </Tooltip>
-                            ))
-                          ) : (
-                            <Typography variant="body2" color="text.secondary">
-                              No method number stated
-                            </Typography>
-                          )}
-                          {identitySource("method")}
-                        </Stack>
-                      )}
+                      </Box>
+                      {detail}
                     </Box>
                     <SourceFactsEditor
                       key={`add-${documentId}`}
@@ -2241,34 +2217,15 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
                       onSaved={onAdded}
                     />
                     <Box
-                      role="region"
-                      aria-label="Selected test details"
-                      sx={{
-                        flex: 1,
-                        minHeight: 0,
-                        overflowY: compact ? "visible" : "auto",
-                        scrollbarGutter: "stable",
-                        overflowAnchor: "none",
-                      }}
-                    >
-                      <Box
-                        sx={{
-                          p: { xs: 0.25, sm: 0.5 },
-                          minHeight: 140,
-                        }}
-                      >
-                        {detail}
-                      </Box>
-                    </Box>
-                    <Divider sx={{ mt: 1 }} />
-                    <Box
                       role="group"
                       aria-label="Source review actions"
                       hidden={!selected}
                       sx={{
-                        p: 0.75,
-                        bgcolor: "#f8fafd",
-                        borderRadius: 1,
+                        mt: 1.25,
+                        px: { xs: 1.25, sm: 1.75 },
+                        py: 1,
+                        borderTop: "1px solid",
+                        borderColor: "divider",
                         flexShrink: 0,
                       }}
                     >
@@ -2457,6 +2414,7 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
             else {
               setRemoveReason("Not a requested test");
               setRemoveNote("");
+              setRemoveError("");
               setRemoveOpen(true);
             }
           }}
@@ -2468,18 +2426,19 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
       </Menu>
       <Dialog
         open={removeOpen}
-        onClose={() => {
-          if (!saving) setRemoveOpen(false);
+        onClose={(_, reason) => {
+          if (!saving && reason !== "backdropClick") setRemoveOpen(false);
         }}
+        disableEscapeKeyDown={saving}
         maxWidth="xs"
         fullWidth
       >
         <DialogTitle>Remove this test?</DialogTitle>
         <DialogContent>
-          <Typography variant="body2" sx={{ mb: 2 }}>
+          <Typography variant="body2" fontWeight={600} sx={{ mb: 2 }}>
             {selected?.original_test_name}
           </Typography>
-          <FormControl fullWidth size="small">
+          <FormControl fullWidth size="small" disabled={saving}>
             <InputLabel id="remove-reason-label">Reason</InputLabel>
             <Select
               labelId="remove-reason-label"
@@ -2501,6 +2460,7 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
           </FormControl>
           <TextField
             label="Additional note (optional)"
+            disabled={saving}
             fullWidth
             multiline
             minRows={2}
@@ -2518,6 +2478,11 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
             Removes it from this request. The source PDF and original extraction
             are kept.
           </Typography>
+          {removeError && (
+            <Alert severity="error" sx={{ mt: 1.5 }}>
+              {removeError}
+            </Alert>
+          )}
         </DialogContent>
         <DialogActions sx={{ p: 2 }}>
           <Button disabled={saving} onClick={() => setRemoveOpen(false)}>
@@ -2543,25 +2508,47 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
       </Dialog>
       <Dialog
         open={batchOpen}
-        onClose={() => {
-          if (!saving && !batchSaving) setBatchOpen(false);
+        onClose={(_, reason) => {
+          if (!reviewBusy && reason !== "backdropClick") setBatchOpen(false);
         }}
+        disableEscapeKeyDown={reviewBusy}
         fullWidth
         maxWidth="sm"
-        fullScreen={compact}
+        slotProps={{
+          paper: {
+            sx: {
+              "@media (max-width:599px)": {
+                m: 1.5,
+                width: "calc(100% - 24px)",
+                maxHeight: "calc(100dvh - 24px)",
+              },
+            },
+          },
+        }}
         aria-labelledby="batch-review-heading"
       >
         <DialogTitle id="batch-review-heading">
           Review selected tests
         </DialogTitle>
-        <DialogContent>
-          {" "}
-          <Stack spacing={1}>
-            <Typography variant="caption" color="text.secondary">
-              Choose each record explicitly and check it against the PDF before
-              saving.
+        <DialogContent dividers>
+          <Stack spacing={1.5}>
+            <Typography variant="body2" color="text.secondary">
+              Select the tests you’ve checked against the PDF.
             </Typography>
-            <Stack direction="row" gap={1}>
+            <Stack
+              direction="row"
+              gap={0.5}
+              alignItems="center"
+              flexWrap="wrap"
+            >
+              <Typography
+                variant="body2"
+                fontWeight={600}
+                aria-live="polite"
+                sx={{ mr: "auto" }}
+              >
+                {batchIds.length} of {requirements.length} selected
+              </Typography>
               <Button
                 size="small"
                 disabled={reviewBusy || !actionableIds.length}
@@ -2585,8 +2572,11 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
             </Stack>
             <Box
               sx={{
-                maxHeight: 260,
+                maxHeight: "min(34dvh, 300px)",
                 overflowY: "auto",
+                overscrollBehavior: "contain",
+                borderBlock: "1px solid",
+                borderColor: "divider",
                 display: "flex",
                 flexDirection: "column",
               }}
@@ -2594,6 +2584,13 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
               {requirements.map((item) => (
                 <FormControlLabel
                   key={item.id}
+                  sx={{
+                    m: 0,
+                    py: 0.25,
+                    borderBottom: "1px solid #edf0f4",
+                    "&:last-child": { borderBottom: 0 },
+                    "&:has(input:checked)": { bgcolor: "#f1f6fc" },
+                  }}
                   control={
                     <Checkbox
                       size="small"
@@ -2622,7 +2619,8 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
               size="small"
               multiline
               minRows={2}
-              label="Batch note / exclusion reason"
+              label="Review note"
+              helperText="Required when excluding tests."
               value={batchNote}
               disabled={reviewBusy}
               onChange={(event) => setBatchNote(event.target.value)}
@@ -2646,45 +2644,54 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
             {(batchError || error) && (
               <Alert severity="error">{batchError || error}</Alert>
             )}
-            <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
-              <Button
-                variant="contained"
-                disabled={
-                  !batchIds.length ||
-                  reviewBusy ||
-                  (batchIds.length > 1 && !batchAck)
-                }
-                onClick={async () => {
-                  if (await review("confirmed", batchIds, batchNote, batchAck))
-                    setBatchOpen(false);
-                }}
-              >
-                {reviewBusy ? "Saving…" : "Confirm selected"}
-              </Button>
-              <Button
-                variant="outlined"
-                disabled={
-                  !batchIds.length ||
-                  reviewBusy ||
-                  !batchNote.trim() ||
-                  (batchIds.length > 1 && !batchAck)
-                }
-                onClick={async () => {
-                  if (await review("excluded", batchIds, batchNote, batchAck))
-                    setBatchOpen(false);
-                }}
-              >
-                Exclude selected
-              </Button>
-            </Stack>
           </Stack>
         </DialogContent>
-        <DialogActions sx={{ p: 2 }}>
+        <DialogActions
+          disableSpacing
+          sx={{
+            px: { xs: 1.5, sm: 3 },
+            py: 1.5,
+            gap: { xs: 0.5, sm: 1 },
+            flexWrap: "wrap",
+          }}
+        >
           <Button
-            disabled={saving || batchSaving}
+            aria-label="Close batch review"
+            disabled={reviewBusy}
+            sx={{ mr: "auto" }}
             onClick={() => setBatchOpen(false)}
           >
-            Close batch review
+            Close
+          </Button>
+          <Button
+            color="error"
+            variant="text"
+            disabled={
+              !batchIds.length ||
+              reviewBusy ||
+              !batchNote.trim() ||
+              (batchIds.length > 1 && !batchAck)
+            }
+            onClick={async () => {
+              if (await review("excluded", batchIds, batchNote, batchAck))
+                setBatchOpen(false);
+            }}
+          >
+            Exclude selected
+          </Button>
+          <Button
+            variant="contained"
+            disabled={
+              !batchIds.length ||
+              reviewBusy ||
+              (batchIds.length > 1 && !batchAck)
+            }
+            onClick={async () => {
+              if (await review("confirmed", batchIds, batchNote, batchAck))
+                setBatchOpen(false);
+            }}
+          >
+            {reviewBusy ? "Saving…" : "Confirm selected"}
           </Button>
         </DialogActions>
       </Dialog>

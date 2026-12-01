@@ -146,7 +146,7 @@ test("narrow source review remains stacked, with source preview and actions reac
   ).toBeVisible();
   const condition = page
     .getByRole("table", { name: "Condition parameters", exact: true })
-    .getByRole("row")
+    .locator("tr.short-field")
     .filter({
       has: page.getByRole("button", { name: /^View condition source/ }),
     })
@@ -154,14 +154,15 @@ test("narrow source review remains stacked, with source preview and actions reac
   await expect
     .poll(() =>
       condition.evaluate((row) => {
-        const [name, value, citation] = Array.from(
-          row.querySelectorAll("td"),
-          (cell) => cell.getBoundingClientRect(),
+        const [name, value] = Array.from(row.querySelectorAll("td"), (cell) =>
+          cell.getBoundingClientRect(),
         );
         return (
-          citation.left >= name.right &&
-          value.top >= Math.max(name.bottom, citation.bottom) - 1 &&
-          value.width > row.getBoundingClientRect().width * 0.88
+          Math.abs(name.top - value.top) < 2 &&
+          Math.abs(value.left - name.right) < 2 &&
+          name.width > 100 &&
+          value.width > 100 &&
+          name.width + value.width >= row.getBoundingClientRect().width - 2
         );
       }),
     )

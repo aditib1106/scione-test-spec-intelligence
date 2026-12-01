@@ -229,7 +229,7 @@ test("202 admission releases the POST while real progress stays pending across r
   state.finished = true;
   await expect(
     page.getByRole("combobox", { name: "Selected test", exact: true }),
-  ).toContainText("Completed:");
+  ).toHaveValue(/Completed:/);
   await expect(await documentAction(page, "Analyze again")).toBeEnabled();
   await page.keyboard.press("Escape");
   expect(state.posts).toBe(1);
@@ -250,7 +250,7 @@ for (const dropped of ["ack", "poll"] as const) {
     state.finished = true;
     await expect(
       page.getByRole("combobox", { name: "Selected test", exact: true }),
-    ).toContainText("Completed:");
+    ).toHaveValue(/Completed:/);
     await expect(
       page.getByText(
         /completion could not be confirmed|Refreshing saved data|analysis could not be completed/i,
@@ -481,7 +481,7 @@ test("an unrelated newer saved source does not prove a dropped admission complet
   ).toBeVisible();
   await expect(
     page.getByRole("combobox", { name: "Selected test", exact: true }),
-  ).toContainText("Completed:");
+  ).toHaveValue(/Completed:/);
   await expect(await documentAction(page, "Analyze again")).toBeEnabled();
   await page.keyboard.press("Escape");
   expect(state.posts).toBe(1);

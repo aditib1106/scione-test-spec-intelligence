@@ -1,3 +1,4 @@
+import { reviewUrl } from "../specificationLinks";
 import { useEffect, useMemo, useState } from "react";
 import {
   Link as RouterLink,
@@ -143,17 +144,6 @@ function requirementValue(value: string, unit: string | null) {
     : value;
 }
 
-function reviewUrl(
-  documentId: string,
-  requirementId?: string,
-  page?: number | null,
-) {
-  const query = new URLSearchParams({ document: documentId });
-  if (requirementId) query.set("requirement", requirementId);
-  if (page) query.set("page", String(page));
-  return `/specifications?${query}`;
-}
-
 export default function SpecificationLibrary({
   workspace,
   onRefresh,
@@ -169,6 +159,7 @@ export default function SpecificationLibrary({
   const [listPage, setListPage] = useState(0);
   const [listRowsPerPage, setListRowsPerPage] = useState(10);
   const selectedId = params.get("document") || "";
+  const requestedTestId = params.get("test") || "";
   const detail = useResource<LibraryDetail>(
     selectedId ? `/api/library/${encodeURIComponent(selectedId)}` : null,
   );
@@ -193,13 +184,13 @@ export default function SpecificationLibrary({
   }, [workspace.documents, library.refresh]);
 
   useEffect(() => {
-    setSelectedTestId("");
+    setSelectedTestId(requestedTestId);
     setDetailTab("tests");
     setRecordQuery("");
     setRecordPage(0);
     setSpecificationActions(null);
     setVersionsFamilyId(null);
-  }, [selectedId]);
+  }, [selectedId, requestedTestId]);
 
   useEffect(() => {
     setRecordPage(0);
@@ -259,34 +250,54 @@ export default function SpecificationLibrary({
   const filtered = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase();
     const matchesIdentifier = identifierMatcher(needle);
-    return families.filter((document) => {
-      const companyMatches =
-        !company ||
+    const hits: {
+      document: LibraryDocument;
+      test?: NonNullable<LibraryDocument["search_tests"]>[number];
+    }[] = [];
+    for (const family of families) {
+      if (
+        company &&
         (company === "__unassigned__"
-          ? !document.company_name
-          : document.company_name === company);
-      return (
-        companyMatches &&
-        (versionGroups.get(document.family_id) ?? [document]).some(
-          (version) =>
-            matchesIdentifier(version.specification_id) ||
-            matchesIdentifier(version.original_name) ||
-            [
-              version.company_name,
-              version.specification_id,
-              version.title,
-              version.original_name,
-              version.revision,
-              version.specification_date,
-              specificationVersionLabel(version),
-            ]
-              .filter(Boolean)
-              .join(" ")
-              .toLocaleLowerCase()
-              .includes(needle),
-        )
-      );
-    });
+          ? Boolean(family.company_name)
+          : family.company_name !== company)
+      )
+        continue;
+      for (const document of versionGroups.get(family.family_id) ?? [family]) {
+        const metadataMatches =
+          !needle ||
+          matchesIdentifier(document.specification_id) ||
+          matchesIdentifier(document.original_name) ||
+          [
+            document.company_name,
+            document.specification_id,
+            document.title,
+            document.original_name,
+            document.revision,
+            document.specification_date,
+            specificationVersionLabel(document),
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLocaleLowerCase()
+            .includes(needle);
+        const test =
+          !metadataMatches &&
+          document.search_tests?.find(
+            (row) =>
+              row.test_name.toLocaleLowerCase().includes(needle) ||
+              row.methods.some(
+                (method) =>
+                  method.toLocaleLowerCase().includes(needle) ||
+                  matchesIdentifier(method),
+              ),
+          );
+        if (metadataMatches || test) {
+          hits.push({ document, test: test || undefined });
+          break;
+        }
+      }
+    }
+    return hits;
   }, [families, versionGroups, query, company]);
 
   useEffect(() => {
@@ -425,7 +436,7 @@ export default function SpecificationLibrary({
               sx={{ p: 2 }}
             >
               <TextField
-                placeholder="Search company, specification or file"
+                placeholder="Search company, specification, test or method"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 inputProps={{ "aria-label": "Search specification library" }}
@@ -566,7 +577,7 @@ export default function SpecificationLibrary({
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {visibleFamilies.map((document) => (
+                  {visibleFamilies.map(({ document, test }) => (
                     <TableRow
                       key={document.family_id}
                       selected={document.family_id === selectedFamily}
@@ -587,7 +598,10 @@ export default function SpecificationLibrary({
                       <TableCell>
                         <Button
                           onClick={() =>
-                            setParams({ document: document.document_id })
+                            setParams({
+                              document: document.document_id,
+                              ...(test ? { test: test.requirement_id } : {}),
+                            })
                           }
                           sx={{
                             px: 0,
@@ -630,6 +644,19 @@ export default function SpecificationLibrary({
                             : ""}
                           {document.original_name}
                         </Typography>
+                        {test && (
+                          <Typography
+                            variant="caption"
+                            color="text.secondary"
+                            display="block"
+                            sx={{ overflowWrap: "anywhere" }}
+                          >
+                            Test: {test.test_name}
+                            {test.methods.length
+                              ? ` · ${test.methods.join(" · ")}`
+                              : ""}
+                          </Typography>
+                        )}
                         <Stack
                           direction="row"
                           alignItems="center"

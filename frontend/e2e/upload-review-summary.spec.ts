@@ -164,6 +164,12 @@ test("adding an existing file through the library preserves metadata and explain
   await dialog
     .getByRole("button", { name: "Save & open PDF", exact: true })
     .click();
+  const duplicate = page.getByRole("dialog", {
+    name: "This PDF is already saved",
+  });
+  await expect(duplicate).toBeVisible();
+  expect(metadataWrites).toBe(0);
+  await duplicate.getByRole("button", { name: "Open saved PDF" }).click();
   await expect(page).toHaveURL(new RegExp(`/specifications\\?document=${id}$`));
   await expect(
     page.getByText(

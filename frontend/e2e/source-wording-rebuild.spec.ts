@@ -75,6 +75,12 @@ test("original wording changes require explicit rebuilding and Cancel keeps the 
       .getByRole("button", { name: "Correct extracted content", exact: true })
       .click();
     await dialog.getByRole("tab", { name: "Conditions", exact: true }).click();
+    await dialog.getByRole("button", { name: /Stage & applicability/ }).click();
+    await dialog.getByRole("combobox", { name: /Requirement type/ }).click();
+    await expect(
+      page.getByRole("option", { name: "Test specification", exact: true }),
+    ).toHaveAttribute("data-value", "criterion");
+    await page.keyboard.press("Escape");
     await dialog
       .getByRole("button", { name: "Edit original wording", exact: true })
       .click();

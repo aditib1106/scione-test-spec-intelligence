@@ -31,6 +31,7 @@ test("a new stage has a visible boundary even when it contains a single paramete
     configuration: null,
     sequence: null,
     source_context: stage,
+    source_pages: index === 1 ? [] : [1],
   }));
   await page.route(`**${path}`, (route) => route.fulfill({ json: displayed }));
   await page.goto(
@@ -46,9 +47,16 @@ test("a new stage has a visible boundary even when it contains a single paramete
   ]);
   const curing = table.getByRole("rowgroup").filter({ hasText: "Cure time" });
   await expect(curing.getByRole("row")).toHaveCount(2);
-  await expect(
-    curing.getByRole("button", { name: /^View condition source/ }).first(),
-  ).toBeVisible();
+  const sourceLink = curing.getByRole("button", {
+    name: "View condition source on PDF page 1 for Cure time",
+  });
+  await expect(sourceLink).toHaveText("Cure time");
+  await expect(curing.getByText(/^Page \d+$/)).toHaveCount(0);
+  const uncited = table
+    .getByRole("row")
+    .filter({ has: page.getByText("Temperature", { exact: true }) });
+  await expect(uncited.getByText("Temperature", { exact: true })).toBeVisible();
+  await expect(uncited.getByRole("button")).toHaveCount(0);
 });
 
 test("PDF width follows the reading panel after zoom and navigation resize", async ({
@@ -240,7 +248,6 @@ test("review keeps a tall PDF, separates parameters from prose, and opens one fo
   await expect(
     table.getByText(parameter.label, { exact: true }).first(),
   ).toBeVisible();
-  await expect(page.getByRole("button", { name: /^p\. \d/ })).toHaveCount(0);
   const evidence = page.getByRole("button", {
     name: "View extraction evidence",
     exact: true,
@@ -271,7 +278,7 @@ test("review keeps a tall PDF, separates parameters from prose, and opens one fo
     .innerText();
   await expect(
     identities.getByRole("combobox", { name: "Selected test" }),
-  ).toContainText(visibleName);
+  ).toHaveValue(visibleName);
   await expect(
     page
       .getByRole("region", { name: "Extracted test review" })
@@ -279,19 +286,17 @@ test("review keeps a tall PDF, separates parameters from prose, and opens one fo
       .filter({ visible: true }),
   ).toHaveCount(1);
   await expect(
-    table.getByRole("columnheader", { name: "Source", exact: true }),
+    table.getByRole("columnheader", { name: "Parameter & PDF source" }),
   ).toBeVisible();
   await expect(identities.getByRole("heading", { level: 2 })).toHaveAttribute(
     "title",
     selected.original_test_name,
   );
   await expect(identities.getByText("Method", { exact: true })).toBeVisible();
-  await expect(
-    identities.getByRole("button", { name: /^View name source on page/ }),
-  ).toBeVisible();
-  await expect(
-    identities.getByRole("button", { name: /^View method source on page/ }),
-  ).toBeVisible();
+  const fieldSources = page.getByRole("group", {
+    name: "Test and method sources",
+  });
+  await expect(fieldSources).not.toBeVisible();
   await expect(identities).toContainText(selected.requested_methods[0].code);
   // Read one layout frame. Separate boundingBox calls can straddle the
   // analysis-settings collapse and falsely reverse the nearby elements.
@@ -301,10 +306,7 @@ test("review keeps a tall PDF, separates parameters from prose, and opens one fo
         const identity = document.querySelector(
           'section[aria-label="Test and method"]',
         )!;
-        const name = identity.querySelector("h2")!;
-        const method = identity.querySelector(
-          '[aria-label^="View method source on page"]',
-        )!;
+        const selector = identity.querySelector('[role="combobox"]')!;
         const parameters = document.querySelector(
           'table[aria-label="Condition parameters"]',
         )!;
@@ -315,8 +317,8 @@ test("review keeps a tall PDF, separates parameters from prose, and opens one fo
           ) &&
           identity.getBoundingClientRect().bottom <=
             button.getBoundingClientRect().top + 1 &&
-          name.getBoundingClientRect().bottom <=
-            method.getBoundingClientRect().top + 1 &&
+          selector.getBoundingClientRect().width >=
+            identity.getBoundingClientRect().width * 0.95 &&
           button.getBoundingClientRect().bottom <=
             parameters.getBoundingClientRect().top
         );
@@ -326,8 +328,28 @@ test("review keeps a tall PDF, separates parameters from prose, and opens one fo
   await evidence.click();
   await expect(evidence).toHaveAttribute("aria-expanded", "true");
   await expect(
+    fieldSources.getByRole("button", { name: /^View name source on PDF page/ }),
+  ).toHaveText(/^Test name · page \d+$/);
+  await expect(
+    fieldSources.getByRole("button", {
+      name: /^View method source on PDF page/,
+    }),
+  ).toHaveText(/^Method · page \d+$/);
+  await expect(
     page.getByText(selected.evidence[0].quote, { exact: true }).first(),
   ).toBeVisible();
+  const evidencePages = new Set(selected.evidence.map((item) => item.page));
+  expect(evidencePages.size).toBeLessThan(selected.evidence.length);
+  await expect(
+    page.getByRole("button", {
+      name: /^Locate extraction evidence on PDF page/,
+    }),
+  ).toHaveCount(evidencePages.size);
+  for (const { quote } of selected.evidence) {
+    await expect(
+      page.locator("blockquote").filter({ hasText: quote }).first(),
+    ).toBeVisible();
+  }
   await waitForAccordions();
   await page.screenshot({
     path: testInfo.outputPath("extraction-evidence.png"),
@@ -335,7 +357,7 @@ test("review keeps a tall PDF, separates parameters from prose, and opens one fo
   });
   await page
     .getByRole("button", {
-      name: `Locate extraction evidence on page ${selected.evidence[0].page}`,
+      name: `Locate extraction evidence on PDF page ${selected.evidence[0].page}`,
       exact: true,
     })
     .first()
@@ -352,7 +374,7 @@ test("review keeps a tall PDF, separates parameters from prose, and opens one fo
   ).toHaveCount(0);
   const locator = table
     .getByRole("button", {
-      name: `View condition source on page ${parameter.source_pages[0]} for ${parameter.label}`,
+      name: `View condition source on PDF page ${parameter.source_pages[0]} for ${parameter.label}`,
       exact: true,
     })
     .first();

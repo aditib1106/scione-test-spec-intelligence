@@ -43,6 +43,26 @@ interface Props {
   ) => void;
 }
 
+function differsFromSaved(draft: LibraryMetadata, saved: LibraryDocument) {
+  if (draft.family_id && draft.family_id !== saved.family_id) return true;
+  return (
+    ["company_name", "specification_id", "title", "specification_date"] as const
+  ).some((key) => {
+    const value = draft[key]?.trim();
+    return Boolean(value && value !== saved[key]?.trim());
+  });
+}
+
+function uploadPdf(file: File, previewDuplicate: boolean) {
+  const body = new FormData();
+  body.append("file", file);
+  if (previewDuplicate) body.append("preview_duplicate", "true");
+  return request<SpecificationUploadReceipt>("/api/specifications", {
+    method: "POST",
+    body,
+  });
+}
+
 export default function SpecificationDetailsDialog({
   editing,
   families,
@@ -62,9 +82,11 @@ export default function SpecificationDetailsDialog({
     family_id: editing?.family_id ?? null,
   }));
   const [file, setFile] = useState<File | null>(null);
+  const [explicitNewFamily, setExplicitNewFamily] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
   const submitting = useRef(false);
   const [uploadedId, setUploadedId] = useState<string | null>(null);
+  const [existing, setExisting] = useState<LibraryDocument | null>(null);
   const [uploadReceipt, setUploadReceipt] =
     useState<SpecificationUploadReceipt | null>(null);
   const [saving, setSaving] = useState(false);
@@ -94,11 +116,12 @@ export default function SpecificationDetailsDialog({
   }, [currentLocation.key, navigationType, onClose]);
 
   useEffect(() => {
-    if (saveError) saveErrorRef.current?.focus();
-  }, [saveError, saveAttempt]);
+    if (saveError || existing) saveErrorRef.current?.focus();
+  }, [saveError, saveAttempt, existing]);
 
   const chooseFamily = (familyId: string) => {
     const family = families.find((item) => item.family_id === familyId);
+    setExplicitNewFamily(!familyId);
     setMetadata((previous) => ({
       ...previous,
       family_id: familyId || null,
@@ -112,7 +135,7 @@ export default function SpecificationDetailsDialog({
     }));
   };
 
-  const save = async () => {
+  const save = async (openExisting = false) => {
     if (submitting.current) return;
     setSaveAttempt((attempt) => attempt + 1);
     setSaveError("");
@@ -130,11 +153,9 @@ export default function SpecificationDetailsDialog({
       let documentId = editing?.document_id || uploadedId;
       let receipt = uploadReceipt;
       if (!documentId && file) {
-        const body = new FormData();
-        body.append("file", file);
-        const uploaded = await request<SpecificationUploadReceipt>(
-          "/api/specifications",
-          { method: "POST", body },
+        const uploaded = await uploadPdf(
+          file,
+          explicitNewFamily || Object.values(metadata).some(Boolean),
         );
         documentId = uploaded.document_id;
         receipt = uploaded;
@@ -147,7 +168,17 @@ export default function SpecificationDetailsDialog({
         `/api/library/${encodeURIComponent(documentId)}`,
       );
       if (!editing && (receipt?.reused || saved.document.version > 0)) {
-        // Preserve existing company/version metadata when the saved content is reopened.
+        if (
+          !openExisting &&
+          (explicitNewFamily || differsFromSaved(metadata, saved.document))
+        ) {
+          if (active.current) setExisting(saved.document);
+          return;
+        }
+        if (file && receipt?.pending_reopen) {
+          receipt = await uploadPdf(file, false);
+          onRefresh();
+        }
         if (active.current) onSaved(documentId, receipt);
         return;
       }
@@ -197,18 +228,98 @@ export default function SpecificationDetailsDialog({
       disableEscapeKeyDown={saving}
       maxWidth="sm"
       fullWidth
+      slotProps={{
+        paper: {
+          sx: {
+            "@media (max-width:599px)": {
+              m: 1.5,
+              width: "calc(100% - 24px)",
+              maxHeight: "calc(100dvh - 24px)",
+            },
+          },
+        },
+      }}
     >
       <DialogTitle>
-        {editing ? "Specification details" : "Add customer specification"}
+        {existing
+          ? "This PDF is already saved"
+          : editing
+            ? "Specification details"
+            : "Add customer specification"}
       </DialogTitle>
-      <DialogContent>
-        <Stack spacing={2.25} sx={{ pt: 0.75 }}>
+      <DialogContent dividers sx={{ px: { xs: 2, sm: 3 } }}>
+        {!editing && (
+          <input
+            ref={fileInput}
+            type="file"
+            hidden
+            accept="application/pdf,.pdf"
+            aria-label="Choose specification PDF"
+            disabled={saving || Boolean(uploadedId && !existing)}
+            onChange={(event) => {
+              const selected = event.target.files?.[0];
+              if (selected) {
+                setFile(selected);
+                setUploadedId(null);
+                setUploadReceipt(null);
+                setExisting(null);
+                setSaveError("");
+              }
+              event.currentTarget.value = "";
+            }}
+          />
+        )}
+        {existing && (
+          <Stack spacing={1.5} sx={{ py: 0.5 }}>
+            <Typography
+              ref={saveError ? undefined : saveErrorRef}
+              tabIndex={-1}
+              component="div"
+            >
+              This exact PDF belongs to the saved version below. Choose a
+              revised PDF to save a new version with the details you entered.
+            </Typography>
+            <Box
+              sx={{
+                p: 1.5,
+                borderRadius: 2,
+                bgcolor: "action.hover",
+                overflowWrap: "anywhere",
+              }}
+            >
+              <Typography variant="subtitle2">
+                {[
+                  existing.company_name,
+                  existing.specification_id || existing.title,
+                ]
+                  .filter(Boolean)
+                  .join(" · ") || "Saved specification"}
+              </Typography>
+              <Typography variant="body2">
+                {existing.original_name}
+                {existing.specification_date
+                  ? ` · ${existing.specification_date}`
+                  : ""}
+              </Typography>
+            </Box>
+            <Typography variant="body2" color="text.secondary">
+              {uploadReceipt?.pending_reopen === "restore" &&
+                "This version was removed from the library. "}
+              To correct the saved date or title, use Edit details in the
+              library.
+            </Typography>
+          </Stack>
+        )}
+        <Stack
+          spacing={1.75}
+          sx={{ pt: 0.5, display: existing ? "none" : "flex" }}
+        >
           {!editing && (
             <Box
               component="section"
               aria-label="Specification PDF"
               sx={{
-                p: 2,
+                p: 1.5,
                 border: "1px solid",
                 borderColor: file ? "primary.light" : "divider",
                 borderRadius: 2,
@@ -223,7 +334,7 @@ export default function SpecificationDetailsDialog({
                 color="text.secondary"
                 sx={{ mb: 1.5 }}
               >
-                Text-based PDF · up to 25 MB
+                Text-based PDF, up to 25 MB. OCR for scans is coming soon.
               </Typography>
               {file && (
                 <Stack direction="row" gap={1.25} sx={{ mb: 1.5 }}>
@@ -252,28 +363,12 @@ export default function SpecificationDetailsDialog({
               )}
               <Stack direction="row" gap={1} useFlexGap flexWrap="wrap">
                 <Button
-                  component="label"
+                  onClick={() => fileInput.current?.click()}
                   variant={file ? "outlined" : "contained"}
                   startIcon={<UploadFileOutlinedIcon />}
                   disabled={saving || Boolean(uploadedId)}
                 >
                   {file ? "Replace PDF" : "Choose PDF"}
-                  <input
-                    ref={fileInput}
-                    type="file"
-                    hidden
-                    accept="application/pdf,.pdf"
-                    aria-label="Choose specification PDF"
-                    disabled={saving || Boolean(uploadedId)}
-                    onChange={(event) => {
-                      const selectedFile = event.target.files?.[0];
-                      if (selectedFile) {
-                        setFile(selectedFile);
-                        setSaveError("");
-                      }
-                      event.currentTarget.value = "";
-                    }}
-                  />
                 </Button>
                 {file && (
                   <Button
@@ -289,20 +384,12 @@ export default function SpecificationDetailsDialog({
                   </Button>
                 )}
               </Stack>
-              <Typography
-                variant="caption"
-                color="text.secondary"
-                display="block"
-                sx={{ mt: 1.25 }}
-              >
-                Scanned PDFs are not supported yet. OCR is coming soon.
-              </Typography>
             </Box>
           )}
           {!editing && (
             <Divider textAlign="left">
               <Typography variant="subtitle2" color="text.secondary">
-                Specification details
+                Specification details (optional)
               </Typography>
             </Divider>
           )}
@@ -337,8 +424,8 @@ export default function SpecificationDetailsDialog({
                       ? "Existing specifications could not be loaded."
                       : "Loading saved specifications…"
                     : families.length
-                      ? "Start a new specification, or select an existing one to add a version."
-                      : "Your first upload starts a new specification. You can add versions later."}
+                      ? "Select an existing specification to add a version."
+                      : "Your first upload starts a new specification."}
                 {familiesError && (
                   <Button
                     size="small"
@@ -359,7 +446,6 @@ export default function SpecificationDetailsDialog({
             }
             disabled={saving}
             fullWidth
-            helperText="Use the customer's company name. You can add it later if unknown."
           />
           <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
             <TextField
@@ -388,7 +474,7 @@ export default function SpecificationDetailsDialog({
               disabled={saving}
               fullWidth
               slotProps={{ inputLabel: { shrink: true } }}
-              helperText="Use the date printed on the specification. Leave blank if unknown."
+              helperText="Date printed on the specification."
             />
           </Stack>
           <TextField
@@ -405,35 +491,51 @@ export default function SpecificationDetailsDialog({
               Original source revision: {editing.revision}
             </Typography>
           )}
-          {editing && (
-            <Typography variant="caption" color="text.secondary">
-              These details organize the saved customer specification. Earlier
-              versions remain available.
-            </Typography>
-          )}
-          {saveError && (
-            <Alert severity="error" ref={saveErrorRef} tabIndex={-1}>
-              {saveError}
-              {uploadedId && (
-                <Typography variant="caption" display="block" sx={{ mt: 0.5 }}>
-                  Upload complete. Retry to finish saving these details.
-                </Typography>
-              )}
-            </Alert>
-          )}
         </Stack>
+        {saveError && (
+          <Alert
+            severity="error"
+            ref={saveErrorRef}
+            tabIndex={-1}
+            sx={{ mt: 1.5 }}
+          >
+            {saveError}
+            {uploadedId && !existing && (
+              <Typography variant="caption" display="block" sx={{ mt: 0.5 }}>
+                Upload complete. Retry to finish saving these details.
+              </Typography>
+            )}
+          </Alert>
+        )}
       </DialogContent>
-      <DialogActions sx={{ px: 3, pb: 2.5 }}>
+      <DialogActions sx={{ px: { xs: 2, sm: 3 }, py: 1.5 }}>
         <Button disabled={saving} onClick={() => onClose()}>
           Cancel
         </Button>
         <Button
-          variant="contained"
+          variant={existing ? "outlined" : "contained"}
           disabled={saving}
-          onClick={() => void save()}
+          onClick={() => void save(Boolean(existing))}
         >
-          {saving ? "Saving…" : editing ? "Save details" : "Save & open PDF"}
+          {saving
+            ? "Saving…"
+            : existing
+              ? uploadReceipt?.pending_reopen === "restore"
+                ? "Restore & open saved PDF"
+                : "Open saved PDF"
+              : editing
+                ? "Save details"
+                : "Save & open PDF"}
         </Button>
+        {existing && (
+          <Button
+            variant="contained"
+            disabled={saving}
+            onClick={() => fileInput.current?.click()}
+          >
+            Choose a revised PDF
+          </Button>
+        )}
       </DialogActions>
     </Dialog>
   );

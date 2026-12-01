@@ -74,7 +74,7 @@ for (const change of ["document", "run"] as const) {
       }),
     );
     for (const box of boxes) await box.check();
-    const note = page.getByLabel("Batch note / exclusion reason");
+    const note = page.getByLabel("Review note", { exact: true });
     await note.fill("Checked the previous source against its PDF");
     const acknowledgement = page.getByRole("checkbox", {
       name: "I checked every selected record against the PDF",

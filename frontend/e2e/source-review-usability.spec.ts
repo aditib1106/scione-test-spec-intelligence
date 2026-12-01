@@ -37,14 +37,30 @@ test("source review groups fields, locates citations, and adds or removes a miss
     }),
   ).toBeVisible();
   await expect(details.getByText("Method", { exact: true })).toBeVisible();
-  await expect(
-    details.getByRole("button", { name: /^View name source on page/ }).first(),
-  ).toBeVisible();
-  await expect(
-    details
-      .getByRole("button", { name: /^View method source on page/ })
-      .first(),
-  ).toBeVisible();
+  const evidence = page.getByRole("button", {
+    name: "View extraction evidence",
+    exact: true,
+  });
+  await evidence.click();
+  const fieldSources = page.getByRole("group", {
+    name: "Test and method sources",
+  });
+  for (const field of ["name", "method"]) {
+    const fieldSource = fieldSources.getByRole("button", {
+      name: new RegExp(`^View ${field} source on PDF page`),
+    });
+    const fieldPage = (await fieldSource.innerText()).match(/page (\d+)$/)![1];
+    const located = page.waitForResponse((response) => {
+      const url = new URL(response.url());
+      return (
+        url.pathname === `${sourceUrl}/pages/${fieldPage}` &&
+        url.searchParams.get("field") === field
+      );
+    });
+    await fieldSource.click();
+    expect((await located).ok()).toBeTruthy();
+  }
+  await evidence.click();
   for (const method of selected.requested_methods)
     await expect(details).toContainText(method.code);
   await expect(page.getByRole("tab", { name: /^Conditions/ })).toBeVisible();
@@ -67,7 +83,7 @@ test("source review groups fields, locates citations, and adds or removes a miss
       sent.url().includes("field=condition"),
   );
   await parameterTable
-    .getByRole("button", { name: /^View condition source on page 1 / })
+    .getByRole("button", { name: /^View condition source on PDF page 1 / })
     .first()
     .click();
   await previewRequest;
@@ -86,7 +102,7 @@ test("source review groups fields, locates citations, and adds or removes a miss
     await page.getByRole("button", { name: "All", exact: true }).click();
     expect(await viewport.evaluate((element) => element.scrollTop)).toBe(20);
     await parameterTable
-      .getByRole("button", { name: /^View condition source on page 1 / })
+      .getByRole("button", { name: /^View condition source on PDF page 1 / })
       .first()
       .click();
     await expect
@@ -390,7 +406,7 @@ test("an obsolete source-location response cannot scroll a browsed page or anoth
   );
   await details
     .getByRole("button", {
-      name: `View condition source on page 1 for ${parameter.label}`,
+      name: `View condition source on PDF page 1 for ${parameter.label}`,
       exact: true,
     })
     .first()

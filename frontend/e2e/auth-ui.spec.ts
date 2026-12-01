@@ -262,7 +262,7 @@ test("lab review uses one analysis action and keeps model controls out of the in
 
 test("maintainer lab switching rotates request identity and drops previous lab view state", async ({
   page,
-}) => {
+}, testInfo) => {
   let current = maintainerSession;
   await sessionRoute(page, () => current);
   await page.route("**/api/auth/workspaces", (route) =>
@@ -288,22 +288,14 @@ test("maintainer lab switching rotates request identity and drops previous lab v
     await route.fulfill({ json: current });
   });
   await page.goto("/specifications/library");
-  if (
-    await page
-      .getByRole("button", { name: "Open navigation", exact: true })
-      .isVisible()
-  )
+  if (testInfo.project.name === "narrow")
     await page
       .getByRole("button", { name: "Open navigation", exact: true })
       .click();
   await expect(
     page.getByRole("link", { name: "Developer Tools", exact: true }),
   ).toBeVisible();
-  if (
-    await page
-      .getByRole("button", { name: "Close navigation", exact: true })
-      .isVisible()
-  )
+  if (testInfo.project.name === "narrow")
     await page
       .getByRole("button", { name: "Close navigation", exact: true })
       .click();

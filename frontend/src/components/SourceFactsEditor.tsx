@@ -811,7 +811,7 @@ export default function SourceFactsEditor({
                 }
               >
                 <MenuItem value="condition">Test condition</MenuItem>
-                <MenuItem value="criterion">Acceptance criterion</MenuItem>
+                <MenuItem value="criterion">Test specification</MenuItem>
                 <MenuItem value="reporting">Reported result</MenuItem>
                 <MenuItem value="scope">Where the test applies</MenuItem>
                 <MenuItem value="instruction">Additional instruction</MenuItem>
@@ -975,7 +975,7 @@ export default function SourceFactsEditor({
                 onChange={(event) => update({ name: event.target.value })}
               />
               <IconButton
-                aria-label={`Remove ${section === "condition" ? "condition" : "criterion"} ${selectedRawIndex + 1}`}
+                aria-label={`Remove ${section === "condition" ? "condition" : "test specification"} ${selectedRawIndex + 1}`}
                 onClick={() => {
                   patch({
                     [rawKey]: rawValues.filter(

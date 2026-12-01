@@ -260,13 +260,14 @@ test("catalog search, mobile navigation, and real PDF upload do not analyze", as
   await page
     .getByRole("button", { name: "Pencil hardness", exact: true })
     .click();
-  const catalogDetails = page.getByRole("dialog");
+  const catalogDetails = page.getByRole("dialog", {
+    name: "Pencil hardness",
+    exact: true,
+  });
+  await expect(catalogDetails).toBeVisible();
   await expect(
-    catalogDetails.getByRole("heading", {
-      name: "Test reference Pencil hardness",
-      exact: true,
-    }),
-  ).toBeVisible();
+    catalogDetails.getByRole("heading", { name: /Shared reference/ }),
+  ).toContainText("Pencil hardness");
   await expect(
     catalogDetails.getByText("ISO 15184", { exact: true }).first(),
   ).toBeVisible();
@@ -282,7 +283,25 @@ test("catalog search, mobile navigation, and real PDF upload do not analyze", as
   await expect(
     page.getByRole("heading", { name: "Specification library" }),
   ).toBeVisible();
-  await page.getByRole("tab", { name: "PDF & review", exact: true }).click();
+  const header = page.getByRole("banner");
+  const tabs = header.getByRole("tablist", { name: "Specification workspace" });
+  await expect(tabs.getByRole("tab", { name: "Library" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  const desktop = testInfo.project.name === "desktop";
+  expect((await header.boundingBox())!.height).toBeLessThanOrEqual(
+    desktop ? 48 : 88,
+  );
+  if (desktop) {
+    const sidebar = page.locator("#desktop-navigation");
+    expect((await sidebar.boundingBox())!.width).toBeLessThanOrEqual(176);
+    const label = sidebar.getByText("Specifications", { exact: true });
+    expect(await label.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+      true,
+    );
+  }
+  await tabs.getByRole("tab", { name: "PDF & review", exact: true }).click();
   await page.getByRole("button", { name: "Add PDF", exact: true }).click();
   const uploadDialog = page.getByRole("dialog", {
     name: "Add customer specification",

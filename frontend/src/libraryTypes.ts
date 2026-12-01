@@ -16,6 +16,10 @@ export interface LibraryDocument {
   page_count: number;
   provider?: string | null;
   document_review_issues?: string[];
+  search_tests?: Pick<
+    LibraryRequirement,
+    "requirement_id" | "test_name" | "methods"
+  >[];
 }
 
 export interface LibraryClaim {

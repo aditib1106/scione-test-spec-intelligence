@@ -91,7 +91,7 @@ test("returning from a still-loading specification keeps Pending and All selecti
       exact: true,
     });
     await expect(selected).toBeVisible();
-    await expect(selected).toContainText(confirmed.original_test_name);
+    await expect(selected).toHaveValue(confirmed.original_test_name);
     await page
       .getByRole("combobox", { name: "Saved specification", exact: true })
       .click();
@@ -113,9 +113,9 @@ test("returning from a still-loading specification keeps Pending and All selecti
     expect((await returnedRead).ok()).toBeTruthy();
     await expect(page).toHaveURL(new RegExp(`document=${id}`));
     await expect(selected).toBeVisible();
-    await expect(selected).toContainText(confirmed.original_test_name);
+    await expect(selected).toHaveValue(confirmed.original_test_name);
     await page.getByRole("button", { name: "Pending", exact: true }).click();
-    await expect(selected).toContainText(pending.original_test_name);
+    await expect(selected).toHaveValue(pending.original_test_name);
     await expect(
       page.getByText("No tests need your review", { exact: true }),
     ).toHaveCount(0);
@@ -125,7 +125,7 @@ test("returning from a still-loading specification keeps Pending and All selecti
       .getByRole("option", { name: confirmed.original_test_name, exact: true })
       .click();
     await page.getByRole("button", { name: "Pending", exact: true }).click();
-    await expect(selected).toContainText(pending.original_test_name);
+    await expect(selected).toHaveValue(pending.original_test_name);
     expect(writes).toBe(0);
     expect(Object.keys(source.review!.decisions)).toEqual([confirmed.id]);
   } finally {
@@ -154,9 +154,9 @@ test("Pending excludes the selected confirmed test and stays empty after the las
     name: "Selected test",
     exact: true,
   });
-  await expect(selected).toContainText(confirmed.original_test_name);
+  await expect(selected).toHaveValue(confirmed.original_test_name);
   await page.getByRole("button", { name: "Pending", exact: true }).click();
-  await expect(selected).toContainText(pending.original_test_name);
+  await expect(selected).toHaveValue(pending.original_test_name);
   await selected.click();
   await expect(
     page.getByRole("option", {
@@ -236,8 +236,13 @@ for (const count of [1, 2]) {
       await dialog
         .getByRole("checkbox", { name: row.original_test_name, exact: true })
         .check();
+    await expect(
+      dialog.getByText(`${count} of ${requirements.length} selected`, {
+        exact: true,
+      }),
+    ).toBeVisible();
     await dialog
-      .getByLabel("Batch note / exclusion reason")
+      .getByLabel("Review note", { exact: true })
       .fill("Checked against the source PDF");
     if (count > 1)
       await dialog
@@ -269,7 +274,7 @@ for (const count of [1, 2]) {
         dialog.getByRole("button", { name: "Close batch review", exact: true }),
       ).toBeDisabled();
       await expect(
-        dialog.getByLabel("Batch note / exclusion reason"),
+        dialog.getByLabel("Review note", { exact: true }),
       ).toBeDisabled();
       for (const checkbox of await dialog.getByRole("checkbox").all())
         await expect(checkbox).toBeDisabled();
@@ -310,7 +315,7 @@ test("a single-test batch failure stays visible with the draft intact and retrie
     name: requirements[0].original_test_name,
     exact: true,
   });
-  const note = dialog.getByLabel("Batch note / exclusion reason");
+  const note = dialog.getByLabel("Review note", { exact: true });
   const submit = dialog.getByRole("button", {
     name: "Confirm selected",
     exact: true,
@@ -408,4 +413,55 @@ test("inline progress hides only the same task; other documents, task kinds and 
   await expect(page.getByText(/^Analysis status unavailable/)).toBeVisible();
   await expect(global).toBeVisible();
   expect(inferencePosts).toBe(0);
+});
+
+test("a failed test removal explains the error inside its dialog and retains the reason", async ({
+  page,
+  request,
+}) => {
+  const { id } = await reviewFixture(page, request);
+  let release!: () => void;
+  const delayed = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let posts = 0;
+  await page.route(`**/api/specifications/${id}/review`, async (route) => {
+    posts++;
+    await delayed;
+    await route.fulfill({
+      status: 409,
+      json: { detail: "This review has changed." },
+    });
+  });
+  await page.goto(`/specifications?document=${id}`);
+  await (await reviewAction(page, "Remove selected test")).click();
+  const dialog = page.getByRole("dialog", { name: "Remove this test?" });
+  await dialog
+    .getByLabel("Additional note (optional)")
+    .fill("Recorded twice on page 1");
+  try {
+    await dialog
+      .getByRole("button", { name: "Remove test", exact: true })
+      .click();
+    await expect.poll(() => posts).toBe(1);
+    await expect(
+      dialog.getByRole("combobox", { name: "Reason" }),
+    ).toBeDisabled();
+    await expect(
+      dialog.getByLabel("Additional note (optional)"),
+    ).toBeDisabled();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeVisible();
+  } finally {
+    release();
+  }
+  await expect(dialog.getByRole("alert")).toContainText(
+    "This review has changed",
+  );
+  await expect(dialog.getByLabel("Additional note (optional)")).toHaveValue(
+    "Recorded twice on page 1",
+  );
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+  await expect(dialog).not.toBeVisible();
+  expect(posts).toBe(1);
 });

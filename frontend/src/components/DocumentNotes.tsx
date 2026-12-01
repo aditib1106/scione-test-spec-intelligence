@@ -20,9 +20,15 @@ import {
 import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
+import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import { ApiError, request, reviewDocumentNotes } from "../api";
 import type { DocumentNotesReview } from "../documentNotesTypes";
+
+// This generic context instruction accompanies every source quotation in saved
+// notes. Convey it once above the list; retain every note-specific detail.
+const sharedContextHint =
+  "Check whether this description applies to the extracted tests. It may already be represented using different wording.";
 
 /** Whole-document notes are distinct from test confirmation and capability decisions. */
 export default function DocumentNotes({
@@ -111,9 +117,9 @@ export default function DocumentNotes({
   const pending = current.notes.filter((note) => !note.reviewed);
   const notesBody = (
     <>
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
-        These notes concern the whole document. Checking them records your
-        review; test confirmations and lab findings stay unchanged.
+      <Typography variant="body2" color="text.secondary" sx={{ mb: 1.75 }}>
+        Check which tests these document-wide notes apply to. Mark each note
+        checked once you’ve read it.
       </Typography>
       {error && (
         <Alert
@@ -135,24 +141,35 @@ export default function DocumentNotes({
           {error}
         </Alert>
       )}
-      <Stack gap={1.25}>
+      <Stack
+        component="ul"
+        aria-label="Notes from the specification"
+        sx={{
+          m: 0,
+          p: 0,
+          listStyle: "none",
+          borderTop: "1px solid",
+          borderColor: "divider",
+        }}
+      >
         {current.notes.map((note) => (
           <Box
+            component="li"
             key={note.id}
-            sx={{
-              p: 1.5,
-              border: "1px solid #e6ebf2",
-              borderRadius: 1.5,
-              bgcolor: note.reviewed ? "#fafcfb" : "#f8fafc",
-            }}
+            sx={{ py: 1.5, borderBottom: "1px solid", borderColor: "divider" }}
           >
             <Stack
               direction="row"
               alignItems="center"
               justifyContent="space-between"
-              gap={1}
+              flexWrap="wrap"
+              gap={0.5}
             >
-              <Typography variant="body2" fontWeight={650}>
+              <Typography
+                component="h3"
+                variant="subtitle2"
+                sx={{ minWidth: 0, overflowWrap: "anywhere" }}
+              >
                 {note.title}
               </Typography>
               {note.reviewed ? (
@@ -192,28 +209,45 @@ export default function DocumentNotes({
             {note.quote && (
               <Typography
                 variant="body2"
-                sx={{ mt: 0.75, overflowWrap: "anywhere" }}
+                component="blockquote"
+                sx={{
+                  m: 0,
+                  mt: 0.75,
+                  pl: 1.25,
+                  borderLeft: "2px solid #d2deeb",
+                  overflowWrap: "anywhere",
+                }}
               >
                 {note.quote}
               </Typography>
             )}
-            {note.detail && (
-              <Typography
-                variant="body2"
-                color="text.secondary"
-                sx={{ mt: 0.5, overflowWrap: "anywhere" }}
+            {note.detail &&
+              !(
+                note.kind === "context" && note.detail === sharedContextHint
+              ) && (
+                <Typography
+                  variant="body2"
+                  color="text.secondary"
+                  sx={{ mt: 0.5, overflowWrap: "anywhere" }}
+                >
+                  {note.detail}
+                </Typography>
+              )}
+            {note.page != null && note.page > 0 && (
+              <Button
+                component="a"
+                target="_blank"
+                rel="noopener noreferrer"
+                href={`/api/specifications/${encodeURIComponent(documentId)}/pdf#page=${note.page}`}
+                size="small"
+                aria-label={`Open source PDF at page ${note.page} in a new tab`}
+                endIcon={
+                  <OpenInNewRoundedIcon sx={{ fontSize: "13px !important" }} />
+                }
+                sx={{ mt: 0.5, minWidth: 0, px: 0.5, fontSize: 12 }}
               >
-                {note.detail}
-              </Typography>
-            )}
-            {note.page && (
-              <Typography
-                variant="caption"
-                color="text.secondary"
-                sx={{ display: "block", mt: 0.75 }}
-              >
-                Page {note.page}
-              </Typography>
+                PDF page {note.page}
+              </Button>
             )}
           </Box>
         ))}

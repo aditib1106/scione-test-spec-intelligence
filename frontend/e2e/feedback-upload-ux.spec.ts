@@ -160,7 +160,9 @@ test("selected PDF can be replaced, removed and reselected without uploading or 
   ).toBeVisible();
   await expect(dialog.getByRole("button", { name: /OCR/ })).toHaveCount(0);
   await expect(
-    dialog.getByText("Scanned PDFs are not supported yet. OCR is coming soon."),
+    dialog.getByText(
+      "Text-based PDF, up to 25 MB. OCR for scans is coming soon.",
+    ),
   ).toBeVisible();
 
   // Cancelling the native file chooser must not discard the previous choice.

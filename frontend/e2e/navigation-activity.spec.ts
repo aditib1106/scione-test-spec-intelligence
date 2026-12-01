@@ -174,7 +174,7 @@ for (const reload of [false, true]) {
     ).not.toBeVisible();
     await expect(
       page.getByRole("combobox", { name: "Selected test", exact: true }),
-    ).toContainText("Completed:");
+    ).toHaveValue(/Completed:/);
     expect(calls).toBe(1);
   });
 }
