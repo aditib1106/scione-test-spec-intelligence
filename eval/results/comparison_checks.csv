@@ -55,7 +55,7 @@ CSP-EN-302,CSP-EN-302-R3,unknown,measurement_points,measurement_locations,condit
 CSP-EN-302,CSP-EN-302-R3,unknown,flag_any_point_below,film_thickness,reporting,145 µm,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_3
 CSP-EN-302,CSP-EN-302-R3,supported,ageing_before_cutting,duration,condition,>= 96 h,1–336 h,A selectable lab setting satisfies the customer's minimum/maximum operating bound; this does not claim coverage of an unbounded range.,,req_003_claim_4
 CSP-EN-303,CSP-EN-303-R1,supported,Test / method,test_method,method,Compression set,,The requested test/method is present in the selected lab declaration.,,req_001_method
-CSP-EN-303,CSP-EN-303-R1,unknown,compression,,condition,25 % nominal,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_1
+CSP-EN-303,CSP-EN-303-R1,unknown,compression,compression,condition,25 % nominal,10–40 %,The units or measurement scales do not establish a valid comparison.,,req_001_claim_1
 CSP-EN-303,CSP-EN-303-R1,supported,compression_duration,duration,condition,22 h,1–100 h,The requested setting or range is covered by this lab declaration in the same context.,,req_001_claim_2
 CSP-EN-303,CSP-EN-303-R1,unknown,compression_temperature,,condition,100 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_3
 CSP-EN-303,CSP-EN-303-R1,unknown,recovery_time,,condition,30 min unloaded,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_4
@@ -67,7 +67,7 @@ CSP-EN-303,CSP-EN-303-R1,unknown,compression_set_any_specimen,custom_compression
 CSP-EN-303,CSP-EN-303-R2,unknown,Test / method,test_method,method,Compression set (after oven aging),,The requested test/method still needs an identity decision.,,req_002_method
 CSP-EN-303,CSP-EN-303-R2,unknown,oven_ageing_duration,duration,condition,7 days,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_1
 CSP-EN-303,CSP-EN-303-R2,unknown,oven_ageing_temperature,temperature,condition,60 °C,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_2
-CSP-EN-303,CSP-EN-303-R2,unknown,compression,,condition,25 % nominal,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_3
+CSP-EN-303,CSP-EN-303-R2,unknown,compression,compression,condition,25 % nominal,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_3
 CSP-EN-303,CSP-EN-303-R2,unknown,compression_duration,duration,condition,22 h,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_4
 CSP-EN-303,CSP-EN-303-R2,unknown,compression_temperature,,condition,100 °C,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_5
 CSP-EN-303,CSP-EN-303-R2,unknown,recovery_time,,condition,30 min unloaded,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_6
@@ -77,7 +77,7 @@ CSP-EN-303,CSP-EN-303-R2,unknown,aged_compression_set_lot_mean,custom_aged_compr
 CSP-EN-303,CSP-EN-303-R2,unknown,aged_compression_set_any_coupon,custom_aged_compression_set_any_coupon,criterion,<= 30 %,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_10
 CSP-EN-304,CSP-EN-304-R1,unknown,Test / method,test_method,method,Charpy impact,,The requested test/method still needs an identity decision.,,req_001_method
 CSP-EN-304,CSP-EN-304-R1,unknown,test_temperature,temperature,condition,-20 °C,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_1
-CSP-EN-304,CSP-EN-304-R1,unknown,transfer_time_from_chamber,duration,condition,<= 5 s,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_2
+CSP-EN-304,CSP-EN-304-R1,unknown,transfer_time_from_chamber,transfer_time,condition,<= 5 s,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_2
 CSP-EN-304,CSP-EN-304-R1,unknown,bars_per_bracket,,condition,3 impact bars,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_3
 CSP-EN-304,CSP-EN-304-R1,unknown,brackets_per_charge,custom_brackets_per_charge,condition,3 brackets,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_4
 CSP-EN-304,CSP-EN-304-R1,unknown,bars_reported_per_charge,custom_bars_reported_per_charge,reporting,9 bars,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_5
@@ -108,7 +108,7 @@ CSP-EN-305,CSP-EN-305-R2,unknown,after_wash,,condition,after the fifth wash,,Thi
 CSP-EN-305,CSP-EN-305-R2,unknown,observers,custom_observers,condition,3 independent observers,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_3
 CSP-EN-305,CSP-EN-305-R2,unknown,appearance_grade_every_piece,,criterion,>= 4 grade,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_4
 CSP-EN-305,CSP-EN-305-R3,supported,Test / method,test_method,method,Dimensional change after laundering,,The requested test/method is present in the selected lab declaration.,,req_003_method
-CSP-EN-305,CSP-EN-305-R3,unknown,reference_length,specimen_length,condition,250 mm,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_1
+CSP-EN-305,CSP-EN-305-R3,supported,reference_length,gauge_length,condition,250 mm,100–500 mm,The requested value or range is covered by this lab declaration in the same stage.,,req_003_claim_1
 CSP-EN-305,CSP-EN-305-R3,unknown,wash_cycles,,condition,5 washes,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_2
 CSP-EN-305,CSP-EN-305-R3,unknown,wash_temperature,water_temperature,condition,40 °C,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_3
 CSP-EN-305,CSP-EN-305-R3,unknown,drying,,condition,line-dry between cycles,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_4
@@ -175,7 +175,7 @@ CSP-EN-309,CSP-EN-309-R2,unknown,outcome,,criterion,"pass; no detached piece, no
 CSP-EN-309,CSP-EN-309-R2,unknown,crack_length_limit,custom_crack_length_limit,criterion,<= 2 mm,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_3
 CSP-EN-310,CSP-EN-310-R1,supported,Test / method,test_method,method,Separator dimensional stability,,The requested test/method is present in the selected lab declaration.,,req_001_method
 CSP-EN-310,CSP-EN-310-R1,unknown,Source association needs review,,scope,"Confirm source stage, context and applicability",,"Some source quantities need their stage, context or applicability checked. Review the source before confirming lab support.",,req_001_normalization_review
-CSP-EN-310,CSP-EN-310-R1,unknown,gauge_line_length,specimen_length,condition,100 mm,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_1
+CSP-EN-310,CSP-EN-310-R1,unknown,gauge_line_length,gauge_length,condition,100 mm,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_1
 CSP-EN-310,CSP-EN-310-R1,supported,temperature_cycles,cycles,condition,5 cycles,1–20 cycles,The requested setting or range is covered by this lab declaration in the same context.,,req_001_claim_2
 CSP-EN-310,CSP-EN-310-R1,unknown,cycle_low_temperature,,condition,25 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_3
 CSP-EN-310,CSP-EN-310-R1,unknown,cycle_high_temperature,,condition,90 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_4

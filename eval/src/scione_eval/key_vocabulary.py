@@ -64,11 +64,13 @@ MAPPING: dict[str, tuple[str, str | None]] = {
     "measurement_stations": ("measurement_locations", None),
 
     # ---- mechanical (CSP-EN-303, 304, 308)
-    "compression": ("load", None),
+    # The lab declares the applied compression as `compression` at the
+    # compression stage, not as a generic load.
+    "compression": ("compression", "compression"),
     "compression_duration": ("duration", "compression"),
     "compression_temperature": ("temperature", "compression"),
     "test_temperature": ("temperature", "measurement"),
-    "transfer_time_from_chamber": ("duration", "measurement"),
+    "transfer_time_from_chamber": ("transfer_time", "cold_conditioning"),
     "specimen_count": ("specimen_count", None),
     "bar_thickness": ("specimen_length", None),
 
@@ -99,8 +101,8 @@ MAPPING: dict[str, tuple[str, str | None]] = {
     # ---- lengths the document measures along a specimen
     "track_length": ("distance", None),
     "contact_wrap_length": ("distance", None),
-    "reference_length": ("specimen_length", None),
-    "gauge_line_length": ("specimen_length", None),
+    "reference_length": ("gauge_length", "initial"),
+    "gauge_line_length": ("gauge_length", "initial"),
 
     # ---- forces, energies, hardness
     "rub_force": ("force", None),
