@@ -31,7 +31,7 @@ from scione.structured import compare_requirement, normalize_capability
 from scione.structured.models import NORMALIZER_VERSION, AtomicClaim
 from scione.structured.normalization import SOURCE_AUDIT_POLICY_VERSION
 
-COMPARISON_POLICY_VERSION = "native_atoms_first_v6"
+COMPARISON_POLICY_VERSION = "native_atoms_first_v9"
 EXPORT_PRESENTATION_VERSION = "lab_gap_pdf_v3_clarifications"
 _READ_CACHE_INITIALIZATION = Lock()
 _READ_CACHE_LIMIT = 32
@@ -342,6 +342,7 @@ class LibraryWorkspace:
                     else rule_comparison
                 )
                 if capability is None and method_status == "unknown":
+                    method_gap = bool(result.checks and result.checks[0].status == "gap")
                     for check in result.checks:
                         claim = check.requirement_claim
                         if (
@@ -351,10 +352,17 @@ class LibraryWorkspace:
                             and claim.parameter_id
                             and claim.normalization_state != "unresolved"
                         ):
-                            check.declared = "Not compared: confirm test/method"
+                            check.declared = (
+                                "Method not listed"
+                                if method_gap
+                                else "Not compared: confirm test/method"
+                            )
                             check.reason = (
-                                "Confirm the requested test/method before comparing this "
-                                "requirement with lab declarations."
+                                "This requirement could not be assessed because the lab has no "
+                                "recorded service for the requested method."
+                                if method_gap
+                                else "Confirm the requested test/method before "
+                                "comparing this requirement with lab declarations."
                             )
                 if result.checks:
                     result.checks[0].requested = ", ".join(methods) or "Customer-defined procedure"
