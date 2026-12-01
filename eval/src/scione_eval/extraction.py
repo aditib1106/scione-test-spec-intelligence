@@ -148,16 +148,24 @@ def load_predictions(path: str | Path) -> dict[str, list[Req]]:
     """Directory or file. Each spec file is named/identified by its spec id
     (CSP-EN-30x) either in its filename or in document.identifier.
 
-    A `<SPEC>.run.json` sitting beside an extraction records the provider and
-    model that produced it, not requirements, so it is skipped rather than read
-    as a prediction.
+    run_extraction.py writes sidecar files next to each prediction: a
+    `<SPEC>.run.json` recording the provider and model, and a
+    `<SPEC>.failure.json` when a document could not be extracted. Neither holds
+    requirements, so both are skipped rather than read as predictions.
     """
     p = Path(path)
     if p.is_dir():
         files = sorted(f for f in p.glob("*.json")
-                       if not f.name.endswith(".run.json"))
+                       if not any(f.name.endswith(f".{kind}.json")
+                                  for kind in SIDECARS))
     else:
         files = [p]
+    if p.is_dir() and not files:
+        raise ValueError(
+            f"No extraction files in {p}. Every document failed to extract, so "
+            "there is nothing to score; the reason for each is in its "
+            "<SPEC>.failure.json."
+        )
     out: dict[str, list[Req]] = {}
     for f in files:
         doc = json.loads(f.read_text(encoding="utf-8"))
@@ -257,6 +265,10 @@ def _req_similarity(p: Req, e: Req) -> float:
 
 
 FIELDS = ("value", "unit", "operator", "page")
+
+#: Sidecar files `run_extraction.py` writes beside a prediction. They describe
+#: the run, not the requirements, and are never read as predictions.
+SIDECARS = ("run", "failure")
 
 
 @dataclass
