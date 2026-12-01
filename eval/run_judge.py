@@ -43,7 +43,10 @@ def _read_csv(path: Path) -> list[dict]:
     if not path.exists():
         sys.exit(f"Not found: {path}\nRun `scione-eval extract` first; the judge only "
                  f"grades what the scorer left open.")
-    with path.open(newline="", encoding="utf-8") as handle:
+    # The CLI writes these with a BOM so Excel opens them cleanly, so they
+    # have to be read back the same way. Read as plain utf-8 the BOM sticks to
+    # the first column name and every lookup of it raises KeyError.
+    with path.open(newline="", encoding="utf-8-sig") as handle:
         rows = list(csv.DictReader(handle))
     for row in rows:
         for field in ("value_ok", "unit_ok", "operator_ok", "page_ok", "method_ok"):
@@ -62,7 +65,7 @@ def _write_csv(path: Path, rows: list[dict]) -> None:
         for key in row:
             if key not in columns:
                 columns.append(key)
-    with path.open("w", newline="", encoding="utf-8") as handle:
+    with path.open("w", newline="", encoding="utf-8-sig") as handle:
         writer = csv.DictWriter(handle, fieldnames=columns)
         writer.writeheader()
         writer.writerows(rows)

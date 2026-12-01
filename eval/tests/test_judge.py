@@ -211,3 +211,28 @@ def test_calibration_rates_ignore_refused_calls(monkeypatch):
     assert cal.overall == 1.0          # right on everything it answered
     assert cal.inconclusive is True    # but not enough of them to conclude
     assert cal.passed is False
+
+
+def test_referrals_read_back_a_csv_the_cli_wrote(tmp_path):
+    """The CLI writes CSVs with a BOM for Excel. Read back as plain utf-8 the
+    BOM sticks to the first column name and every lookup of it raises."""
+    import csv
+    import sys
+
+    path = tmp_path / "extraction_facts.csv"
+    row = {"spec": "CSP-EN-301", "req": "R1", "fact": "F1", "status": "found",
+           "value_ok": "False", "unit_ok": "True", "operator_ok": "True",
+           "key_value": '"no cut-through"', "pred_value": '"no exposure"',
+           "key_unit": "", "pred_unit": "", "parameter": "finish",
+           "pred_parameter": "finish"}
+    with path.open("w", newline="", encoding="utf-8-sig") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(row))
+        writer.writeheader()
+        writer.writerows([row])
+
+    sys.path.insert(0, str(__import__("pathlib").Path(__file__).parent.parent))
+    from eval_run_judge import _read_csv
+
+    rows = _read_csv(path)
+    assert "spec" in rows[0]
+    assert referrals_from_facts(rows)
