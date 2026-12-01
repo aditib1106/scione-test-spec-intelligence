@@ -16,7 +16,7 @@ import hashlib
 import json
 import re
 from datetime import UTC, datetime
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from scione.catalogs.baseline import development_lab_baseline
@@ -57,6 +57,16 @@ VERDICT_OF_STATUS = {
 }
 
 
+def _decimal(x: Any) -> Decimal | None:
+    """A Decimal, or None when this value is not a number at all."""
+    if x is None or isinstance(x, bool):
+        return None
+    try:
+        return Decimal(str(x))
+    except (InvalidOperation, ValueError, TypeError):
+        return None
+
+
 def _claims(req: Req) -> list[dict]:  # noqa: C901
     """The key's facts as the extraction contract sees them.
 
@@ -83,12 +93,28 @@ def _claims(req: Req) -> list[dict]:  # noqa: C901
              "raw_text": f.quote or (
                  f"{f.parameter} {f.operator} {f.value} {f.unit or ''}".strip())}
         v = f.value
-        if f.operator == "between" and isinstance(v, list):
-            c.update(operator="range", minimum=Decimal(str(v[0])), maximum=Decimal(str(v[1])))
+        if f.operator == "between" and isinstance(v, list) and len(v) == 2 \
+                and all(_decimal(x) is not None for x in v):
+            c.update(operator="range", minimum=_decimal(v[0]), maximum=_decimal(v[1]))
+        elif f.operator == "one_of" and isinstance(v, list):
+            values = [_decimal(x) for x in v]
+            if all(x is not None for x in values):
+                c.update(operator="one_of", values=values)
+            else:
+                c.update(operator="text", text_value=", ".join(str(x) for x in v))
         elif f.operator == "text" or isinstance(v, str):
             c.update(operator="text", text_value=str(v))
+        elif _decimal(v) is not None:
+            c.update(operator=f.operator, value=_decimal(v))
         else:
-            c.update(operator=f.operator, value=Decimal(str(v)))
+            # A real extraction can report a claim with no usable quantity: an
+            # operator that wants a number and a value of None, or a list where
+            # one was not expected. The answer key never does, which is why
+            # this only shows up end-to-end. Passing it through as text keeps
+            # the claim visible and lets the product refuse it on its own
+            # terms; dropping it here would quietly shrink what we measured.
+            c.update(operator="text",
+                     text_value=f.quote or f"{f.parameter} (no comparable value reported)")
         out.append(c)
     return out
 

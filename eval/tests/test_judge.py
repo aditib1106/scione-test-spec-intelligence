@@ -147,3 +147,14 @@ def test_page_referral_carries_the_page_text():
 def test_requirement_citing_no_page_is_not_checkable():
     reqs = [{"spec": "S", "req": "R1", "status": "found", "item": "x", "pred_page": None}]
     assert page_referrals(reqs, {}) == []
+
+
+def test_the_question_does_not_assume_the_answer():
+    """Half the calibration cases are unrelated on purpose, so a preamble
+    saying the two sides describe the same thing is false for half of them."""
+    from scione_eval.judge import Referral
+    q = Referral(ref_id="x", kind="wording", spec="S", req="R", fact="F",
+                 key_text="thermal_cycles = 5 cycles",
+                 pred_text="cycle_low_temperature = -20 C").question()
+    assert "may" in q and "different details" in q
+    assert not q.startswith("Two statements of the same")

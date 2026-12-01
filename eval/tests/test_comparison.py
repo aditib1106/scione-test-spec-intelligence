@@ -80,3 +80,21 @@ def test_verdict_comes_from_the_claim_counts_not_the_typed_limit_field():
     # A gap on method identity never depends on the claim counts.
     assert verdict_of(SimpleNamespace(status="test_gap", operation_assessment="unknown"),
                       met) == "gap"
+
+
+def test_a_claim_with_no_usable_number_does_not_crash():
+    """A real extraction reports claims the answer key never does: an operator
+    wanting a number with a value of None, or a list where one was not
+    expected. Both used to raise InvalidOperation and stop an end-to-end run."""
+    from scione_eval.extraction import Fact, Req
+    from scione_eval.run_comparison import _claims
+
+    facts = [
+        Fact(parameter="duration", kind="cond", operator="=", value=None,
+             unit="h", page=1, ident="F1", quote="Hold the specimen."),
+        Fact(parameter="grade", kind="crit", operator="one_of", value=["a", "b"],
+             unit=None, page=1, ident="F2", quote="Grade a or b."),
+    ]
+    claims = _claims(Req("R1", "t", ["M"], facts, [1]))
+    assert [c["operator"] for c in claims] == ["text", "text"]
+    assert claims[0]["text_value"] == "Hold the specimen."

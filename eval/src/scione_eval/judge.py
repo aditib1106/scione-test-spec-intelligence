@@ -66,11 +66,19 @@ class Referral:
                 f"Page {self.page} reads:\n---\n{self.page_text}\n---\n\n"
                 "Is that requirement actually stated on this page?"
             )
+        # The framing must not assume an answer. An earlier version opened
+        # "Two statements of the same requirement detail", which tells the
+        # reader they match and then asks whether they match. Half the cases
+        # here are deliberately unrelated, so that preamble was false for half
+        # of them and the verdicts came back near-random.
         return (
-            "Two statements of the same intended requirement detail.\n"
-            f"  Answer key: {self.key_text}\n"
-            f"  System:     {self.pred_text}\n\n"
-            "Do they state the same requirement?"
+            "Compare two statements taken from a test specification. They may "
+            "describe the same detail or different details.\n\n"
+            f"  A: {self.key_text}\n"
+            f"  B: {self.pred_text}\n\n"
+            "Do A and B state the same requirement detail? Answer 'same' only "
+            "if a test engineer would treat them as one and the same "
+            "requirement."
         )
 
 
@@ -198,7 +206,7 @@ PAGE_SCHEMA: dict[str, Any] = {
 
 #: Bumped whenever the prompt or either schema changes, so a stored run says
 #: which judge produced it.
-JUDGE_PROMPT_VERSION = "judge-v1"
+JUDGE_PROMPT_VERSION = "judge-v2"
 
 
 @dataclass
@@ -226,9 +234,15 @@ def ask(provider: Any, referral: Referral) -> JudgeVerdict:
     except ProviderError as exc:
         return JudgeVerdict(referral.ref_id, referral.kind, "error", "", str(exc))
     parsed = response.parsed or {}
-    return JudgeVerdict(
-        referral.ref_id, referral.kind,
-        str(parsed.get("verdict", "error")), str(parsed.get("reason", "")))
+    verdict = parsed.get("verdict")
+    if not verdict:
+        # The call succeeded but the structured output did not carry a verdict.
+        # Keep the raw text: without it a calibration failure looks the same
+        # whether the judge disagreed or never answered at all.
+        return JudgeVerdict(referral.ref_id, referral.kind, "error", "",
+                            f"no verdict in response: {response.raw_text[:200]}")
+    return JudgeVerdict(referral.ref_id, referral.kind,
+                        str(verdict), str(parsed.get("reason", "")))
 
 
 # ---------------------------------------------------------------- calibration
