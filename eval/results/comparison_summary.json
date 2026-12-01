@@ -1,0 +1,43 @@
+{
+  "requirements_seen": 24,
+  "requirements_scored": 0,
+  "requirements_unreviewed": 24,
+  "agreement": {
+    "right": 0,
+    "of": 0,
+    "rate": null
+  },
+  "error_directions": {
+    "agree": 0,
+    "abstained": 0,
+    "false_supported": 0,
+    "false_gap": 0,
+    "disagree_other": 0
+  },
+  "verdict_mix": {
+    "covered": 0,
+    "gap": 3,
+    "needs_information": 21,
+    "excluded": 0
+  },
+  "review_burden": {
+    "checks": 186,
+    "flagged_for_a_human": 168,
+    "rate": 0.9032258064516129,
+    "asserted_without_review": 18
+  },
+  "flag_accuracy": {
+    "checks_on_reviewed_rows": 0,
+    "flagged": 0,
+    "note": "Whether each flag was deserved needs a per-check human decision, which the verdict key does not yet carry."
+  },
+  "note": "Agreement covers reviewed rows only. Review burden and the verdict mix need no key and cover every row.",
+  "inputs": {
+    "lab": "development_lab",
+    "lab_fingerprint": "c41cbba23b4d170544ade2ff216dfb57b87eb60108fa833c09d1c99438c1ec5b",
+    "catalog_synthetic": true,
+    "answer_key": "answer_key_extraction_v2.json",
+    "requirement_source": "hand-written answer key (clean input, no model called)",
+    "report_path": "scione.reports.matching.build_report"
+  }
+}

@@ -1,0 +1,211 @@
+"""Run the product's real gap-report path over answer-key requirements.
+
+This drives scione.reports.matching.build_report — the same function that
+produces the report a lab reads — with the requirements taken from the
+hand-written answer key instead of from a model. That isolates the comparison
+step: anything wrong here is the comparison's own fault, not inherited from
+extraction. Pointing `requirements` at real extraction output instead gives
+the end-to-end number.
+
+No provider is called: build_report is offline by contract.
+Needs the product package importable (pip install -e <repo>).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from datetime import UTC, datetime
+from decimal import Decimal
+from pathlib import Path
+
+from scione.catalogs.baseline import development_lab_baseline
+from scione.catalogs.seed import load_reference_catalog
+from scione.providers import TokenUsage
+from scione.reports.matching import build_report, lab_fingerprint
+from scione.reports.models import ReportWorkspace
+from scione.schemas import (
+    DocumentPage,
+    IngestedDocument,
+    TextExtractionStatus,
+    TextReadingOrder,
+)
+from scione.specifications.models import (
+    CustomerDocumentMetadata,
+    CustomerExtraction,
+    CustomerExtractionRun,
+    CustomerRequirement,
+)
+from scione.specifications.store import RequirementReviewSet, StoredSpecification
+from scione.structured import compare_requirement, normalize_capability, normalize_requirement
+
+from .comparison import VerdictKey, direction, score_rows
+from .extraction import Req, load_key
+from .key_vocabulary import apply as map_parameter
+
+_KIND = {"cond": "condition", "crit": "criterion", "prep": "condition", "rec": "reporting"}
+
+#: The report's own statuses, mapped to the three words the team reports.
+VERDICT_OF_STATUS = {
+    "in_house": "covered",          # refined below by the operating assessment
+    "method_gap": "gap",
+    "test_gap": "gap",
+    "condition_gap": "gap",
+    "needs_review": "needs_information",
+    "excluded": "excluded",
+}
+
+
+def _claims(req: Req) -> list[dict]:
+    """The key's facts as the extraction contract sees them.
+
+    A fact whose parameter has no registry mapping is still passed through, but
+    marked unresolved, which is what the product itself does with a parameter it
+    cannot identify. It will be reported as needing a human, and that is honest:
+    the product genuinely cannot compare it.
+    """
+    out = []
+    for i, f in enumerate(req.facts, 1):
+        pid, stage, mapped = map_parameter(f.parameter)
+        c = {"id": f"{req.ident}_c{i}", "parameter_id": pid, "label": f.parameter,
+             "kind": _KIND.get(f.kind or "cond", "condition"),
+             "stage": stage or "general",
+             "normalization_state": "reviewed" if mapped else "unresolved",
+             "unit": f.unit,
+             "source_pages": [f.page] if f.page else [],
+             "raw_text": f"{f.parameter} {f.operator} {f.value} {f.unit or ''}".strip()}
+        v = f.value
+        if f.operator == "between" and isinstance(v, list):
+            c.update(operator="range", minimum=Decimal(str(v[0])), maximum=Decimal(str(v[1])))
+        elif f.operator == "text" or isinstance(v, str):
+            c.update(operator="text", text_value=str(v))
+        else:
+            c.update(operator=f.operator, value=Decimal(str(v)))
+        out.append(c)
+    return out
+
+
+def build_requirement(req: Req, index: int) -> CustomerRequirement:
+    """One answer-key requirement as the extraction contract sees it."""
+    return CustomerRequirement.model_validate({
+        "id": f"req_{index:03d}",
+        "original_test_name": req.item,
+        # Every method the document lists is passed through; the report decides
+        # identity. Parenthetical reviewer notes in the key are not method text.
+        "requested_methods": [{"code": m.split(" (")[0].strip()} for m in req.methods],
+        "evidence": [{"page": p, "quote": req.item} for p in (req.pages or [1])],
+        "atomic_claims": _claims(req),
+    })
+
+
+def _report_inputs(requirements: list[CustomerRequirement], spec_id: str, lab, catalog):
+    doc_id = hashlib.sha256(spec_id.encode()).hexdigest()[:16]
+    text = spec_id
+    source = IngestedDocument(
+        document_id=doc_id, file_name=f"{spec_id}.pdf",
+        sha256=hashlib.sha256(spec_id.encode()).hexdigest(), page_count=1,
+        pages=[DocumentPage(page_number=1, text=text, character_count=len(text),
+                            non_whitespace_character_count=len(text.replace(" ", "")))],
+        text_reading_order=TextReadingOrder.CONTENT_STREAM,
+        extraction_status=TextExtractionStatus.READY,
+    )
+    now = datetime(2026, 12, 1, tzinfo=UTC)
+    stored = StoredSpecification(source, f"{spec_id}.pdf", now, Path(f"/unused/{spec_id}.pdf"))
+    run = CustomerExtractionRun(
+        run_id="answer_key", started_at=now, document_id=doc_id,
+        prompt_version="answer_key_v2", schema_version="0.1",
+        provider="offline", model="not-called", latency_ms=0, usage=TokenUsage(),
+        raw_response="hand-written answer key; no provider was called",
+        extraction=CustomerExtraction(schema_version="0.1",
+                                      document=CustomerDocumentMetadata(identifier=spec_id),
+                                      requirements=requirements),
+    )
+    return (stored, run,
+            RequirementReviewSet(document_id=doc_id, run_id=run.run_id),
+            lab, catalog,
+            ReportWorkspace(document_id=doc_id, run_id=run.run_id))
+
+
+def verdict_of(line, comparison=None) -> str:
+    """Three words from the report's six statuses plus the claim comparison.
+
+    in_house means the lab lists the method. That is not yet 'covered': every
+    requested claim still has to be met, and an unresolved claim is a question
+    for a human, not a yes. The claim-level comparison is what the workspace
+    shows a user, so it decides here; the report's own `operation_assessment`
+    comes from the older typed-limit path and can disagree with it.
+    """
+    if line.status == "in_house":
+        if comparison is None:
+            return {"supported": "covered", "gap": "gap",
+                    "unknown": "needs_information"}[line.operation_assessment]
+        if comparison.gap_count:
+            return "gap"
+        if comparison.unknown_count:
+            return "needs_information"
+        return "covered"
+    return VERDICT_OF_STATUS[line.status]
+
+
+def run(key_path: str | Path, verdict_key: str | Path | None = None,
+        lab=None) -> tuple[dict, list[dict]]:
+    key = load_key(key_path)
+    lab = lab or development_lab_baseline()
+    catalog = load_reference_catalog()
+    vkey = VerdictKey.load(verdict_key)
+
+    rows: list[dict] = []
+    for spec_id, reqs in key.items():
+        requirements = [build_requirement(r, i) for i, r in enumerate(reqs, 1)]
+        snapshot = build_report(*_report_inputs(requirements, spec_id, lab, catalog))
+        for req, line in zip(reqs, snapshot.lines):
+            # The condition-level comparison, as the workspace runs it: method
+            # identity first, then each requested claim against the lab's own
+            # declarations for the selected capability.
+            method_status = "unknown"
+            if line.status in {"test_gap", "method_gap"}:
+                method_status = "gap"
+            elif line.capability and not line.unknown_methods and line.status != "needs_review":
+                method_status = "supported"
+            lab_claims = normalize_capability(line.capability) if line.capability else []
+            comparison = compare_requirement(
+                normalize_requirement(line.requirement, native_first=True),
+                lab_claims, method_status)
+            v = verdict_of(line, comparison)
+            expected = vkey.expected(req.ident)
+            rows.append({
+                "spec": spec_id, "req_id": req.ident, "item": req.item,
+                "methods": "; ".join(req.methods),
+                "verdict": v, "report_status": line.status,
+                "operating": line.operation_assessment,
+                "operating_disagrees_with_claims": (
+                    line.status == "in_house"
+                    and line.operation_assessment != {"covered": "supported", "gap": "gap",
+                                                      "needs_information": "unknown"}[v]),
+                "canonical_test": line.canonical_test_name,
+                "lab_methods": "; ".join(line.lab_method_identifiers),
+                "unknown_methods": "; ".join(line.unknown_methods),
+                "reasons": " | ".join(line.reasons),
+                "method_status": method_status,
+                "checks": [{"status": c.status, "label": c.label,
+                            "parameter_id": c.parameter_id, "kind": c.kind,
+                            "requested": c.requested, "declared": c.declared,
+                            "reason": c.reason, "basis": c.comparison_basis,
+                            "check_id": c.id}
+                           for c in comparison.checks],
+                "supported_count": comparison.supported_count,
+                "gap_count": comparison.gap_count,
+                "unknown_count": comparison.unknown_count,
+                "expected": expected,
+                "direction": direction(v, expected),
+                "facts_in_key": len(req.facts),
+            })
+
+    summary = score_rows(rows, vkey)
+    summary["inputs"] = {
+        "lab": lab.id, "lab_fingerprint": lab_fingerprint(lab),
+        "catalog_synthetic": catalog.synthetic,
+        "answer_key": Path(key_path).name,
+        "requirement_source": "hand-written answer key (clean input, no model called)",
+        "report_path": "scione.reports.matching.build_report",
+    }
+    return summary, rows

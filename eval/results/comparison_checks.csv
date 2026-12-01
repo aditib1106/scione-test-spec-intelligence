@@ -1,0 +1,187 @@
+﻿spec,req_id,status,label,parameter_id,kind,requested,declared,reason,basis,check_id
+CSP-EN-301,CSP-EN-301-R1,supported,Test / method,test_method,method,Cross-cut adhesion,,The requested test/method is present in the selected lab declaration.,,req_001_method
+CSP-EN-301,CSP-EN-301-R1,unknown,thermal_cycles,,condition,5 cycles,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_1
+CSP-EN-301,CSP-EN-301-R1,unknown,cycle_low_temperature,,condition,-20 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_2
+CSP-EN-301,CSP-EN-301-R1,unknown,cycle_low_dwell,,condition,2 h,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_3
+CSP-EN-301,CSP-EN-301-R1,unknown,cycle_high_temperature,,condition,70 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_4
+CSP-EN-301,CSP-EN-301-R1,unknown,cycle_high_dwell,,condition,2 h,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_5
+CSP-EN-301,CSP-EN-301-R1,unknown,recovery_between_transfers,,condition,30 min,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_6
+CSP-EN-301,CSP-EN-301-R1,unknown,timing,,condition,before and after thermal cycling,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_7
+CSP-EN-301,CSP-EN-301-R1,unknown,adhesion_class_iso,,criterion,0–1 class,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_8
+CSP-EN-301,CSP-EN-301-R1,unknown,full_flake_lifting_at_scored_square,,criterion,lot failure,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_9
+CSP-EN-301,CSP-EN-301-R1,unknown,cut_through_to_bare_metal,,criterion,lot failure,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_10
+CSP-EN-301,CSP-EN-301-R2,supported,Test / method,test_method,method,Specular gloss,,The requested test/method is present in the selected lab declaration.,,req_002_method
+CSP-EN-301,CSP-EN-301-R2,unknown,gloss_angle,,condition,60 °,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_1
+CSP-EN-301,CSP-EN-301-R2,unknown,measurement_locations,,condition,5 locations,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_2
+CSP-EN-301,CSP-EN-301-R2,unknown,thermal_cycles,,condition,5 cycles,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_3
+CSP-EN-301,CSP-EN-301-R2,unknown,cycle_low_temperature,,condition,-20 °C,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_4
+CSP-EN-301,CSP-EN-301-R2,unknown,cycle_high_temperature,,condition,70 °C,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_5
+CSP-EN-301,CSP-EN-301-R2,unknown,cycle_low_dwell,,condition,2 h,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_6
+CSP-EN-301,CSP-EN-301-R2,unknown,cycle_high_dwell,,condition,2 h,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_7
+CSP-EN-301,CSP-EN-301-R2,unknown,recovery_between_transfers,,condition,30 min,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_8
+CSP-EN-301,CSP-EN-301-R2,unknown,gloss_mean_as_delivered,,criterion,82–92 GU,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_9
+CSP-EN-301,CSP-EN-301-R2,unknown,gloss_retention_after_cycling_each_location,,criterion,>= 90 % of own original value,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_10
+CSP-EN-301,CSP-EN-301-R3,supported,Test / method,test_method,method,Colour difference,,The requested test/method is present in the selected lab declaration.,,req_003_method
+CSP-EN-301,CSP-EN-301-R3,unknown,illuminant,,condition,D65,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_1
+CSP-EN-301,CSP-EN-301-R3,unknown,comparison_reference,,condition,untouched master panel (buyer-specified),,This source clause has been retained but has not been normalized reliably.,,req_003_claim_2
+CSP-EN-301,CSP-EN-301-R3,unknown,measured_quantities,,condition,"L*, a*, b*",,This source clause has been retained but has not been normalized reliably.,,req_003_claim_3
+CSP-EN-301,CSP-EN-301-R3,unknown,colour_difference_dE_ab,,criterion,<= 1 ΔE*ab,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_4
+CSP-EN-301,CSP-EN-301-R4,supported,Test / method,test_method,method,Dry film thickness,,The requested test/method is present in the selected lab declaration.,,req_004_method
+CSP-EN-301,CSP-EN-301-R4,unknown,Source association needs review,,scope,"Confirm source stage, context and applicability",,"Some source quantities need their stage, context or applicability checked. Review the source before confirming lab support.",,req_004_normalization_review
+CSP-EN-301,CSP-EN-301-R4,unknown,topcoat_thickness,,criterion,42–55 µm,,This source clause has been retained but has not been normalized reliably.,,req_004_claim_1
+CSP-EN-301,CSP-EN-301-R4,unknown,total_dry_film_build,,reporting,recorded,,This source clause has been retained but has not been normalized reliably.,,req_004_claim_2
+CSP-EN-301,CSP-EN-301-R4,unknown,cure_time,,condition,20 min,,This source clause has been retained but has not been normalized reliably.,,req_004_claim_3
+CSP-EN-301,CSP-EN-301-R4,unknown,cure_metal_temperature,,condition,140 °C,,This source clause has been retained but has not been normalized reliably.,,req_004_claim_4
+CSP-EN-301,CSP-EN-301-R4,unknown,conditioning_time,,condition,7 days,,This source clause has been retained but has not been normalized reliably.,,req_004_claim_5
+CSP-EN-301,CSP-EN-301-R4,unknown,conditioning_temperature,,condition,23 °C,,This source clause has been retained but has not been normalized reliably.,,req_004_claim_6
+CSP-EN-301,CSP-EN-301-R4,unknown,conditioning_humidity,,condition,50 % RH,,This source clause has been retained but has not been normalized reliably.,,req_004_claim_7
+CSP-EN-302,CSP-EN-302-R1,supported,Test / method,test_method,method,Neutral salt spray,,The requested test/method is present in the selected lab declaration.,,req_001_method
+CSP-EN-302,CSP-EN-302-R1,unknown,exposure_duration,,condition,720 h cumulative,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_1
+CSP-EN-302,CSP-EN-302-R1,unknown,interruption_logging_threshold,,condition,> 1 h,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_2
+CSP-EN-302,CSP-EN-302-R1,unknown,photograph_times,,condition,"240, 480 and 720 h",,This source clause has been retained but has not been normalized reliably.,,req_001_claim_3
+CSP-EN-302,CSP-EN-302-R1,unknown,unscribed_witness,,condition,one per batch,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_4
+CSP-EN-302,CSP-EN-302-R1,unknown,face_rust_on_uncut_witness,,criterion,none visible,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_5
+CSP-EN-302,CSP-EN-302-R1,unknown,blistering_distance_from_panel_edge,,criterion,<= 3 mm,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_6
+CSP-EN-302,CSP-EN-302-R2,supported,Test / method,test_method,method,Scribe corrosion creep,,The requested test/method is present in the selected lab declaration.,,req_002_method
+CSP-EN-302,CSP-EN-302-R2,unknown,measurement_stations,,condition,6 locations,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_1
+CSP-EN-302,CSP-EN-302-R2,unknown,scribe_cut_length,,condition,80 mm,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_2
+CSP-EN-302,CSP-EN-302-R2,unknown,scribe_cut,,condition,single straight through-film cut on centreline,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_3
+CSP-EN-302,CSP-EN-302-R2,unknown,creep_maximum_any_station,,criterion,<= 2.5 mm,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_4
+CSP-EN-302,CSP-EN-302-R2,unknown,creep_panel_mean,,criterion,<= 1.5 mm,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_5
+CSP-EN-302,CSP-EN-302-R2,unknown,creep_reporting,,reporting,mean and largest reading in mm for every panel,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_6
+CSP-EN-302,CSP-EN-302-R3,supported,Test / method,test_method,method,Dry film thickness,,The requested test/method is present in the selected lab declaration.,,req_003_method
+CSP-EN-302,CSP-EN-302-R3,unknown,total_film_build_target,,condition,160–210 µm,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_1
+CSP-EN-302,CSP-EN-302-R3,unknown,measurement_points,,condition,9 locations,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_2
+CSP-EN-302,CSP-EN-302-R3,unknown,flag_any_point_below,,reporting,145 µm,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_3
+CSP-EN-302,CSP-EN-302-R3,unknown,ageing_before_cutting,,condition,>= 96 h,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_4
+CSP-EN-303,CSP-EN-303-R1,supported,Test / method,test_method,method,Compression set,,The requested test/method is present in the selected lab declaration.,,req_001_method
+CSP-EN-303,CSP-EN-303-R1,unknown,compression,,condition,25 % nominal,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_1
+CSP-EN-303,CSP-EN-303-R1,unknown,compression_duration,,condition,22 h,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_2
+CSP-EN-303,CSP-EN-303-R1,unknown,compression_temperature,,condition,100 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_3
+CSP-EN-303,CSP-EN-303-R1,unknown,recovery_time,,condition,30 min unloaded,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_4
+CSP-EN-303,CSP-EN-303-R1,unknown,recovery_temperature,,condition,23 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_5
+CSP-EN-303,CSP-EN-303-R1,unknown,conditioning,,condition,48 h,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_6
+CSP-EN-303,CSP-EN-303-R1,unknown,readings,,reporting,"t0, ts, tr and percent",,This source clause has been retained but has not been normalized reliably.,,req_001_claim_7
+CSP-EN-303,CSP-EN-303-R1,unknown,compression_set_lot_mean,,criterion,<= 23 %,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_8
+CSP-EN-303,CSP-EN-303-R1,unknown,compression_set_any_specimen,,criterion,<= 28 %,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_9
+CSP-EN-303,CSP-EN-303-R2,unknown,Test / method,test_method,method,Compression set (after oven aging),,The requested test/method still needs an identity decision.,,req_002_method
+CSP-EN-303,CSP-EN-303-R2,unknown,oven_ageing_duration,,condition,7 days,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_1
+CSP-EN-303,CSP-EN-303-R2,unknown,oven_ageing_temperature,,condition,60 °C,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_2
+CSP-EN-303,CSP-EN-303-R2,unknown,compression,,condition,25 % nominal,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_3
+CSP-EN-303,CSP-EN-303-R2,unknown,compression_duration,,condition,22 h,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_4
+CSP-EN-303,CSP-EN-303-R2,unknown,compression_temperature,,condition,100 °C,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_5
+CSP-EN-303,CSP-EN-303-R2,unknown,recovery_time,,condition,30 min unloaded,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_6
+CSP-EN-303,CSP-EN-303-R2,unknown,recovery_temperature,,condition,23 °C,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_7
+CSP-EN-303,CSP-EN-303-R2,unknown,readings,,reporting,"t0, ts, tr and each calculated percent",,This source clause has been retained but has not been normalized reliably.,,req_002_claim_8
+CSP-EN-303,CSP-EN-303-R2,unknown,aged_compression_set_lot_mean,,criterion,<= 25 %,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_9
+CSP-EN-303,CSP-EN-303-R2,unknown,aged_compression_set_any_coupon,,criterion,<= 30 %,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_10
+CSP-EN-304,CSP-EN-304-R1,unknown,Test / method,test_method,method,Charpy impact,,The requested test/method still needs an identity decision.,,req_001_method
+CSP-EN-304,CSP-EN-304-R1,unknown,test_temperature,,condition,-20 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_1
+CSP-EN-304,CSP-EN-304-R1,unknown,transfer_time_from_chamber,,condition,<= 5 s,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_2
+CSP-EN-304,CSP-EN-304-R1,unknown,bars_per_bracket,,condition,3 impact bars,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_3
+CSP-EN-304,CSP-EN-304-R1,unknown,brackets_per_charge,,condition,3 brackets,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_4
+CSP-EN-304,CSP-EN-304-R1,unknown,bars_reported_per_charge,,reporting,9 bars,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_5
+CSP-EN-304,CSP-EN-304-R1,unknown,bracket_set_mean_absorbed_energy,,criterion,>= 42 J,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_6
+CSP-EN-304,CSP-EN-304-R1,unknown,lowest_individual_bar,,criterion,>= 30 J,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_7
+CSP-EN-304,CSP-EN-304-R1,unknown,unreported_lamination,,criterion,none,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_8
+CSP-EN-304,CSP-EN-304-R2,gap,Test / method,test_method,method,Vickers microhardness,,The requested test/method is not listed by this lab.,,req_002_method
+CSP-EN-304,CSP-EN-304-R2,unknown,indents_minimum,,condition,5 indents,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_1
+CSP-EN-304,CSP-EN-304-R2,unknown,indent_depths_below_surface,,condition,"about 0.5, 1, 2, 4 and 6 mm",,This source clause has been retained but has not been normalized reliably.,,req_002_claim_2
+CSP-EN-304,CSP-EN-304-R2,unknown,hardness_traverse,,criterion,285–345 HV,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_3
+CSP-EN-304,CSP-EN-304-R2,unknown,adjacent_point_difference,,criterion,<= 45 HV,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_4
+CSP-EN-304,CSP-EN-304-R2,unknown,no_conversion,,condition,do not convert Rockwell or Brinell to HV,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_5
+CSP-EN-305,CSP-EN-305-R1,supported,Test / method,test_method,method,Rub colorfastness,,The requested test/method is present in the selected lab declaration.,,req_001_method
+CSP-EN-305,CSP-EN-305-R1,unknown,rub_strokes,,condition,10 back-and-forth,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_1
+CSP-EN-305,CSP-EN-305-R1,unknown,track_length,,condition,50 mm,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_2
+CSP-EN-305,CSP-EN-305-R1,unknown,rub_force,,condition,9 N,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_3
+CSP-EN-305,CSP-EN-305-R1,unknown,pad_conditions,,condition,once dry; once wet to 95-105% moisture pickup,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_4
+CSP-EN-305,CSP-EN-305-R1,unknown,sites_per_piece,,condition,>= 3 sites,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_5
+CSP-EN-305,CSP-EN-305-R1,unknown,conditioning_time,,condition,24 h,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_6
+CSP-EN-305,CSP-EN-305-R1,unknown,conditioning_temperature,,condition,20 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_7
+CSP-EN-305,CSP-EN-305-R1,unknown,conditioning_humidity,,condition,65 % RH,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_8
+CSP-EN-305,CSP-EN-305-R1,unknown,dry_stain_grade_every_site,,criterion,>= 4.5 grade,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_9
+CSP-EN-305,CSP-EN-305-R1,unknown,wet_stain_grade_every_site,,criterion,>= 4 grade,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_10
+CSP-EN-305,CSP-EN-305-R2,gap,Test / method,test_method,method,Martindale pilling,,The requested test/method is not listed by this lab.,,req_002_method
+CSP-EN-305,CSP-EN-305-R2,unknown,abrasion_cycles,,condition,2000 rubbing cycles,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_1
+CSP-EN-305,CSP-EN-305-R2,unknown,after_wash,,condition,after the fifth wash,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_2
+CSP-EN-305,CSP-EN-305-R2,unknown,observers,,condition,3 independent observers,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_3
+CSP-EN-305,CSP-EN-305-R2,unknown,appearance_grade_every_piece,,criterion,>= 4 grade,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_4
+CSP-EN-305,CSP-EN-305-R3,supported,Test / method,test_method,method,Dimensional change after laundering,,The requested test/method is present in the selected lab declaration.,,req_003_method
+CSP-EN-305,CSP-EN-305-R3,unknown,reference_length,,condition,250 mm,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_1
+CSP-EN-305,CSP-EN-305-R3,unknown,wash_cycles,,condition,5 washes,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_2
+CSP-EN-305,CSP-EN-305-R3,unknown,wash_temperature,,condition,40 °C,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_3
+CSP-EN-305,CSP-EN-305-R3,unknown,drying,,condition,line-dry between cycles,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_4
+CSP-EN-305,CSP-EN-305-R3,unknown,dimensional_change_warp_and_weft,,criterion,-3–2 %,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_5
+CSP-EN-306,CSP-EN-306-R1,gap,Test / method,test_method,method,Dielectric breakdown strength,,The requested test/method is not listed by this lab.,,req_001_method
+CSP-EN-306,CSP-EN-306-R1,unknown,voltage_ramp,,condition,controlled ramp agreed in advance,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_1
+CSP-EN-306,CSP-EN-306-R1,unknown,dry_conditioning_temperature,,condition,23 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_2
+CSP-EN-306,CSP-EN-306-R1,unknown,water_soak_duration,,condition,168 h,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_3
+CSP-EN-306,CSP-EN-306-R1,unknown,water_soak_temperature,,condition,40 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_4
+CSP-EN-306,CSP-EN-306-R1,unknown,surface_dry_before_test,,condition,1 min,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_5
+CSP-EN-306,CSP-EN-306-R1,unknown,breakdown_field_dry_individual,,criterion,>= 24 kV/mm,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_6
+CSP-EN-306,CSP-EN-306-R1,unknown,breakdown_field_after_soak_individual,,criterion,>= 19 kV/mm,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_7
+CSP-EN-306,CSP-EN-306-R1,unknown,tracking_or_longitudinal_split,,criterion,not permitted,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_8
+CSP-EN-306,CSP-EN-306-R2,supported,Test / method,test_method,method,Insulation resistance,,The requested test/method is present in the selected lab declaration.,,req_002_method
+CSP-EN-306,CSP-EN-306-R2,unknown,applied_voltage,,condition,500 V DC,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_1
+CSP-EN-306,CSP-EN-306-R2,unknown,reading_time,,condition,60 s,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_2
+CSP-EN-306,CSP-EN-306-R2,unknown,contact_wrap_length,,condition,100 mm,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_3
+CSP-EN-306,CSP-EN-306-R2,unknown,water_soak_duration,,condition,168 h,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_4
+CSP-EN-306,CSP-EN-306-R2,unknown,water_soak_temperature,,condition,40 °C,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_5
+CSP-EN-306,CSP-EN-306-R2,unknown,resistance_after_soak,,criterion,>= 180 MΩ,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_6
+CSP-EN-306,CSP-EN-306-R2,unknown,time_since_water_removal,,reporting,reported,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_7
+CSP-EN-307,CSP-EN-307-R1,supported,Test / method,test_method,method,Water pH,,The requested test/method is present in the selected lab declaration.,,req_001_method
+CSP-EN-307,CSP-EN-307-R1,unknown,sample_fraction,,condition,unfiltered,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_1
+CSP-EN-307,CSP-EN-307-R1,unknown,measurement_temperature,,condition,23 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_2
+CSP-EN-307,CSP-EN-307-R1,unknown,ph_each_shift_sample,,criterion,6.8–7.6 pH,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_3
+CSP-EN-307,CSP-EN-307-R1,unknown,ph_drift_first_to_last_sample,,criterion,<= 0.4 pH units,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_4
+CSP-EN-307,CSP-EN-307-R2,supported,Test / method,test_method,method,Metals in water by ICP-MS,,The requested test/method is present in the selected lab declaration.,,req_002_method
+CSP-EN-307,CSP-EN-307-R2,unknown,sample_fraction,,condition,filtered aliquot,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_1
+CSP-EN-307,CSP-EN-307-R2,unknown,sample_storage_temperature,,condition,2–8 °C,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_2
+CSP-EN-307,CSP-EN-307-R2,unknown,dissolved_iron,,criterion,<= 80 µg/L,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_3
+CSP-EN-307,CSP-EN-307-R2,unknown,dissolved_copper,,criterion,<= 20 µg/L,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_4
+CSP-EN-307,CSP-EN-307-R2,unknown,dissolved_lead,,criterion,<= 5 µg/L,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_5
+CSP-EN-307,CSP-EN-307-R2,unknown,below_reporting_limit,,reporting,"show the limit, do not enter zero",,This source clause has been retained but has not been normalized reliably.,,req_002_claim_6
+CSP-EN-307,CSP-EN-307-R3,supported,Test / method,test_method,method,Turbidity,,The requested test/method is present in the selected lab declaration.,,req_003_method
+CSP-EN-307,CSP-EN-307-R3,unknown,sample_fraction,,condition,unfiltered,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_1
+CSP-EN-307,CSP-EN-307-R3,unknown,instrument,,condition,calibrated nephelometer,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_2
+CSP-EN-307,CSP-EN-307-R3,unknown,turbidity_any_shift_sample,,criterion,<= 1.2 NTU,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_3
+CSP-EN-308,CSP-EN-308-R1,supported,Test / method,test_method,method,Izod impact resistance,,The requested test/method is present in the selected lab declaration.,,req_001_method
+CSP-EN-308,CSP-EN-308-R1,unknown,cold_temperature,,condition,-10 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_1
+CSP-EN-308,CSP-EN-308-R1,unknown,cold_hold_time,,condition,4 h,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_2
+CSP-EN-308,CSP-EN-308-R1,unknown,room_temperature,,condition,23 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_3
+CSP-EN-308,CSP-EN-308-R1,unknown,bars_cold_per_run,,condition,5 bars,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_4
+CSP-EN-308,CSP-EN-308-R1,unknown,bars_room_per_run,,condition,5 bars,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_5
+CSP-EN-308,CSP-EN-308-R1,unknown,bar_thickness,,condition,3.2 mm,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_6
+CSP-EN-308,CSP-EN-308-R1,unknown,pre_test_hold,,condition,48 h,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_7
+CSP-EN-308,CSP-EN-308-R1,unknown,impact_cold_each_bar,,criterion,>= 5.5 kJ/m²,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_8
+CSP-EN-308,CSP-EN-308-R1,unknown,impact_room_each_bar,,criterion,>= 8.5 kJ/m²,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_9
+CSP-EN-308,CSP-EN-308-R2,supported,Test / method,test_method,method,Heat deflection temperature,,The requested test/method is present in the selected lab declaration.,,req_002_method
+CSP-EN-308,CSP-EN-308-R2,unknown,flexural_stress,,condition,0.45 MPa,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_1
+CSP-EN-308,CSP-EN-308-R2,unknown,heating_rate,,condition,2 °C/min,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_2
+CSP-EN-308,CSP-EN-308-R2,unknown,deflection_criterion,,condition,0.25 mm additional,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_3
+CSP-EN-308,CSP-EN-308-R2,unknown,hdt_each_beam,,criterion,>= 87 °C,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_4
+CSP-EN-309,CSP-EN-309-R1,supported,Test / method,test_method,method,Element migration from toys,,The requested test/method is present in the selected lab declaration.,,req_001_method
+CSP-EN-309,CSP-EN-309-R1,unknown,target_elements,,condition,"lead, cadmium, chromium",,This source clause has been retained but has not been normalized reliably.,,req_001_claim_1
+CSP-EN-309,CSP-EN-309-R1,unknown,detection_and_reporting_limits,,reporting,reported with each result,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_2
+CSP-EN-309,CSP-EN-309-R1,unknown,extractable_lead,,criterion,<= 12 mg/kg,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_3
+CSP-EN-309,CSP-EN-309-R1,unknown,extractable_cadmium,,criterion,<= 3 mg/kg,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_4
+CSP-EN-309,CSP-EN-309-R1,unknown,extractable_chromium,,criterion,<= 25 mg/kg,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_5
+CSP-EN-309,CSP-EN-309-R1,unknown,surface_preparation,,condition,"no washing, sanding or solvent wipe unless directed in writing",,This source clause has been retained but has not been normalized reliably.,,req_001_claim_6
+CSP-EN-309,CSP-EN-309-R2,unknown,Test / method,test_method,method,Toy mechanical safety (product impact),,The requested test/method still needs an identity decision.,,req_002_method
+CSP-EN-309,CSP-EN-309-R2,unknown,specimens_per_lot,,condition,6 as-received housings,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_1
+CSP-EN-309,CSP-EN-309-R2,unknown,outcome,,criterion,"pass; no detached piece, no crack over 2 mm, no exposed sharp edge",,This source clause has been retained but has not been normalized reliably.,,req_002_claim_2
+CSP-EN-309,CSP-EN-309-R2,unknown,crack_length_limit,,criterion,<= 2 mm,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_3
+CSP-EN-310,CSP-EN-310-R1,supported,Test / method,test_method,method,Separator dimensional stability,,The requested test/method is present in the selected lab declaration.,,req_001_method
+CSP-EN-310,CSP-EN-310-R1,unknown,gauge_line_length,,condition,100 mm,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_1
+CSP-EN-310,CSP-EN-310-R1,unknown,temperature_cycles,,condition,5 cycles,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_2
+CSP-EN-310,CSP-EN-310-R1,unknown,cycle_low_temperature,,condition,25 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_3
+CSP-EN-310,CSP-EN-310-R1,unknown,cycle_high_temperature,,condition,90 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_4
+CSP-EN-310,CSP-EN-310-R1,unknown,final_hold_duration,,condition,30 min unrestrained,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_5
+CSP-EN-310,CSP-EN-310-R1,unknown,final_hold_temperature,,condition,105 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_6
+CSP-EN-310,CSP-EN-310-R1,unknown,measure_after_cooling_to,,condition,23 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_7
+CSP-EN-310,CSP-EN-310-R1,unknown,as_received_thickness,,condition,17–23 µm,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_8
+CSP-EN-310,CSP-EN-310-R1,unknown,md_retention,,criterion,>= 97 %,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_9
+CSP-EN-310,CSP-EN-310-R1,unknown,td_retention,,criterion,>= 96 %,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_10
+CSP-EN-310,CSP-EN-310-R1,unknown,retention_upper_limit,,criterion,<= 102 %,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_11
+CSP-EN-310,CSP-EN-310-R1,unknown,edge_curl_above_level_plate,,criterion,<= 3 mm,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_12
+CSP-EN-310,CSP-EN-310-R1,unknown,hole_tear_permanent_fold,,criterion,none allowed,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_13
