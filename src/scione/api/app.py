@@ -732,20 +732,28 @@ def create_app(settings: Settings | None = None, frontend_dir: Path | None = Non
         finally:
             await file.close()
 
+    def read_example_pdf(path: Path) -> bytes:
+        try:
+            return path.read_bytes()
+        except FileNotFoundError as exc:
+            raise HTTPException(
+                404, "This example PDF is not installed on this server. Upload a PDF to continue."
+            ) from exc
+
     @app.post("/api/specifications/demo")
     def import_demo(example: str = "legacy"):
         samples = {"legacy": SAMPLE_SPEC, "csp301": CSP301_SPEC}
         if example not in samples:
             raise HTTPException(400, "Choose an available example specification.")
         sample = samples[example]
-        saved = workspace.specs.import_pdf(sample.name, sample.read_bytes())
+        saved = workspace.specs.import_pdf(sample.name, read_example_pdf(sample))
         return {"document_id": saved.document_id}
 
     @app.post("/api/specifications/worked-example")
     def import_worked_example():
         from scione.structured.examples import csp301_reference_run
 
-        saved = workspace.specs.import_pdf(CSP301_SPEC.name, CSP301_SPEC.read_bytes())
+        saved = workspace.specs.import_pdf(CSP301_SPEC.name, read_example_pdf(CSP301_SPEC))
         # An explicit reference example is never allowed to replace a live model run.
         if workspace.specs.load_latest_extraction(saved.document_id) is None:
             workspace.specs.save_extraction(saved.document_id, csp301_reference_run(saved))

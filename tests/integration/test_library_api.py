@@ -467,6 +467,19 @@ def test_csp301_sample_import_is_reproducible_without_a_model_or_saved_run(clien
     assert len(example.json()["capabilities"]) == 4
 
 
+@pytest.mark.parametrize("endpoint", ["demo?example=csp301", "worked-example"])
+def test_missing_optional_example_leaves_library_intact(client, tmp_path, monkeypatch, endpoint):
+    http, root = client
+    monkeypatch.setattr("scione.api.app.CSP301_SPEC", tmp_path / "missing-example.pdf")
+    before = FileSpecStore(root).list_documents()
+
+    response = http.post(f"/api/specifications/{endpoint}")
+
+    assert response.status_code == 404
+    assert "Upload a PDF" in response.json()["detail"]
+    assert FileSpecStore(root).list_documents() == before
+
+
 def test_worked_example_is_explicit_manual_reference_and_never_overwrites_a_saved_run(client):
     http, root = client
 
