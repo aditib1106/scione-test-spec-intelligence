@@ -1,7 +1,8 @@
-"""Derived atoms for one closed, explicitly located conditioning sentence.
+"""Ground derived conditioning facts in an explicitly located PDF instruction.
 
-This completes an already attached condition, never discovers tests or decides
-applicability. Original requirements and provider artifacts remain unchanged.
+Both paths operate on a condition already attached to a test. Completion adds
+missing numeric facts; reconciliation can correct a copied duration tolerance
+in a new extraction, with provenance. The original provider response is retained.
 """
 
 from __future__ import annotations
@@ -15,7 +16,13 @@ from scione.parameters.registry import normalize_stage
 from scione.parameters.units import resolve_unit
 from scione.schemas import IngestedDocument
 from scione.source_text import citation_contains, citation_text
-from scione.specifications.models import CustomerRequirement, RequirementEvidence
+from scione.specifications.atom_citations import literal_document_spans
+from scione.specifications.models import (
+    CustomerDurationToleranceAction,
+    CustomerExtraction,
+    CustomerRequirement,
+    RequirementEvidence,
+)
 from scione.structured.lexical_grounding import source_quantities
 from scione.structured.models import AtomicClaim
 
@@ -207,3 +214,93 @@ def complete_conditioning_facts(
             "original_values_preserved": True,
         })
     return derived, actions
+
+
+# The order and units of all quantities must be explicit. Free-form additions,
+# exceptions, multiple holds and instructions without a complete citation abstain.
+_DURATION_INSTRUCTION = re.compile(
+    r"(?:Before testing,\s+)?Condition (?:the )?(?:fabric|specimens?|samples?|panels?) "
+    r"for (?P<duration>.+?) at (?P<temperature>.+?)"
+    r"(?: and (?P<humidity>.+?))?\.", re.I,
+)
+_TIME_TOLERANCE = re.compile(
+    r"(?:±|\+\s*/\s*[-−])\s*\d+(?:[.,]\d+)?\s*"
+    r"(?:s|sec(?:onds?)?|min(?:utes?)?|h(?:rs?|ours?)?|days?)\b"
+    r"|\b(?:s|sec(?:onds?)?|min(?:utes?)?|h(?:rs?|ours?)?|days?)\s*(?:±|\+\s*/\s*[-−])"
+    r"|\b(?:time|duration|hold|dwell)\s+tolerances?\b"
+    r"|\b(?:tolerance(?:\s+of)?|(?:may\s+)?vary\s+by|plus\s+or\s+minus)\s+"
+    r"(?:up\s+to\s+)?[\w.,-]+(?:\s+and\s+a\s+half)?\s+"
+    r"(?:seconds?|minutes?|hours?|days?|sec|min|hr?s?)\b",
+    re.I,
+)
+
+
+def reconcile_conditioning_durations(
+    extraction: CustomerExtraction, document: IngestedDocument,
+) -> tuple[CustomerExtraction, list[CustomerDurationToleranceAction]]:
+    """Remove a tolerance copied from a neighbouring temperature in fresh model output."""
+    pages = {page.page_number: page.text for page in document.pages}
+    repairs: list[CustomerDurationToleranceAction] = []
+    if any(_TIME_TOLERANCE.search(text) for text in pages.values()):
+        return extraction, repairs
+    result = extraction
+    for requirement_index, requirement in enumerate(extraction.requirements):
+        durations = [
+            (index, claim) for index, claim in enumerate(requirement.atomic_claims)
+            if claim.kind == "condition" and normalize_stage(claim.stage) == "conditioning"
+            and (claim.parameter_id == "duration" or (
+                (definition := resolve_definition(claim.label)) and definition.id == "duration"
+            ))
+        ]
+        if len(durations) != 1:
+            continue
+        claim_index, claim = durations[0]
+        label_definition = resolve_definition(claim.label)
+        if (claim.parameter_id != "duration" or not label_definition
+                or label_definition.id != "duration"
+                or claim.normalization_state != "parsed" or claim.availability != "supported"
+                or claim.operator != "=" or not claim.tolerance or claim.minimum is not None
+                or claim.maximum is not None or claim.values or claim.text_value
+                or claim.configuration or claim.source_context or claim.sequence is not None):
+            continue
+        quote = " ".join(claim.raw_text.split())
+        instruction = _DURATION_INSTRUCTION.fullmatch(quote)
+        if not instruction or not any(
+            " ".join(c.raw_value.split()) == quote and not c.context for c in requirement.conditions
+        ):
+            continue
+        duration = _quantity(instruction["duration"], "duration")
+        temperature = _quantity(instruction["temperature"], "temperature")
+        if (not duration or duration.get("value") != claim.value
+                or duration.get("tolerance") is not None or duration["unit"] != claim.unit
+                or not temperature
+                or temperature.get("tolerance") != claim.tolerance):
+            continue
+        if instruction["humidity"]:
+            humidity = re.sub(
+                r"%\s*relative humidity$", "% RH", instruction["humidity"], flags=re.I
+            )
+            if not _quantity(humidity, "relative_humidity"):
+                continue
+        hits = literal_document_spans(pages, quote)
+        if len(hits) != 1:
+            continue
+        hit = hits[0]
+        evidence_pages = {
+            e.page for e in requirement.evidence if " ".join(e.quote.split()) == quote
+        }
+        if evidence_pages != {hit.page} or set(claim.source_pages) != {hit.page}:
+            continue
+        text = pages[hit.page]
+        prefix = text[:hit.start].rstrip()
+        if (prefix and prefix[-1] not in ".!?") or (text[hit.end:] and not text[hit.end].isspace()):
+            continue
+        if result is extraction:
+            result = extraction.model_copy(deep=True)
+        result.requirements[requirement_index].atomic_claims[claim_index].tolerance = None
+        repairs.append(CustomerDurationToleranceAction(
+            requirement_id=requirement.id, claim_id=claim.id, previous_tolerance=claim.tolerance,
+            duration_unit=duration["unit"], temperature_unit=temperature["unit"], page=hit.page,
+            source_start=hit.start, source_end=hit.end, citation=text[hit.start:hit.end],
+        ))
+    return result, repairs

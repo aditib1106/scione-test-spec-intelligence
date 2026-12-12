@@ -221,10 +221,17 @@ __marimo__/
 .DS_Store
 **/.DS_Store
 
-# Client/project reference PDFs stay local, except the approved simulated demo spec.
+# Client/project reference PDFs stay local, except the approved demo specifications.
 /docs/**/*.pdf
 !/docs/samples/MS-PNT-410_demo_spec.pdf
 !/docs/samples/CSP-EN-301_demo_spec.pdf
+
+# Client feedback originals and annotated review copies remain local.
+/docs/Feedback 2026-11-19.docx
+/docs/Feedback 2026-11-19 - Implementation Review*.docx
+/docs/~$*.docx
+/docs/GMT20261119-210058_Recording.transcript.vtt
+/docs/Feedback 2026-11-19 - Further Review 2026-11-24*.docx
 
 # Local copies of the team's bank inputs. The exact CSV is packaged losslessly
 # as catalogs/data/synthetic_method_bank_v1.csv.gz; retain the small audit below.
@@ -247,8 +254,21 @@ uploads/
 .env.*
 !.env.example
 /key.md
-/credentials*.json
-/service-account*.json
+credentials*.json
+service-account*.json
+account-credentials.json
+client-trial-accounts.json
+railway-variables.json
+SciOne_*_Login_Details.txt
+scione_railway_trial
+client-*-login.txt
+CLIENT_ACCESS.txt
+TEAM_ACCESS.txt
+trial-access.txt
+.aws/
+.ssh/
+*.sqlite3
+*.sqlite3-*
 /(Liyang's provided SPEC) MS-PNT-410 Material Performance Standard Exterior Topcoat System.pdf
 
 # Personal planning and experiment notes; keep source fixtures and public docs tracked.

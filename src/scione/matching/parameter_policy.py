@@ -18,6 +18,9 @@ _HUMIDITY_PREFIX = re.compile(
     r"(?:\brelative[ -]+humidity|\bRH|相对湿度)\s*(?:(?:is|at|of|为|是)\s*|[:：=]\s*)?$",
     re.I,
 )
+_HUMIDITY_SUFFIX = re.compile(r"^[ \t]+relative[ -]+humidity\b(?=[ \t]*(?:[.,;)]|$))", re.I)
+_SETTING_BEFORE_PERCENT = re.compile(r"(?:\bat|\bmaintain|\band)\s*$", re.I)
+_HUMIDITY_DELTA = re.compile(r"\b(?:change|drop|loss|decrease|increase|reduction)\b", re.I)
 _NEGATED_OR_QUALIFIED = re.compile(
     r"\b(?:not|no|never|without|cannot|except|unless)\b|\b(?:rather than|instead of)\b|"
     r"不|非|无|除外",
@@ -90,7 +93,14 @@ def _literal_humidity_expression(claim: AtomicClaim) -> tuple[int, int] | None:
         units = {row.unit for row in quantities}
         prefix = claim.raw_text[: span[0]]
         explicit_rh = units == {source_unit_name("% RH")}
-        named_percent = units == {source_unit_name("%")} and _HUMIDITY_PREFIX.search(prefix)
+        suffix = _HUMIDITY_SUFFIX.match(claim.raw_text[span[1]:])
+        setting_suffix = bool(
+            suffix and _SETTING_BEFORE_PERCENT.search(prefix)
+            and not _HUMIDITY_DELTA.search(claim.raw_text)
+        )
+        named_percent = units == {source_unit_name("%")} and (
+            _HUMIDITY_PREFIX.search(prefix) or setting_suffix
+        )
         if not (explicit_rh or named_percent):
             continue
         values = {row.value for row in quantities if row.role != "tolerance"}
@@ -104,6 +114,8 @@ def _literal_humidity_expression(claim: AtomicClaim) -> tuple[int, int] | None:
             continue
         if not source_operators and claim.operator != "=":
             continue
+        if named_percent and setting_suffix and suffix:
+            return span[0], span[1] + suffix.end()
         return span
     return None
 

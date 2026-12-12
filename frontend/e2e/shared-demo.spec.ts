@@ -61,7 +61,7 @@ test("shared PDF walkthrough keeps source review, declarations and gap results s
     page.getByRole("heading", { name: "Pencil hardness", exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole("table", { name: "Test details", exact: true }),
+    page.getByRole("region", { name: "Test and method", exact: true }),
   ).toBeVisible();
   if (testInfo.project.name === "narrow") {
     await page.getByRole("button", { name: /Source PDF preview/ }).click();

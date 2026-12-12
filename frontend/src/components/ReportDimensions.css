@@ -1,0 +1,381 @@
+.comparison-reading-table {
+  --outcome-column: 20%;
+  width: 100%;
+  table-layout: fixed;
+}
+.comparison-reading-table .MuiTableCell-root {
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: anywhere;
+  border-color: #dee6ee;
+  padding: 13px 16px;
+}
+.comparison-reading-table th.MuiTableCell-root {
+  padding-block: 10px;
+  background: #fff;
+  color: #53677b;
+  font-size: 12px;
+  font-weight: 600;
+}
+.comparison-reading-table .reading-row > td {
+  background: #fff;
+  line-height: 1.5;
+}
+.comparison-reading-table .reading-row:focus-within {
+  outline: 2px solid #5278b2;
+  outline-offset: -2px;
+}
+.comparison-reading-table .reading-row > .field-lab {
+  background: #f7f9fb;
+  border-inline-start: 1px solid #e5ebf0;
+}
+.comparison-reading-table .reading-row > .field-result {
+  vertical-align: middle;
+}
+.comparison-reading-table .parameter-name,
+.comparison-reading-table .dimension-title {
+  display: block;
+  color: #203449;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+.comparison-reading-table .parameter-context {
+  display: block;
+  margin-top: 3px;
+  color: #536579;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.comparison-reading-table .field-value,
+.comparison-reading-table .missing-value {
+  display: block;
+  color: #263b4b;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+.comparison-reading-table .missing-value {
+  color: #617286;
+}
+.comparison-reading-table .field-verdict {
+  padding: 2px 3px;
+}
+.comparison-reading-table .reading-row[data-finding="gap"] > .field-name {
+  box-shadow: inset 3px 0 #cb6a61;
+}
+.comparison-reading-table .dimension-cell.MuiTableCell-root {
+  padding: 0;
+}
+.comparison-reading-table .dimension-toggle {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--outcome-column);
+  align-items: center;
+  min-height: 58px;
+  text-align: left;
+  background: #eef2f6;
+}
+.comparison-reading-table .dimension-toggle:hover,
+.comparison-reading-table .dimension-toggle[aria-expanded="true"] {
+  background: #e9eef4;
+}
+.comparison-reading-table .dimension-toggle.Mui-focusVisible {
+  outline: 2px solid #2459cc;
+  outline-offset: -2px;
+}
+.comparison-reading-table .dimension-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 9px 16px;
+}
+.comparison-reading-table .dimension-chevron {
+  flex: none;
+  font-size: 19px;
+  color: #4d6071;
+}
+.comparison-reading-table [aria-expanded="true"] .dimension-chevron {
+  transform: rotate(90deg);
+}
+.comparison-reading-table .dimension-title {
+  margin-bottom: 1px;
+}
+.comparison-reading-table .section-stage {
+  color: #536579;
+  font-size: 12px;
+  font-weight: 500;
+}
+.comparison-reading-table .dimension-heading .MuiTypography-caption {
+  font-weight: 500;
+}
+.comparison-reading-table .dimension-outcome {
+  padding: 7px 16px;
+}
+.comparison-reading-table .mobile-column {
+  display: none;
+}
+
+@container (max-width: 680px) {
+  .comparison-reading-table,
+  .comparison-reading-table tbody {
+    display: block;
+  }
+  .comparison-reading-table thead,
+  .comparison-reading-table colgroup {
+    display: none;
+  }
+  .comparison-reading-table tr {
+    display: block;
+  }
+  .comparison-reading-table .dimension-cell,
+  .comparison-reading-table td[colspan] {
+    display: block;
+  }
+  .comparison-reading-table .dimension-toggle {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .comparison-reading-table .dimension-heading {
+    padding-inline: 12px 4px;
+  }
+  .comparison-reading-table .dimension-outcome {
+    padding-inline: 4px 12px;
+    max-width: 130px;
+    text-align: right;
+  }
+  .comparison-reading-table .reading-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "name result" "request lab";
+    gap: 9px 14px;
+    padding: 12px 14px;
+    border-bottom: 1px solid #dee6ee;
+    align-items: start;
+  }
+  .comparison-reading-table .reading-row > .MuiTableCell-root {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .comparison-reading-table .reading-row[data-finding="gap"] {
+    box-shadow: inset 3px 0 #cb6a61;
+  }
+  .comparison-reading-table .reading-row[data-finding="gap"] > .field-name {
+    box-shadow: none;
+  }
+  .comparison-reading-table .reading-row > .field-name {
+    grid-area: name;
+    align-self: center;
+  }
+  .comparison-reading-table .reading-row > .field-result {
+    grid-area: result;
+    justify-self: end;
+  }
+  .comparison-reading-table .reading-row > .field-request {
+    grid-area: request;
+  }
+  .comparison-reading-table .reading-row > .field-lab {
+    grid-area: lab;
+    border: 0;
+    background: none;
+  }
+  .comparison-reading-table .mobile-column {
+    display: block;
+    margin-bottom: 3px;
+    color: #53677b;
+    font-size: 11.5px;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+}
+@container (max-width: 440px) {
+  .comparison-reading-table .prose-row {
+    grid-template-areas: "name result" "request request" "lab lab";
+  }
+}
+
+.result-explanation {
+  container-type: inline-size;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.check-detail {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  color: #223449;
+  overflow-wrap: anywhere;
+}
+.check-detail + .check-detail {
+  border-top: 1px solid #dce4ec;
+}
+.check-detail-heading,
+.check-heading-name {
+  display: flex;
+  align-items: baseline;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+}
+.check-detail-heading {
+  justify-content: space-between;
+}
+.check-heading-name {
+  flex: 1 1 130px;
+  min-width: 0;
+}
+.check-detail-heading h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 650;
+}
+.check-reason {
+  font-size: 15px;
+  line-height: 1.56;
+}
+.check-reason .MuiChip-root {
+  vertical-align: 0.1em;
+  margin-inline-end: 7px;
+}
+.check-reason p {
+  display: inline;
+  margin: 0;
+  white-space: pre-line;
+}
+.check-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 11px 14px;
+  border-radius: 7px;
+  background: #f3f6f9;
+}
+.check-values > div {
+  min-width: 0;
+}
+.check-values > div + div {
+  border-inline-start: 1px solid #d4dfe8;
+  margin-inline-start: 10px;
+  padding-inline-start: 13px;
+}
+.check-values dt,
+.check-caption {
+  font-size: 12px;
+  color: #52667b;
+  line-height: 1.4;
+}
+.check-values dd {
+  margin: 3px 0 0;
+  line-height: 1.5;
+  font-size: 14px;
+  white-space: pre-line;
+  font-variant-numeric: tabular-nums;
+}
+.check-support {
+  min-width: 0;
+  border-block: 1px solid #e1e7ee;
+}
+.check-support summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-block: 10px;
+  color: #345c89;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.4;
+  list-style: none;
+}
+.check-support summary::-webkit-details-marker {
+  display: none;
+}
+.check-support[open] summary > svg {
+  transform: rotate(90deg);
+}
+.check-support summary:focus-visible,
+.finding-test-link:focus-visible {
+  outline: 2px solid #3869a5;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.check-support-body {
+  display: grid;
+  gap: 12px;
+  padding: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.check-support-body .check-values {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.check-support-body .check-values > div + div {
+  border-inline-start: 0;
+  margin: 0;
+  padding: 8px 0 0;
+  border-top: 1px solid #dbe3ec;
+}
+.check-support-body h4 {
+  margin: 0 0 5px;
+  font-weight: 650;
+  font-size: 13px;
+}
+.check-support-body p {
+  margin: 0 0 4px;
+}
+.check-support-body ul {
+  margin: 2px 0;
+  padding-inline-start: 20px;
+}
+.check-support-body blockquote {
+  margin: 0;
+  padding: 3px 0 3px 12px;
+  border-inline-start: 3px solid #cbd9e7;
+  color: #40586f;
+  white-space: pre-line;
+}
+.check-source-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+}
+.check-source-links a,
+.finding-test-link {
+  color: #345c89;
+  text-underline-offset: 3px;
+}
+.finding-test-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-top: 3px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  cursor: pointer;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.finding-test-link svg {
+  flex: none;
+}
+.finding-test-link:hover {
+  text-decoration: underline;
+}
+@container (max-width: 390px) {
+  .check-detail {
+    padding: 16px;
+    gap: 12px;
+  }
+}

@@ -188,12 +188,16 @@ export default function SessionControls() {
           </Menu>
           <Dialog
             open={passwordOpen}
-            onClose={closePassword}
+            onClose={(_, reason) => {
+              if (reason !== "backdropClick") closePassword();
+            }}
+            disableEscapeKeyDown={busy}
             maxWidth="sm"
             fullWidth
           >
             <Box
               component="form"
+              sx={{ display: "flex", flexDirection: "column", minHeight: 0 }}
               onSubmit={async (event) => {
                 event.preventDefault();
                 if (busy) return;

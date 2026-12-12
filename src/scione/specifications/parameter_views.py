@@ -8,6 +8,8 @@ from scione.parameters.units import canonical_unit_name
 from scione.schemas import IngestedDocument
 from scione.source_text import citation_contains
 from scione.specifications.conditioning_facts import complete_conditioning_facts
+from scione.specifications.customer_signoff import customer_signoff_actions
+from scione.specifications.feature_lengths import reconcile_feature_lengths
 from scione.specifications.models import (
     CustomerDocumentMetadata,
     CustomerExtraction,
@@ -15,8 +17,10 @@ from scione.specifications.models import (
     RequirementEvidence,
 )
 from scione.specifications.named_scale_units import physical_named_scale_unit_evidence
+from scione.specifications.ph_interval import ph_interval_actions
 from scione.specifications.section_scopes import apply_section_scopes
 from scione.specifications.table_cell_grounding import ground_table_cell_citations
+from scione.specifications.voltage_mode import applied_voltage_actions
 from scione.structured import normalize_requirement
 
 
@@ -49,6 +53,7 @@ def _physical_parameter_views(
 ) -> tuple[dict[str, CustomerRequirement], dict[str, dict[str, dict]]]:
     """Attach only rechecked physical evidence to detached runtime requirements."""
     from scione.specifications.atom_citations import enrich_atom_citations
+    from scione.specifications.review_audits import physical_allocation_proofs
 
     # Replay citation-only recovery on detached views as well as new runs.
     # Older artifacts keep their original evidence lists and provider output.
@@ -72,11 +77,19 @@ def _physical_parameter_views(
         schema_version="0.1", document=CustomerDocumentMetadata(), requirements=completed
     )
     cited, _actions = enrich_atom_citations(source_view, document)
+    cited, feature_actions = reconcile_feature_lengths(cited, document)
+    derivations.extend(action.model_dump(mode="json") for action in feature_actions)
     views, proofs = {}, {}
     for requirement in cited.requirements:
         row_proofs = physical_unit_proofs(requirement, document, cited.requirements)
         row_actions = [action for action in derivations
                        if action["requirement_id"] == requirement.id]
+        row_actions.extend(customer_signoff_actions(requirement, document))
+        row_actions.extend(applied_voltage_actions(requirement, document))
+        row_actions.extend(ph_interval_actions(requirement, document))
+        row_actions.extend(physical_allocation_proofs(
+            requirement, requirement.atomic_claims, document
+        ).values())
         if row_actions:
             row_proofs["__source_derivations__"] = {"actions": row_actions}
         view = requirement.model_copy(deep=True)

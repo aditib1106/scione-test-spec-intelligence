@@ -1,3 +1,4 @@
+import { documentAction } from "./workspaceActions";
 import { expect, test, type Page } from "@playwright/test";
 import type { Session } from "../src/auth";
 
@@ -179,10 +180,21 @@ test("lab review uses one analysis action and keeps model controls out of the in
     expect(route.request().postDataJSON().permission).toBe(true);
     await route.fulfill({ json: source });
   });
+  let showDocument!: () => void;
+  const initialDocument = new Promise<void>((resolve) => {
+    showDocument = resolve;
+  });
+  await page.route(`**/api/specifications/${id}`, async (route) => {
+    await initialDocument;
+    await route.fulfill({ json: source });
+  });
   await page.goto(`/specifications?document=${id}`);
   await expect(
-    page.getByRole("button", { name: "Analyze again", exact: true }),
-  ).toBeVisible();
+    page.getByRole("button", { name: "Document actions", exact: true }),
+  ).toBeDisabled();
+  showDocument();
+  await expect(await documentAction(page, "Analyze again")).toBeVisible();
+  await page.keyboard.press("Escape");
   await expect(
     page.getByRole("combobox", { name: "Provider", exact: true }),
   ).toHaveCount(0);
@@ -195,10 +207,28 @@ test("lab review uses one analysis action and keeps model controls out of the in
   await expect(
     page.getByText("Manually prepared example requirements.", { exact: false }),
   ).toHaveCount(0);
-  await page
-    .getByRole("button", { name: "Analyze again", exact: true })
-    .click();
+  await (await documentAction(page, "Analyze again")).click();
   await expect.poll(() => analysisCalls).toBe(1);
+  let reportReads = 0;
+  let reportWrites = 0;
+  let showReport!: () => void;
+  const initialReport = new Promise<void>((resolve) => {
+    showReport = resolve;
+  });
+  await page.route(`**/api/comparisons/${id}`, async (route) => {
+    await initialReport;
+    await route.continue();
+  });
+  page.on("request", (sent) => {
+    const path = new URL(sent.url()).pathname;
+    if (sent.method() === "GET" && path === `/api/comparisons/${id}`)
+      reportReads++;
+    if (
+      path.startsWith("/api/") &&
+      ["POST", "PUT", "PATCH", "DELETE"].includes(sent.method())
+    )
+      reportWrites++;
+  });
   await page.goto(`/reports?document=${id}`);
   await expect(
     page.getByRole("heading", { name: "Gap report", exact: true }),
@@ -206,14 +236,33 @@ test("lab review uses one analysis action and keeps model controls out of the in
   await expect(
     page.getByRole("button", { name: "Developer report tools", exact: true }),
   ).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Report options", exact: true })
+    .click();
+  const reloadSaved = page.getByRole("menuitem", {
+    name: "Reload saved report",
+    exact: true,
+  });
+  await expect(reloadSaved).toBeDisabled();
+  showReport();
+  await expect(reloadSaved).toBeEnabled();
   await expect(
-    page.getByRole("button", { name: "Report options", exact: true }),
+    page.getByText("Review test matching", { exact: true }),
   ).toHaveCount(0);
+  await expect(
+    page.getByRole("combobox", { name: "Provider", exact: true }),
+  ).toHaveCount(0);
+  await expect(page.getByLabel("Model", { exact: true })).toHaveCount(0);
+  const readsBeforeReload = reportReads;
+  await reloadSaved.click();
+  await expect.poll(() => reportReads).toBeGreaterThan(readsBeforeReload);
+  expect(reportWrites).toBe(0);
+  expect(analysisCalls).toBe(1);
 });
 
 test("maintainer lab switching rotates request identity and drops previous lab view state", async ({
   page,
-}) => {
+}, testInfo) => {
   let current = maintainerSession;
   await sessionRoute(page, () => current);
   await page.route("**/api/auth/workspaces", (route) =>
@@ -239,22 +288,14 @@ test("maintainer lab switching rotates request identity and drops previous lab v
     await route.fulfill({ json: current });
   });
   await page.goto("/specifications/library");
-  if (
-    await page
-      .getByRole("button", { name: "Open navigation", exact: true })
-      .isVisible()
-  )
+  if (testInfo.project.name === "narrow")
     await page
       .getByRole("button", { name: "Open navigation", exact: true })
       .click();
   await expect(
     page.getByRole("link", { name: "Developer Tools", exact: true }),
   ).toBeVisible();
-  if (
-    await page
-      .getByRole("button", { name: "Close navigation", exact: true })
-      .isVisible()
-  )
+  if (testInfo.project.name === "narrow")
     await page
       .getByRole("button", { name: "Close navigation", exact: true })
       .click();

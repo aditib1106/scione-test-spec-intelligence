@@ -36,7 +36,6 @@ import {
 import ScienceOutlined from "@mui/icons-material/ScienceOutlined";
 import GridViewOutlined from "@mui/icons-material/GridViewOutlined";
 import DescriptionOutlined from "@mui/icons-material/DescriptionOutlined";
-import FolderCopyOutlined from "@mui/icons-material/FolderCopyOutlined";
 import AssessmentOutlined from "@mui/icons-material/AssessmentOutlined";
 import CodeRounded from "@mui/icons-material/CodeRounded";
 import MonitorHeartOutlined from "@mui/icons-material/MonitorHeartOutlined";
@@ -157,7 +156,7 @@ function WorkspaceApp() {
     savedSidebarPreference,
   );
   const pendingScroll = useRef<{ x: number; y: number } | null>(null);
-  const sidebarWidth = sidebarCollapsed ? 72 : 232;
+  const sidebarWidth = sidebarCollapsed ? 56 : 164;
 
   useEffect(() => {
     try {
@@ -179,11 +178,12 @@ function WorkspaceApp() {
     pendingScroll.current = { x: window.scrollX, y: window.scrollY };
     setSidebarCollapsed((value) => !value);
   };
-  const isReportWorkspace = location.pathname === "/reports";
+  const isSpecificationWorkspace =
+    location.pathname.startsWith("/specifications");
   const active =
     navigation.find((item) =>
       item.path === "/specifications/library"
-        ? location.pathname.startsWith("/specifications")
+        ? isSpecificationWorkspace
         : item.path === "/reports"
           ? location.pathname.startsWith("/reports")
           : location.pathname === item.path,
@@ -194,14 +194,14 @@ function WorkspaceApp() {
         ? "Developer Tools"
         : "Lab capability");
   const sidebar = (compact = false, mobile = false) => (
-    <Stack sx={{ height: "100%", px: compact ? 1 : 2, py: 2.5 }}>
+    <Stack sx={{ minHeight: "100%", px: mobile ? 2 : 1, py: 2 }}>
       <Stack
         direction="row"
-        gap={1.3}
+        gap={1}
         alignItems="center"
         sx={{
           px: compact ? 0 : 1,
-          mb: 3,
+          mb: 2.5,
           justifyContent: compact ? "center" : undefined,
         }}
       >
@@ -255,7 +255,7 @@ function WorkspaceApp() {
         <Typography
           variant="overline"
           color="text.secondary"
-          sx={{ px: 1.5, mb: 1 }}
+          sx={{ px: 1, mb: 0.5 }}
         >
           Workspace
         </Typography>
@@ -276,7 +276,7 @@ function WorkspaceApp() {
               sx={{
                 borderRadius: 1,
                 mb: 0.5,
-                px: compact ? 0 : 1.5,
+                px: compact ? 0 : 1,
                 justifyContent: compact ? "center" : undefined,
                 minHeight: 44,
                 whiteSpace: "nowrap",
@@ -286,7 +286,7 @@ function WorkspaceApp() {
                 },
                 color: "text.secondary",
                 ...((path === "/specifications/library" &&
-                  location.pathname.startsWith("/specifications")) ||
+                  isSpecificationWorkspace) ||
                 (path === "/reports" &&
                   location.pathname.startsWith("/reports"))
                   ? {
@@ -304,7 +304,7 @@ function WorkspaceApp() {
             >
               <ListItemIcon
                 sx={{
-                  minWidth: compact ? 0 : 34,
+                  minWidth: compact ? 0 : 29,
                   color: "#7d899a",
                   transition: "min-width 220ms ease",
                   "@media (prefers-reduced-motion: reduce)": {
@@ -353,14 +353,14 @@ function WorkspaceApp() {
                 sx={{
                   borderRadius: 1,
                   minHeight: 42,
-                  px: compact ? 0 : 1.5,
+                  px: compact ? 0 : 1,
                   justifyContent: compact ? "center" : undefined,
                   color: "text.secondary",
                   "&.active": { bgcolor: "#edf3ff", color: "primary.main" },
                 }}
               >
                 <ListItemIcon
-                  sx={{ minWidth: compact ? 0 : 32, color: "inherit" }}
+                  sx={{ minWidth: compact ? 0 : 29, color: "inherit" }}
                 >
                   <Icon fontSize="small" />
                 </ListItemIcon>
@@ -386,7 +386,7 @@ function WorkspaceApp() {
         }
         placement="right"
       >
-        <Box sx={{ px: compact ? 0 : 1.5 }}>
+        <Box sx={{ px: compact ? 0 : 1, overflowWrap: "anywhere" }}>
           <Stack
             direction="row"
             gap={0.75}
@@ -397,6 +397,7 @@ function WorkspaceApp() {
               sx={{
                 width: 6,
                 height: 6,
+                flexShrink: 0,
                 bgcolor: "#3f8b6a",
                 borderRadius: "50%",
               }}
@@ -434,7 +435,10 @@ function WorkspaceApp() {
       sx={{
         display: "flex",
         minHeight: "100dvh",
-        "--workspace-header-height": isReportWorkspace ? "44px" : "64px",
+        "--workspace-header-height": {
+          xs: isSpecificationWorkspace ? "84px" : "44px",
+          sm: "44px",
+        },
       }}
     >
       <Box
@@ -484,23 +488,31 @@ function WorkspaceApp() {
         {sidebar(false, true)}
       </Drawer>
       <Box sx={{ flex: 1, minWidth: 0 }}>
-        <Stack
+        <Box
           component="header"
-          direction="row"
-          alignItems="center"
-          justifyContent="space-between"
           sx={{
+            display: "grid",
+            alignItems: "center",
+            gridTemplateColumns: {
+              xs: "auto minmax(0, 1fr)",
+              sm: isSpecificationWorkspace ? "auto 1fr auto" : "1fr auto",
+            },
+            gridTemplateRows: {
+              xs: isSpecificationWorkspace ? "43px 40px" : "1fr",
+              sm: "1fr",
+            },
+            columnGap: { xs: 0.5, md: 2 },
             height: "var(--workspace-header-height)",
-            px: { xs: 2, md: isReportWorkspace ? 2.5 : 4 },
+            px: { xs: 1, md: 2 },
             borderBottom: "1px solid",
             borderColor: "divider",
-            bgcolor: "rgba(255,255,255,.96)",
+            bgcolor: "background.paper",
             position: "sticky",
             top: 0,
             zIndex: 1100,
           }}
         >
-          <Stack direction="row" alignItems="center" spacing={1.5}>
+          <Stack direction="row" alignItems="center" gap={0.75} minWidth={0}>
             <IconButton
               aria-label="Open navigation"
               onClick={() => setMobileOpen(true)}
@@ -525,82 +537,62 @@ function WorkspaceApp() {
                 {sidebarCollapsed ? <MenuRounded /> : <MenuOpenRounded />}
               </IconButton>
             </Tooltip>
-            <Typography
-              variant="body2"
-              color="text.secondary"
-              sx={{ display: { xs: "none", sm: "block" } }}
-            >
-              Workspace{" "}
-              <Box component="span" sx={{ px: 1.3, color: "#c3cbd8" }}>
-                /
-              </Box>
-            </Typography>
-            <Typography variant="body2" fontWeight={600}>
+            <Typography variant="body2" fontWeight={600} noWrap>
               {active}
             </Typography>
           </Stack>
-          <SessionControls />
-        </Stack>
-        <Box component="main" id="main" tabIndex={-1} sx={{ outline: "none" }}>
-          <InferenceActivityBanner />
-          {location.pathname.startsWith("/specifications") && (
-            <Box
+          {isSpecificationWorkspace && (
+            <Tabs
+              value={
+                location.pathname === "/specifications/library"
+                  ? "library"
+                  : "review"
+              }
+              aria-label="Specification workspace"
               sx={{
-                borderBottom: "1px solid",
-                borderColor: "divider",
-                bgcolor: "background.paper",
-                px: { xs: 2, md: 4 },
-                py: 1,
+                gridColumn: { xs: "1 / -1", sm: 2 },
+                gridRow: { xs: 2, sm: 1 },
+                justifySelf: "start",
+                minHeight: 0,
+                alignSelf: "stretch",
+                "& .MuiTab-root": {
+                  minHeight: 40,
+                  minWidth: 0,
+                  px: 1.5,
+                  py: 0.5,
+                  fontSize: 13,
+                },
+                "& .MuiTabs-list": { height: "100%" },
               }}
             >
-              <Tabs
-                value={
-                  location.pathname === "/specifications/library"
-                    ? "library"
-                    : "review"
-                }
-                aria-label="Specification workspace"
-                sx={{
-                  display: "inline-flex",
-                  minHeight: 40,
-                  p: 0.5,
-                  bgcolor: "#eaf0fa",
-                  border: "1px solid #dce5f1",
-                  borderRadius: 1.5,
-                  "& .MuiTabs-indicator": { display: "none" },
-                  "& .MuiTab-root": {
-                    minHeight: 34,
-                    px: 1.5,
-                    py: 0.5,
-                    fontSize: 14,
-                    borderRadius: 1,
-                  },
-                  "& .Mui-selected": {
-                    bgcolor: "#fff",
-                    color: "primary.main",
-                    boxShadow: "0 1px 3px #173b6520",
-                  },
-                }}
-              >
-                <Tab
-                  label="Library"
-                  icon={<FolderCopyOutlined sx={{ fontSize: 18 }} />}
-                  iconPosition="start"
-                  value="library"
-                  component={Link}
-                  to={`/specifications/library${location.search}`}
-                />
-                <Tab
-                  label="PDF & review"
-                  icon={<DescriptionOutlined sx={{ fontSize: 18 }} />}
-                  iconPosition="start"
-                  value="review"
-                  component={Link}
-                  to={`/specifications${location.search}`}
-                />
-              </Tabs>
-            </Box>
+              <Tab
+                label="Library"
+                value="library"
+                component={Link}
+                to={`/specifications/library${location.search}`}
+              />
+              <Tab
+                label="PDF & review"
+                value="review"
+                component={Link}
+                to={`/specifications${location.search}`}
+              />
+            </Tabs>
           )}
+          <Box
+            sx={{
+              gridRow: 1,
+              gridColumn: -2,
+              justifySelf: "end",
+              minWidth: 0,
+              maxWidth: "100%",
+            }}
+          >
+            <SessionControls />
+          </Box>
+        </Box>
+        <Box component="main" id="main" tabIndex={-1} sx={{ outline: "none" }}>
+          <InferenceActivityBanner />
           {error && !isMonitoring && (
             <Alert
               severity="error"

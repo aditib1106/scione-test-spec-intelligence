@@ -315,11 +315,25 @@ _COORDINATED_LIST = re.compile(
 # Explicit range phrases bind an omitted lower endpoint unit only to the
 # same grammatical expression. A separate stated unit remains identity-bearing.
 _VERBAL_RANGE = re.compile(
-    rf"\b(?P<intro>(?i:between|from|entre|zwischen))\s+"
+    rf"\b(?P<intro>(?i:between|from|within|entre|zwischen))\s+"
     rf"(?P<first>{_NUMBER})(?:\s*(?P<first_unit>{_UNIT}))?\s+"
     rf"(?P<link>(?i:and|to|et|y|und))\s+(?P<second>{_NUMBER})\s*"
     rf"(?P<unit>{_UNIT})"
 )
+
+
+def _affirmative_window(text: str, match: re.Match) -> bool:
+    """'Within X to Y' proves an operating/acceptance interval only as a direct requirement."""
+    prefix = re.split(r"(?<=[.!?])\s+|[;\n]", text[:match.start()])[-1]
+    if not re.search(r"\b(?:shall|must)\s+(?:be|remain|stay|fall|lie)\s*$", prefix, re.I):
+        return False
+    if re.search(
+        r"\b(?:if|unless|except|never|not|no|whether|example|historically|formerly)\b|n['’]t\b",
+        prefix,
+        re.I,
+    ):
+        return False
+    return bool(re.match(r"^\s*(?:[.;](?:\s|$)|$)", text[match.end():]))
 
 
 _CHAIN = re.compile(
@@ -551,6 +565,14 @@ def source_quantities(
         for match in pattern.finditer(text):
             if any(start < match.end() and end > match.start() for start, end in occupied):
                 continue
+            # The ordinary attached-range lexer already handles a single trailing unit.
+            # Only the repeated-unit wording needs a separate proof of the two endpoints.
+            if (
+                mode == "verbal_range"
+                and match["intro"].lower() == "within"
+                and not match["first_unit"]
+            ):
+                continue
             if _blocked_prefix(text, match.start("first")):
                 continue
             if mode != "ordinal_class" and not unit_token_is_standalone(text, match.end("unit")):
@@ -605,6 +627,7 @@ def source_quantities(
                 expected = {
                     ("between", "and"): None,
                     ("from", "to"): None,
+                    ("within", "to"): None,
                     ("entre", "et"): "fr",
                     ("entre", "y"): "es",
                     ("zwischen", "und"): "de",
@@ -615,6 +638,8 @@ def source_quantities(
                     range_ambiguity = "unproved_range_language"
                 elif match["first_unit"] and _unit_key(match["first_unit"]) != unit:
                     range_ambiguity = "mixed_units_in_range"
+                elif intro == "within" and not _affirmative_window(text, match):
+                    range_ambiguity = "unproved_required_interval"
                 elif re.search(
                     r"(?i:\bnot(?:\s+be)?|\bno|\bnicht|\bpas)\s*$",
                     text[: match.start()],

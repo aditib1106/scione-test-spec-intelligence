@@ -170,3 +170,46 @@ def test_equal_source_ids_in_other_workspaces_have_independent_read_caches(
         assert workspace.library._source_assessments is not other.library._source_assessments
     finally:
         other.library.store.close()
+
+
+def test_library_search_uses_latest_effective_names_and_omits_excluded_tests(cached_library):
+    workspace, source, run, calls = cached_library
+    document_id = source.document_id
+
+    def searchable():
+        return workspace.library.listing(include_search_tests=True)["documents"][0]["search_tests"]
+
+    initial = searchable()
+    assert len(initial) == 2
+    assert all(set(item) == {"requirement_id", "test_name", "methods"} for item in initial)
+    assert "search_tests" not in workspace.library.document(document_id)
+    assert calls == {"normalize": 1, "assess": 1, "review_pdf": 1}
+
+    edited = deepcopy(run.extraction.requirements)
+    edited[0].original_test_name = "Corrected coating gloss"
+    edited[0].requested_methods[0].code = "LAB-COATING-07"
+    workspace.facts.save(run, edited, "Source corrections", expected_version=0)
+    corrected = searchable()
+    assert corrected[0] == {
+        "requirement_id": edited[0].id,
+        "test_name": "Corrected coating gloss",
+        "methods": ["LAB-COATING-07"],
+    }
+    assert calls["normalize"] == 1
+    current_review = workspace.specs.load_review(document_id, run.run_id)
+    workspace.specs.save_reviews(
+        document_id, run.run_id, [edited[0].id], "excluded", "Not requested",
+        expected_version=current_review.version,
+    )
+    assert searchable() == initial[1:]
+
+    new_run = run.model_copy(deep=True, update={"run_id": str(uuid4())})
+    new_run.extraction.requirements = [new_run.extraction.requirements[1]]
+    new_run.extraction.requirements[0].original_test_name = "Current thickness test"
+    workspace.specs.save_extraction(document_id, new_run)
+    assert [test["test_name"] for test in searchable()] == ["Current thickness test"]
+    metadata = workspace.library.document(document_id)
+    workspace.library.store.set_document_archived(
+        document_id, archived=True, expected_version=metadata["version"],
+    )
+    assert workspace.library.listing(include_search_tests=True)["documents"] == []

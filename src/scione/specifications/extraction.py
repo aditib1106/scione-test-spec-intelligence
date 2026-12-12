@@ -39,7 +39,9 @@ from scione.specifications.attempts import (
 )
 from scione.specifications.chunk_aggregation import merge_chunk_extractions
 from scione.specifications.chunk_execution import generate_chunk_wave
+from scione.specifications.conditioning_facts import reconcile_conditioning_durations
 from scione.specifications.context_coverage import source_context_coverage_issues
+from scione.specifications.feature_lengths import reconcile_feature_lengths
 from scione.specifications.inventory import (
     INVENTORY_GROUNDING_POLICY_VERSION,
     INVENTORY_PROMPT_VERSION,
@@ -66,7 +68,9 @@ from scione.specifications.models import (
 )
 from scione.specifications.named_scale_units import enrich_named_scale_citations
 from scione.specifications.output_schema import constrain_compact_extraction_schema
+from scione.specifications.panel_dimensions import reconcile_panel_dimensions
 from scione.specifications.provenance import filter_document_notices
+from scione.specifications.sample_submission import reconcile_submitted_lot_counts
 from scione.specifications.section_scopes import source_section_intros
 from scione.specifications.source_chunking import (
     MAX_SOURCE_CHUNKS,
@@ -1035,6 +1039,14 @@ class CustomerRequirementRunner:
         grounding_actions.extend(unit_actions)
         extraction, method_actions = enrich_method_labels(extraction, document)
         grounding_actions.extend(method_actions)
+        extraction, feature_actions = reconcile_feature_lengths(extraction, document)
+        grounding_actions.extend(feature_actions)
+        extraction, duration_actions = reconcile_conditioning_durations(extraction, document)
+        grounding_actions.extend(duration_actions)
+        extraction, panel_actions = reconcile_panel_dimensions(extraction, document)
+        grounding_actions.extend(panel_actions)
+        extraction, submission_actions = reconcile_submitted_lot_counts(extraction, document)
+        grounding_actions.extend(submission_actions)
 
         return CustomerExtractionRun(
             run_id=str(uuid4()),

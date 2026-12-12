@@ -1,0 +1,48 @@
+.lab-stage-prefix {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  /* Read each field and its scope together inside the phone dialog. Keep the
+     column headings available to assistive technology. */
+  .lab-fields-detail thead,
+  .catalog-methods-detail thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .lab-fields-detail tbody tr,
+  .catalog-methods-detail tbody tr {
+    display: grid;
+    min-width: 0;
+    padding: 10px 12px;
+    gap: 3px;
+  }
+
+  .lab-fields-detail tbody tr + tr,
+  .catalog-methods-detail tbody tr + tr {
+    border-top: 1px solid #e2e8ef;
+  }
+
+  .lab-fields-detail tbody td.MuiTableCell-root,
+  .catalog-methods-detail tbody td.MuiTableCell-root {
+    display: block;
+    padding: 0;
+    min-width: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .lab-fields-detail tbody td:last-child .MuiTypography-root,
+  .lab-fields-detail tbody td:last-child {
+    font-size: 12px;
+    color: #52647b;
+  }
+
+  .lab-stage-prefix {
+    display: inline;
+  }
+}

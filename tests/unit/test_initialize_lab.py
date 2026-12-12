@@ -192,9 +192,8 @@ def test_merge_appends_missing_ids_preserving_user_edits_and_other_lab(operator)
         )
     finally:
         registry.close_all()
-    script.main([
-        "--profile", "ms-pnt-410", "--lab-user", "lab1", "--merge-existing",
-    ])
+    merge_args = ["--profile", "ms-pnt-410", "--lab-user", "lab1", "--merge-existing"]
+    script.main(merge_args)
     registry = TenantWorkspaceRegistry(settings)
     try:
         saved = registry.workspace_for(first_id).labs.load_or_create()
@@ -202,6 +201,8 @@ def test_merge_appends_missing_ids_preserving_user_edits_and_other_lab(operator)
         assert saved.capabilities[:2] == [edited, earlier]
         assert saved.capabilities[2:] == baseline.capabilities[1:]
         assert len({cap.id for cap in saved.capabilities}) == 13
+        script.main(merge_args)
+        assert registry.workspace_for(first_id).labs.load_or_create() == saved
         assert registry.workspace_for(second_id).labs.load_or_create().model_dump(
             mode="json"
         ) == other_before

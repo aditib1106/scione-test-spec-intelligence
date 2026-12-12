@@ -11,7 +11,58 @@ from scione.structured.models import ClaimCheck
 _PAIR = re.compile(r"\s*(\d+(?:\.\d+)?)\s*[×x*]\s*(\d+(?:\.\d+)?)\s*(mm|cm|m|in)\s*", re.I)
 
 
-def compound_dimensions_check(request, declarations, *, source):
+def is_nominal_panel_setup(request, source):
+    from scione.source_text import citation_contains
+    from scione.specifications.panel_dimensions import panel_setup_size
+
+    return (
+        request.parameter_id == "panel_dimensions"
+        and request.stage == "preparation"
+        and not (request.configuration or request.source_context or request.sequence)
+        and bool(request.text_value)
+        and panel_setup_size(request.raw_text) == request.text_value
+        and any(
+            not row.context
+            and citation_contains(row.raw_value, request.text_value)
+            and (
+                citation_contains(row.raw_value, request.raw_text)
+                or citation_contains(request.raw_text, row.raw_value)
+            )
+            for row in source.conditions
+        )
+    )
+
+
+def declared_panel_size_check(request, declarations, *, source, method_status):
+    """Compare a verified preparation size to the two axes of the selected service."""
+    if method_status != "supported" or not is_nominal_panel_setup(request, source):
+        return None
+    axes = [
+        row
+        for row in declarations
+        if normalize_claim(row).parameter_id in {"panel_length", "panel_width"}
+    ]
+    if (
+        len(axes) != 2
+        or len({row.stage for row in axes}) != 1
+        or any(
+            row.kind != "condition"
+            or row.stage not in {"general", "preparation"}
+            or row.configuration
+            or row.source_context
+            or row.sequence is not None
+            for row in axes
+        )
+    ):
+        return None
+    # No assumption about the loading orientation if the source leaves axes unnamed.
+    check = compound_dimensions_check(request, axes, source=source, allow_rotation=False)
+    if check:
+        check.comparison_basis = "deterministic_exact_fields"
+    return check
+
+
+def compound_dimensions_check(request, declarations, *, source, allow_rotation=True):
     """A label-free rectangle may fit in either orientation; no scientific inference.
 
     Labels, ranges and source values remain unchanged. Missing/unknown axes and
@@ -72,7 +123,10 @@ def compound_dimensions_check(request, declarations, *, source):
             for p, (low, high) in zip(points, limits, strict=True)
         )
 
-    supported = fits(values) or fits(list(reversed(values)))
+    orientations = [fits(values), fits(list(reversed(values)))]
+    if not allow_rotation and orientations[0] != orientations[1]:
+        return None
+    supported = any(orientations)
     return ClaimCheck(
         id=request.id,
         parameter_id=request.parameter_id,

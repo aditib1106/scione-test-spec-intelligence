@@ -11,6 +11,7 @@ from scione.matching.batching import (
     MAX_MATCHING_BATCH_CALLS,
     run_bounded_matching,
 )
+from scione.matching.method_inventory import unlisted_method_candidate, unlisted_method_proof
 from scione.matching.projection import MATCHING_PROJECTION_VERSION
 from scione.matching.retrieval import (
     DEFAULT_REQUEST_METHOD_LIMIT,
@@ -322,6 +323,7 @@ class MatchingWorkspace:
         statuses = {}
         selected = {}
         method_decisions = {}
+        document = None
         for line in report.lines:
             proposal = proposals[line.requirement.id]
             capability = capabilities.get(proposal.capability_id)
@@ -354,6 +356,16 @@ class MatchingWorkspace:
                 # Semantic deferral must not erase a known absent catalog
                 # method/test declaration for this same confirmed identity.
                 status = "gap"
+            if capability is None and status == "unknown":
+                candidate = unlisted_method_candidate(line, proposal, report)
+                if candidate and getattr(self, "workspace", None) is not None:
+                    if document is None:
+                        document = self.workspace.current_document(report.document_id).document
+                    if document.sha256 == report.document_sha256:
+                        decision = unlisted_method_proof(line, candidate, document)
+                        if decision:
+                            status = "gap"
+                            method_decisions[line.requirement.id] = decision
             if proposal.identity_status == "aligned" and capability:
                 _source_methods, method_issues = _selected_methods(
                     line.requirement, line.mapping_choice
@@ -405,6 +417,13 @@ class MatchingWorkspace:
                 continue
             method_check = comparison.checks[0]
             method_check.comparison_metadata.append(decision)
+            if decision["rule"] == "source_method_not_in_lab_inventory":
+                method_check.source_pages = [decision["source_page"]]
+                method_check.reason = (
+                    f"The specification requests {decision['requested_method']}. "
+                    "This lab has no recorded service listing that method."
+                )
+                continue
             method_check.reason = (
                 "The source explicitly permits either reference; the selected lab service "
                 f"registers {decision['selected_method']}. Original alternatives remain "

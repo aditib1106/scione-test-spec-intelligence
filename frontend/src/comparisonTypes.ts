@@ -90,6 +90,25 @@ export interface ComparisonData {
   summary: Partial<Record<ComparisonStatus, number>>;
   pdf_page_count?: number;
   assessment_reviews?: Record<string, AssessmentReview>;
+  check_dispositions?: Record<string, Record<string, CheckDispositionEvent>>;
+  customer_clarifications?: Record<
+    string,
+    { version: number; events: CustomerClarificationEvent[] }
+  >;
+}
+
+export interface CheckDispositionEvent {
+  disposition: "customer_waived" | "agreed_gap" | "clarified" | "reopened";
+  note: string;
+  actor: string;
+  actor_label?: string;
+  created_at: string;
+  version: number;
+  check_id: string;
+  requirement_id: string;
+  comparison_id: string;
+  input_fingerprint: string;
+  machine_status: "gap" | "unknown";
 }
 
 export interface AssessmentReview {
@@ -101,7 +120,48 @@ export interface AssessmentReview {
   decision: "keep" | "clarify_customer" | "outsource" | "decline";
   note: string;
   actor: string;
+  actor_label?: string | null;
   created_at: string;
   machine_status: ComparisonStatus;
   input_fingerprint: string;
+}
+
+export type CustomerQuestionOrigin =
+  | { scope: "test" }
+  | {
+      scope: "check";
+      check_id?: string | null;
+      check_index: number;
+      label: string;
+      context: string;
+      requested: string;
+    };
+
+export interface CustomerClarificationEvent {
+  event_id: string;
+  question_id: string;
+  client_request_id: string;
+  event_kind: "question" | "customer_reply";
+  text: string;
+  contact: string;
+  actor: string;
+  actor_label?: string;
+  created_at: string;
+  version: number;
+  comparison_id: string;
+  input_fingerprint: string;
+  document_id: string;
+  source_run_id: string;
+  requirement_id: string;
+  origin?: CustomerQuestionOrigin | null;
+}
+
+export interface CustomerClarificationThread {
+  document_id: string;
+  source_run_id: string;
+  comparison_id: string;
+  input_fingerprint: string;
+  requirement_id: string;
+  version: number;
+  events: CustomerClarificationEvent[];
 }

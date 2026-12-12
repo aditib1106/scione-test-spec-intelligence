@@ -1,0 +1,205 @@
+.requirement-reader {
+  color: #1d3046;
+}
+
+.requirement-reader .reading-tabs {
+  min-height: 38px;
+  border-bottom: 1px solid #dbe4eb;
+}
+
+.reading-tabs .MuiTab-root {
+  min-height: 38px;
+  min-width: 0;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.reading-tabs .MuiTab-root:first-child {
+  padding-inline-start: 5px;
+}
+
+.reading-tabs .field-count {
+  display: inline-block;
+  margin-inline-start: 6px;
+  color: #55677c;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+.requirement-reader .brief-requirement-section {
+  padding: 11px 0 4px;
+}
+
+.brief-requirement-section + .brief-requirement-section {
+  border-top: 1px solid #dbe4eb;
+}
+
+.brief-requirement-section .brief-section-title {
+  color: #273c52;
+  font-size: 14px;
+  font-weight: 650;
+  margin: 0 0 4px;
+}
+
+.extraction-fields {
+  container-type: inline-size;
+}
+
+.extraction-fields .extraction-fields-table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.extraction-fields-table .parameter-column {
+  width: 44%;
+}
+
+.extraction-fields-table thead th.MuiTableCell-root {
+  padding: 8px 8px 6px;
+  background: white;
+  border-bottom: 1px solid #dbe4eb;
+  color: #637386;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.extraction-fields-table td.MuiTableCell-root {
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  padding: 8px;
+  border-bottom: 1px solid #e8edf1;
+}
+
+.extraction-fields-table .extracted-value {
+  font-size: 14px;
+  color: #172b42;
+}
+
+.extraction-fields-table .extraction-stage.MuiTableCell-root {
+  padding: 6px 8px;
+  color: #405a70;
+  background: #f0f4f6;
+  font-size: 11.5px;
+  line-height: 1.35;
+  font-weight: 650;
+  letter-spacing: 0.025em;
+  border-block: 0;
+}
+
+.extraction-fields-table tbody + tbody .extraction-stage {
+  border-top: 3px solid white;
+}
+
+.requirement-reader .extraction-fields-table td:first-child .MuiButton-root {
+  color: #344a61;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: underline dotted #9aabbc;
+  text-underline-offset: 0.22em;
+}
+
+.requirement-reader
+  .extraction-fields-table
+  td:first-child
+  .MuiButton-root:hover,
+.requirement-reader
+  .extraction-fields-table
+  td:first-child
+  .MuiButton-root:focus-visible {
+  color: #164f96;
+  text-decoration: underline;
+}
+
+.extraction-fields-table tr.Mui-selected td {
+  background: #eaf2fb;
+}
+
+.extraction-fields-table tr.Mui-selected td:first-child {
+  box-shadow: inset 3px 0 #416ea1;
+}
+
+.extraction-fields-table .source-pdf-prefix,
+.wording-references .source-pdf-prefix {
+  display: none;
+}
+
+.extraction-wording {
+  margin: 8px 0 10px;
+  padding: 3px 12px;
+  border-inline-start: 3px solid #d3dfe8;
+}
+
+.extraction-wording .wording-label,
+.extraction-wording .wording-references {
+  color: #546a7e;
+  font-size: 12px;
+}
+
+.extraction-wording .wording-text {
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.extraction-wording .wording-text + .wording-text {
+  margin-top: 6px;
+}
+
+.wording-references {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 3px;
+}
+
+@media (min-width: 900px) and (max-height: 680px) {
+  .requirement-reader .brief-requirement-section {
+    padding-block: 7px 1px;
+  }
+
+  .brief-requirement-section .extraction-wording {
+    margin-block: 4px 6px;
+  }
+}
+
+/* Keep small measurements side by side. Prose needs the entire narrow pane. */
+@container (max-width: 430px) {
+  .extraction-fields-table,
+  .extraction-fields-table thead,
+  .extraction-fields-table tbody {
+    display: block;
+  }
+
+  .extraction-fields-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+  }
+
+  .extraction-fields-table .parameter-column {
+    width: auto;
+  }
+
+  .extraction-fields-table th.MuiTableCell-root,
+  .extraction-fields-table td.MuiTableCell-root {
+    display: block;
+    min-width: 0;
+    padding-inline: 6px;
+  }
+
+  .extraction-fields-table tr:has(th[scope="rowgroup"]),
+  .extraction-fields-table .wordy-field {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .extraction-fields-table .wordy-field td:first-child {
+    padding-bottom: 0;
+    border: 0;
+  }
+
+  .extraction-fields-table .wordy-field td:last-child {
+    padding-top: 2px;
+  }
+}

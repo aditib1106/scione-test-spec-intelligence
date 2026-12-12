@@ -4,6 +4,10 @@ CMU Heinz Capstone: a lab-facing customer-specification archive and capability-g
 React, TypeScript and MUI provide the interface; FastAPI handles extraction, comparison,
 storage and PDF generation. Streamlit remains a legacy compatibility tool.
 
+The original Railway pilot has been retired. Use the local preview below for a
+walkthrough or [set up a new deployment](#deployment-and-handoff) on an operator-owned server.
+The [changelog](CHANGELOG.md) records release history.
+
 ## Quickstart: local preview with login
 
 Use Python 3.11+, Node.js 22.12+ and uv. From the repository root:
@@ -22,8 +26,8 @@ two accounts sharing the coatings lab, and an account for a separate materials l
 The coatings lab starts with synthetic development capabilities; the other lab starts
 empty. Their files and records are isolated.
 
-Fresh previews and deployment preparation use these usernames; passwords are generated
-independently and appear only in the corresponding private credentials file:
+These usernames apply to a **fresh local preview**. Its private credentials file
+contains the generated passwords.
 
 | Username | Role | Initial workspace |
 | --- | --- | --- |
@@ -85,17 +89,36 @@ Existing installations keep their accounts when restarted. The operator's
 password and lab records; it revokes existing sessions. Update the private login record
 after renaming. Renaming a local account does not rename its hosted counterpart.
 
-For hosted setup and handoff, see the [Railway deployment guide](docs/deployment/railway.md).
-The Docker entrypoint supports an authenticated pilot with **one replica and one worker**.
-A checkout or local preview does not mean a public deployment is already live.
+## Deployment and handoff
+
+From a clean checkout of the agreed release, build the image with
+`docker build -t scione-workspace:trial .`. It serves the React frontend and
+FastAPI backend together. Run one replica with the image's default entrypoint.
+The repository's Compose file starts only a local MySQL service.
+
+| Handoff item | What the operator needs |
+| --- | --- |
+| Server | A public HTTPS hostname and reverse proxy, private MySQL with permission to provision a schema per lab, and a persistent writable volume mounted at `/data`. See the [container settings and proxy requirements](docs/deployment/azure-handoff.md#current-application-contract). |
+| Model access | Select the provider and model explicitly and supply its API key as a server secret. The repository includes example settings. See [provider configuration](#developer-setup-and-model-configuration). |
+| First login | Provision fresh accounts with the `SCIONE_BOOTSTRAP_ACCOUNTS` secret. The [hosted account preparation](docs/deployment/railway.md#prepare-locally) generates a maintainer and four lab workspaces. For a non-Railway host, replace the Railway database URL reference with the server's private connection URL and set `SCIONE_PUBLIC_URL` to its HTTPS origin. |
+| Demo data | The image contains the shared reference catalog and synthetic capability profiles. The hosted preparation seeds the four labs with capabilities on first setup. Libraries start empty. Upload [CSP-EN-301](docs/samples/CSP-EN-301_demo_spec.pdf) from the checkout through the lab UI, then run extraction and matching once in the intended demo lab to prepare a saved report. |
+| Existing records | Restoring prior work requires an authorized backup of both the account/lab databases and their matching workspace files. Keep the developer's local workspace, real customer documents, and credentials private. |
+
+Use the [Railway guide](docs/deployment/railway.md) for a new Railway installation
+or the [Azure handoff plan](docs/deployment/azure-handoff.md) for client provisioning
+and acceptance. Before sharing access, test two separate lab logins, review a sample,
+export its PDF and restart the service to verify data persists. A teammate can
+deploy from the application release without running offline evaluations. If the
+checkout includes the separate `eval/` benchmark, its commands and dependencies
+are documented in `eval/README.md`.
 
 ## User workflow
 
 | Area                              | Purpose                                                                                                                                                                                          |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Specifications → Library**      | Save customer/company metadata and revisions; search, view or remove a saved version. Expand detailed requirements when needed.                                                                  |
-| **Specifications → PDF & review** | Compare extracted test items, test methods, conditions and acceptance criteria against highlighted PDF evidence. Confirm, edit, remove or add a missing source-backed test.                      |
-| **Gap report**                    | Select a test item, inspect its assessment, and expand Conditions or Acceptance criteria for detailed comparisons. Filter and prioritize items needing attention. PDF/JSON exports are optional. |
+| **Specifications → PDF & review** | Compare extracted test items, test methods, conditions and test specifications against highlighted PDF evidence. Confirm, edit, remove or add a missing source-backed test.                      |
+| **Gap report**                    | Select a test item, inspect its assessment, and expand Conditions or Test specification for detailed comparisons. Filter and prioritize items needing attention. PDF/JSON exports are optional. |
 | **Lab capability**                | Maintain supported test methods, conditions, reportable outputs and optional prices. Typed fields support values, ranges, units and context, including custom parameters.                        |
 | **Test catalog**                  | Read shared test/method identities and aliases. A catalog entry does not establish lab capability or method equivalence.                                                                         |
 | **Developer Tools**               | Maintainer-only run history, original provider output, diagnostics and maintenance.                                                                                                              |
@@ -114,33 +137,124 @@ from recorded completion ratios, and older failure histories may be incomplete. 
 matching coverage and review burden are not accuracy. This page uses existing app/MySQL
 resources, adds no external monitoring service and makes no model calls.
 
+Use **Add specification** in the Library or **Add PDF** in PDF & review to
+select a file. You can replace or remove the selection before clicking
+**Save & open PDF**. Start analysis from the review page when ready.
+
 Source confirmation verifies extracted information; it does not approve lab support.
 Corrections save a reviewed-facts revision used by Library and matching, preserving the
 original model output. Changed source rows require fresh confirmation. Detailed source
 notes, sample plans and applicability are available on demand. The disabled OCR entry
 marks the future scanned-document adapter and makes no API call.
 
-**View extraction evidence** above the selected test opens saved PDF passages and
-sample instructions. In a gap report, the information icon beside a result opens
-**Why this result?** with the customer requirement, recorded lab capability, saved
-assessment reason and available source evidence. Recorded provenance identifies AI
-assistance or a field comparison when available. Opening these details does not run AI.
+In **PDF & review**, click the selected test name and type a name or method
+code to find another test. Search uses the current **Pending** or **All** list.
+Select a result to see its requirements. The PDF preview selects the test's
+first cited page when one is available.
+For a short instruction with just a few measurements, both appear together.
+Longer lists have separate tabs. Select **View extraction evidence** below the
+test name and method for their PDF references, saved passages and sample
+instructions. Select a linked parameter name to locate its passage.
+If the parameter cites several pages, select the page you want. **Relocate**
+returns to the selected citation after browsing the PDF.
 
-In Gap report, **Accept assessment** records the lab's review of the current findings.
-**Edit decision** records a follow-up plan and note, such as customer clarification,
-outsourcing or declining a test. Acceptance does not turn gaps or missing information
-into matches. Reviews belong to the exact saved assessment; changed inputs require a
+In a gap report, select the information icon beside a result to see its saved
+assessment reason. Short customer and lab values appear side by side. For longer
+passages, expand **Comparison & evidence** to read both values and follow the
+link to the cited PDF page. Labels identify the source of the reason when known.
+
+Gap report initially shows **Needs attention** when a specification has gaps
+or open questions. **All tests** includes the matched items. The report remembers
+the filter you choose for each specification in the browser tab.
+**Tests** counts whole tests. **Requirement checks** counts individual findings
+across those tests. Expand **Condition** or **Test specification** to compare the
+customer and lab values. Select **Full wording** for a shortened passage.
+On a phone, **Choose test** takes you to the list and selecting a test takes you
+back to its comparison.
+
+For a review meeting, open **Gap report → Open issues**. This lists individual
+gaps, requirements to clarify and source checks across the included tests.
+In **Comparison**, **View details** opens the one remaining check in place.
+When a test has several open checks, **View list** opens its filtered list.
+The **Open issues** tab also lets you browse the whole specification. Search by name
+or method code, or filter by test item, method and issue type. On a phone, tap
+**Filters** to see these choices. Each page lists up to ten entries. When different
+tests cite the same wording on the same PDF page and at the same stage, expand
+the passage to see each test and its own finding. **Next**,
+**Previous** and the page selector are above the list. **Clear filters** returns
+to the whole specification. **Review check** opens the saved evidence and available
+actions. On a current report, **Record question** opens an editable draft with the
+customer’s wording. **Save question** records it under that test’s **Customer
+clarifications**. Open the same finding again to see whether a question is
+awaiting a reply, record the customer's answer or ask another question about
+that requirement. A question opened from a requirement keeps its parameter,
+context and requested value even if you rewrite the question. Select its
+requirement link to return to the row in the current assessment. Earlier
+assessments keep their saved description. Questions entered directly in the test
+log are labelled **Whole test**. Older questions without a saved source show
+**Origin not recorded**. The lab contacts the customer separately and records the
+reply under the original question. Where a lab declaration is relevant, **Review
+lab capability** opens it in another tab. For a source check, **Review source PDF**
+opens the test in another tab and keeps your list in place. Select the test name
+at the top of the finding to open it in **Comparison**. Return to **Open issues** to resume the same filtered
+list. Recording a question or accepting a test-level assessment leaves the
+underlying finding visible.
+
+After discussing an individual finding, choose **Review check → Record agreed
+outcome**. Record what was clarified, waived for this job or accepted as a gap,
+and add the agreement note. The finding moves to **Handled**, where you can read
+the note, see who recorded it or reopen the follow-up. The technical comparison
+still describes the original request. **Export CSV** downloads one row per
+finding in the selected queue and filters, including rows on other pages. Use
+the Open list to prepare questions and the Handled list to hand off decisions.
+The saved PDF and JSON include the decisions recorded for that export.
+
+If a method is missing from the lab, **Add a lab capability** opens a draft with
+the requested test in view. Confirm the method and enter the settings or
+measurements your lab actually offers before saving. In **Specification library**
+you can also search a test name or method code and open the dated version where
+it was requested.
+
+Under **Test review**, choose **Mark test as reviewed** when you have read the
+selected test's assessment. Use **Set next step** to record what the lab plans
+to do with the whole test, such as contacting the customer or outsourcing it.
+You can save a plan while the test is still awaiting review. Choose **Edit next
+step** to update the plan. For an agreement about one requirement, open that
+finding and choose **Record agreed outcome** under **Requirement follow-up**.
+Select **Test reviewed → Return test to review** to revisit the test and retain
+its plan and notes. **Review history** shows when the review status, next step
+or note changed. To reopen one agreed finding, choose **Reopen follow-up** in
+that finding. Reviews belong to the exact saved assessment; changed inputs require a
 new review. Remove/restore changes report scope while keeping source data. Review
 history is a separate JSON export; the PDF remains an immutable assessment snapshot.
+**Review history → Related past reviews** looks up this lab's other documents with
+the same test name and recorded method references. It shows the earlier decision
+and comparison as context, without applying it to the current report. The lookup
+is bounded to recent history and skips oversized snapshots. For a handoff,
+open **PDF & download → Review summary & CSV** to see and export the findings,
+decisions and customer follow-ups from the same saved snapshot.
 Maintainers can access the older mapping/quantity workflow through **Gap report →
 Report options → Review test matching**.
 
-Within one lab, uploading identical PDF bytes reopens its saved record using the
-current upload's filename, preserving company/version metadata and earlier analyses.
-**Analyze again** creates a new extraction run, not a customer revision. Save a new
-customer document under the existing specification family for revision history.
-Removing a version hides it from the normal Library; files and historical reports
-remain stored, and re-uploading the same PDF restores it.
+Lab capability forms include optional **Equipment categories** and **Consumables &
+materials** fields for the selected test. They record resources without requiring
+vendors, models or inventory counts. Supplies are distinct from customer specimen
+material; a recorded resource alone does not establish method support. Test catalog
+also offers a read-only **Methods** view for identifiers, aliases, editions and
+linked test items. Procedure/source files are shown as unrecorded when absent.
+
+Each lab keeps one saved record per distinct PDF file content. When the same PDF
+is uploaded with a different family or specification date, the upload form shows
+the existing record so the reviewer can decide how to proceed. To correct a saved
+record, open it and choose **Edit details**. To add a customer revision, select
+the revised PDF and save it under the existing specification family.
+**Analyze again** creates another extraction run for the selected PDF.
+Removing a version hides it from the Library and preserves the file and its
+historical reports for restoration.
+
+A lab can leave a capability unpriced by leaving all three **Reference price**
+fields blank. To record a rate, enter the amount, currency and pricing basis
+together (for example, 125 USD per sample).
 
 Unknown prices, quantities, partner costs and lead times are not invented. A capability
 match means the lab can perform and assess the request; it does not predict whether
@@ -176,7 +290,7 @@ credit and valid JSON do not establish accuracy or guarantee zero cost. A provid
 may finish and bill an accepted request after the browser closes or local waiting
 ends. Idle pages never call a model.
 
-The same GLM-5.3 baseline can also use Fireworks serverless inference. Set
+To use the same GLM-5.3 model family on Fireworks instead, set
 `MODEL_PROVIDER=fireworks`, `FIREWORKS_MODEL=accounts/fireworks/models/glm-5p3`,
 `FIREWORKS_REASONING_EFFORT=low`, `FIREWORKS_MAX_OUTPUT_TOKENS=12288` and
 `FIREWORKS_TIMEOUT_SECONDS=300`, with a private Fireworks key. This is an explicit
@@ -345,15 +459,22 @@ There are no sample-loading buttons in the user workflow.
 
 For the original MS-PNT-410 PDF, a separate fixed profile contains twelve fictional
 coatings services with intentional matches, range gaps and unknown declarations.
-In an accounts-enabled local workspace, an operator can add them to a test lab:
+For the default local preview, run this from the repository root after first
+sign-in setup. The explicit settings direct the initializer to that preview even
+if the shell or `.env` also contains a MySQL connection.
 
 ```bash
-.venv/bin/python scripts/initialize_lab.py --profile ms-pnt-410 --lab-user lab1 --merge-existing
+SCIONE_ENVIRONMENT=development SCIONE_AUTH_ENABLED=true \
+  SCIONE_WORKSPACE_DIR=local_data/trial-preview \
+  SCIONE_DATABASE_URL=sqlite:///local_data/trial-preview/auth.sqlite3 \
+  SCIONE_AUTH_DATABASE_URL=sqlite:///local_data/trial-preview/auth.sqlite3 \
+  uv run python scripts/initialize_lab.py --profile ms-pnt-410 --lab-user lab1 --merge-existing
 ```
 
 The command uses the configured workspace/database. `--merge-existing` appends missing
 capability IDs and preserves existing services, including CSP-EN-301 declarations and
-user edits. Nothing is seeded automatically or copied into another lab. The profile's
+user edits. Reapplying an already-present profile keeps the current lab revision.
+This optional profile is added only to the selected lab. The profile's
 capabilities and prices are synthetic, not client data or validated evaluation truth.
 
 Upload the team's readable PDFs when available under `docs/Generated Customer Spec/`,
@@ -410,23 +531,4 @@ method CSV `.csv.gz` and provenance manifest. The reviewed method-reference work
 Duplicate CSV/Excel sources, obsolete lab exports and generated corpus PDFs remain local.
 Only active prompts are packaged; historical runs retain their captured requests.
 Credentials, runtime data, backups, dependencies, builds and test output are ignored.
-Only approved synthetic demo PDFs are allowlisted; client reference/meeting PDFs remain local.
-
-## Deployment and handoff
-
-The [Railway deployment guide](docs/deployment/railway.md) covers the Docker application,
-managed MySQL, persistent application volume, HTTPS URL, server secrets and account
-provisioning. React and the API share one origin. Keep the pilot to **one replica and
-one worker**; durable jobs and multiworker leases are not implemented. A generated
-hosting URL is enough for a trial; a custom domain can be added later.
-
-The tracked `.railway/railway.ts` describes the current `sweet-possibility` project and
-its existing 500 MB SFO web data volume. Adapt the project and actual volume settings
-before planning a different installation. Review the complete plan and any destructive
-warning; never detach an existing `/data` volume as a routine deployment update.
-
-A hosted installation still needs verified backups of both SQL and source/artifact files,
-restore checks, access review and client-owned hosting/model accounts for handoff.
-The browser never receives database URLs or provider keys. Local tests do not establish
-that public deployment is live or that corpus accuracy is validated. Personal student
-credits are not a required hosting dependency.
+The two source PDFs provided for walkthroughs are in `docs/samples/`.

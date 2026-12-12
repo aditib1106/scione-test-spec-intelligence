@@ -108,6 +108,9 @@ test("lab can create, edit and delete a private test without a standard code", a
     })
     .click();
   const confirmation = page.getByRole("dialog");
+  await expect(
+    confirmation.getByText("Internal mandrel procedure", { exact: true }),
+  ).toBeVisible();
   await expect(confirmation).toContainText(
     "Previously saved reports will be kept.",
   );
@@ -154,7 +157,7 @@ test("test and method selection is searchable and stale deletes keep the dialog 
   const editor = page.getByRole("dialog");
   await editor
     .getByRole("combobox", { name: "Test name", exact: true })
-    .fill("ISO 15184");
+    .fill("iso15184");
   await page
     .getByRole("option", { name: "Pencil hardness", exact: true })
     .click();
@@ -163,7 +166,7 @@ test("test and method selection is searchable and stale deletes keep the dialog 
       name: "Supported methods (optional)",
       exact: true,
     })
-    .fill("ISO 15184");
+    .fill("ＩＳＯ１５１８４");
   await page.getByRole("option", { name: /ISO 15184/ }).click();
   await editor
     .getByRole("combobox", {
@@ -175,6 +178,15 @@ test("test and method selection is searchable and stale deletes keep the dialog 
     .getByRole("button", { name: "Save capability", exact: true })
     .click();
   await expect(editor).not.toBeVisible();
+  const search = page.getByPlaceholder("Search tests and methods");
+  await search.fill("iso15184:2099");
+  await expect(
+    page.getByRole("table", { name: "Lab capabilities" }),
+  ).toHaveCount(0);
+  await search.fill("iso15184");
+  await expect(
+    page.getByRole("table", { name: "Lab capabilities" }),
+  ).toContainText("ISO 15184");
   await page
     .getByRole("button", {
       name: "Delete capability for Pencil hardness",

@@ -5,6 +5,7 @@ export interface SpecificationUploadReceipt {
   created?: boolean;
   reused?: boolean;
   restored?: boolean;
+  pending_reopen?: "restore" | "rename";
   has_saved_analysis?: boolean;
   original_name?: string;
 }
@@ -143,6 +144,11 @@ export interface ProviderOption {
 }
 export interface Workspace {
   lab: LabProfile;
+  capability_creation?: {
+    lab_id: string;
+    lab_version: number;
+    created_at: Record<string, string>;
+  } | null;
   catalog: Catalog;
   documents: DocumentSummary[];
   providers: ProviderOption[];

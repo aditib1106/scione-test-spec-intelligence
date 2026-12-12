@@ -1,4 +1,6 @@
 import { expect, test } from "@playwright/test";
+
+test.use({ actionTimeout: 15_000 });
 import type { LibraryDetail, LibraryDocument } from "../src/libraryTypes";
 import type { ComparisonCheck, ComparisonData } from "../src/comparisonTypes";
 
@@ -29,7 +31,7 @@ test("library keeps source versions separate and links atomic fields to their PD
   page,
 }, testInfo) => {
   const documents = [
-    record({}),
+    record({ updated_at: "2026-11-08T12:00:00Z" }),
     record({
       document_id: "source-a",
       revision: "Issue A",
@@ -105,7 +107,9 @@ test("library keeps source versions separate and links atomic fields to their PD
   const sourceRow = listing
     .getByRole("row")
     .filter({ hasText: "Exterior fascia finish" });
-  await expect(sourceRow.getByRole("cell").nth(2)).toHaveText("Nov 3, 2026");
+  await expect(
+    sourceRow.getByText("Nov 3, 2026", { exact: true }),
+  ).toBeVisible();
   await expect(
     listing.getByText("Date not provided", { exact: true }),
   ).toBeVisible();
@@ -137,8 +141,14 @@ test("library keeps source versions separate and links atomic fields to their PD
     "/specifications?document=source-b&requirement=req_adhesion&page=2",
   );
 
-  await page.getByRole("combobox", { name: "Specification date" }).click();
-  await page.getByRole("option", { name: "Oct 3, 2026" }).click();
+  await page.getByRole("button", { name: "Versions (2)", exact: true }).click();
+  await page
+    .getByRole("dialog", { name: "Specification versions", exact: true })
+    .getByRole("button", {
+      name: "Open version Oct 3, 2026: fascia-a.pdf",
+      exact: true,
+    })
+    .click();
   await page.getByRole("button", { name: /Cross-cut adhesion/ }).click();
   await expect(
     page.getByRole("table", { name: "Saved requirement records" }),
@@ -190,7 +200,8 @@ test("library edits a specification date while retaining its original revision",
     }
   });
   await page.goto(`${base}/specifications/library?document=source-b`);
-  await page.getByRole("button", { name: "Edit details" }).click();
+  await page.getByRole("button", { name: "Specification actions" }).click();
+  await page.getByRole("menuitem", { name: "Edit details" }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByLabel("Specification date")).toHaveValue("");
   await expect(
@@ -219,7 +230,7 @@ for (const scenario of [
     parameter: "test_method",
     kind: "method",
     status: "unknown",
-    capability: null,
+    capability: "cap_gloss",
     label: "Review test and method",
     destination: "/specifications?document=source-b&requirement=req_gloss",
   },
@@ -309,10 +320,32 @@ for (const scenario of [
       route.fulfill({ json: comparison }),
     );
     await page.goto(`${base}/reports?document=source-b`);
-    await expect(
-      page.getByRole("link", { name: scenario.label, exact: true }),
-    ).toHaveAttribute("href", scenario.destination);
-    if (!scenario.capability || scenario.status !== "unknown")
+    if (scenario.label === "Add a lab capability") {
+      const writes: string[] = [];
+      page.on("request", (sent) => {
+        if (sent.method() === "POST") writes.push(sent.url());
+      });
+      await page
+        .getByRole("button", { name: scenario.label, exact: true })
+        .click();
+      const draft = page.getByRole("dialog", { name: /Add lab capability/ });
+      await expect(draft.getByLabel(/^Custom test name/)).toHaveValue(
+        "Specular gloss",
+      );
+      await expect(draft.getByText(/Requested in this report/)).toContainText(
+        "ASTM D1627-16",
+      );
+      await expect(draft.getByLabel("Price", { exact: true })).toBeEmpty();
+      await draft.getByRole("button", { name: "Cancel" }).click();
+      await expect(draft).not.toBeVisible();
+      await expect(page).toHaveURL(/\/reports\?document=source-b$/);
+      expect(writes.filter((url) => url.includes("/api/lab/"))).toEqual([]);
+    } else {
+      await expect(
+        page.getByRole("link", { name: scenario.label, exact: true }),
+      ).toHaveAttribute("href", scenario.destination);
+    }
+    if (scenario.label !== "Update lab information")
       await expect(
         page.getByRole("link", { name: "Update lab information", exact: true }),
       ).toHaveCount(0);

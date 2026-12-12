@@ -139,6 +139,11 @@ class FileSpecStore:
     def import_pdf_with_status(
         self, filename: str, data: bytes
     ) -> tuple[StoredSpecification, bool]:
+        return self.import_pdf_source(filename, data)
+
+    def import_pdf_source(
+        self, filename: str, data: bytes
+    ) -> tuple[StoredSpecification, bool]:
         """Import a PDF and atomically report whether this upload created its record.
 
         A duplicate retains the original filename, metadata and saved analysis.

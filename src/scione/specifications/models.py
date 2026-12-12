@@ -361,6 +361,67 @@ class CustomerUnitCitationAction(CustomerModel):
     body_quote: RequirementText
 
 
+class CustomerDurationToleranceAction(CustomerModel):
+    """A physical clause assigns the provider's duration tolerance to temperature."""
+
+    policy_version: Literal["conditioning_duration_tolerance_v1"] = (
+        "conditioning_duration_tolerance_v1"
+    )
+    action: Literal["removed_misattributed_duration_tolerance"] = (
+        "removed_misattributed_duration_tolerance"
+    )
+    requirement_id: ShortText
+    claim_id: ShortText
+    previous_tolerance: Decimal
+    duration_unit: ShortText
+    temperature_unit: ShortText
+    page: int = Field(ge=1)
+    citation: RequirementText
+    source_start: int = Field(ge=0)
+    source_end: int = Field(ge=1)
+
+
+class CustomerFeatureLengthAction(CustomerModel):
+    """The cited length belongs to a named feature or reserved section."""
+
+    policy_version: Literal["source_feature_length_v1"] = "source_feature_length_v1"
+    action: Literal["corrected_length_subject"] = "corrected_length_subject"
+    requirement_id: ShortText
+    claim_id: ShortText
+    previous_parameter_id: Literal["specimen_length"] = "specimen_length"
+    previous_label: ShortText
+    parameter_id: Literal["scribe_length", "mapping_section_length"]
+    page: int = Field(ge=1)
+    citation: RequirementText
+    source_start: int = Field(ge=0)
+    source_end: int = Field(ge=1)
+
+
+class CustomerPanelSizeAction(CustomerModel):
+    policy_version: Literal["source_panel_dimensions_v1"] = "source_panel_dimensions_v1"
+    action: Literal[
+        "added_panel_dimensions", "corrected_dimension_identity", "verified_panel_setup"
+    ]
+    requirement_id: ShortText
+    claim_id: ShortText
+    source_claim_id: ShortText
+    page: int = Field(ge=1)
+    source_start: int = Field(ge=0)
+    source_end: int = Field(ge=1)
+    citation: RequirementText
+
+
+class CustomerSubmittedLotsAction(CustomerModel):
+    policy_version: Literal["source_submitted_lots_v1"] = "source_submitted_lots_v1"
+    action: Literal["added_submitted_lot_count"] = "added_submitted_lot_count"
+    requirement_id: ShortText
+    claim_id: ShortText
+    page: int = Field(ge=1)
+    source_start: int = Field(ge=0)
+    source_end: int = Field(ge=1)
+    citation: RequirementText
+
+
 class CustomerWireFormatAction(CustomerModel):
     """Lossless bookkeeping cleanup; all original provider bytes remain saved."""
 
@@ -412,7 +473,8 @@ class CustomerExtractionRun(CustomerModel):
     generation_settings: dict[str, Any] = Field(default_factory=dict)
     grounding_actions: list[
         CustomerGroundingAction | CustomerAtomGroundingAction | CustomerMethodLabelAction
-        | CustomerUnitCitationAction
+        | CustomerUnitCitationAction | CustomerDurationToleranceAction | CustomerFeatureLengthAction
+        | CustomerPanelSizeAction | CustomerSubmittedLotsAction
     ] = Field(default_factory=list)
     wire_format_actions: list[CustomerWireFormatAction] = Field(default_factory=list)
     inventory_audit: CustomerInventoryAudit | None = None

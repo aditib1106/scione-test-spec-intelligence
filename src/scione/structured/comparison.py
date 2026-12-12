@@ -15,6 +15,14 @@ from scione.parameters import (
     normalize_claims,
 )
 from scione.parameters.engine import exact_text_identity, unavailability_applies
+from scione.specifications.customer_signoff import RULE as CUSTOMER_SIGNOFF_RULE
+from scione.specifications.customer_signoff import bound_customer_signoff, legacy_approval_task
+from scione.specifications.ph_interval import absolute_ph_declaration, bound_ph_interval
+from scione.structured.allocation_proofs import (
+    bound_physical_allocations,
+    represented_allocation_issues,
+)
+from scione.structured.material_directions import directional_coverage
 from scione.structured.models import (
     AtomicClaim,
     ClaimCheck,
@@ -224,6 +232,8 @@ def compare_requirement(
     normalized: NormalizedRequirement,
     capability_claims: list[AtomicClaim],
     method_status: Literal["supported", "gap", "unknown"] = "supported",
+    *,
+    original_declarations: dict[str, AtomicClaim] | None = None,
 ) -> StructuredComparison:
     """Compare one test without borrowing limits from incompatible configurations.
 
@@ -247,7 +257,11 @@ def compare_requirement(
             reason=method_reasons[method_status],
         )
     ]
-    if normalized.review_issues:
+    allocation_proofs = bound_physical_allocations(normalized)
+    covered_issues = represented_allocation_issues(
+        normalized.requirement_id, normalized, allocation_proofs
+    ) if allocation_proofs else set()
+    if any(issue not in covered_issues for issue in normalized.review_issues):
         checks.append(
             ClaimCheck(
                 id=f"{normalized.requirement_id}_normalization_review",
@@ -267,6 +281,8 @@ def compare_requirement(
         )
     # Work on canonical copies. Exported requirement/source claims retain their
     # original names, units and values for provenance and extraction evaluation.
+    if original_declarations is None:
+        original_declarations = {item.id: item for item in capability_claims}
     capability_claims = normalize_claims(capability_claims)
     selected_configs = {claim.configuration for claim in capability_claims if claim.configuration}
     operating_clauses = {
@@ -275,6 +291,11 @@ def compare_requirement(
         if claim.parameter_id in {"temperature", "duration", "relative_humidity", "cycles"}
         and claim.operator not in {"text", "required"}
     }
+    approval_proofs = [
+        action for action in normalized.normalization_actions
+        if action.get("rule") == CUSTOMER_SIGNOFF_RULE
+        and action.get("requirement_id") == normalized.requirement_id
+    ]
     for source_claim in normalized.claims:
         claim = normalize_claim(source_claim)
         check = ClaimCheck(
@@ -290,6 +311,24 @@ def compare_requirement(
             source_pages=claim.source_pages,
             requirement_claim=source_claim,
         )
+        if proof := bound_customer_signoff(source_claim, approval_proofs):
+            check.status = "informational"
+            check.reason = (
+                "Customer sign-off is required for release. "
+                "The lab's test results and capability checks are assessed separately."
+            )
+            check.comparison_metadata = [proof]
+            checks.append(check)
+            continue
+        if proof := allocation_proofs.get(source_claim.id):
+            check.status = "informational"
+            check.kind = "instruction"
+            check.reason = (
+                "The specification assigns specimens to groups. Keep these counts for planning."
+            )
+            check.comparison_metadata = [proof]
+            checks.append(check)
+            continue
         no_acceptance_limit = _explicit_absence_of_acceptance_limit(claim)
         workflow = (
             no_acceptance_limit
@@ -302,8 +341,8 @@ def compare_requirement(
                 )
                 and not claim.values
                 and claim.raw_text not in operating_clauses
-                and re.search(
-                    r"written approval|customer.*sign.off|deviations? before testing|"
+                and (legacy_approval_task(claim) or re.search(
+                    r"deviations? before testing|"
                     r"retain.*raw observations|report panel.level|photos? of the grids|"
                     r"conceal.*failed panel|submit.*topcoat lots|from each lot.*coat|"
                     r"repeatable.*position map|"
@@ -312,7 +351,7 @@ def compare_requirement(
                     r"corresponding acceptance class",
                     claim.raw_text,
                     re.I,
-                )
+                ))
             )
         )
         if workflow:
@@ -359,7 +398,21 @@ def compare_requirement(
             checks.append(check)
             continue
         if candidates:
-            assessments = [(item, *_one(claim, item)) for item in candidates]
+            scale_proof = (
+                bound_ph_interval(claim, normalized) if method_status == "supported" else None
+            )
+            assessments = []
+            ph_scale_ids = set()
+            for item in candidates:
+                request = claim
+                original = original_declarations.get(item.id)
+                if (
+                    scale_proof and original and absolute_ph_declaration(original)
+                    and absolute_ph_declaration(item)
+                ):
+                    request = claim.model_copy(update={"unit": "pH"})
+                    ph_scale_ids.add(item.id)
+                assessments.append((item, *_one(request, item)))
             # Contradictory declarations need review, not a convenient positive.
             states = {state for _, state, _ in assessments}
             if "supported" in states and "gap" in states:
@@ -374,6 +427,30 @@ def compare_requirement(
                 check.reason = reason
                 check.declared = item.display_value
                 check.capability_claim_ids = [item.id]
+                if item.id in ph_scale_ids:
+                    check.comparison_metadata = [{**scale_proof, "capability_claim_id": item.id}]
+            if check.status == "supported":
+                fields = [
+                    (original_declarations[item.id], state)
+                    for item, state, _ in assessments if item.id in original_declarations
+                ]
+                coverage = directional_coverage(source_claim, fields)
+                if coverage is not None:
+                    complete, missing = coverage
+                    if complete:
+                        check.capability_claim_ids = [
+                            field.id for field, state in fields if state == "supported"
+                        ]
+                    else:
+                        check.status = "unknown"
+                        directions = " and ".join(missing) or "each requested direction"
+                        check.reason = f"Confirm the lab's reporting range for {directions}."
+                        check.capability_claim_ids = []
+                        check.declared = None
+                        check.comparison_metadata.append({
+                            "rule": "incomplete_measurement_directions",
+                            "missing_directions": missing,
+                        })
         checks.append(check)
     counts = {
         state: sum(item.status == state for item in checks)

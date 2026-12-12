@@ -19,7 +19,7 @@ from scione.structured.models import AtomicClaim, NormalizedRequirement, Structu
 
 MATCHING_SCHEMA_VERSION = "0.1"
 MATCHING_PROMPT_VERSION = "semantic_matching_v0_11"
-MATCHING_VALIDATION_VERSION = "semantic_alignment_guards_v0_26"
+MATCHING_VALIDATION_VERSION = "semantic_alignment_guards_v0_30"
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
 Identifier = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 

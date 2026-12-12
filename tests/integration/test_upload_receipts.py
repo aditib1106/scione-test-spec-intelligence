@@ -1,5 +1,6 @@
 """Truthful upload receipts; importing a file never performs inference."""
 
+import pytest
 from test_authenticated_inference import (
     PASSWORD,
     login_and_upload,
@@ -34,6 +35,59 @@ def test_new_upload_is_created_without_analysis(setup):
     }
     assert workspace.specs.load_latest_extraction(receipt["document_id"]) is None
     assert provider.calls == 0
+
+
+@pytest.mark.parametrize("archived", [False, True])
+def test_preview_of_renamed_duplicate_keeps_lab_record_until_explicit_open(
+    authenticated_api, archived
+):
+    client, workspace, captured = authenticated_api
+    doc_id, headers, _user_id = login_and_upload(client)
+    path = f"/api/library/{doc_id}"
+    original = client.get(path).json()["document"]
+    if archived:
+        response = client.request(
+            "DELETE", path, headers=headers, json={"version": original["version"]}
+        )
+        assert response.status_code == 200, response.text
+    before = client.get(path).json()
+    active = client.get("/api/library").json()
+    source = workspace.specs.read_pdf(doc_id)
+    files = {"file": ("renamed-copy.pdf", source, "application/pdf")}
+    pending = client.post(
+        "/api/specifications", headers=headers, files=files, data={"preview_duplicate": "true"}
+    )
+    assert pending.status_code == 200, pending.text
+    assert pending.json()["pending_reopen"] == ("restore" if archived else "rename")
+    assert pending.json()["original_name"] == original["original_name"]
+    assert pending.json()["restored"] is False
+    assert client.get(path).json() == before
+    assert client.get("/api/library").json() == active
+
+    if not archived:
+        # Another reviewer can correct metadata while this user decides.
+        updated = client.put(
+            path + "/metadata",
+            headers=headers,
+            json={
+                "family_id": original["family_id"],
+                "title": "Title corrected by a colleague",
+                "specification_date": "2026-11-25",
+                "expected_version": original["version"],
+            },
+        )
+        assert updated.status_code == 200, updated.text
+    reopened = client.post("/api/specifications", headers=headers, files=files)
+    assert reopened.status_code == 200, reopened.text
+    assert reopened.json()["document_id"] == doc_id
+    assert reopened.json()["restored"] is archived
+    assert reopened.json()["original_name"] == "renamed-copy.pdf"
+    after = client.get(path).json()["document"]
+    assert after["family_id"] == original["family_id"]
+    if not archived:
+        assert after["title"] == "Title corrected by a colleague"
+        assert after["specification_date"] == "2026-11-25"
+    assert captured["factory"] == []
 
 
 def test_duplicate_upload_retains_first_name_and_saved_analysis(setup):

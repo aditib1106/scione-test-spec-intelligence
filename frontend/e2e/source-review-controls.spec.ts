@@ -1,3 +1,4 @@
+import { reviewAction } from "./workspaceActions";
 import { expect, test } from "@playwright/test";
 import type { SpecificationData } from "../src/types";
 import { editRequirement } from "./sourceEditor";
@@ -46,7 +47,7 @@ test("source coverage guidance supports correcting scope and instructions withou
   ).toBeVisible();
 });
 
-test("source references stay compact, notes expand on demand, and editing focuses one field", async ({
+test("PDF references keep each cited page, notes expand on demand, and editing focuses one field", async ({
   page,
   request,
 }) => {
@@ -70,6 +71,7 @@ test("source references stay compact, notes expand on demand, and editing focuse
     (claim) => claim.kind === "condition" && claim.parameter_id,
   )!;
   const displayed = structuredClone(original);
+  expect(original.document.page_count).toBeGreaterThanOrEqual(2);
   const retainedSource =
     "From each lot, coat nine flat 100 × 200 mm steel witnesses using the same e-coat, primer and basecoat as the nominated part.";
   const textClaim = (id: string, text: string) => ({
@@ -90,7 +92,7 @@ test("source references stay compact, notes expand on demand, and editing focuse
     normalization_state: "unresolved" as const,
   });
   displayed.normalized_requirements![selected.id].claims = [
-    parameter,
+    { ...parameter, source_pages: [2, 1, 2] },
     {
       ...textClaim("fixture_connective", "we want"),
       raw_text: "We want the same already represented thermal cycle checks.",
@@ -135,21 +137,45 @@ test("source references stay compact, notes expand on demand, and editing focuse
   await expect(
     page.getByRole("tab", { name: "Conditions (1)", exact: true }),
   ).toBeVisible();
+  const specificationTab = page.getByRole("tab", {
+    name: "Test specification",
+    exact: true,
+  });
+  await specificationTab.click();
   await expect(
-    page.getByRole("tab", { name: "Acceptance criteria (0)", exact: true }),
+    page.getByText("Specification wording", {
+      exact: true,
+    }),
   ).toBeVisible();
+  await page.getByRole("tab", { name: "Conditions (1)", exact: true }).click();
   await expect(table.getByRole("row")).toHaveCount(2); // heading plus one actual parameter
-  const reference = table
-    .getByRole("button", { name: /^View condition source on page/ })
-    .first();
-  await expect(reference).toHaveText(String(parameter.source_pages[0]));
-  const preview = page.waitForResponse(
-    (response) =>
-      response.url().includes(`/api/specifications/${id}/pages/`) &&
-      response.url().includes(`claim_id=${parameter.id}`),
-  );
-  await reference.click();
+  const references = table.getByRole("button", {
+    name: /^View condition source on PDF page/,
+  });
+  await expect(references).toHaveText(["Page 1", "Page 2"], {
+    useInnerText: true,
+  });
+  const claimPreview = (number: number) =>
+    page.waitForResponse((response) => {
+      const url = new URL(response.url());
+      return (
+        url.pathname === `${path}/pages/${number}` &&
+        url.searchParams.get("requirement_id") === selected.id &&
+        url.searchParams.get("field") === "condition" &&
+        url.searchParams.get("claim_id") === parameter.id
+      );
+    });
+  const preview = claimPreview(2);
+  await references.nth(1).click();
   expect((await preview).ok()).toBeTruthy();
+  const browsed = claimPreview(1);
+  await page
+    .getByRole("button", { name: "Previous page", exact: true })
+    .click();
+  expect((await browsed).ok()).toBeTruthy();
+  const relocated = claimPreview(2);
+  await page.getByRole("button", { name: "Relocate", exact: true }).click();
+  expect((await relocated).ok()).toBeTruthy();
   const notes = page.getByRole("button", {
     name: "Source notes (2)",
     exact: true,
@@ -197,21 +223,9 @@ test("source references stay compact, notes expand on demand, and editing focuse
       ),
   );
   await page
-    .getByRole("table", { name: "Test details" })
+    .getByRole("region", { name: "Selected test details", exact: true })
     .evaluate((element) => {
-      for (
-        let parent = element.parentElement;
-        parent;
-        parent = parent.parentElement
-      ) {
-        if (
-          getComputedStyle(parent).overflowY === "auto" &&
-          parent.scrollHeight > parent.clientHeight
-        ) {
-          parent.scrollTop = 0;
-          break;
-        }
-      }
+      element.scrollTop = 0;
     });
   const cleanLayout = await layoutFacts();
   expect(cleanLayout.header.top).toBe(0);
@@ -263,7 +277,7 @@ test("batch actions use a secondary dialog and cancelling cannot submit review",
   ).json()) as SpecificationData;
   await page.goto(`/specifications?document=${id}`);
   await expect(page.getByText("Batch review", { exact: true })).toHaveCount(0);
-  await page.getByRole("button", { name: "Batch review", exact: true }).click();
+  await (await reviewAction(page, "Review selected tests")).click();
   const dialog = page.getByRole("dialog", {
     name: "Review selected tests",
     exact: true,

@@ -2,115 +2,21 @@
 
 import re
 from collections import defaultdict
-from decimal import Decimal
 
 from scione.parameters.units import resolve_unit
 from scione.source_text import citation_contains
-from scione.structured.models import AtomicClaim
-from scione.structured.planning import planning_quantities
+from scione.structured.allocation_proofs import (
+    compound_allocation_proofs,
+    represented_allocation_issues,
+)
 
 
 def compound_sample_plan_proofs(source):
-    """Retain complete literal allocation clauses as planning, never capability.
-
-    A model can preserve a three-way sample allocation in one text atom instead
-    of three numeric atoms. The existing closed planning grammar proves every
-    quantity and destination; the complete source quotation and text must agree.
-    Mixed execution clauses and changed quantities cannot use this path.
-    """
-    result = {}
-    for claim in source.normalized.claims:
-        if (
-            claim.parameter_id not in {"panel_allocation", "sample_allocation"}
-            or claim.kind not in {"condition", "instruction", "scope"}
-            or claim.operator not in {"text", "required"}
-            or claim.normalization_state == "unresolved"
-            or claim.configuration is not None
-            or claim.sequence is not None
-            or claim.unit is not None
-            or claim.values
-            or any(v is not None for v in (
-                claim.value, claim.minimum, claim.maximum, claim.tolerance
-            ))
-            or not claim.text_value
-            or not citation_contains(claim.raw_text, claim.text_value)
-            or not citation_contains(claim.text_value, claim.raw_text)
-        ):
-            continue
-        allocations = planning_quantities(claim.raw_text)
-        if len(allocations) < 2 or any(
-            item["parameter_id"] != "sample_allocation" for item in allocations
-        ):
-            continue
-        pages = {
-            e.page for e in source.requirement.evidence
-            if citation_contains(e.quote, claim.raw_text)
-        }
-        if not claim.source_pages or not set(claim.source_pages) <= pages:
-            continue
-        result[claim.id] = {
-            "rule": "source_bound_compound_sample_allocation",
-            "source_quote": claim.raw_text,
-            "source_pages": list(claim.source_pages),
-            "allocations": [
-                {**item, "value": str(item["value"])} for item in allocations
-            ],
-            "establishes_lab_support": False,
-        }
-    return result
+    return compound_allocation_proofs(source.requirement, source.normalized)
 
 
 def compound_plan_review_issues(source, proofs):
-    """Identify only quantity-audit issues proved by those same full clauses.
-
-    This does not clear a requirement-wide warning, infer an omitted number or
-    suppress any other audit. Original source facts and original audits stay in
-    the immutable matching snapshot.
-    """
-    resolved = set()
-    for action in source.normalized.normalization_actions:
-        if action.get("rule") != "native_source_clause_audit":
-            continue
-        clause = action.get("source_clause", "").strip().rstrip(".;")
-        matching = [
-            proof for proof in proofs.values()
-            if set(action.get("source_pages", [])) <= set(proof["source_pages"])
-            and citation_contains(clause, proof["source_quote"].strip().rstrip(".;"))
-            and citation_contains(proof["source_quote"].strip().rstrip(".;"), clause)
-        ]
-        if len(matching) != 1:
-            continue
-        proof = matching[0]
-        expected = [
-            (Decimal(row["value"]), row["source_context"]) for row in proof["allocations"]
-        ]
-        try:
-            proposed = [AtomicClaim.model_validate(row) for row in action["parser_proposals"]]
-        except (KeyError, ValueError, TypeError):
-            continue
-        if (
-            len(proposed) != len(expected)
-            or any(row.parameter_id != "sample_allocation" or row.operator != "="
-                   or row.unit is not None for row in proposed)
-            or [(row.value, row.source_context) for row in proposed] != expected
-        ):
-            continue
-        values = {value for value, _scope in expected}
-        audit_issues = [
-            re.fullmatch(r"Unrepresented source quantity: (\d+(?:\.\d+)?)\.", issue)
-            for issue in action.get("issues", [])
-        ]
-        if any(issue is None or Decimal(issue[1]) not in values for issue in audit_issues):
-            continue
-        prefix = f"{source.requirement.id} {action.get('audit_id')}: "
-        for issue in source.normalized.review_issues:
-            if not issue.startswith(prefix):
-                continue
-            quantity = re.fullmatch(r"Unrepresented source quantity: (\d+(?:\.\d+)?)\.",
-                                    issue[len(prefix):])
-            if quantity and Decimal(quantity[1]) in values:
-                resolved.add(issue)
-    return resolved
+    return represented_allocation_issues(source.requirement.id, source.normalized, proofs)
 
 
 def planning_role_problem(claim, source):

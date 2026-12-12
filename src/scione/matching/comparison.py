@@ -11,7 +11,11 @@ import re
 from collections.abc import Mapping
 from typing import Literal
 
-from scione.matching.compound import compound_dimensions_check
+from scione.matching.compound import (
+    compound_dimensions_check,
+    declared_panel_size_check,
+    is_nominal_panel_setup,
+)
 from scione.matching.coverage import coverage_pair
 from scione.matching.literal_text import literal_comparison_claim
 from scione.matching.metadata import canonical_alignment_pair
@@ -27,6 +31,7 @@ from scione.matching.service import (
 from scione.matching.workflow_roles import compound_plan_review_issues, compound_sample_plan_proofs
 from scione.parameters import normalize_claim, resolve_definition
 from scione.source_text import citation_contains
+from scione.specifications.voltage_mode import qualify_lab_voltage
 from scione.structured.comparison import compare_requirement
 from scione.structured.lexical_grounding import grounded_source_numbers
 from scione.structured.models import AtomicClaim, ClaimCheck, StructuredComparison
@@ -147,6 +152,7 @@ def _exact_field_check(claim, normalized, source, declared, method_status, owner
         normalized.model_copy(update={"claims": [request], "review_issues": []}),
         [declaration],
         method_status=method_status,
+        original_declarations={original_lab.id: original_lab},
     )
     check = comparison.checks[-1]
     if check.status not in {"supported", "gap"}:
@@ -376,6 +382,15 @@ def compile_matching_run(
                     )
                 )
                 continue
+            if is_nominal_panel_setup(claim, source.requirement):
+                panel_size = declared_panel_size_check(
+                    claim, declared.values(), source=source.requirement, method_status=status
+                )
+                checks.append(panel_size or _unknown_check(
+                    claim, "The selected test needs a confirmed method and compatible length "
+                    "and width limits for this panel setup."
+                ))
+                continue
             if link.relation != "same_parameter":
                 proved = _literal_field_check(
                     literal,
@@ -400,10 +415,15 @@ def compile_matching_run(
             # The accepted link is scoped to one exact input claim. Do not pass
             # the full capability to the comparator, which could silently fall
             # back to an unrelated row sharing the same parameter name.
-            policy_pairs = [
-                comparison_pair(literal or claim, declared[lab_id])
-                for lab_id in link.capability_claim_ids
-            ]
+            policy_pairs = []
+            metadata_actions = []
+            for lab_id in link.capability_claim_ids:
+                declaration = declared[lab_id]
+                if status == "supported" and len(link.capability_claim_ids) == 1:
+                    declaration, voltage_proof = qualify_lab_voltage(claim, declaration, normalized)
+                    if voltage_proof:
+                        metadata_actions.append(voltage_proof)
+                policy_pairs.append(comparison_pair(literal or claim, declaration))
             projected_pairs = [
                 canonical_alignment_pair(
                     request,
@@ -417,13 +437,13 @@ def compile_matching_run(
                 for request, lab in policy_pairs
             ]
             policy_pairs = [(request, lab) for request, lab, _actions in projected_pairs]
-            metadata_actions = [
+            metadata_actions.extend(
                 {**action, "capability_claim_id": lab_id}
                 for (_request, _lab, actions), lab_id in zip(
                     projected_pairs, link.capability_claim_ids, strict=True
                 )
                 for action in actions
-            ]
+            )
             # Validation has rejected conflicting registered definitions. All
             # accepted declarations for one request must also share one policy;
             # otherwise an unfamiliar ID could mix unrelated known concepts.
@@ -466,6 +486,7 @@ def compile_matching_run(
                 normalized.model_copy(update={"claims": [comparison_claim], "review_issues": []}),
                 linked_claims,
                 method_status=status,
+                original_declarations=declared,
             )
             for check in one.checks[1:]:
                 # Canonical policy selection is not an edit to the customer's
@@ -477,7 +498,13 @@ def compile_matching_run(
                 check.comparison_basis = (
                     "literal_descriptive_correspondence" if literal else "semantic_alignment"
                 )
-                check.comparison_metadata = list(metadata_actions)
+                if any(
+                    action.get("rule") == "incomplete_measurement_directions"
+                    for action in check.comparison_metadata
+                ):
+                    checks.append(check)
+                    continue
+                check.comparison_metadata.extend(metadata_actions)
                 check.capability_claim_ids = list(link.capability_claim_ids)
                 if link.value_relation:
                     check.declared = "; ".join(

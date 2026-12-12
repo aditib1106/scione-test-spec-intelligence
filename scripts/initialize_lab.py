@@ -60,10 +60,11 @@ def main(argv=None):
         capabilities = baseline.capabilities
         if args.merge_existing:
             retained_ids = {cap.id for cap in lab.capabilities}
-            capabilities = [
-                *lab.capabilities,
-                *(cap for cap in baseline.capabilities if cap.id not in retained_ids),
-            ]
+            missing = [cap for cap in baseline.capabilities if cap.id not in retained_ids]
+            if not missing:
+                print(f"All profile entries already exist in lab revision {lab.version}.")
+                return
+            capabilities = [*lab.capabilities, *missing]
         workspace.labs.save(lab.model_copy(update={"capabilities": capabilities}))
         saved = workspace.labs.load_or_create()
         print(

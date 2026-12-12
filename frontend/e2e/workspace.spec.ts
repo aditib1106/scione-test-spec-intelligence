@@ -80,6 +80,9 @@ test("lab capability edits persist and can be cancelled", async ({
   await expect(
     page.getByText("Start with your lab’s capabilities"),
   ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Add a test", exact: true }),
+  ).toHaveCount(1);
 
   const profile = await readJson<{ version: number }>(
     request,
@@ -134,7 +137,7 @@ test("lab capability edits persist and can be cancelled", async ({
   }
   await dialog.getByRole("button", { name: "Save capability" }).click();
   await expect(
-    page.getByText("USD 101.25 / per panel", { exact: true }),
+    page.getByText("USD 101.25 per panel", { exact: true }),
   ).toBeVisible();
   await expect
     .poll(async () => {
@@ -154,9 +157,28 @@ test("lab capability edits persist and can be cancelled", async ({
 
   await page.reload();
   await expect(
-    page.getByText("USD 101.25 / per panel", { exact: true }),
+    page.getByText("USD 101.25 per panel", { exact: true }),
   ).toBeVisible();
-  await expect(page.getByText("Browser review saved note")).toBeVisible();
+  async function expectSavedNote() {
+    if (testInfo.project.name === "narrow") {
+      await page
+        .getByRole("button", { name: "Pencil hardness", exact: true })
+        .click();
+      const detail = page.getByRole("dialog");
+      await detail
+        .getByRole("button", { name: /Measurements & reporting/ })
+        .click();
+      const more = detail.getByText("Additional description", { exact: true });
+      if (await more.isVisible()) await more.click();
+      await expect(
+        detail.getByText("Browser review saved note", { exact: true }),
+      ).toBeVisible();
+      await detail.getByRole("button", { name: "Close", exact: true }).click();
+    } else {
+      await expect(page.getByText("Browser review saved note")).toBeVisible();
+    }
+  }
+  await expectSavedNote();
   await page
     .getByRole("button", { name: "Edit", exact: true })
     .nth(pencilIndex)
@@ -216,7 +238,7 @@ test("lab capability edits persist and can be cancelled", async ({
   await expect(
     page.getByText("Updated from another local session.", { exact: true }),
   ).toBeVisible();
-  await expect(page.getByText("Browser review saved note")).toBeVisible();
+  await expectSavedNote();
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({
     path: testInfo.outputPath("lab-capability.png"),
@@ -238,13 +260,14 @@ test("catalog search, mobile navigation, and real PDF upload do not analyze", as
   await page
     .getByRole("button", { name: "Pencil hardness", exact: true })
     .click();
-  const catalogDetails = page.getByRole("dialog");
+  const catalogDetails = page.getByRole("dialog", {
+    name: "Pencil hardness",
+    exact: true,
+  });
+  await expect(catalogDetails).toBeVisible();
   await expect(
-    catalogDetails.getByRole("heading", {
-      name: "Test reference Pencil hardness",
-      exact: true,
-    }),
-  ).toBeVisible();
+    catalogDetails.getByRole("heading", { name: /Shared reference/ }),
+  ).toContainText("Pencil hardness");
   await expect(
     catalogDetails.getByText("ISO 15184", { exact: true }).first(),
   ).toBeVisible();
@@ -260,11 +283,38 @@ test("catalog search, mobile navigation, and real PDF upload do not analyze", as
   await expect(
     page.getByRole("heading", { name: "Specification library" }),
   ).toBeVisible();
-  await page.getByRole("tab", { name: "PDF & review", exact: true }).click();
-  await page
+  const header = page.getByRole("banner");
+  const tabs = header.getByRole("tablist", { name: "Specification workspace" });
+  await expect(tabs.getByRole("tab", { name: "Library" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  const desktop = testInfo.project.name === "desktop";
+  expect((await header.boundingBox())!.height).toBeLessThanOrEqual(
+    desktop ? 48 : 88,
+  );
+  if (desktop) {
+    const sidebar = page.locator("#desktop-navigation");
+    expect((await sidebar.boundingBox())!.width).toBeLessThanOrEqual(176);
+    const label = sidebar.getByText("Specifications", { exact: true });
+    expect(await label.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+      true,
+    );
+  }
+  await tabs.getByRole("tab", { name: "PDF & review", exact: true }).click();
+  await page.getByRole("button", { name: "Add PDF", exact: true }).click();
+  const uploadDialog = page.getByRole("dialog", {
+    name: "Add customer specification",
+  });
+  await uploadDialog
     .locator("input[type=file]")
-    .first()
     .setInputFiles("../docs/samples/MS-PNT-410_demo_spec.pdf");
+  const selected = await readJson<unknown[]>(
+    request,
+    `${emptyBase}/api/specifications`,
+  );
+  expect(selected).toHaveLength(0);
+  await uploadDialog.getByRole("button", { name: "Save & open PDF" }).click();
   await expect(page.getByText("No extraction yet")).toBeVisible();
   if (testInfo.project.name === "narrow") {
     await page.getByRole("button", { name: /Source PDF preview/ }).click();
@@ -391,7 +441,7 @@ test("seeded source review, lab support, catalog gap, and immutable report histo
     .getByText("Your lab lists", { exact: true })
     .locator("..");
   await expect(
-    customerPanel.getByText("Acceptance criteria", { exact: true }),
+    customerPanel.getByText("Test specification", { exact: true }),
   ).toBeVisible();
   await expect(
     customerPanel.getByText("Your lab’s recorded limits", { exact: true }),
@@ -400,7 +450,7 @@ test("seeded source review, lab support, catalog gap, and immutable report histo
     labPanel.getByText("Your lab’s recorded limits", { exact: true }),
   ).toBeVisible();
   await expect(
-    labPanel.getByText("Acceptance criteria", { exact: true }),
+    labPanel.getByText("Test specification", { exact: true }),
   ).toHaveCount(0);
   await page.getByRole("button", { name: "Optional quote quantity" }).click();
   await expect(
@@ -670,6 +720,7 @@ test("saved source fixtures retain atomic requirements and export the same gap a
   ).toBeVisible();
   const comparison = await readJson<{
     comparison_id: string;
+    export_snapshot_id?: string;
     requirements: {
       test_name: string;
       comparison: { checks: { parameter_id: string | null; status: string }[] };
@@ -703,13 +754,13 @@ test("saved source fixtures retain atomic requirements and export the same gap a
   });
   await page
     .getByRole("button", {
-      name: "Acceptance criteria / reporting",
+      name: "Test specification",
       exact: true,
     })
     .click();
   const gap = page
     .getByRole("rowgroup", {
-      name: "Specular gloss acceptance criteria / reporting comparison",
+      name: "Specular gloss test specification comparison",
       exact: true,
     })
     .getByText("Gap", { exact: true });
@@ -721,14 +772,24 @@ test("saved source fixtures retain atomic requirements and export the same gap a
   ).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Download PDF", exact: true }),
-  ).toHaveAttribute("href", new RegExp(comparison.comparison_id));
+  ).toHaveAttribute(
+    "href",
+    `/api/comparison-snapshots/${comparison.export_snapshot_id ?? comparison.comparison_id}/pdf?download=true`,
+  );
   const exported = await readJson<{
     comparison_id: string;
+    machine_comparison_id?: string;
     requirements: unknown[];
   }>(
     request,
-    `${emptyBase}/api/comparison-snapshots/${comparison.comparison_id}/json`,
+    `${emptyBase}/api/comparison-snapshots/${comparison.export_snapshot_id ?? comparison.comparison_id}/json`,
   );
-  expect(exported.comparison_id).toBe(comparison.comparison_id);
+  expect(exported.comparison_id).toBe(
+    comparison.export_snapshot_id ?? comparison.comparison_id,
+  );
+  expect(exported.machine_comparison_id ?? exported.comparison_id).toBe(
+    comparison.comparison_id,
+  );
   expect(exported.requirements).toHaveLength(4);
+  expect(exported.requirements).toEqual(comparison.requirements);
 });

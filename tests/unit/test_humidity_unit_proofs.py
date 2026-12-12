@@ -45,6 +45,7 @@ def source_for(requested, *, quote=None, page=1):
         "Condition at 50 ± 5 % RH.",
         "Relative humidity: 50 ± 5%.",
         "RH: 50 ± 5%.",
+        "Condition the fabric for 24 hours at 20 ± 2 °C and 50 ± 5% relative humidity.",
         "相对湿度为 50 ± 5%。",
     ],
 )
@@ -77,6 +78,10 @@ def test_owned_literal_humidity_expression_recovers_only_the_comparison_unit(raw
         {"tolerance": Decimal(10)},
         {"operator": "<="},
         {"raw_text": "Condition at 50 ± 5 %."},
+        {"raw_text": "Condition at 50 ± 5% relative humidity reduction."},
+        {"raw_text": "Record a drop of 50 ± 5% relative humidity."},
+        {"raw_text": "Condition at 50 ± 5% retention. Relative humidity is logged."},
+        {"raw_text": "Condition at 50 ± 5%\nRelative humidity: 30%."},
         {"raw_text": "Do not condition at 50 ± 5 % RH."},
         {"raw_text": "Relative humidity is not controlled; retention is 50 ± 5 %."},
         {"raw_text": "RH: 50%; a separate tolerance is 5%."},
@@ -99,11 +104,12 @@ def test_an_unowned_quote_cannot_supply_humidity_units():
     assert action is None
 
 
+@pytest.mark.parametrize("raw", [RAW, "Condition at 50 ± 5% relative humidity."])
 @pytest.mark.parametrize("low,expected", [("40", "supported"), ("46", "gap")])
 def test_recovered_rh_still_requires_full_numeric_coverage_and_preserves_machine_snapshot(
-    low, expected
+    low, expected, raw
 ):
-    requested = humidity()
+    requested = humidity(raw)
     declared = humidity(
         id="lab_claim_1",
         operator="range",

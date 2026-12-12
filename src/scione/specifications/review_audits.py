@@ -8,6 +8,7 @@ test, using only literal source text and the read-only test identity catalog.
 from __future__ import annotations
 
 import re
+from decimal import Decimal
 
 from scione.catalogs.normalization import normalized_name
 from scione.catalogs.seed import load_reference_catalog
@@ -15,6 +16,7 @@ from scione.parameters.registry import resolve_definition
 from scione.providers.json_output import loads_exact
 from scione.schemas import IngestedDocument
 from scione.source_text import citation_contains
+from scione.specifications.atom_citations import literal_document_spans
 from scione.specifications.inventory import shared_applicability_has_exception
 from scione.specifications.models import (
     CompactCustomerExtraction,
@@ -23,6 +25,104 @@ from scione.specifications.models import (
 )
 from scione.specifications.named_scale_units import _literal_spans
 from scione.specifications.wire_normalization import normalize_compact_containers
+from scione.structured.allocation_proofs import (
+    PHYSICAL_ALLOCATION_RULE,
+    allocation_contents,
+    represented_allocation_issues,
+)
+from scione.structured.models import NormalizedRequirement
+from scione.structured.planning import planning_count_literal
+
+
+def physical_allocation_proofs(requirement, claims, document):
+    """A lab can retain an allocation as workflow regardless of the model's field name."""
+    pages = {page.page_number: page.text for page in document.pages}
+    physically_located = {}
+    for claim in claims:
+        allocations = allocation_contents(claim)
+        if allocations is None:
+            continue
+        clause = claim.raw_text.strip().rstrip(".;")
+        hits = literal_document_spans(pages, clause)
+        if len(hits) != 1 or set(claim.source_pages) != {hits[0].page}:
+            continue
+        hit = hits[0]
+        page = pages[hit.page]
+        before = page[:hit.start].rstrip()
+        after = page[hit.end:].lstrip()
+        if (before and before[-1] not in ".!?;") or (after and not after.startswith(".")):
+            continue  # A prefix, extra destination, qualification or exception may be missing.
+        setup = ""
+        group = None
+        if before.endswith(";"):
+            setup = re.split(r"(?<=[.!?])\s+", before)[-1]
+            if not re.match(
+                r"(?:(?:from|for) each (?:lot|batch),?\s+)?(?:coat|prepare|take|select|label)\b",
+                setup, re.I,
+            ) or re.search(
+                r"\b(?:if|unless|except|excluding|where|instead|optional|not|never|example)\b",
+                setup, re.I,
+            ):
+                continue
+            group = re.match(
+                r"(?:(?:from|for) each (?P<group>lot|batch),?\s+)?"
+                r"(?:coat|prepare|take|select|label)\s+(?P<count>\w+)\b", setup, re.I,
+            )
+            if group and (available := planning_count_literal(group["count"])) is not None:
+                # The plan can reserve fewer specimens than supplied; it cannot assign more.
+                if sum(Decimal(item["value"]) for item in allocations) > available:
+                    continue
+        if claim.parameter_id not in {"panel_allocation", "sample_allocation"} and (
+            not group or planning_count_literal(group["count"]) is None
+            or not re.match(
+                r"(?:flat |steel |coated |moulded |molded |finished |\d+"
+                r"(?:\.\d+)?\s*[×x]\s*\d+(?:\.\d+)?\s*(?:mm|cm) )*"
+                r"(?:samples?|specimens?|panels?|pieces?|coupons?|witness(?:es)?)\b",
+                setup[group.end():].lstrip(), re.I,
+            )
+        ):
+            continue  # The wording must identify the actual objects being assigned.
+        if claim.source_context:
+            # A retained per-lot statement must agree with the group and count in
+            # the physical preparation clause. Unknown scopes stay reviewable.
+            scope = re.fullmatch(
+                r"per (lot|batch)(?: of (\w+) (?:panels|pieces|samples|specimens))?",
+                " ".join(claim.source_context.casefold().split()),
+            )
+            if not (scope and group and (group["group"] or "").casefold() == scope[1]):
+                continue
+            if scope[2] and (
+                planning_count_literal(scope[2]) is None
+                or planning_count_literal(scope[2]) != planning_count_literal(group["count"])
+            ):
+                continue
+        if not any(
+            parent.start <= hit.start and parent.end >= hit.end
+            for evidence in requirement.evidence if evidence.page == hit.page
+            for parent in literal_document_spans({hit.page: page}, evidence.quote)
+        ):
+            continue
+        physically_located[claim.id] = {
+            "rule": PHYSICAL_ALLOCATION_RULE, "requirement_id": requirement.id,
+            "source_claim_id": claim.id, "source_quote": page[hit.start:hit.end],
+            "source_pages": list(claim.source_pages),
+            "source_start": hit.start, "source_end": hit.end,
+            "source_context": claim.source_context, "allocations": allocations,
+            "establishes_lab_support": False,
+        }
+    return physically_located
+
+
+def outstanding_source_issues(
+    requirement: CustomerRequirement, normalized: NormalizedRequirement, document: IngestedDocument,
+) -> list[str]:
+    """A verified complete sample allocation resolves only its own quantity warning."""
+    if not any("_source_audit_" in issue for issue in normalized.review_issues):
+        return normalized.review_issues
+    physically_located = physical_allocation_proofs(requirement, normalized.claims, document)
+    resolved = represented_allocation_issues(requirement.id, normalized, physically_located)
+    return [issue for issue in normalized.review_issues if issue not in resolved]
+
 
 COMPOUND_REPORTING_PROBLEM_CODE = "compound_measurement_report_request"
 _TOTAL_FILM_REQUEST = r"(?:the\s+)?total\s+(?:dry\s+)?film\s+(?:build|thickness)"

@@ -10,6 +10,8 @@ from fastapi import HTTPException
 
 from scione.library.assessment_reviews import SQLAssessmentReviews
 from scione.library.candidate_display import candidate_lab_entries
+from scione.library.check_dispositions import CheckDispositions, actionable_check
+from scione.library.clarifications import SQLCustomerClarifications
 from scione.library.comparison_explanations import present_comparison_explanations
 from scione.library.store import LibraryStore, digest
 from scione.matching.batching import MATCHING_BATCH_POLICY_VERSION
@@ -18,6 +20,7 @@ from scione.matching.projection import MATCHING_PROJECTION_VERSION
 from scione.matching.retrieval import RETRIEVAL_POLICY_VERSION
 from scione.parameters import REGISTRY_VERSION
 from scione.reports.matching import lab_fingerprint
+from scione.specifications.chunk_review_projection import CHUNK_REVIEW_PROJECTION_POLICY_VERSION
 from scione.specifications.document_notes import document_notes_view
 from scione.specifications.extraction import coverage_issues
 from scione.specifications.review import (
@@ -27,9 +30,10 @@ from scione.specifications.review import (
 )
 from scione.structured import compare_requirement, normalize_capability
 from scione.structured.models import NORMALIZER_VERSION, AtomicClaim
+from scione.structured.normalization import SOURCE_AUDIT_POLICY_VERSION
 
-COMPARISON_POLICY_VERSION = "native_atoms_first_v6"
-EXPORT_PRESENTATION_VERSION = "lab_gap_pdf_v2"
+COMPARISON_POLICY_VERSION = "native_atoms_first_v9"
+EXPORT_PRESENTATION_VERSION = "lab_gap_pdf_v3_clarifications"
 _READ_CACHE_INITIALIZATION = Lock()
 _READ_CACHE_LIMIT = 32
 _COMPARISON_CACHE_LIMIT = 8
@@ -79,6 +83,8 @@ class LibraryWorkspace:
                 "normalizer": NORMALIZER_VERSION,
                 "registry": REGISTRY_VERSION,
                 "review_policy": REVIEW_POLICY_VERSION,
+                "source_audit_policy": SOURCE_AUDIT_POLICY_VERSION,
+                "chunk_review_projection_policy": CHUNK_REVIEW_PROJECTION_POLICY_VERSION,
                 "catalog": [self.workspace.catalog.id, self.workspace.catalog.version],
             }
         )
@@ -113,12 +119,25 @@ class LibraryWorkspace:
                     indexed.move_to_end(document_id)
         return stored, run, pdf
 
-    def document(self, document_id: str) -> dict:
+    def document(self, document_id: str, *, include_search_tests: bool = False) -> dict:
         stored, run, pdf = self._index_source(document_id)
         run, review, _revision = (
             self.workspace.effective_source(document_id, run) if run else (None, None, None)
         )
-        return self._document_view(stored, run, review, pdf_bytes=pdf)
+        document = self._document_view(stored, run, review, pdf_bytes=pdf)
+        if include_search_tests:
+            excluded = {
+                key for key, item in review.decisions.items() if item.status == "excluded"
+            } if review else set()
+            document["search_tests"] = [
+                {
+                    "requirement_id": item.id,
+                    "test_name": item.original_test_name,
+                    "methods": [method.code for method in item.requested_methods],
+                }
+                for item in run.extraction.requirements if item.id not in excluded
+            ] if run else []
+        return document
 
     def _document_view(self, stored, run, review, *, pdf_bytes=None) -> dict:
         """Build metadata around one captured source/review, not another latest read."""
@@ -158,10 +177,11 @@ class LibraryWorkspace:
             "document_review_issues": list(summary[1]),
         }
 
-    def listing(self) -> dict:
+    def listing(self, *, include_search_tests: bool = False) -> dict:
         return {
             "documents": [
-                self.document(item.document_id) for item in self.workspace.active_documents()
+                self.document(item.document_id, include_search_tests=include_search_tests)
+                for item in self.workspace.active_documents()
             ]
         }
 
@@ -248,6 +268,8 @@ class LibraryWorkspace:
             "policies": [
                 COMPARISON_POLICY_VERSION, NORMALIZER_VERSION, REGISTRY_VERSION,
                 REVIEW_POLICY_VERSION, MATCHING_PROMPT_VERSION, MATCHING_VALIDATION_VERSION,
+                SOURCE_AUDIT_POLICY_VERSION,
+                CHUNK_REVIEW_PROJECTION_POLICY_VERSION,
                 MATCHING_PROJECTION_VERSION, MATCHING_BATCH_POLICY_VERSION,
                 RETRIEVAL_POLICY_VERSION,
             ],
@@ -335,6 +357,7 @@ class LibraryWorkspace:
                     else rule_comparison
                 )
                 if capability is None and method_status == "unknown":
+                    method_gap = bool(result.checks and result.checks[0].status == "gap")
                     for check in result.checks:
                         claim = check.requirement_claim
                         if (
@@ -344,10 +367,17 @@ class LibraryWorkspace:
                             and claim.parameter_id
                             and claim.normalization_state != "unresolved"
                         ):
-                            check.declared = "Not compared: confirm test/method"
+                            check.declared = (
+                                "Method not listed"
+                                if method_gap
+                                else "Not compared: confirm test/method"
+                            )
                             check.reason = (
-                                "Confirm the requested test/method before comparing this "
-                                "requirement with lab declarations."
+                                "This requirement could not be assessed because the lab has no "
+                                "recorded service for the requested method."
+                                if method_gap
+                                else "Confirm the requested test/method before "
+                                "comparing this requirement with lab declarations."
                             )
                 if result.checks:
                     result.checks[0].requested = ", ".join(methods) or "Customer-defined procedure"
@@ -476,6 +506,8 @@ class LibraryWorkspace:
             "parameter_policy_version": REGISTRY_VERSION,
             "comparison_policy_version": COMPARISON_POLICY_VERSION,
             "source_review_policy_version": REVIEW_POLICY_VERSION,
+            "source_audit_policy_version": SOURCE_AUDIT_POLICY_VERSION,
+            "chunk_review_projection_policy_version": CHUNK_REVIEW_PROJECTION_POLICY_VERSION,
             "requirements": rows,
             "summary": summary,
             "source_coverage_issues": source_coverage,
@@ -515,20 +547,66 @@ class LibraryWorkspace:
         reviews = SQLAssessmentReviews(
             self.store, self.workspace.labs.workspace_id
         ).latest_for_assessment(saved)
+        clarifications = SQLCustomerClarifications(
+            self.store, self.workspace.labs.workspace_id
+        ).snapshot(saved)
         # Human decisions do not alter machine identity or its immutable
         # checks. Export a separately addressed snapshot so PDF/JSON includes
         # the exact saved decision versions, while earlier exports stay fixed.
+        decisions = CheckDispositions(self.store, self.workspace.labs.workspace_id).latest(
+            saved["comparison_id"]
+        )
+        # Keep previous export IDs and their cached PDFs for reports without decisions.
+        decision_overlay = {"check_dispositions": decisions} if decisions else {}
+        export_identity = [
+            EXPORT_PRESENTATION_VERSION, saved["comparison_id"], reviews, clarifications
+        ]
+        if decisions:
+            export_identity.append(decision_overlay)
         export = self.store.save_comparison(
-            digest([EXPORT_PRESENTATION_VERSION, saved["comparison_id"], reviews]),
+            digest(export_identity),
             {**saved, "machine_comparison_id": saved["comparison_id"],
-             "assessment_reviews": reviews, "export_format_version": EXPORT_PRESENTATION_VERSION},
+             "assessment_reviews": reviews, "customer_clarifications": clarifications,
+             **decision_overlay, "export_format_version": EXPORT_PRESENTATION_VERSION},
         )
         return {**(explanations if explanations is not None else saved),
+                **decision_overlay,
                 **({"assessment_reviews": reviews} if reviews else {}),
+                **({"customer_clarifications": clarifications} if clarifications else {}),
                 "document_notes_review": document_notes_view(
                     self.workspace, saved["document"]["document_id"], run=source_run
                 ),
                 "export_snapshot_id": export["comparison_id"]}
+
+    def check_decision_thread(
+        self, current: dict, comparison_id: str, input_fingerprint: str,
+        requirement_id: str, check_id: str, *, save=None,
+    ) -> dict:
+        if (
+            current["comparison_id"] != comparison_id
+            or current["report_input_fingerprint"] != input_fingerprint
+        ):
+            raise HTTPException(409, "The assessment changed. Refresh before reviewing this check.")
+        check = actionable_check(current, requirement_id, check_id)
+        store = CheckDispositions(self.store, self.workspace.labs.workspace_id)
+        response = {
+            "comparison_id": comparison_id, "input_fingerprint": input_fingerprint,
+            "requirement_id": requirement_id, "check_id": check_id,
+        }
+        if save is not None:
+            store.save(current, check, save)
+            updated = self.comparison(current["document"]["document_id"])
+            if updated["comparison_id"] != comparison_id:
+                raise HTTPException(
+                    409, "The assessment changed while saving. Review the new report."
+                )
+            current = updated
+            response["comparison"] = updated
+        latest = current.get("check_dispositions", {}).get(requirement_id, {}).get(check_id)
+        response["events"] = store.history(
+            comparison_id, requirement_id, check_id, through_version=latest["version"]
+        ) if latest else []
+        return response
 
     def review_assessment(self, document_id: str, body) -> dict:
         current = self.comparison(document_id)
@@ -558,6 +636,58 @@ class LibraryWorkspace:
                 409, "The assessment changed while saving. Review the current result."
             )
         return updated
+
+    @staticmethod
+    def _clarification_thread(current: dict, requirement_id: str) -> dict:
+        if not any(row["requirement_id"] == requirement_id for row in current["requirements"]):
+            raise HTTPException(400, "Select a test from this assessment.")
+        thread = current.get("customer_clarifications", {}).get(
+            requirement_id, {"version": 0, "events": []}
+        )
+        return {
+            "document_id": current["document"]["document_id"],
+            "source_run_id": current["source_run_id"],
+            "comparison_id": current["comparison_id"],
+            "input_fingerprint": current["report_input_fingerprint"],
+            "requirement_id": requirement_id,
+            **thread,
+        }
+
+    def clarification_history(
+        self, document_id: str, requirement_id: str, comparison_id: str,
+        input_fingerprint: str | None = None,
+    ) -> dict:
+        current = self.comparison(document_id)
+        if current["comparison_id"] != comparison_id or (
+            input_fingerprint is not None
+            and current["report_input_fingerprint"] != input_fingerprint
+        ):
+            raise HTTPException(409, "The assessment changed. Refresh its clarification log.")
+        return self._clarification_thread(current, requirement_id)
+
+    def record_clarification(self, document_id: str, body) -> dict:
+        current = self.comparison(document_id)
+        if (
+            current["comparison_id"] != body.comparison_id
+            or current["report_input_fingerprint"] != body.input_fingerprint
+        ):
+            raise HTTPException(
+                409, "The assessment changed. Refresh before recording a clarification."
+            )
+        self._clarification_thread(current, body.requirement_id)
+        requirement = next(
+            row for row in current["requirements"] if row["requirement_id"] == body.requirement_id
+        )
+        SQLCustomerClarifications(self.store, self.workspace.labs.workspace_id).save(
+            current, requirement, body
+        )
+        updated = self.comparison(document_id)
+        if updated["comparison_id"] != current["comparison_id"]:
+            raise HTTPException(
+                409,
+                "The assessment changed while recording. Refresh to review the saved entry.",
+            )
+        return {**self._clarification_thread(updated, body.requirement_id), "comparison": updated}
 
     def _assert_comparison_inputs_current(
         self, report, document: dict, matching_revision: str | None = None

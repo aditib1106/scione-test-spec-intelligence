@@ -548,7 +548,8 @@ def test_chunk_vocabulary_retains_all_ids_and_labels_and_short_prompt_keeps_desc
 
     full_lines = [f"{item.id}: {item.label}; {item.description}" for item in definitions()]
     labels = [f"{item.id}: {item.label}" for item in definitions()]
-    assert len(full_lines) == len(labels) == 40
+    assert len(full_lines) == len(labels) == 42
+    assert {"scribe_length", "mapping_section_length"} <= {item.id for item in definitions()}
     assert vocabulary_lines(build_customer_requirements_user_prompt(source)) == full_lines
     assert vocabulary_lines(build_customer_requirements_user_prompt(
         source, focus_pages=(1,),

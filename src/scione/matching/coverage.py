@@ -14,10 +14,13 @@ from scione.parameters import normalize_claim, resolve_definition
 from scione.parameters.registry import normalize_stage
 from scione.source_text import citation_contains
 
+_FILM_DIRECTIONS = {"MD": "machine", "TD": "transverse"}
+_DIRECTION_AXIS = {name: rf"\b{name}[ -]+direction\b" for name in _FILM_DIRECTIONS.values()}
 _AXES = (
     {"water": r"\bwater\b|水温", "air": r"\bair\b|空气", "oil": r"\boil\b|油温"},
     {"inlet": r"\binlet\b|入口", "outlet": r"\boutlet\b|出口"},
     {"topcoat": r"\btop\s*coat\b|面漆", "primer": r"\bprimer\b|底漆"},
+    _DIRECTION_AXIS,
 )
 _TEMPORAL_PHASES = {
     "initial",
@@ -31,6 +34,89 @@ _OPERATION_PHASES = {"curing", "measurement", "conditioning", "exposure", "prepa
 _CYCLE_PHASES = {"thermal_cycle", "cycle_recovery", "cold", "hot"}
 _DOCUMENT_ACRONYMS = {"ISO", "ASTM", "DIN", "EN", "GB", "OEM", "PDF", "CSV", "JSON", "LIMS"}
 _CIE_LAB_CAPTION = re.compile(r"\bCIE\s+L\s*\*\s*,?\s*a\s*\*\s*,?\s*b\s*\*")
+_DIRECTION_CODES = re.compile(r"\b(?:MD|TD)\b")
+_DIRECTION_QUALIFIER = re.compile(
+    r"\b(?:if|unless|except|excluding|optional|alternativ\w*|instead|or|pooled|combined)\b", re.I
+)
+
+
+def _source_direction(request, source, short):
+    """Check the cited sentence, including any qualifier outside the shortened quote."""
+    quote = " ".join(request.raw_text.split())
+    direct = quote.startswith(f"{short} ") and set(_DIRECTION_CODES.findall(quote)) == {short}
+    accepted = False
+    for evidence in source.evidence:
+        if evidence.page not in request.source_pages:
+            continue
+        text = " ".join(evidence.quote.split())
+        start = text.find(quote)
+        if start < 0:
+            continue
+        if text.count(quote) != 1:
+            return False
+        prefix = re.split(r"[.!?]\s+", text[:start])[-1]
+        suffix = "" if quote.endswith((".", "!", "?")) else re.split(
+            r"[.!?](?:\s+|$)", text[start + len(quote):], maxsplit=1
+        )[0]
+        if _DIRECTION_QUALIFIER.search(prefix + quote + suffix) or re.search(
+            r"\b(?:not|other than|without)\s+(?:the\s+)?$", prefix, re.I
+        ):
+            return False
+        if direct or (
+            not _DIRECTION_CODES.search(quote)
+            and re.search(r"\bin either direction\b", quote, re.I)
+            and set(_DIRECTION_CODES.findall(prefix)) == _FILM_DIRECTIONS.keys()
+        ):
+            accepted = True
+    return accepted
+
+
+def _documented_measurement_direction(request, declaration, source, codes):
+    """Bind a direction in the PDF to the direction of this specific lab range."""
+    if (
+        request.kind != "criterion" or declaration.kind != "reporting"
+        or request.operator in {"text", "required"} or declaration.operator != "range"
+        or request.stage == "general" or request.stage != declaration.stage
+        or request.sequence != declaration.sequence
+        or request.configuration != declaration.configuration
+    ):
+        return None
+    for short, name in _FILM_DIRECTIONS.items():
+        if (
+            short not in codes
+            or (declaration.source_context or "").casefold() != f"{name} direction"
+        ):
+            continue
+        axis, _, context = (request.source_context or "").partition(",")
+        if (
+            not declaration.label.startswith(f"{short} ")
+            or set(_DIRECTION_CODES.findall(declaration.label)) != {short}
+            or axis != short or _DIRECTION_QUALIFIER.search(declaration.label)
+        ):
+            continue
+        if context:
+            phase = re.sub(r"\bthe\s+", "", context.strip(), flags=re.I)
+            if re.fullmatch(r"at end of (?:customer )?cycle", phase, re.I):
+                phase = "after_cycle"
+            if normalize_stage(phase) != normalize_stage(request.stage):
+                continue
+        # One source may define the abbreviation on a setup page and use it
+        # on the results page. Require a definition owned by this same test.
+        definition = re.compile(rf"(?i:\b{name}(?: direction)?)\s*\({short}\)")
+        definition_page = next(
+            (e.page for e in source.evidence if definition.search(e.quote)), None
+        )
+        if definition_page is None:
+            continue
+        if _source_direction(request, source, short):
+            return {
+                "rule": "documented_measurement_direction",
+                "source_direction": short,
+                "lab_direction": declaration.source_context,
+                "definition_page": definition_page,
+                "semantic_inference": False,
+            }
+    return None
 
 
 def _hard_codes(text):
@@ -118,6 +204,10 @@ def coverage_pair(request, declaration, alignment, *, source):
                 for text in (left, right)
             ]
             if values[0] and values[1] and values[0] != values[1]:
+                if axis is _DIRECTION_AXIS:
+                    raise SemanticEquivalenceError(
+                        "The measured material directions do not agree."
+                    )
                 raise SemanticEquivalenceError(
                     "Semantic scope cannot change medium, layer or location."
                 )
@@ -127,6 +217,10 @@ def coverage_pair(request, declaration, alignment, *, source):
         for claim in (first, second):
             owned = _hard_codes(claim.text_value or "")
             contextual_codes.append(_hard_codes(claim.source_context or "") - owned)
+        direction = _documented_measurement_direction(first, second, source, contextual_codes[0])
+        if direction:
+            contextual_codes[0].discard(direction["source_direction"])
+            actions.append(direction)
         # With explicitly identical CIELAB units, "CIE L*a*b*" describes the
         # recorded metric, not an extra instrument/setup identifier. Preserve
         # every other code and formula qualifier. Reference: CIE e-ILV 17-23-077.

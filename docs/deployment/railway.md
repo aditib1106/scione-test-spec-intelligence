@@ -1,5 +1,8 @@
 # Railway trial deployment and handoff
 
+The original Railway pilot has been retired. These instructions provision a new
+project. For a different host, start with the [container and storage requirements](azure-handoff.md#current-application-contract).
+
 The application is one Docker service serving React and FastAPI, with private
 MySQL and a persistent application volume. Provider calls use a server-side API
 key. No local database, uploaded document, password file or `.env` is included in
@@ -20,8 +23,8 @@ explicitly switch lab workspaces. Ordinary lab users share only their own lab's
 records and cannot access developer artifacts or override inference settings.
 
 Initial accounts come from `SCIONE_BOOTSTRAP_ACCOUNTS`, a server-only JSON secret.
-Bootstrap creates missing accounts, provisions their storage and optionally seeds
-one demonstration lab. It never resets an existing password or reseeds an
+Bootstrap creates missing accounts, provisions their storage and can seed each
+new lab marked for demonstration data. It never resets an existing password or reseeds an
 existing lab during restart. There is no public signup or email password reset.
 
 Fresh preparation creates `admin` (maintainer) and four lab accounts, `lab1`
@@ -30,7 +33,7 @@ Lab 1 and can explicitly switch workspaces. Their generated passwords are privat
 and are not defaults. An existing private preparation file is retained unchanged;
 preparation never renames, deletes or resets installed accounts.
 
-The current trial uses one Web replica and one Uvicorn worker. Inference admission
+Run one Web replica and one Uvicorn worker. Inference admission
 allows two active document operations overall and one per lab. A larger deployment
 requires shared inference leases and object storage before adding replicas.
 
@@ -60,12 +63,9 @@ the client. Review the current [plans](https://docs.railway.com/pricing/plans)
 and [cost controls](https://docs.railway.com/pricing/cost-control). Hosting charges
 and inference-provider charges are separate.
 
-Check the account's [Trial and retention terms](https://docs.railway.com/pricing/free-trial)
-before handoff. The current Trial ends after 30 days or $5 of usage, whichever
-comes first, then moves to Free with $1 monthly credit. Railway deletes volumes
-created by Trial accounts 30 days after the Trial credits expire. Upgrade to
-retain that data and keep independent backups; a trial volume is not permanent
-storage. Confirm the ongoing hosting plan and owner with the client.
+Check [trial and retention terms](https://docs.railway.com/pricing/free-trial)
+before choosing a plan. Agree who owns the service and its backups before
+accepting client data.
 
 1. Create an **Empty Project**. GitHub repository access is optional for CLI deploys.
 2. Add an empty service called `scione-web`.
@@ -83,27 +83,20 @@ storage. Confirm the ongoing hosting plan and owner with the client.
    `SCIONE_DATABASE_URL`; use the platform reference. If you use another MySQL
    service name, update the reference accordingly.
 
-Before client testing, use a paid plan and expand the **existing MySQL volume to
-5 GB**. The Trial's 500 MB volume filled during retained-artifact testing and
-prevented MySQL from starting; this also made sign-in and report exports fail.
-Increasing the plan does not necessarily resize an existing volume. Check the
-volume's capacity separately. Railway bills occupied storage, not unused capacity;
-confirm current [volume limits and pricing](https://docs.railway.com/volumes/reference).
-
-The current small trial uses this MySQL start command:
-
-```text
-docker-entrypoint.sh mysqld --innodb-use-native-aio=0 --disable-log-bin --performance_schema=0 --innodb-buffer-pool-size=256M
-```
+Size and monitor the **MySQL volume** separately from the **Web file volume**.
+The previous pilot filled a 500 MB MySQL volume and expanded it to 5 GB.
+Check available disk before client testing and set an alert for growth.
+Verify the current [volume limits and pricing](https://docs.railway.com/volumes/reference)
+for the new account. Select database logging and backup settings with its recovery owner.
 
 Keep the original database volume attached when resizing or restarting. If MySQL
 reports `No space left on device`, expand the volume before retrying startup;
 do not delete database, redo or undo files. After recovery, verify an authenticated
 lab read and a report export. `/api/health` alone does not establish database health.
 
-The trial has one maintainer and four independent laboratory workspaces. Share
+The fresh preparation defines one maintainer and four independent laboratory workspaces. Share
 only the intended lab account with testers. Keep the maintainer account private.
-The four current client-trial workspaces start with empty specification libraries
+The four new workspaces start with empty specification libraries
 and the same fixed synthetic capability declarations; actual lab users may edit
 or remove them. These declarations are demonstration data, not evidence of any
 real laboratory's equipment or accreditation.

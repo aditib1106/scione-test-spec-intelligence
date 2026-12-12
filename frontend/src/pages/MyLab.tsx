@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   Accordion,
@@ -8,7 +8,6 @@ import {
   Box,
   Button,
   Card,
-  CardContent,
   Chip,
   Dialog,
   DialogActions,
@@ -18,6 +17,7 @@ import {
   IconButton,
   InputAdornment,
   MenuItem,
+  Snackbar,
   Stack,
   Table,
   TableBody,
@@ -28,6 +28,7 @@ import {
   TextField,
   Tooltip,
   Typography,
+  useMediaQuery,
 } from "@mui/material";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
@@ -36,6 +37,11 @@ import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
 import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
 import { ApiError, request, useResource } from "../api";
+import { identifierMatcher } from "../identifierSearch";
+import {
+  capabilitiesNewestFirst,
+  capabilityCreationTimes,
+} from "../capabilityOrder";
 import type {
   AtomicClaim,
   Capability,
@@ -46,6 +52,11 @@ import type {
   PageProps,
 } from "../types";
 import CapabilityEditor from "./CapabilityEditor";
+import { CapabilityResourcesSummary } from "../components/CapabilityResources";
+import {
+  shortcutResources,
+  shortcutResourceType,
+} from "../components/labResourceClaims";
 import LabCapabilityDetails, {
   capabilityDetailSx,
   labClaimValue as claimValue,
@@ -56,10 +67,17 @@ import {
   sharedDeclarations,
 } from "../components/labCapabilityPresentation";
 
-const money = (capability: Capability) =>
-  capability.price
-    ? `${capability.currency ?? ""} ${capability.price}${capability.pricing_basis ? ` / ${capability.pricing_basis}` : ""}`.trim()
-    : "—";
+function referenceRate(capability: Capability) {
+  if (!capability.price) return "Not priced";
+  const amount = [capability.currency, capability.price]
+    .filter(Boolean)
+    .join("\u00a0");
+  const basis = capability.pricing_basis?.trim();
+  if (!basis) return amount;
+  return /^per\s|^\//i.test(basis)
+    ? `${amount} ${basis}`
+    : `${amount} / ${basis}`;
+}
 
 const previewSx = {
   display: "-webkit-box",
@@ -158,9 +176,21 @@ function SharedLabDeclarations({
 
 export default function MyLab({ workspace, onRefresh }: PageProps) {
   const [params, setParams] = useSearchParams();
+  const compact = useMediaQuery("(max-width: 599px)");
   const { lab, catalog } = workspace;
+  const creationTimes = useMemo(
+    () => capabilityCreationTimes(lab, workspace.capability_creation),
+    [lab, workspace.capability_creation],
+  );
+  const displayedCapabilities = useMemo(
+    () => capabilitiesNewestFirst(lab.capabilities, creationTimes),
+    [lab.capabilities, creationTimes],
+  );
   const sharedClaims = useMemo(
-    () => sharedDeclarations(lab.capabilities),
+    () =>
+      sharedDeclarations(lab.capabilities).filter(
+        (claim) => !shortcutResourceType(claim),
+      ),
     [lab.capabilities],
   );
   const sharedKeys = useMemo(
@@ -173,6 +203,12 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
     [sharedClaims],
   );
   const [query, setQuery] = useState("");
+  const searchInput = useRef<HTMLInputElement>(null);
+  const methodCount = new Set(lab.capabilities.flatMap((cap) => cap.method_ids))
+    .size;
+  const pricedCount = lab.capabilities.filter(
+    (cap) => cap.price !== null,
+  ).length;
   const [commonEditingId, setCommonEditingId] = useState("");
   const [editingCapability, setEditingCapability] = useState<
     Capability | undefined
@@ -184,6 +220,7 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
   const [savingProfile, setSavingProfile] = useState(false);
   const [profileError, setProfileError] = useState("");
   const [saveError, setSaveError] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
   const [deletingCapability, setDeletingCapability] =
     useState<Capability | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -219,12 +256,15 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
   );
   const filtered = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase();
-    return lab.capabilities.filter((capability) => {
+    const matchesIdentifier = identifierMatcher(needle);
+    return displayedCapabilities.filter((capability) => {
       if (!needle) return true;
       const test = tests.get(capability.canonical_test_id);
-      const methodText = capability.method_ids
+      const linkedMethods = capability.method_ids
         .map((id) => methods.get(id))
-        .filter(Boolean)
+        .filter(Boolean);
+      if (linkedMethods.some(matchesIdentifier)) return true;
+      const methodText = linkedMethods
         .map(
           (method) =>
             `${method!.identifier} ${method!.name} ${method!.edition ?? ""} ${method!.aliases.map((a) => a.text).join(" ")}`,
@@ -234,7 +274,7 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
         .toLocaleLowerCase()
         .includes(needle);
     });
-  }, [lab.capabilities, methods, query, tests]);
+  }, [displayedCapabilities, methods, query, tests]);
 
   async function saveCapability(submission: CapabilitySubmission) {
     setSaveError("");
@@ -248,6 +288,9 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
       },
     );
     setCapabilityOpen(false);
+    setSuccessMessage(
+      editingCapability ? "Capability updated." : "Capability added.",
+    );
     setEditingCapability(undefined);
     if (!updated) return;
     onRefresh();
@@ -267,6 +310,7 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
       );
       if (viewingId === deletingCapability.id) setViewingId(null);
       setDeletingCapability(null);
+      setSuccessMessage("Capability deleted.");
       onRefresh();
     } catch (reason) {
       setDeleteError(
@@ -292,6 +336,7 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
         }),
       });
       setProfileOpen(false);
+      setSuccessMessage("Lab details updated.");
       onRefresh();
     } catch (reason) {
       const message =
@@ -341,11 +386,13 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
         sx={{ mb: 3 }}
       >
         <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Typography variant="overline" color="primary.main">
-            LAB PROFILE
-          </Typography>
           <Stack direction="row" spacing={1} alignItems="center">
-            <Typography variant="h4" fontWeight={700}>
+            <Typography
+              variant="h4"
+              component="h1"
+              fontWeight={700}
+              sx={{ overflowWrap: "anywhere" }}
+            >
               {lab.name}
             </Typography>
             <IconButton
@@ -365,43 +412,16 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
             {lab.description || "Your lab capabilities, methods and pricing."}
           </Typography>
         </Box>
-        <Button
-          variant="contained"
-          startIcon={<AddRoundedIcon />}
-          onClick={() => editCapability()}
-          sx={{ flexShrink: 0, minWidth: 124, whiteSpace: "nowrap" }}
-        >
-          Add a test
-        </Button>
-      </Stack>
-
-      <Stack direction="row" spacing={{ xs: 1, sm: 1.5 }} sx={{ mb: 2.5 }}>
-        {[
-          ["Capabilities", lab.capabilities.length],
-          [
-            "Methods declared",
-            new Set(lab.capabilities.flatMap((cap) => cap.method_ids)).size,
-          ],
-          [
-            "Priced tests",
-            lab.capabilities.filter((cap) => cap.price !== null).length,
-          ],
-        ].map(([label, value]) => (
-          <Card
-            key={label}
-            variant="outlined"
-            sx={{ flex: 1, borderColor: "divider" }}
+        {lab.capabilities.length > 0 && (
+          <Button
+            variant="contained"
+            startIcon={<AddRoundedIcon />}
+            onClick={() => editCapability()}
+            sx={{ flexShrink: 0, minWidth: 124, whiteSpace: "nowrap" }}
           >
-            <CardContent sx={{ py: "14px !important" }}>
-              <Typography variant="caption" color="text.secondary">
-                {label}
-              </Typography>
-              <Typography variant="h5" fontWeight={700}>
-                {value}
-              </Typography>
-            </CardContent>
-          </Card>
-        ))}
+            Add a test
+          </Button>
+        )}
       </Stack>
 
       {saveError && (
@@ -429,17 +449,37 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
           sx={{ px: 2, py: 1.5 }}
         >
           <Box>
-            <Typography variant="h6" fontWeight={650}>
-              Capabilities
-            </Typography>
-            <Typography variant="caption" color="text.secondary">
-              View declared conditions, reportable measurements and rates.
-              Select a test for full details.
-            </Typography>
+            <Stack
+              direction="row"
+              alignItems="center"
+              gap={1.5}
+              flexWrap="wrap"
+            >
+              <Typography variant="h6" fontWeight={650}>
+                Capabilities
+              </Typography>
+              {creationTimes.size > 0 && (
+                <Tooltip title="Newly added tests appear first. Older entries without a recorded date keep their saved order.">
+                  <Typography variant="caption" color="text.secondary">
+                    Newest added first
+                  </Typography>
+                </Tooltip>
+              )}
+            </Stack>
+            {lab.capabilities.length > 0 && (
+              <Typography variant="body2" color="text.secondary">
+                {lab.capabilities.length}{" "}
+                {lab.capabilities.length === 1 ? "test" : "tests"} ·{" "}
+                {methodCount} {methodCount === 1 ? "method" : "methods"} ·{" "}
+                {pricedCount} priced
+              </Typography>
+            )}
           </Box>
           <TextField
             size="small"
             placeholder="Search tests and methods"
+            inputRef={searchInput}
+            inputProps={{ "aria-label": "Search tests and methods" }}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             sx={{ width: { xs: "100%", sm: 280 } }}
@@ -492,25 +532,63 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
             <Typography variant="body2" color="text.secondary">
               Try another test name or method code.
             </Typography>
+            <Button
+              size="small"
+              sx={{ mt: 1 }}
+              onClick={() => {
+                setQuery("");
+                searchInput.current?.focus();
+              }}
+            >
+              Clear search
+            </Button>
           </Box>
         ) : (
-          <TableContainer>
+          <TableContainer sx={{ containerType: "inline-size" }}>
             <Table
               size="small"
               aria-label="Lab capabilities"
-              sx={{ minWidth: 980, tableLayout: "fixed" }}
+              sx={{
+                tableLayout: "fixed",
+                "& td": { overflowWrap: "anywhere" },
+                "@container (max-width: 900px)": {
+                  "& .cap-preview": { display: "none" },
+                  "& .cap-name, & .cap-method": { width: "auto" },
+                  "& .cap-rate": { width: "20%" },
+                  "& .cap-actions": { width: 104 },
+                },
+                "@container (max-width: 520px)": {
+                  "& .cap-rate": { width: "29%" },
+                  "& .cap-actions": { width: 92 },
+                  "& td, & th": { px: 1 },
+                },
+              }}
             >
               <TableHead>
                 <TableRow>
-                  <TableCell sx={{ width: "17%" }}>Test</TableCell>
-                  <TableCell sx={{ width: "15%" }}>Method</TableCell>
-                  <TableCell sx={{ width: "23%" }}>Conditions</TableCell>
-                  <TableCell sx={{ width: "22%" }}>
-                    Acceptance criteria / reporting
+                  <TableCell className="cap-name" sx={{ width: "17%" }}>
+                    {compact ? "Test / method" : "Test"}
                   </TableCell>
-                  <TableCell sx={{ width: "13%" }}>Rate</TableCell>
-                  <TableCell sx={{ width: "10%" }} align="right">
-                    Action
+                  {!compact && (
+                    <TableCell className="cap-method" sx={{ width: "15%" }}>
+                      Method
+                    </TableCell>
+                  )}
+                  <TableCell className="cap-preview" sx={{ width: "23%" }}>
+                    Conditions
+                  </TableCell>
+                  <TableCell className="cap-preview" sx={{ width: "22%" }}>
+                    Measurements & reporting
+                  </TableCell>
+                  <TableCell className="cap-rate" sx={{ width: "13%" }}>
+                    Rate
+                  </TableCell>
+                  <TableCell
+                    className="cap-actions"
+                    sx={{ width: "10%" }}
+                    align="right"
+                  >
+                    Actions
                   </TableCell>
                 </TableRow>
               </TableHead>
@@ -520,6 +598,9 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
                   const declaredMethods = capability.method_ids
                     .map((id) => methods.get(id))
                     .filter(Boolean);
+                  const methodNames = declaredMethods
+                    .map((method) => method!.identifier)
+                    .join(" · ");
                   return (
                     <TableRow
                       key={capability.id}
@@ -545,6 +626,15 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
                         >
                           {test?.name ?? "Unrecognized test"}
                         </Button>
+                        {compact && methodNames && (
+                          <Typography
+                            variant="caption"
+                            color="text.secondary"
+                            sx={previewSx}
+                          >
+                            {methodNames}
+                          </Typography>
+                        )}
                         {test?.id.startsWith("labtest_") && (
                           <Typography
                             variant="caption"
@@ -554,14 +644,14 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
                           </Typography>
                         )}
                       </TableCell>
-                      <TableCell>
-                        <Typography variant="body2" sx={previewSx}>
-                          {declaredMethods
-                            .map((method) => method!.identifier)
-                            .join(" · ") || "Not specified"}
-                        </Typography>
-                      </TableCell>
-                      <TableCell>
+                      {!compact && (
+                        <TableCell>
+                          <Typography variant="body2" sx={previewSx}>
+                            {methodNames || "Not specified"}
+                          </Typography>
+                        </TableCell>
+                      )}
+                      <TableCell className="cap-preview">
                         <Typography
                           variant="body2"
                           color="text.secondary"
@@ -575,7 +665,7 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
                               : "Not specified")}
                         </Typography>
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="cap-preview">
                         <Typography
                           variant="body2"
                           color="text.secondary"
@@ -585,11 +675,16 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
                             "Not specified"}
                         </Typography>
                       </TableCell>
-                      <TableCell>
-                        <Typography variant="body2" fontWeight={600}>
-                          {money(capability) === "—"
-                            ? "Not priced"
-                            : money(capability)}
+                      <TableCell className="cap-rate">
+                        <Typography
+                          variant="body2"
+                          color={
+                            capability.price ? "text.primary" : "text.secondary"
+                          }
+                          fontWeight={capability.price ? 600 : 400}
+                          sx={{ fontVariantNumeric: "tabular-nums" }}
+                        >
+                          {referenceRate(capability)}
                         </Typography>
                       </TableCell>
                       <TableCell align="right">
@@ -707,6 +802,7 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
       <Dialog
         open={Boolean(viewed)}
         onClose={() => setViewingId(null)}
+        fullScreen={compact}
         maxWidth="md"
         fullWidth
       >
@@ -722,7 +818,14 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
             ? (tests.get(viewed.canonical_test_id)?.name ?? "Lab capability")
             : "Lab capability"}
         </DialogTitle>
-        <DialogContent dividers sx={{ bgcolor: "grey.50", py: 2.5 }}>
+        <DialogContent
+          dividers
+          sx={{
+            bgcolor: "grey.50",
+            px: { xs: 1.5, sm: 3 },
+            py: { xs: 1.5, sm: 2.5 },
+          }}
+        >
           {viewed && (
             <Stack spacing={1.75}>
               <Stack
@@ -776,7 +879,7 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
                     Reference price
                   </Typography>
                   <Typography variant="body2" fontWeight={600}>
-                    {money(viewed) === "—" ? "Not priced" : money(viewed)}
+                    {referenceRate(viewed)}
                   </Typography>
                 </Box>
               </Stack>
@@ -806,12 +909,17 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
                     details.
                   </Alert>
                 )}
+              <CapabilityResourcesSummary claims={viewed.atomic_claims ?? []} />
               <LabCapabilityDetails
                 key={`${viewed.id}-conditions`}
                 title="Operating conditions"
                 description="Supported settings, materials and test preparation."
                 claims={viewedClaims.filter(
-                  (claim) => !["reporting", "criterion"].includes(claim.kind),
+                  (claim) =>
+                    !["reporting", "criterion"].includes(claim.kind) &&
+                    !Object.values(
+                      shortcutResources(viewed.atomic_claims ?? []),
+                    ).some((resource) => resource!.id === claim.id),
                 )}
                 wording={viewed.declared_constraints}
                 limits={viewed.structured_limits}
@@ -918,9 +1026,40 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
                 ? tests.get(deletingCapability.canonical_test_id)?.name
                 : ""}
             </Typography>
+            {deletingCapability && (
+              <Box
+                component="dl"
+                sx={{
+                  display: "grid",
+                  gridTemplateColumns: "auto 1fr",
+                  columnGap: 2,
+                  rowGap: 0.5,
+                  m: 0,
+                  "& dt": { color: "text.secondary", typography: "body2" },
+                  "& dd": {
+                    m: 0,
+                    typography: "body2",
+                    overflowWrap: "anywhere",
+                  },
+                }}
+              >
+                <Box component="dt">Method</Box>
+                <Box component="dd">
+                  {deletingCapability.method_ids
+                    .map(
+                      (id) =>
+                        methods.get(id)?.identifier || methods.get(id)?.name,
+                    )
+                    .filter(Boolean)
+                    .join(" · ") || "No method recorded"}
+                </Box>
+                <Box component="dt">Reference price</Box>
+                <Box component="dd">{referenceRate(deletingCapability)}</Box>
+              </Box>
+            )}
             <Typography variant="body2" color="text.secondary">
-              This removes the test from your current lab capability. Previously
-              saved reports will be kept.
+              This removes the selected entry from {lab.name}. Previously saved
+              reports will be kept.
             </Typography>
           </Stack>
         </DialogContent>
@@ -943,7 +1082,10 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
       </Dialog>
       <Dialog
         open={profileOpen}
-        onClose={savingProfile ? undefined : () => setProfileOpen(false)}
+        onClose={(_, reason) => {
+          if (!savingProfile && reason !== "backdropClick")
+            setProfileOpen(false);
+        }}
         fullWidth
         maxWidth="sm"
       >
@@ -966,12 +1108,14 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
             )}
             <TextField
               label="Lab name"
+              disabled={savingProfile}
               value={profileName}
               onChange={(e) => setProfileName(e.target.value)}
               required
             />
             <TextField
               label="Description"
+              disabled={savingProfile}
               value={profileDescription}
               onChange={(e) => setProfileDescription(e.target.value)}
               multiline
@@ -995,6 +1139,23 @@ export default function MyLab({ workspace, onRefresh }: PageProps) {
           </Button>
         </DialogActions>
       </Dialog>
+      <Snackbar
+        open={Boolean(successMessage)}
+        autoHideDuration={5000}
+        onClose={(_, reason) => {
+          if (reason !== "clickaway") setSuccessMessage("");
+        }}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+      >
+        <Alert
+          severity="success"
+          variant="filled"
+          onClose={() => setSuccessMessage("")}
+          sx={{ width: "100%" }}
+        >
+          {successMessage}
+        </Alert>
+      </Snackbar>
     </Box>
   );
 }
