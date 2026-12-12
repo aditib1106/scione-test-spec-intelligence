@@ -13,7 +13,7 @@ accounting ExtractBench uses for unordered record lists.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Callable, Sequence, TypeVar
+from typing import Callable, Generic, Sequence, TypeVar
 
 L = TypeVar("L")
 R = TypeVar("R")
@@ -27,7 +27,7 @@ except ImportError:  # pragma: no cover
 
 
 @dataclass
-class Alignment[L, R]:
+class Alignment(Generic[L, R]):
     pairs: list[tuple[L, R, float]]
     unmatched_predicted: list[L]
     unmatched_expected: list[R]

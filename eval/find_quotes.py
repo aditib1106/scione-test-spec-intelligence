@@ -18,14 +18,14 @@ report of what matched and what did not.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
 import unicodedata
 from pathlib import Path
 
-KEY = "/home/claude/scione_ground_truth/answer_key/out/answer_key_extraction_v2.json"
-PAGES = Path("/home/claude/quotes")
+EVAL_DIR = Path(__file__).resolve().parent
 
 # Words that carry no meaning when matching a parameter name to a sentence.
 FILLER = {
@@ -45,9 +45,9 @@ def collapse(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def page_texts(spec_id: str) -> dict[int, tuple[str, str]]:
+def page_texts(spec_id: str, pages_dir: Path) -> dict[int, tuple[str, str]]:
     """page number -> (laid-out text, collapsed text)."""
-    raw = (PAGES / f"page_{spec_id[-3:]}.txt").read_text(encoding="utf-8")
+    raw = (pages_dir / f"page_{spec_id[-3:]}.txt").read_text(encoding="utf-8")
     out = {}
     for number, chunk in enumerate(raw.split("\f"), 1):
         if chunk.strip():
@@ -328,13 +328,18 @@ def pick(fact: dict, laid_out: str, page_text: str) -> tuple[str | None, str]:
 
 
 def main() -> int:
-    key = json.loads(Path(KEY).read_text(encoding="utf-8"))
+    parser = argparse.ArgumentParser(description="Locate source quotations for an evaluation answer key.")
+    parser.add_argument("--key", type=Path, default=EVAL_DIR / "answer_key_extraction_v3.json")
+    parser.add_argument("--pages", type=Path, default=EVAL_DIR / "pages")
+    parser.add_argument("--out", type=Path, required=True, help="Destination JSON file")
+    args = parser.parse_args()
+    key = json.loads(args.key.read_text(encoding="utf-8"))
     quotes: dict[str, dict] = {}
     misses: list[dict] = []
     weak: list[dict] = []
 
     for spec in key["specs"]:
-        pages = page_texts(spec["spec_id"])
+        pages = page_texts(spec["spec_id"], args.pages)
         for req in spec["requirements"]:
             for fact in req["facts"]:
                 page = fact.get("page")
@@ -360,7 +365,8 @@ def main() -> int:
                     weak.append({**row, "quote": quote, "how": how})
 
     total = sum(len(r["facts"]) for s in key["specs"] for r in s["requirements"])
-    Path("/home/claude/quotes/quotes.json").write_text(
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(
         json.dumps({"source": "pdftotext -layout, whitespace collapsed",
                     "facts_total": total, "quoted": len(quotes),
                     "quotes": quotes, "unmatched": misses},

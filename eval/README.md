@@ -1,111 +1,60 @@
-# Evaluation harness (Model & Evaluation workstream)
+# Offline evaluation of extraction and lab comparison
 
-Measures whether the gap report can be trusted, against answers written by hand
-from the specification PDFs. Separate from `src/scione/evaluation/`, which is the
-developers' own regression suite: that one checks the system against its own
-generated references, this one checks it against a human answer key.
+This harness grades output for the ten synthetic customer specifications CSP-EN-301 through CSP-EN-310. It uses a hand-authored answer key, a reviewed verdict key, text from the source PDFs and a fixed synthetic lab. The pilot website runs independently of this package.
 
-## What it measures
+## Reproduce the benchmark
 
-| Step | What it answers | Command |
-|---|---|---|
-| Extraction | Did it find every requirement and every fact, with the right value, unit, operator and page? | `scione-eval extract` |
-| Comparison | Is the Covered / Gap / Needs-information verdict the one a human would give? | `scione-eval compare` |
-| Coverage | Can the product's parameter registry express what the document asks for at all? | `scione-eval coverage` |
+Start in the repository root with a Python 3.11+ virtual environment active. Install the product and the evaluation package in that environment:
 
-Every rule is deterministic. No model is called anywhere in the scoring, so the
-same inputs always give the same numbers. A fact the rules cannot settle is
-reported as unsettled, never guessed.
+```sh
+python -m pip install -e .
+python -m pip install -e './eval[dev]'
+python -m pytest -q eval/tests
+```
 
-## Running it
+The following three commands work with the files in a fresh checkout. They write new results under the Git-ignored `local_data/` directory. They require neither a running website nor credentials for a model or database.
 
-    pip install -e .            # the product, from the repo root
-    pip install -e eval
-    scione-eval coverage --key <answer_key.json> --out results/
-    scione-eval compare  --key <answer_key.json> --out results/
-    scione-eval extract  --key <answer_key.json> --pred <folder of extraction JSON> --out results/
+```sh
+scione-eval extract --key eval/answer_key_extraction_v3.json --pred eval/predictions-sail2 --out local_data/evaluation/extraction
+scione-eval compare --key eval/answer_key_extraction_v3.json --verdict-key eval/verdict_key_v1.json --pages eval/pages --pred eval/predictions-sail2 --out local_data/evaluation/comparison
+scione-eval coverage --key eval/answer_key_extraction_v3.json --out local_data/evaluation/coverage
+```
 
-`--pred` takes one `CustomerExtraction` JSON per spec, with the spec id in the
-filename (`CSP-EN-301.json`).
+| Command | Inputs and question |
+|---|---|
+| `extract` | Align saved extraction JSON to the answer key. Which tests and facts were found, and were their values, units, operators and page references correct? |
+| `compare` | Use saved requirements and the product's rules-based report builder with the development lab and catalog. How often do the results agree with reviewed human verdicts? Omit `--pred` to isolate matching on hand-authored requirements. |
+| `coverage` | Check the answer-key facts against the product's parameter registry. Which kinds of requirements can the registry represent? |
 
-Each command writes a summary JSON plus per-row CSVs, so a number in the report
-can always be traced back to the row that produced it.
+`eval/predictions-sail2/` is a historical capture. To evaluate another run, supply one `CustomerExtraction` JSON per specification, for example `CSP-EN-301.json`. The scorer skips `.failure.json` and `.run.json` sidecars. Check the summary's list of specifications without predictions before reporting scores. Use a new directory for each experiment to keep the inputs and results attributable to that run.
 
-## Reported measures
+The optional `optimal-alignment` extra installs SciPy. Without it the scorer uses its built-in greedy assignment. Keep the alignment backend and the product revision fixed when comparing runs. The rules-based comparison does not exercise a fresh AI-assisted report job on the site.
 
-- **Extraction**: requirements found / missed / added; per found fact, whether the
-  value, unit, operator and cited page are right. Precision and recall, with
-  Wilson intervals, split by condition, criterion, preparation and reporting.
-- **Comparison**: verdict agreement, and the two error directions kept apart —
-  a false *covered* (said yes, really a gap) is the dangerous one; a false *gap*
-  is noise. Abstentions are counted separately, never as either.
-- **Review burden**: the share of checks a human is asked to look at, and the
-  share asserted without review. Needs no answer key, so it runs on every spec.
+## Read the outputs
 
-## Known limits
+Each command writes a JSON summary and per-row CSVs. Inspect `extraction_requirements.csv` for missed or additional tests and `extraction_facts.csv` for individual facts. In the facts CSV, `parameter` is the key's label and `pred_parameter` is the prediction's. A missing or added fact has a blank on the side where the fact is absent. The `*_ok` columns apply to aligned facts and `page_ok` requires a page in the key.
 
-- A requirement is scored only where the answer key has been reviewed. Unreviewed
-  rows are counted and reported as unreviewed, never scored as agreement.
-- Results apply to the synthetic CSP-EN-301..310 set and the frozen lab record
-  they were run against. Both are stamped into every summary.
-- `key_vocabulary.py` maps the answer key's parameter names onto the product's
-  parameter registry. Those lines are drafts until the data team reviews them.
+Extraction includes precision and recall and correctness on aligned facts. The comparison summary separates false coverage claims, false gaps and calls for more information. Only reviewed entries in the verdict key are eligible for comparison agreement. A gap still needs action even when the system correctly identifies it. The comparison summary identifies the lab's fingerprint, the answer-key file and the source of the requirements. These results describe this synthetic benchmark.
 
-## Source quotes
+## Source evidence and answer-key maintenance
 
-The product refuses to compare a fact it cannot find in the requirement's own
-evidence, so each fact in the answer key carries the sentence that states it.
-`find_quotes.py` locates those sentences and `pages/` holds the page text they
-were taken from (`pdftotext -layout`, whitespace collapsed).
+The checked-in v3 extraction key is ready for scoring. `pages/` contains text extracted from the synthetic PDFs with page boundaries preserved. To locate candidate quotations in the source text and independently check their numeric evidence:
 
-A quote is only accepted when it is a verbatim sentence from the cited page that
-contains the fact's value and, where the fact has one, its unit. The fact's kind
-decides between two sentences carrying the same number: a limit fact takes the
-sentence stating a limit, a condition fact the one stating the condition. Where
-nothing qualifies the fact is reported unquoted; no quote is ever invented.
+```sh
+python eval/find_quotes.py --out local_data/evaluation/evidence/quotes.json
+python eval/verify_quotes.py --quotes local_data/evaluation/evidence/quotes.json --out local_data/evaluation/evidence/verification.json
+```
 
-153 of 161 facts carry a quote. None has been reviewed by a second person, and
-102 have a value that appears more than once on its page, so those are the rows
-to check first (`to_review.json`).
+Both commands default to the bundled v3 key. The finder locates quotations for 153 of 161 facts. The verifier checks 117 numeric quotations. It confirms 69, flags 12 where it cannot identify the value, 33 with competing values in the same unit and three with conflicting limit wording. A reviewer should consult the original source for flagged facts. The 36 wording or multi-value quotations are outside this numeric check.
 
-## Producing the extraction output
+For historical work on the earlier draft, `python eval/build.py --out local_data/evaluation/v2-draft` rebuilds the v2 JSON and review CSVs from the authoring definitions and bundled page text. Optionally supply `--pdfs /path/to/specs` to read the original PDFs using Poppler's `pdftotext`. Use the v3 key above for the benchmark.
 
-`run_extraction.py` drives the product's own extraction headlessly, so the
-extraction step can be scored without clicking through the web app:
+## Optional model-assisted runs
 
-    py eval/run_extraction.py --pdfs <folder of CSP-EN-*.pdf> --out eval/predictions
-    scione-eval extract --key eval/answer_key_extraction_v3.json \
-        --pred eval/predictions --out eval/results
+To generate fresh predictions, configure an approved provider as described in the project's setup guide, use authorized inputs and choose a new local output directory:
 
-It calls the configured provider, so it needs a working `.env` and costs API
-calls. Each PDF runs once; a document that fails is reported and skipped rather
-than retried, and `--only CSP-EN-305` redoes single specs. It writes a
-`<SPEC>.run.json` beside each extraction recording the provider, model and
-prompt version, so a score can be tied to the run that produced it.
+```sh
+python eval/run_extraction.py --pdfs /path/to/specs --out local_data/evaluation/fresh-predictions
+```
 
-## Checking the quotes a second way
-
-`verify_quotes.py` reads each quote on its own and asks what it states, instead
-of searching the page for the fact. It is deliberately a different method, so
-it can catch the finder's own mistakes rather than repeat them: it pulls the
-quantities out of the quote, checks the fact's value and unit are among them,
-and flags a quote holding a rival value in the same unit.
-
-Of the 117 numeric quotes it can parse, 69 are confirmed independently and none
-was found to be wrong. The rest are its own limits, not quote errors: 12 use
-units it cannot parse (grade scales, V DC, pH units, °C/min), and 33 sit in a
-sentence that legitimately states two facts, so a person should confirm which
-is meant. The 36 wording facts cannot be checked this way at all.
-
-## Reading the facts CSV
-
-`extraction_facts.csv` has one row per fact, with `status` of found, missing or
-added. Two columns name the parameter and they always mean the same thing:
-`parameter` is the answer key's name, `pred_parameter` is the system's. An added
-fact has no key name and a missing one has no predicted name, so the blank is
-information rather than an omission, and grouping the whole file by either
-column works.
-
-The `*_ok` columns are only filled for a found fact: there is nothing to judge
-about the value of a fact that was never extracted. `page_ok` is additionally
-blank where the key records no page for that fact.
+The command sends PDF-derived data to the configured provider and incurs API usage. It records metadata beside each success and diagnostics for failed attempts. Local outputs can contain source text or model responses. The separate `run_judge.py` script can send ambiguous rows to a provider after calibration. Run `python eval/run_judge.py --help` for its arguments. Neither optional command is needed to reproduce the offline scores above.

@@ -213,11 +213,11 @@ def test_calibration_rates_ignore_refused_calls(monkeypatch):
     assert cal.passed is False
 
 
-def test_referrals_read_back_a_csv_the_cli_wrote(tmp_path):
+def test_referrals_read_back_a_csv_the_cli_wrote(tmp_path, monkeypatch):
     """The CLI writes CSVs with a BOM for Excel. Read back as plain utf-8 the
     BOM sticks to the first column name and every lookup of it raises."""
     import csv
-    import sys
+    from pathlib import Path
 
     path = tmp_path / "extraction_facts.csv"
     row = {"spec": "CSP-EN-301", "req": "R1", "fact": "F1", "status": "found",
@@ -230,8 +230,8 @@ def test_referrals_read_back_a_csv_the_cli_wrote(tmp_path):
         writer.writeheader()
         writer.writerows([row])
 
-    sys.path.insert(0, str(__import__("pathlib").Path(__file__).parent.parent))
-    from eval_run_judge import _read_csv
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1]))
+    from run_judge import _read_csv
 
     rows = _read_csv(path)
     assert "spec" in rows[0]
