@@ -1,9 +1,9 @@
 # Azure handoff: provisioning and acceptance plan
 
-This is a migration plan, not a deployed Azure installation. The existing image
-contains React and FastAPI; changing hosts does not require rebuilding the product
-as separate frontend/backend services. Keep Railway running until the Azure copy
-passes acceptance and the client agrees to switch.
+The original Railway pilot was retired. This plan covers setting up a fresh
+client-owned installation and, if an authorized backup is available, restoring
+existing records. The same Docker image serves both React and FastAPI. Azure
+ingress, database TLS and the storage mount still require acceptance testing.
 
 ## Ask the client to provide
 
@@ -16,8 +16,9 @@ passes acceptance and the client agrees to switch.
   application storage, and the final HTTPS hostname. An existing Linux VM behind
   a locally managed reverse proxy is one possible starting point. Managed App
   Service or Container Apps needs its ingress and storage settings verified first.
-- A decision about existing trial data: migrate it, or start fresh. Define who may
-  receive account/database exports and where encrypted backups will be retained.
+- A decision about starting fresh or restoring an authorized export. For a
+  restore, identify who holds both the SQL and application-file backups, who may
+  receive them and where they will be retained.
 - Client-owned model-provider credentials, permitted endpoints and document-use
   terms. Hosting access does not include inference credits or model access.
 
@@ -35,8 +36,9 @@ passes acceptance and the client agrees to switch.
 | Secrets | Server-only environment/secret settings, including database URLs and selected provider key; never image layers or frontend variables |
 | Operations | `/api/health` liveness plus authenticated database/file/export checks; backups, storage alerts and a named recovery owner |
 
-The existing application state is described in [Railway deployment and handoff](railway.md)
-and [storage lifecycle](../architecture/storage_lifecycle.md). Account passwords
+The [Railway storage and account inventory](railway.md#storage-and-accounts)
+and [storage lifecycle](../architecture/storage_lifecycle.md) describe the data
+required for a restore. Account passwords
 are stored as hashes; migrate the account database to retain accounts, or explicitly
 provision new accounts. Do not copy plaintext trial passwords into this document.
 
@@ -80,9 +82,11 @@ and [MySQL TLS configuration](https://learn.microsoft.com/en-us/azure/mysql/flex
    source, lockfiles, image digest, environment-variable names and operator guides.
 2. Provision an isolated Azure staging installation. Verify ingress, TLS, storage
    ownership, migrations and outbound provider access using synthetic data.
-3. If retaining trial data, arrange a short write/analysis pause. Take consistent
-   backups of **all** account/business schemas and the application workspace;
-   restore both to staging. A Docker image alone does not contain this data.
+3. For a fresh pilot, provision new accounts, seed the agreed synthetic lab
+   capabilities and upload a bundled sample PDF to staging. For a restore, use
+   a consistent backup of **all** account/business schemas and their matching
+   application workspace. If a source installation is still live, pause writes
+   and analysis while taking that backup.
 4. Test two independent lab logins, maintainer switching, upload/extract/review,
    capability edit/delete, matching, clarification/history and PDF/JSON download.
    Try one short and one longer text PDF. Restart and verify persistence.

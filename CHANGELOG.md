@@ -7,6 +7,13 @@ the deployed commit and environment. Do not include credentials or private accou
 
 ## Unreleased
 
+### Operator handoff
+
+- Reapplying a synthetic capability profile with `--merge-existing` skips the
+  database write when the lab already has every entry.
+- On installations without the example PDFs, the maintainer's example-import
+  endpoints return an upload prompt and HTTP 404.
+
 ### Reviewing a specification with the customer
 
 - **Open issues** groups identical wording shared by different tests on the
@@ -27,6 +34,9 @@ the deployed commit and environment. Do not include credentials or private accou
 - **Review history** identifies changes to the test's status, plan and note.
   **Test reviewed → Return test to review** reopens the test review with its
   existing plan and individual agreements intact.
+- Review history shows the current decision first. Customer clarifications lists
+  unanswered questions first, keeps replies with their questions, and offers
+  author, time and contact information under **Record details**.
 - A reviewer can record a customer's waiver, an agreed gap or a clarification
   for one finding. Recording and reopening an outcome now use a dialog with
   the save and cancel actions in its footer. The Handled list, reopening, reviewer history and saved

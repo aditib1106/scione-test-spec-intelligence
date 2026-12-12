@@ -1,9 +1,11 @@
 # Railway infrastructure
 
-This named partial manages `scione-web` and its existing `scione-web-volume`
-(500 MB, SFO), attached at `/data`. It also sets the Docker build, healthcheck,
-restart policy and single replica. Variables are explicitly unmanaged.
-Database services, source bindings and domains remain separately configured.
+This partial records the configuration of the retired `sweet-possibility` pilot:
+`scione-web` and its `scione-web-volume` (500 MB, SFO) mounted at `/data`,
+the Docker build, healthcheck, restart policy and single replica. For a new
+installation, reconcile the names, region and capacity with your own project
+before planning. Provision the database, secrets, source bindings and domains
+separately. See the [Railway setup guide](../docs/deployment/railway.md).
 
 Keep the data volume and its attachment declared. Omitting a service's existing
 volume attachment can propose a destructive detachment even when the plan says

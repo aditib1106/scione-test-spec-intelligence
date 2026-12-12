@@ -4,8 +4,9 @@ CMU Heinz Capstone: a lab-facing customer-specification archive and capability-g
 React, TypeScript and MUI provide the interface; FastAPI handles extraction, comparison,
 storage and PDF generation. Streamlit remains a legacy compatibility tool.
 
-See [CHANGELOG.md](CHANGELOG.md) for changes and release status. Entries under
-**Unreleased** have not been deployed; the hosted pilot can be on an earlier revision.
+The original Railway pilot has been retired. Use the local preview below for a
+walkthrough or [set up a new deployment](#deployment-and-handoff) on an operator-owned server.
+The [changelog](CHANGELOG.md) records release history.
 
 ## Quickstart: local preview with login
 
@@ -25,8 +26,8 @@ two accounts sharing the coatings lab, and an account for a separate materials l
 The coatings lab starts with synthetic development capabilities; the other lab starts
 empty. Their files and records are isolated.
 
-Fresh previews and deployment preparation use these usernames; passwords are generated
-independently and appear only in the corresponding private credentials file:
+These usernames apply to a **fresh local preview**. Its private credentials file
+contains the generated passwords.
 
 | Username | Role | Initial workspace |
 | --- | --- | --- |
@@ -88,9 +89,28 @@ Existing installations keep their accounts when restarted. The operator's
 password and lab records; it revokes existing sessions. Update the private login record
 after renaming. Renaming a local account does not rename its hosted counterpart.
 
-For hosted setup and handoff, see the [Railway deployment guide](docs/deployment/railway.md).
-The Docker entrypoint supports an authenticated pilot with **one replica and one worker**.
-A checkout or local preview does not mean a public deployment is already live.
+## Deployment and handoff
+
+From a clean checkout of the agreed release, build the image with
+`docker build -t scione-workspace:trial .`. It serves the React frontend and
+FastAPI backend together. Run one replica with the image's default entrypoint.
+The repository's Compose file starts only a local MySQL service.
+
+| Handoff item | What the operator needs |
+| --- | --- |
+| Server | A public HTTPS hostname and reverse proxy, private MySQL with permission to provision a schema per lab, and a persistent writable volume mounted at `/data`. See the [container settings and proxy requirements](docs/deployment/azure-handoff.md#current-application-contract). |
+| Model access | Select the provider and model explicitly and supply its API key as a server secret. The repository includes example settings. See [provider configuration](#developer-setup-and-model-configuration). |
+| First login | Provision fresh accounts with the `SCIONE_BOOTSTRAP_ACCOUNTS` secret. The [hosted account preparation](docs/deployment/railway.md#prepare-locally) generates a maintainer and four lab workspaces. For a non-Railway host, replace the Railway database URL reference with the server's private connection URL and set `SCIONE_PUBLIC_URL` to its HTTPS origin. |
+| Demo data | The image contains the shared reference catalog and synthetic capability profiles. The hosted preparation seeds the four labs with capabilities on first setup. Libraries start empty. Upload [CSP-EN-301](docs/samples/CSP-EN-301_demo_spec.pdf) from the checkout through the lab UI, then run extraction and matching once in the intended demo lab to prepare a saved report. |
+| Existing records | Restoring prior work requires an authorized backup of both the account/lab databases and their matching workspace files. Keep the developer's local workspace, real customer documents, and credentials private. |
+
+Use the [Railway guide](docs/deployment/railway.md) for a new Railway installation
+or the [Azure handoff plan](docs/deployment/azure-handoff.md) for client provisioning
+and acceptance. Before sharing access, test two separate lab logins, review a sample,
+export its PDF and restart the service to verify data persists. A teammate can
+deploy from the application release without running offline evaluations. If the
+checkout includes the separate `eval/` benchmark, its commands and dependencies
+are documented in `eval/README.md`.
 
 ## User workflow
 
@@ -107,14 +127,6 @@ A checkout or local preview does not mean a public deployment is already live.
 **Generate report** from source review starts the configured-model comparison. Browsing,
 expanding rows and changing filters never start inference. Progress shows elapsed time
 and, when available, a reference from previous completed runs.
-
-The current **Unreleased** follow-up keeps short library/report views compact, paginates
-specification families, and scrolls expanded comparisons within the detail panel.
-New capability additions appear newest first using separate server-recorded dates;
-older/imported entries keep their existing order when no creation date is known.
-Review history and summaries prefer the reviewer name captured when a decision was
-saved. Delayed saves cannot replace a newer manual record, and conflicts retain drafts.
-These local changes preserve lab declarations and make no new AI accuracy claim.
 
 Monitoring is an operational view, not a model evaluation. New records measure handler
 operation wall time; historical extraction records may contain only summed provider time,
@@ -278,7 +290,7 @@ credit and valid JSON do not establish accuracy or guarantee zero cost. A provid
 may finish and bill an accepted request after the browser closes or local waiting
 ends. Idle pages never call a model.
 
-The same GLM-5.3 baseline can also use Fireworks serverless inference. Set
+To use the same GLM-5.3 model family on Fireworks instead, set
 `MODEL_PROVIDER=fireworks`, `FIREWORKS_MODEL=accounts/fireworks/models/glm-5p3`,
 `FIREWORKS_REASONING_EFFORT=low`, `FIREWORKS_MAX_OUTPUT_TOKENS=12288` and
 `FIREWORKS_TIMEOUT_SECONDS=300`, with a private Fireworks key. This is an explicit
@@ -447,15 +459,22 @@ There are no sample-loading buttons in the user workflow.
 
 For the original MS-PNT-410 PDF, a separate fixed profile contains twelve fictional
 coatings services with intentional matches, range gaps and unknown declarations.
-In an accounts-enabled local workspace, an operator can add them to a test lab:
+For the default local preview, run this from the repository root after first
+sign-in setup. The explicit settings direct the initializer to that preview even
+if the shell or `.env` also contains a MySQL connection.
 
 ```bash
-.venv/bin/python scripts/initialize_lab.py --profile ms-pnt-410 --lab-user lab1 --merge-existing
+SCIONE_ENVIRONMENT=development SCIONE_AUTH_ENABLED=true \
+  SCIONE_WORKSPACE_DIR=local_data/trial-preview \
+  SCIONE_DATABASE_URL=sqlite:///local_data/trial-preview/auth.sqlite3 \
+  SCIONE_AUTH_DATABASE_URL=sqlite:///local_data/trial-preview/auth.sqlite3 \
+  uv run python scripts/initialize_lab.py --profile ms-pnt-410 --lab-user lab1 --merge-existing
 ```
 
 The command uses the configured workspace/database. `--merge-existing` appends missing
 capability IDs and preserves existing services, including CSP-EN-301 declarations and
-user edits. Nothing is seeded automatically or copied into another lab. The profile's
+user edits. Reapplying an already-present profile keeps the current lab revision.
+This optional profile is added only to the selected lab. The profile's
 capabilities and prices are synthetic, not client data or validated evaluation truth.
 
 Upload the team's readable PDFs when available under `docs/Generated Customer Spec/`,
@@ -512,27 +531,4 @@ method CSV `.csv.gz` and provenance manifest. The reviewed method-reference work
 Duplicate CSV/Excel sources, obsolete lab exports and generated corpus PDFs remain local.
 Only active prompts are packaged; historical runs retain their captured requests.
 Credentials, runtime data, backups, dependencies, builds and test output are ignored.
-Only approved synthetic demo PDFs are allowlisted; client reference/meeting PDFs remain local.
-
-## Deployment and handoff
-
-The [Railway deployment guide](docs/deployment/railway.md) covers the Docker application,
-managed MySQL, persistent application volume, HTTPS URL, server secrets and account
-provisioning. React and the API share one origin. Keep the pilot to **one replica and
-one worker**; durable jobs and multiworker leases are not implemented. A generated
-hosting URL is enough for a trial; a custom domain can be added later.
-
-The [Azure provisioning and handoff plan](docs/deployment/azure-handoff.md) lists
-client access, storage, MySQL, proxy/TLS and migration checks for a future move.
-It is a preparation checklist; the current release has not been Azure-validated.
-
-The tracked `.railway/railway.ts` describes the current `sweet-possibility` project and
-its existing 500 MB SFO web data volume. Adapt the project and actual volume settings
-before planning a different installation. Review the complete plan and any destructive
-warning; never detach an existing `/data` volume as a routine deployment update.
-
-A hosted installation still needs verified backups of both SQL and source/artifact files,
-restore checks, access review and client-owned hosting/model accounts for handoff.
-The browser never receives database URLs or provider keys. Local tests do not establish
-that public deployment is live or that corpus accuracy is validated. Personal student
-credits are not a required hosting dependency.
+The two source PDFs provided for walkthroughs are in `docs/samples/`.
