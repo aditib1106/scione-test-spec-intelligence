@@ -202,6 +202,13 @@ test("customer questions and manually recorded replies load on demand and preser
     ),
   ).toBeVisible();
   await expect(panel.getByText(/^Recorded by /)).toHaveCount(2);
+  await expect(panel.getByText(/^Recorded by /).first()).toBeHidden();
+  await panel.getByText("Record details", { exact: true }).click();
+  await expect(panel.getByText(/^Recorded by /).first()).toBeVisible();
+  await expect(
+    panel.getByText("Contact: Customer materials engineer").last(),
+  ).toBeVisible();
+  await panel.getByText("Record details", { exact: true }).click();
   const saved = (await (
     await request.get(
       `${path}/clarifications?${query(report, target.requirement_id)}`,
@@ -280,8 +287,17 @@ test("recording controls remain discoverable in a long conversation and focus th
         comparison_id: report.comparison_id,
         input_fingerprint: report.report_input_fingerprint,
         requirement_id: target.requirement_id,
-        version: 12,
-        events: questions,
+        version: 13,
+        events: [
+          ...questions,
+          {
+            ...questions[0],
+            event_id: randomUUID(),
+            event_kind: "customer_reply",
+            text: "We will provide the site map.",
+            version: 13,
+          },
+        ],
       },
     });
   });
@@ -313,10 +329,17 @@ test("recording controls remain discoverable in a long conversation and focus th
   await expect(
     content.getByRole("button", { name: "Record question", exact: true }),
   ).toBeInViewport();
-  await expect(content).toContainText(
-    "Log questions and replies from your email or phone conversations with the customer.",
-  );
+  await expect(content).toContainText("11 awaiting reply · 1 answered");
   await expect(dialog.getByRole("listitem")).toHaveCount(12);
+  await expect(dialog.getByRole("listitem").first()).toContainText(
+    questions[1].text,
+  );
+  await expect(dialog.getByRole("listitem").last()).toContainText(
+    questions[0].text,
+  );
+  await expect(dialog.getByRole("listitem").last()).toContainText(
+    "We will provide the site map.",
+  );
   await record.click();
   const form = dialog.getByRole("form", {
     name: "Record question",

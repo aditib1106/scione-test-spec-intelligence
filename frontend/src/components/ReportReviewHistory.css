@@ -1,27 +1,12 @@
-.review-history-current {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 3px 12px;
-  margin-bottom: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid #dce4ed;
-  color: #20364c;
-  font-size: 14px;
-  line-height: 1.5;
-}
-.review-history-current span {
-  color: #425c72;
-}
 .test-review-timeline {
-  margin: 8px 0 0 5px;
+  margin: 8px 0 0;
   padding: 0;
   list-style: none;
 }
 .test-review-timeline li {
   position: relative;
-  padding: 2px 0 14px 16px;
+  margin-inline-start: 6px;
+  padding: 2px 0 14px 14px;
   border-inline-start: 1px solid #d7e1ea;
   overflow-wrap: anywhere;
 }
@@ -44,10 +29,53 @@
   background: #476c9b;
   border-color: #476c9b;
 }
+.test-review-timeline li[aria-current="true"] {
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  border: 1px solid #d9e4ec;
+  border-radius: 8px;
+  background: #f4f8fa;
+}
+.test-review-timeline li[aria-current="true"]::before {
+  display: none;
+}
+.test-review-timeline li[aria-current="true"]:only-child {
+  margin-bottom: 0;
+}
+.test-review-current-label {
+  margin-bottom: 4px;
+  color: #435d71;
+  font-size: 12px;
+  font-weight: 600;
+}
+.test-review-event-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: baseline;
+}
 .test-review-event-title {
   font-size: 14px;
   font-weight: 650;
   line-height: 1.5;
+}
+.test-review-status {
+  color: #516272;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.test-review-step {
+  margin: 4px 0 0;
+  color: #223d50;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.test-review-step span {
+  margin-inline-end: 4px;
+  color: #516272;
+  font-size: 12px;
+  font-weight: 500;
 }
 .test-review-event-detail,
 .test-review-event-note {
@@ -57,12 +85,11 @@
   line-height: 1.5;
 }
 .test-review-event-note {
-  border-inline-start: 2px solid #dae3ec;
-  padding-inline-start: 8px;
+  margin-top: 6px;
   white-space: pre-wrap;
 }
 .test-review-event-meta {
-  margin-top: 3px;
+  margin-top: 6px;
   color: #566c80;
   font-size: 12px;
   line-height: 1.5;

@@ -118,7 +118,7 @@ test("saved review history is loaded on demand and explains who decided what wit
     panel
       .getByRole("listitem")
       .first()
-      .getByText("Next step · Ask the customer to clarify", { exact: true }),
+      .getByText("Next step Ask the customer to clarify", { exact: true }),
   ).toBeVisible();
   await expect(dialog.getByText(target.test_name, { exact: true })).toHaveCount(
     1,
@@ -214,11 +214,9 @@ test("test review changes distinguish reopening from a new plan or note", async 
   });
   const entries = history.getByRole("listitem");
   await expect(entries).toHaveCount(6);
-  await expect(
-    history.getByText("Reviewed · Plan to outsource this test", {
-      exact: true,
-    }),
-  ).toBeVisible();
+  await expect(entries.first()).toHaveAttribute("aria-current", "true");
+  await expect(entries.first()).toContainText("Current review");
+  await expect(entries.first()).toContainText("Plan to outsource this test");
   await expect(entries.nth(0)).toContainText("Marked test as reviewed");
   await expect(entries.nth(0)).toContainText(
     "Customer approved the partner quote.",

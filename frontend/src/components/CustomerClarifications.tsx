@@ -394,6 +394,19 @@ function ClarificationPanel({
     : threadEvents;
   const events = [...visibleEvents].sort((a, b) => a.version - b.version);
   const questions = events.filter((event) => event.event_kind === "question");
+  const repliesByQuestion = new Map<string, CustomerClarificationEvent[]>();
+  for (const event of events) {
+    if (event.event_kind !== "customer_reply") continue;
+    const replies = repliesByQuestion.get(event.question_id);
+    if (replies) replies.push(event);
+    else repliesByQuestion.set(event.question_id, [event]);
+  }
+  const conversations = questions.map((question) => ({
+    question,
+    replies: repliesByQuestion.get(question.event_id) ?? [],
+  }));
+  const awaiting = conversations.filter((entry) => entry.replies.length === 0);
+  const answered = conversations.filter((entry) => entry.replies.length > 0);
   const selectedQuestion = draft?.question_id
     ? questions.find((question) => question.event_id === draft.question_id)
     : null;
@@ -409,72 +422,28 @@ function ClarificationPanel({
         gap: 1.5,
       }}
     >
-      {questions.map((question) => (
-        <Box
-          component="li"
+      {[...awaiting, ...answered].map(({ question, replies }) => (
+        <QuestionCard
           key={question.event_id}
-          sx={{
-            p: 1.75,
-            border: "1px solid",
-            borderColor: "divider",
-            borderRadius: 2,
-            bgcolor: "#f8faff",
-            overflowWrap: "anywhere",
-          }}
-        >
-          <EventDetails
-            event={question}
-            showOrigin={!findingQuestion}
-            earlier={!sameAssessment(question, report)}
-            onView={
-              !findingQuestion &&
-              !draft &&
-              onViewCheck &&
-              linkedCheck(question, report, checks)
-                ? () => {
-                    pendingVisit.current = question;
-                    setExpanded(false);
-                  }
-                : undefined
-            }
-          />
-          {events
-            .filter(
-              (event) =>
-                event.event_kind === "customer_reply" &&
-                event.question_id === question.event_id,
-            )
-            .map((reply) => (
-              <Box
-                key={reply.event_id}
-                sx={{
-                  mt: 1.25,
-                  ml: { xs: 0, sm: 1 },
-                  p: 1.5,
-                  borderLeft: "3px solid #94b7a6",
-                  borderRadius: 1,
-                  bgcolor: "#edf6f1",
-                }}
-              >
-                <EventDetails
-                  event={reply}
-                  earlier={!sameAssessment(reply, report)}
-                />
-              </Box>
-            ))}
-          {!draft && (
-            <Button
-              size="small"
-              sx={{ mt: 0.75 }}
-              disabled={busy}
-              onClick={() => begin(question)}
-              id={`${panelId}-reply-${question.event_id}`}
-              aria-label={`Record reply to question ${question.version}`}
-            >
-              Record reply
-            </Button>
-          )}
-        </Box>
+          question={question}
+          replies={replies}
+          report={report}
+          showOrigin={!findingQuestion}
+          onView={
+            !findingQuestion &&
+            !draft &&
+            onViewCheck &&
+            linkedCheck(question, report, checks)
+              ? () => {
+                  pendingVisit.current = question;
+                  setExpanded(false);
+                }
+              : undefined
+          }
+          onReply={draft ? undefined : () => begin(question)}
+          replyButtonId={`${panelId}-reply-${question.event_id}`}
+          busy={busy}
+        />
       ))}
     </Box>
   );
@@ -552,17 +521,6 @@ function ClarificationPanel({
               <QuestionOrigin origin={questions[0].origin} />
             </Box>
           )}
-          {!findingQuestion && !draft && (
-            <Typography
-              variant="caption"
-              color="text.secondary"
-              display="block"
-              sx={{ mb: 1 }}
-            >
-              Log questions and replies from your email or phone conversations
-              with the customer.
-            </Typography>
-          )}
           {draft && (
             <Box
               component="form"
@@ -630,7 +588,7 @@ function ClarificationPanel({
                       : "Customer reply"
                   }
                   helperText={
-                    findingQuestion && draft.event_kind === "question"
+                    draft.event_kind === "question"
                       ? "Contact the customer separately."
                       : undefined
                   }
@@ -745,12 +703,17 @@ function ClarificationPanel({
                       }}
                     >
                       <Typography variant="body2" color="text.secondary">
-                        {questions.length} recorded{" "}
-                        {questions.length === 1 ? "question" : "questions"}
+                        {[
+                          awaiting.length > 0 &&
+                            `${awaiting.length} awaiting reply`,
+                          answered.length > 0 && `${answered.length} answered`,
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")}
                       </Typography>
                       <Button
                         size="small"
-                        variant="contained"
+                        variant="outlined"
                         disabled={busy || !thread}
                         id={`${panelId}-record`}
                         onClick={() => begin()}
@@ -909,51 +872,157 @@ function QuestionOrigin({
   );
 }
 
-function EventDetails({
-  event,
-  earlier,
+function QuestionCard({
+  question,
+  replies,
+  report,
+  showOrigin,
   onView,
-  showOrigin = true,
+  onReply,
+  replyButtonId,
+  busy,
 }: {
-  showOrigin?: boolean;
-  event: CustomerClarificationEvent;
-  earlier: boolean;
+  question: CustomerClarificationEvent;
+  replies: CustomerClarificationEvent[];
+  report: ComparisonData;
+  showOrigin: boolean;
   onView?: () => void;
+  onReply?: () => void;
+  replyButtonId: string;
+  busy: boolean;
 }) {
+  const answered = replies.length > 0;
   return (
-    <>
-      {event.event_kind === "question" ? (
-        showOrigin && <QuestionOrigin origin={event.origin} onView={onView} />
-      ) : (
-        <Typography variant="body2" fontWeight={650}>
-          Customer reply
-        </Typography>
-      )}
-      <Typography variant="body2" sx={{ mt: 0.25, whiteSpace: "pre-wrap" }}>
-        {event.text}
-      </Typography>
-      <Typography
-        variant="caption"
-        color="text.secondary"
-        display="block"
-        sx={{ mt: 0.5 }}
+    <Box
+      component="li"
+      sx={{
+        minWidth: 0,
+        p: { xs: 1.5, sm: 2 },
+        border: "1px solid",
+        borderColor: answered ? "divider" : "#cddcea",
+        borderRadius: 1.5,
+        bgcolor: "background.paper",
+        overflowWrap: "anywhere",
+      }}
+    >
+      <Stack
+        direction="row"
+        justifyContent="space-between"
+        alignItems="flex-start"
+        gap={1}
       >
-        Recorded by {event.actor_label || event.actor || "Lab user"}
-        {" · "}
-        <Box component="time" dateTime={event.created_at}>
-          {dateLabel(event.created_at)}
-        </Box>
+        {showOrigin && (
+          <QuestionOrigin origin={question.origin} onView={onView} />
+        )}
+        <Typography
+          component="span"
+          variant="caption"
+          sx={{
+            flexShrink: 0,
+            px: 0.9,
+            py: 0.15,
+            borderRadius: 1,
+            fontWeight: 650,
+            color: answered ? "#27644c" : "#77501e",
+            bgcolor: answered ? "#edf6f0" : "#fff3dc",
+          }}
+        >
+          {answered ? "Answered" : "Awaiting reply"}
+        </Typography>
+      </Stack>
+      <Typography
+        variant="body2"
+        sx={{ mt: 0.75, whiteSpace: "pre-wrap", fontWeight: 550 }}
+      >
+        {question.text}
       </Typography>
-      {event.contact && (
-        <Typography variant="caption" color="text.secondary" display="block">
-          Contact: {event.contact}
-        </Typography>
-      )}
-      {earlier && (
-        <Typography variant="caption" color="text.secondary" display="block">
-          From an earlier assessment of this source extraction.
-        </Typography>
-      )}
-    </>
+      {!sameAssessment(question, report) && <EarlierAssessmentNote />}
+      {replies.map((reply) => (
+        <Box
+          key={reply.event_id}
+          sx={{ mt: 1.25, pl: 1.25, borderLeft: "3px solid #97bbaa" }}
+        >
+          <Typography
+            component="div"
+            variant="caption"
+            sx={{ color: "#27644c", fontWeight: 650 }}
+          >
+            Customer reply
+          </Typography>
+          <Typography variant="body2" sx={{ whiteSpace: "pre-wrap" }}>
+            {reply.text}
+          </Typography>
+          {!sameAssessment(reply, report) && <EarlierAssessmentNote />}
+        </Box>
+      ))}
+      <Stack
+        direction="row"
+        alignItems="flex-start"
+        flexWrap="wrap"
+        justifyContent="space-between"
+        gap={1}
+        sx={{ mt: 1.25 }}
+      >
+        {onReply && (
+          <Button
+            size="small"
+            variant={answered ? "text" : "outlined"}
+            disabled={busy}
+            onClick={onReply}
+            id={replyButtonId}
+            aria-label={`${answered ? "Add another reply" : "Record reply"} to question ${question.version}`}
+          >
+            {answered ? "Add another reply" : "Record reply"}
+          </Button>
+        )}
+        <Box
+          component="details"
+          sx={{
+            minWidth: 0,
+            alignSelf: "center",
+            flex: "1 1 8rem",
+            color: "text.secondary",
+            typography: "caption",
+            "& summary": {
+              width: "fit-content",
+              marginLeft: "auto",
+              cursor: "pointer",
+              py: 0.5,
+            },
+            "&[open]": { flexBasis: "100%" },
+            "&[open] summary": { marginLeft: 0 },
+          }}
+        >
+          <summary>Record details</summary>
+          {[question, ...replies].map((event, index) => (
+            <Box key={event.event_id} sx={{ mt: 0.5 }}>
+              <strong>
+                {index === 0
+                  ? "Question"
+                  : replies.length > 1
+                    ? `Reply ${index}`
+                    : "Reply"}
+              </strong>
+              <Box>
+                Recorded by {event.actor_label || event.actor || "Lab user"}
+                {" · "}
+                <Box component="time" dateTime={event.created_at}>
+                  {dateLabel(event.created_at)}
+                </Box>
+              </Box>
+              {event.contact && <Box>Contact: {event.contact}</Box>}
+            </Box>
+          ))}
+        </Box>
+      </Stack>
+    </Box>
+  );
+}
+
+function EarlierAssessmentNote() {
+  return (
+    <Typography variant="caption" color="text.secondary" component="div">
+      From an earlier assessment of this source extraction.
+    </Typography>
   );
 }

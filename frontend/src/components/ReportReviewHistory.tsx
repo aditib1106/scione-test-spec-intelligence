@@ -92,6 +92,7 @@ function historyChange(event: HistoryEntry, previous?: HistoryEntry) {
       title = "Set next step";
     return {
       title,
+      statusInTitle: first && marked,
       step: first && event.decision === "keep" ? undefined : plan,
       status: first && marked ? undefined : status,
       note: event.note,
@@ -109,6 +110,7 @@ function historyChange(event: HistoryEntry, previous?: HistoryEntry) {
     title = event.note ? "Updated review note" : "Removed review note";
   return {
     title,
+    statusInTitle: statusChanged,
     step: planChanged ? plan : undefined,
     status: undefined,
     note: noteChanged ? event.note : undefined,
@@ -235,7 +237,6 @@ function HistoryPanel({ documentId, report, requirementId }: Props) {
       ),
     }));
   }, [events, loadedRevision, revision, requirementId]);
-  const latest = requirementId ? timeline[0]?.event : undefined;
   const pending =
     loading || (expanded && !error && loadedRevision !== revision);
   return (
@@ -344,7 +345,7 @@ function HistoryPanel({ documentId, report, requirementId }: Props) {
           dividers
           sx={{
             px: { xs: 2, sm: 3 },
-            py: 2.5,
+            py: 2,
             overscrollBehavior: "contain",
             borderColor: "#e9edf3",
           }}
@@ -406,20 +407,6 @@ function HistoryPanel({ documentId, report, requirementId }: Props) {
                 </Alert>
               ) : timeline.length ? (
                 <>
-                  {latest && (
-                    <div className="review-history-current">
-                      <strong>Current test review</strong>
-                      <span>
-                        {[
-                          statusLabels[latest.review_status],
-                          latest.decision !== "keep" &&
-                            decisionLabels[latest.decision],
-                        ]
-                          .filter(Boolean)
-                          .join(" · ") || "Recorded"}
-                      </span>
-                    </div>
-                  )}
                   <Typography variant="caption" color="text.secondary">
                     {timeline.length}{" "}
                     {timeline.length === 1 ? "update" : "updates"} · Newest
@@ -430,43 +417,80 @@ function HistoryPanel({ documentId, report, requirementId }: Props) {
                     aria-label="Saved assessment review entries"
                   >
                     {timeline.map(
-                      ({ event, title, step, status, note, clearedNote }) => (
-                        <li key={event.review_id}>
-                          {!requirementId && (
-                            <strong>
-                              {names.get(event.requirement_id) ?? "Saved test"}
-                            </strong>
-                          )}
-                          <div className="test-review-event-title">{title}</div>
-                          {status && (
-                            <div className="test-review-event-detail">
-                              Status · {status}
+                      (
+                        {
+                          event,
+                          title,
+                          statusInTitle,
+                          step,
+                          status,
+                          note,
+                          clearedNote,
+                        },
+                        index,
+                      ) => {
+                        const current = Boolean(requirementId) && index === 0;
+                        const stepLabel =
+                          step ??
+                          (current && event.decision !== "keep"
+                            ? decisionLabels[event.decision]
+                            : undefined);
+                        const statusLabel =
+                          status ??
+                          (current && !statusInTitle
+                            ? statusLabels[event.review_status]
+                            : undefined);
+                        return (
+                          <li
+                            key={event.review_id}
+                            aria-current={current ? "true" : undefined}
+                          >
+                            {current && (
+                              <div className="test-review-current-label">
+                                Current review
+                              </div>
+                            )}
+                            {!requirementId && (
+                              <strong>
+                                {names.get(event.requirement_id) ??
+                                  "Saved test"}
+                              </strong>
+                            )}
+                            <div className="test-review-event-heading">
+                              <span className="test-review-event-title">
+                                {title}
+                              </span>
+                              {statusLabel && (
+                                <span className="test-review-status">
+                                  {statusLabel}
+                                </span>
+                              )}
                             </div>
-                          )}
-                          {step && (
-                            <div className="test-review-event-detail">
-                              Next step · {step}
+                            {stepLabel && (
+                              <p className="test-review-step">
+                                <span>Next step</span> {stepLabel}
+                              </p>
+                            )}
+                            {note && (
+                              <p className="test-review-event-note">{note}</p>
+                            )}
+                            {clearedNote && (
+                              <p className="test-review-event-detail">
+                                Review note removed
+                              </p>
+                            )}
+                            <div className="test-review-event-meta">
+                              <span title={event.actor}>
+                                {reviewerLabel(event, session?.user)}
+                              </span>
+                              {" · "}
+                              <time dateTime={event.created_at}>
+                                {dateLabel(event.created_at)}
+                              </time>
                             </div>
-                          )}
-                          {note && (
-                            <p className="test-review-event-note">{note}</p>
-                          )}
-                          {clearedNote && (
-                            <p className="test-review-event-detail">
-                              Review note removed
-                            </p>
-                          )}
-                          <div className="test-review-event-meta">
-                            <span title={event.actor}>
-                              {reviewerLabel(event, session?.user)}
-                            </span>
-                            {" · "}
-                            <time dateTime={event.created_at}>
-                              {dateLabel(event.created_at)}
-                            </time>
-                          </div>
-                        </li>
-                      ),
+                          </li>
+                        );
+                      },
                     )}
                   </ol>
                 </>
