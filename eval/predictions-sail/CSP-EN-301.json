@@ -1,0 +1,2792 @@
+{
+ "schema_version": "0.1",
+ "document": {
+  "title": "Exterior Fascia Finish - Change Approval Rider",
+  "identifier": "CSP-EN-301",
+  "revision": "Issue A"
+ },
+ "requirements": [
+  {
+   "id": "req_001",
+   "original_test_name": "Cross-cut adhesion (grid-and-tape pull)",
+   "requested_methods": [
+    {
+     "code": "ISO 60038:2021",
+     "revision": null,
+     "role": "primary"
+    },
+    {
+     "code": "ASTM D1037-20",
+     "revision": null,
+     "role": null
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "We want a fine square scoring pattern made through the paint film, followed by the prescribed tape removal.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Repeat the check both before and after five cycles between -20 °C for two hours and 70 °C for two hours, with a 30-minute room-temperature recovery between transfers.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Submit two independently mixed topcoat lots. From each lot, coat nine flat 100 × 200 mm steel witnesses using the same e-coat, primer and basecoat as the nominated part; assign three to baseline checks, three to thermal cycling and three to dispute retention.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Mark a repeatable five-position map on each panel.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Actual metal temperature, not oven setting, is the cure reference: 20 minutes at 140 ± 3 °C.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Allow seven days at 23 ± 2 °C and 50 ± 5% RH before initial readings.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "If the ISO procedure is used, only class 0 or 1 is acceptable; if an ASTM route is approved, our team will issue the corresponding acceptance class before testing.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Any full flake lifting at a scored square, any cut-through to bare metal away from the intended score, or any site failing the approved adhesion rating is a lot failure.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "We are not declaring those two procedures interchangeable.",
+    "A North American supplier may request ASTM D1037-20 for the same paint-retention question, but must identify the cutting spacing, tape, scoring and rating scale before any results are compared.",
+    "Covered supply: Production-equivalent multilayer finish on mild-steel witness panels."
+   ],
+   "special_instructions": [
+    "Report panel-level scores, photos of the grids, all gloss readings and the complete temperature-cycle record. Do not conceal a failed panel inside a passing batch average.",
+    "Release requires written approval from Customer Materials Engineering.",
+    "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+   ],
+   "evidence": [
+    {
+     "page": 2,
+     "section": null,
+     "quote": "We want a fine square scoring pattern made through the paint film, followed by the prescribed tape removal. For this grid-and-pull assessment the receiving site should use ISO 60038:2021. A North American supplier may request ASTM D1037-20 for the same paint-retention question, but must identify the cutting spacing, tape, scoring and rating scale before any results are compared. We are not declaring those two procedures interchangeable."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Any full flake lifting at a scored square, any cut-through to bare metal away from the intended score, or any site failing the approved adhesion rating is a lot failure. If the ISO procedure is used, only class 0 or 1 is acceptable; if an ASTM route is approved, our team will issue the corresponding acceptance class before testing."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Repeat the check both before and after five cycles between -20 °C for two hours and 70 °C for two hours, with a 30-minute room-temperature recovery between transfers."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Submit two independently mixed topcoat lots. From each lot, coat nine flat 100 × 200 mm steel witnesses using the same e-coat, primer and basecoat as the nominated part; assign three to baseline checks, three to thermal cycling and three to dispute retention."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Mark a repeatable five-position map on each panel."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Covered supply               Production-equivalent multilayer finish on mild-steel witness panels"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Actual metal temperature, not oven setting, is the cure reference: 20 minutes at 140 ± 3 °C. Allow seven days at 23 ± 2 °C and 50 ± 5% RH before initial readings."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Report panel-level scores, photos of the grids, all gloss readings and the complete temperature-cycle record. Do not conceal a failed panel inside a passing batch average. Release requires written approval from Customer Materials Engineering."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For this grid-and-pull assessment the receiving site should use ISO 60038:2021."
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_001_claim_1",
+     "parameter_id": "adhesion_class",
+     "label": "Adhesion Class",
+     "kind": "criterion",
+     "stage": "general",
+     "operator": "one_of",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [
+      "0",
+      "1"
+     ],
+     "unit": null,
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "If the ISO procedure is used, only class 0 or 1 is acceptable",
+     "source_context": "If the ISO procedure is used; before and after cycles",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": "ISO 60038:2021",
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_2",
+     "parameter_id": "lot_failure_trigger",
+     "label": "Lot Failure Trigger",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Any full flake lifting at a scored square, any cut-through to bare metal away from the intended score, or any site failing the approved adhesion rating is a lot failure.",
+     "availability": "supported",
+     "raw_text": "Any full flake lifting at a scored square, any cut-through to bare metal away from the intended score, or any site failing the approved adhesion rating is a lot failure.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_3",
+     "parameter_id": "method_equivalence",
+     "label": "Method Equivalence",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "We are not declaring those two procedures interchangeable.",
+     "availability": "supported",
+     "raw_text": "We are not declaring those two procedures interchangeable.",
+     "source_context": "ISO 60038:2021 versus ASTM D1037-20",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_4",
+     "parameter_id": "cycles",
+     "label": "Cycles",
+     "kind": "condition",
+     "stage": "exposure",
+     "operator": "=",
+     "value": "5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "cycles",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Repeat the check both before and after five cycles between -20 °C for two hours and 70 °C for two hours, with a 30-minute room-temperature recovery between transfers.",
+     "source_context": "before and after five cycles",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_5",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "thermal_cycle",
+     "operator": "=",
+     "value": "-20",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "five cycles between -20 °C for two hours and 70 °C for two hours",
+     "source_context": "cold step of each cycle",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": 1
+    },
+    {
+     "id": "req_001_claim_6",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "thermal_cycle",
+     "operator": "=",
+     "value": "2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "h",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "five cycles between -20 °C for two hours and 70 °C for two hours",
+     "source_context": "at -20 °C",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": 1
+    },
+    {
+     "id": "req_001_claim_7",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "thermal_cycle",
+     "operator": "=",
+     "value": "70",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "five cycles between -20 °C for two hours and 70 °C for two hours",
+     "source_context": "hot step of each cycle",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": 2
+    },
+    {
+     "id": "req_001_claim_8",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "thermal_cycle",
+     "operator": "=",
+     "value": "2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "h",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "five cycles between -20 °C for two hours and 70 °C for two hours",
+     "source_context": "at 70 °C",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": 2
+    },
+    {
+     "id": "req_001_claim_9",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "cycle_recovery",
+     "operator": "=",
+     "value": "30",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "min",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "with a 30-minute room-temperature recovery between transfers.",
+     "source_context": "between transfers",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_10",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "lots",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Submit two independently mixed topcoat lots.",
+     "source_context": "independently mixed topcoat lots",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_11",
+     "parameter_id": "panel_count",
+     "label": "Panel Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "9",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "panels",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "From each lot, coat nine flat 100 × 200 mm steel witnesses",
+     "source_context": "From each lot",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_12",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "steel witnesses",
+     "availability": "supported",
+     "raw_text": "coat nine flat 100 × 200 mm steel witnesses using the same e-coat, primer and basecoat as the nominated part",
+     "source_context": "using the same e-coat, primer and basecoat as the nominated part",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_13",
+     "parameter_id": "panel_shape",
+     "label": "Panel Shape",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "flat",
+     "availability": "supported",
+     "raw_text": "coat nine flat 100 × 200 mm steel witnesses",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_14",
+     "parameter_id": "panel_dimensions",
+     "label": "Panel Dimensions",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "100 × 200 mm",
+     "availability": "supported",
+     "raw_text": "coat nine flat 100 × 200 mm steel witnesses",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_15",
+     "parameter_id": "panel_count",
+     "label": "Panel Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "panels",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "assign three to baseline checks, three to thermal cycling and three to dispute retention.",
+     "source_context": "to baseline checks, from each lot",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_16",
+     "parameter_id": "panel_count",
+     "label": "Panel Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "panels",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "assign three to baseline checks, three to thermal cycling and three to dispute retention.",
+     "source_context": "to thermal cycling, from each lot",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_17",
+     "parameter_id": "panel_count",
+     "label": "Panel Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "panels",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "assign three to baseline checks, three to thermal cycling and three to dispute retention.",
+     "source_context": "to dispute retention, from each lot",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_18",
+     "parameter_id": "measurement_locations",
+     "label": "Measurement Locations",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "positions",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Mark a repeatable five-position map on each panel.",
+     "source_context": "on each panel; repeatable map",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_19",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "curing",
+     "operator": "=",
+     "value": "140",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "3",
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Actual metal temperature, not oven setting, is the cure reference: 20 minutes at 140 ± 3 °C.",
+     "source_context": "actual metal temperature, not oven setting",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_20",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "curing",
+     "operator": "=",
+     "value": "20",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "min",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "20 minutes at 140 ± 3 °C.",
+     "source_context": "cure at actual metal temperature",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_21",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "7",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "days",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Allow seven days at 23 ± 2 °C and 50 ± 5% RH before initial readings.",
+     "source_context": "before initial readings",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_22",
+     "parameter_id": "air_temperature",
+     "label": "Air Temperature",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "23",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Allow seven days at 23 ± 2 °C and 50 ± 5% RH before initial readings.",
+     "source_context": "conditioning before initial readings",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_23",
+     "parameter_id": "relative_humidity",
+     "label": "Relative Humidity",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "50",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "5",
+     "values": [],
+     "unit": "%",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Allow seven days at 23 ± 2 °C and 50 ± 5% RH before initial readings.",
+     "source_context": "conditioning before initial readings",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_24",
+     "parameter_id": "reporting_package",
+     "label": "Reporting Package",
+     "kind": "reporting",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "panel-level scores, photos of the grids, all gloss readings and the complete temperature-cycle record",
+     "availability": "supported",
+     "raw_text": "Report panel-level scores, photos of the grids, all gloss readings and the complete temperature-cycle record.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_25",
+     "parameter_id": "reporting_prohibition",
+     "label": "Reporting Prohibition",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Do not conceal a failed panel inside a passing batch average.",
+     "availability": "supported",
+     "raw_text": "Do not conceal a failed panel inside a passing batch average.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_26",
+     "parameter_id": "release_approval",
+     "label": "Release Approval",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Release requires written approval from Customer Materials Engineering.",
+     "availability": "supported",
+     "raw_text": "Release requires written approval from Customer Materials Engineering.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_27",
+     "parameter_id": "raw_observation_retention",
+     "label": "Raw Observation Retention",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "the supplier must retain the recorded raw observations and submit any proposed deviations before testing",
+     "availability": "supported",
+     "raw_text": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+     "source_context": "For release review",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  },
+  {
+   "id": "req_002",
+   "original_test_name": "60° specular gloss at five marked locations",
+   "requested_methods": [
+    {
+     "code": "ASTM D1627-16",
+     "revision": null,
+     "role": "primary"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "Record the 60° specular-gloss reading using ASTM D1627-16 at five marked locations.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Repeat the check both before and after five cycles between -20 °C for two hours and 70 °C for two hours, with a 30-minute room-temperature recovery between transfers.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Submit two independently mixed topcoat lots. From each lot, coat nine flat 100 × 200 mm steel witnesses using the same e-coat, primer and basecoat as the nominated part; assign three to baseline checks, three to thermal cycling and three to dispute retention.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Mark a repeatable five-position map on each panel.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Actual metal temperature, not oven setting, is the cure reference: 20 minutes at 140 ± 3 °C.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Allow seven days at 23 ± 2 °C and 50 ± 5% RH before initial readings.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "The arithmetic mean must be 82-92 GU as delivered; after cycling, each location must retain at least 90% of its own original value.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "Covered supply: Production-equivalent multilayer finish on mild-steel witness panels."
+   ],
+   "special_instructions": [
+    "Report panel-level scores, photos of the grids, all gloss readings and the complete temperature-cycle record. Do not conceal a failed panel inside a passing batch average.",
+    "Release requires written approval from Customer Materials Engineering.",
+    "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+   ],
+   "evidence": [
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Record the 60° specular-gloss reading using ASTM D1627-16 at five marked locations. The arithmetic mean must be 82-92 GU as delivered; after cycling, each location must retain at least 90% of its own original value."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Repeat the check both before and after five cycles between -20 °C for two hours and 70 °C for two hours, with a 30-minute room-temperature recovery between transfers."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Submit two independently mixed topcoat lots. From each lot, coat nine flat 100 × 200 mm steel witnesses using the same e-coat, primer and basecoat as the nominated part; assign three to baseline checks, three to thermal cycling and three to dispute retention."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Mark a repeatable five-position map on each panel."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Covered supply               Production-equivalent multilayer finish on mild-steel witness panels"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Actual metal temperature, not oven setting, is the cure reference: 20 minutes at 140 ± 3 °C. Allow seven days at 23 ± 2 °C and 50 ± 5% RH before initial readings."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Report panel-level scores, photos of the grids, all gloss readings and the complete temperature-cycle record. Do not conceal a failed panel inside a passing batch average. Release requires written approval from Customer Materials Engineering."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Record the 60° specular-gloss reading using ASTM D1627-16 at five marked locations."
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_002_claim_1",
+     "parameter_id": "measurement_angle",
+     "label": "Measurement Angle",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "60",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "°",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Record the 60° specular-gloss reading using ASTM D1627-16 at five marked locations.",
+     "source_context": "specular-gloss reading",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_2",
+     "parameter_id": "measurement_locations",
+     "label": "Measurement Locations",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "locations",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Record the 60° specular-gloss reading using ASTM D1627-16 at five marked locations.",
+     "source_context": "marked locations",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_3",
+     "parameter_id": "gloss",
+     "label": "Gloss",
+     "kind": "criterion",
+     "stage": "initial",
+     "operator": "range",
+     "value": null,
+     "minimum": "82",
+     "maximum": "92",
+     "tolerance": null,
+     "values": [],
+     "unit": "GU",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "The arithmetic mean must be 82-92 GU as delivered;",
+     "source_context": "arithmetic mean; as delivered",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_4",
+     "parameter_id": "gloss_retention",
+     "label": "Gloss Retention",
+     "kind": "criterion",
+     "stage": "after_cycle",
+     "operator": ">=",
+     "value": "90",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "%",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "after cycling, each location must retain at least 90% of its own original value.",
+     "source_context": "each location; of its own original value",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_5",
+     "parameter_id": "cycles",
+     "label": "Cycles",
+     "kind": "condition",
+     "stage": "exposure",
+     "operator": "=",
+     "value": "5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "cycles",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Repeat the check both before and after five cycles between -20 °C for two hours and 70 °C for two hours, with a 30-minute room-temperature recovery between transfers.",
+     "source_context": "before and after five cycles",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_6",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "thermal_cycle",
+     "operator": "=",
+     "value": "-20",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "five cycles between -20 °C for two hours and 70 °C for two hours",
+     "source_context": "cold step of each cycle",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": 1
+    },
+    {
+     "id": "req_002_claim_7",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "thermal_cycle",
+     "operator": "=",
+     "value": "2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "h",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "five cycles between -20 °C for two hours and 70 °C for two hours",
+     "source_context": "at -20 °C",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": 1
+    },
+    {
+     "id": "req_002_claim_8",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "thermal_cycle",
+     "operator": "=",
+     "value": "70",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "five cycles between -20 °C for two hours and 70 °C for two hours",
+     "source_context": "hot step of each cycle",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": 2
+    },
+    {
+     "id": "req_002_claim_9",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "thermal_cycle",
+     "operator": "=",
+     "value": "2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "h",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "five cycles between -20 °C for two hours and 70 °C for two hours",
+     "source_context": "at 70 °C",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": 2
+    },
+    {
+     "id": "req_002_claim_10",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "cycle_recovery",
+     "operator": "=",
+     "value": "30",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "min",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "with a 30-minute room-temperature recovery between transfers.",
+     "source_context": "between transfers",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_11",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "lots",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Submit two independently mixed topcoat lots.",
+     "source_context": "independently mixed topcoat lots",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_12",
+     "parameter_id": "panel_count",
+     "label": "Panel Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "9",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "panels",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "From each lot, coat nine flat 100 × 200 mm steel witnesses",
+     "source_context": "From each lot",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_13",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "steel witnesses",
+     "availability": "supported",
+     "raw_text": "coat nine flat 100 × 200 mm steel witnesses using the same e-coat, primer and basecoat as the nominated part",
+     "source_context": "using the same e-coat, primer and basecoat as the nominated part",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_14",
+     "parameter_id": "panel_shape",
+     "label": "Panel Shape",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "flat",
+     "availability": "supported",
+     "raw_text": "coat nine flat 100 × 200 mm steel witnesses",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_15",
+     "parameter_id": "panel_dimensions",
+     "label": "Panel Dimensions",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "100 × 200 mm",
+     "availability": "supported",
+     "raw_text": "coat nine flat 100 × 200 mm steel witnesses",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_16",
+     "parameter_id": "panel_count",
+     "label": "Panel Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "panels",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "assign three to baseline checks, three to thermal cycling and three to dispute retention.",
+     "source_context": "to baseline checks, from each lot",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_17",
+     "parameter_id": "panel_count",
+     "label": "Panel Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "panels",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "assign three to baseline checks, three to thermal cycling and three to dispute retention.",
+     "source_context": "to thermal cycling, from each lot",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_18",
+     "parameter_id": "panel_count",
+     "label": "Panel Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "panels",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "assign three to baseline checks, three to thermal cycling and three to dispute retention.",
+     "source_context": "to dispute retention, from each lot",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_19",
+     "parameter_id": "measurement_locations",
+     "label": "Measurement Locations",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "positions",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Mark a repeatable five-position map on each panel.",
+     "source_context": "on each panel; repeatable map",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_20",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "curing",
+     "operator": "=",
+     "value": "140",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "3",
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Actual metal temperature, not oven setting, is the cure reference: 20 minutes at 140 ± 3 °C.",
+     "source_context": "actual metal temperature, not oven setting",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_21",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "curing",
+     "operator": "=",
+     "value": "20",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "min",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "20 minutes at 140 ± 3 °C.",
+     "source_context": "cure at actual metal temperature",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_22",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "7",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "days",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Allow seven days at 23 ± 2 °C and 50 ± 5% RH before initial readings.",
+     "source_context": "before initial readings",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_23",
+     "parameter_id": "air_temperature",
+     "label": "Air Temperature",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "23",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Allow seven days at 23 ± 2 °C and 50 ± 5% RH before initial readings.",
+     "source_context": "conditioning before initial readings",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_24",
+     "parameter_id": "relative_humidity",
+     "label": "Relative Humidity",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "50",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "5",
+     "values": [],
+     "unit": "%",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Allow seven days at 23 ± 2 °C and 50 ± 5% RH before initial readings.",
+     "source_context": "conditioning before initial readings",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_25",
+     "parameter_id": "reporting_package",
+     "label": "Reporting Package",
+     "kind": "reporting",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "panel-level scores, photos of the grids, all gloss readings and the complete temperature-cycle record",
+     "availability": "supported",
+     "raw_text": "Report panel-level scores, photos of the grids, all gloss readings and the complete temperature-cycle record.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_26",
+     "parameter_id": "reporting_prohibition",
+     "label": "Reporting Prohibition",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Do not conceal a failed panel inside a passing batch average.",
+     "availability": "supported",
+     "raw_text": "Do not conceal a failed panel inside a passing batch average.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_27",
+     "parameter_id": "release_approval",
+     "label": "Release Approval",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Release requires written approval from Customer Materials Engineering.",
+     "availability": "supported",
+     "raw_text": "Release requires written approval from Customer Materials Engineering.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_28",
+     "parameter_id": "raw_observation_retention",
+     "label": "Raw Observation Retention",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "the supplier must retain the recorded raw observations and submit any proposed deviations before testing",
+     "availability": "supported",
+     "raw_text": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+     "source_context": "For release review",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  },
+  {
+   "id": "req_003",
+   "original_test_name": "Colour difference versus untouched master panel",
+   "requested_methods": [
+    {
+     "code": "ISO 60570:2025",
+     "revision": null,
+     "role": "primary"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "Separately, compare the same panel with an untouched master under D65 lighting: the overall colour difference, calculated from measured L*, a* and b*, may not exceed 1.0.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Submit two independently mixed topcoat lots. From each lot, coat nine flat 100 × 200 mm steel witnesses using the same e-coat, primer and basecoat as the nominated part; assign three to baseline checks, three to thermal cycling and three to dispute retention.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Mark a repeatable five-position map on each panel.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Actual metal temperature, not oven setting, is the cure reference: 20 minutes at 140 ± 3 °C.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Allow seven days at 23 ± 2 °C and 50 ± 5% RH before initial readings.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "the overall colour difference, calculated from measured L*, a* and b*, may not exceed 1.0",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "Measure colour difference by ISO 60570:2025 (COR-11) on the OEM steel finish; the master comparison and limit are buyer-specified.",
+    "Covered supply: Production-equivalent multilayer finish on mild-steel witness panels."
+   ],
+   "special_instructions": [
+    "Report panel-level scores, photos of the grids, all gloss readings and the complete temperature-cycle record. Do not conceal a failed panel inside a passing batch average.",
+    "Release requires written approval from Customer Materials Engineering.",
+    "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+   ],
+   "evidence": [
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Separately, compare the same panel with an untouched master under D65 lighting: the overall colour difference, calculated from measured L*, a* and b*, may not exceed 1.0. Measure colour difference by ISO 60570:2025 (COR-11) on the OEM steel finish; the master comparison and limit are buyer-specified."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Submit two independently mixed topcoat lots. From each lot, coat nine flat 100 × 200 mm steel witnesses using the same e-coat, primer and basecoat as the nominated part; assign three to baseline checks, three to thermal cycling and three to dispute retention."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Mark a repeatable five-position map on each panel."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Covered supply               Production-equivalent multilayer finish on mild-steel witness panels"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Actual metal temperature, not oven setting, is the cure reference: 20 minutes at 140 ± 3 °C. Allow seven days at 23 ± 2 °C and 50 ± 5% RH before initial readings."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Report panel-level scores, photos of the grids, all gloss readings and the complete temperature-cycle record. Do not conceal a failed panel inside a passing batch average. Release requires written approval from Customer Materials Engineering."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Measure colour difference by ISO 60570:2025 (COR-11) on the OEM steel finish; the master comparison and limit are buyer-specified."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Master-panel colour drift                            ΔE*ab <=1.0"
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_003_claim_1",
+     "parameter_id": "illuminant",
+     "label": "Illuminant",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "D65",
+     "availability": "supported",
+     "raw_text": "compare the same panel with an untouched master under D65 lighting",
+     "source_context": "lighting for master comparison",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_2",
+     "parameter_id": "reference_panel",
+     "label": "Reference Panel",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "untouched master",
+     "availability": "supported",
+     "raw_text": "compare the same panel with an untouched master under D65 lighting",
+     "source_context": "the same panel compared with master",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_3",
+     "parameter_id": "color_difference",
+     "label": "Color Difference",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": "<=",
+     "value": "1.0",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "the overall colour difference, calculated from measured L*, a* and b*, may not exceed 1.0.",
+     "source_context": "calculated from measured L*, a* and b*; buyer-specified limit",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_4",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "lots",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Submit two independently mixed topcoat lots.",
+     "source_context": "independently mixed topcoat lots",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_5",
+     "parameter_id": "panel_count",
+     "label": "Panel Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "9",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "panels",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "From each lot, coat nine flat 100 × 200 mm steel witnesses",
+     "source_context": "From each lot",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_6",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "steel witnesses",
+     "availability": "supported",
+     "raw_text": "coat nine flat 100 × 200 mm steel witnesses using the same e-coat, primer and basecoat as the nominated part",
+     "source_context": "using the same e-coat, primer and basecoat as the nominated part",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_7",
+     "parameter_id": "panel_shape",
+     "label": "Panel Shape",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "flat",
+     "availability": "supported",
+     "raw_text": "coat nine flat 100 × 200 mm steel witnesses",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_8",
+     "parameter_id": "panel_dimensions",
+     "label": "Panel Dimensions",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "100 × 200 mm",
+     "availability": "supported",
+     "raw_text": "coat nine flat 100 × 200 mm steel witnesses",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_9",
+     "parameter_id": "panel_count",
+     "label": "Panel Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "panels",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "assign three to baseline checks, three to thermal cycling and three to dispute retention.",
+     "source_context": "to baseline checks, from each lot",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_10",
+     "parameter_id": "panel_count",
+     "label": "Panel Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "panels",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "assign three to baseline checks, three to thermal cycling and three to dispute retention.",
+     "source_context": "to thermal cycling, from each lot",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_11",
+     "parameter_id": "panel_count",
+     "label": "Panel Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "panels",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "assign three to baseline checks, three to thermal cycling and three to dispute retention.",
+     "source_context": "to dispute retention, from each lot",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_12",
+     "parameter_id": "measurement_locations",
+     "label": "Measurement Locations",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "positions",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Mark a repeatable five-position map on each panel.",
+     "source_context": "on each panel; repeatable map",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_13",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "curing",
+     "operator": "=",
+     "value": "140",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "3",
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Actual metal temperature, not oven setting, is the cure reference: 20 minutes at 140 ± 3 °C.",
+     "source_context": "actual metal temperature, not oven setting",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_14",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "curing",
+     "operator": "=",
+     "value": "20",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "min",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "20 minutes at 140 ± 3 °C.",
+     "source_context": "cure at actual metal temperature",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_15",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "7",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "days",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Allow seven days at 23 ± 2 °C and 50 ± 5% RH before initial readings.",
+     "source_context": "before initial readings",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_16",
+     "parameter_id": "air_temperature",
+     "label": "Air Temperature",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "23",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Allow seven days at 23 ± 2 °C and 50 ± 5% RH before initial readings.",
+     "source_context": "conditioning before initial readings",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_17",
+     "parameter_id": "relative_humidity",
+     "label": "Relative Humidity",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "50",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "5",
+     "values": [],
+     "unit": "%",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Allow seven days at 23 ± 2 °C and 50 ± 5% RH before initial readings.",
+     "source_context": "conditioning before initial readings",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_18",
+     "parameter_id": "reporting_package",
+     "label": "Reporting Package",
+     "kind": "reporting",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "panel-level scores, photos of the grids, all gloss readings and the complete temperature-cycle record",
+     "availability": "supported",
+     "raw_text": "Report panel-level scores, photos of the grids, all gloss readings and the complete temperature-cycle record.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_19",
+     "parameter_id": "reporting_prohibition",
+     "label": "Reporting Prohibition",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Do not conceal a failed panel inside a passing batch average.",
+     "availability": "supported",
+     "raw_text": "Do not conceal a failed panel inside a passing batch average.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_20",
+     "parameter_id": "release_approval",
+     "label": "Release Approval",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Release requires written approval from Customer Materials Engineering.",
+     "availability": "supported",
+     "raw_text": "Release requires written approval from Customer Materials Engineering.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_21",
+     "parameter_id": "raw_observation_retention",
+     "label": "Raw Observation Retention",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "the supplier must retain the recorded raw observations and submit any proposed deviations before testing",
+     "availability": "supported",
+     "raw_text": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+     "source_context": "For release review",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  },
+  {
+   "id": "req_004",
+   "original_test_name": "Dry film thickness (total build and separate topcoat thickness)",
+   "requested_methods": [
+    {
+     "code": "ISO 60152:2025",
+     "revision": null,
+     "role": "primary"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "Record total dry film build and the separate topcoat thickness; the latter must be between 42 and 55 µm on every panel.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Submit two independently mixed topcoat lots. From each lot, coat nine flat 100 × 200 mm steel witnesses using the same e-coat, primer and basecoat as the nominated part; assign three to baseline checks, three to thermal cycling and three to dispute retention.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Mark a repeatable five-position map on each panel.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Actual metal temperature, not oven setting, is the cure reference: 20 minutes at 140 ± 3 °C.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Allow seven days at 23 ± 2 °C and 50 ± 5% RH before initial readings.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "the latter must be between 42 and 55 µm on every panel",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "Covered supply: Production-equivalent multilayer finish on mild-steel witness panels."
+   ],
+   "special_instructions": [
+    "Report panel-level scores, photos of the grids, all gloss readings and the complete temperature-cycle record. Do not conceal a failed panel inside a passing batch average.",
+    "Release requires written approval from Customer Materials Engineering.",
+    "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+   ],
+   "evidence": [
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Record total dry film build and the separate topcoat thickness; the latter must be between 42 and 55 µm on every panel."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "COR-04 Dry film thickness: ISO 60152:2025 on OEM steel finish."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Submit two independently mixed topcoat lots. From each lot, coat nine flat 100 × 200 mm steel witnesses using the same e-coat, primer and basecoat as the nominated part; assign three to baseline checks, three to thermal cycling and three to dispute retention."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Mark a repeatable five-position map on each panel."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Covered supply               Production-equivalent multilayer finish on mild-steel witness panels"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Actual metal temperature, not oven setting, is the cure reference: 20 minutes at 140 ± 3 °C. Allow seven days at 23 ± 2 °C and 50 ± 5% RH before initial readings."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Report panel-level scores, photos of the grids, all gloss readings and the complete temperature-cycle record. Do not conceal a failed panel inside a passing batch average. Release requires written approval from Customer Materials Engineering."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "COR-04 Dry film thickness: ISO 60152:2025 on OEM steel finish."
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_004_claim_1",
+     "parameter_id": "film_thickness",
+     "label": "Film Thickness",
+     "kind": "reporting",
+     "stage": "measurement",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "total dry film build",
+     "availability": "supported",
+     "raw_text": "Record total dry film build and the separate topcoat thickness;",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_004_claim_2",
+     "parameter_id": "topcoat_thickness",
+     "label": "Topcoat Thickness",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": "range",
+     "value": null,
+     "minimum": "42",
+     "maximum": "55",
+     "tolerance": null,
+     "values": [],
+     "unit": "µm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "the latter must be between 42 and 55 µm on every panel.",
+     "source_context": "separate topcoat thickness; on every panel",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_004_claim_3",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "lots",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Submit two independently mixed topcoat lots.",
+     "source_context": "independently mixed topcoat lots",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_004_claim_4",
+     "parameter_id": "panel_count",
+     "label": "Panel Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "9",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "panels",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "From each lot, coat nine flat 100 × 200 mm steel witnesses",
+     "source_context": "From each lot",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_004_claim_5",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "steel witnesses",
+     "availability": "supported",
+     "raw_text": "coat nine flat 100 × 200 mm steel witnesses using the same e-coat, primer and basecoat as the nominated part",
+     "source_context": "using the same e-coat, primer and basecoat as the nominated part",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_004_claim_6",
+     "parameter_id": "panel_shape",
+     "label": "Panel Shape",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "flat",
+     "availability": "supported",
+     "raw_text": "coat nine flat 100 × 200 mm steel witnesses",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_004_claim_7",
+     "parameter_id": "panel_dimensions",
+     "label": "Panel Dimensions",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "100 × 200 mm",
+     "availability": "supported",
+     "raw_text": "coat nine flat 100 × 200 mm steel witnesses",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_004_claim_8",
+     "parameter_id": "panel_count",
+     "label": "Panel Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "panels",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "assign three to baseline checks, three to thermal cycling and three to dispute retention.",
+     "source_context": "to baseline checks, from each lot",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_004_claim_9",
+     "parameter_id": "panel_count",
+     "label": "Panel Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "panels",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "assign three to baseline checks, three to thermal cycling and three to dispute retention.",
+     "source_context": "to thermal cycling, from each lot",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_004_claim_10",
+     "parameter_id": "panel_count",
+     "label": "Panel Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "panels",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "assign three to baseline checks, three to thermal cycling and three to dispute retention.",
+     "source_context": "to dispute retention, from each lot",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_004_claim_11",
+     "parameter_id": "measurement_locations",
+     "label": "Measurement Locations",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "positions",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Mark a repeatable five-position map on each panel.",
+     "source_context": "on each panel; repeatable map",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_004_claim_12",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "curing",
+     "operator": "=",
+     "value": "140",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "3",
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Actual metal temperature, not oven setting, is the cure reference: 20 minutes at 140 ± 3 °C.",
+     "source_context": "actual metal temperature, not oven setting",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_004_claim_13",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "curing",
+     "operator": "=",
+     "value": "20",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "min",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "20 minutes at 140 ± 3 °C.",
+     "source_context": "cure at actual metal temperature",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_004_claim_14",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "7",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "days",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Allow seven days at 23 ± 2 °C and 50 ± 5% RH before initial readings.",
+     "source_context": "before initial readings",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_004_claim_15",
+     "parameter_id": "air_temperature",
+     "label": "Air Temperature",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "23",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Allow seven days at 23 ± 2 °C and 50 ± 5% RH before initial readings.",
+     "source_context": "conditioning before initial readings",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_004_claim_16",
+     "parameter_id": "relative_humidity",
+     "label": "Relative Humidity",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "50",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "5",
+     "values": [],
+     "unit": "%",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Allow seven days at 23 ± 2 °C and 50 ± 5% RH before initial readings.",
+     "source_context": "conditioning before initial readings",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_004_claim_17",
+     "parameter_id": "reporting_package",
+     "label": "Reporting Package",
+     "kind": "reporting",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "panel-level scores, photos of the grids, all gloss readings and the complete temperature-cycle record",
+     "availability": "supported",
+     "raw_text": "Report panel-level scores, photos of the grids, all gloss readings and the complete temperature-cycle record.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_004_claim_18",
+     "parameter_id": "reporting_prohibition",
+     "label": "Reporting Prohibition",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Do not conceal a failed panel inside a passing batch average.",
+     "availability": "supported",
+     "raw_text": "Do not conceal a failed panel inside a passing batch average.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_004_claim_19",
+     "parameter_id": "release_approval",
+     "label": "Release Approval",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Release requires written approval from Customer Materials Engineering.",
+     "availability": "supported",
+     "raw_text": "Release requires written approval from Customer Materials Engineering.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_004_claim_20",
+     "parameter_id": "raw_observation_retention",
+     "label": "Raw Observation Retention",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "the supplier must retain the recorded raw observations and submit any proposed deviations before testing",
+     "availability": "supported",
+     "raw_text": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+     "source_context": "For release review",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  }
+ ],
+ "review_issues": [
+  "req_001: role for ASTM D1037-20 lacks a literal, applicable source quotation; no automatic method-role selection was accepted.",
+  "req_001: The ASTM D1037-20 acceptance class is not defined in the document; the customer will issue it before testing if that route is approved.",
+  "req_004: ISO 60152:2025 is cited only in the test-item bank alignment (COR-04), not in the body procedure text; its role for this measurement rests on that alignment statement."
+ ],
+ "document_notices": [
+  {
+   "kind": "synthetic_provenance",
+   "page": 2,
+   "quote": "Prepared for synthetic extraction and normalization benchmarking. All customer entities, acceptance limits and cited test-method designations in this document are fictional; no method is asserted to be a published or officially equivalent standard."
+  }
+ ]
+}

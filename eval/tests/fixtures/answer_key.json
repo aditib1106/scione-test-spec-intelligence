@@ -1,0 +1,2047 @@
+{
+ "schema_version": "extraction_answer_key_v2",
+ "status": "DRAFT v2 - round 1 corrections applied; 3 rows to recheck, 14 rows not yet reviewed",
+ "source": "Written by hand from the CSP-EN-301..310 PDFs; numbers auto-checked against the cited page text",
+ "specs": [
+  {
+   "spec_id": "CSP-EN-301",
+   "pdf": "CSP-EN-301.pdf",
+   "pages": 2,
+   "requirements": [
+    {
+     "req_id": "CSP-EN-301-R1",
+     "test_item": "Cross-cut adhesion",
+     "bank_id": "COR-02",
+     "requested_method": "ISO 60038:2021",
+     "alternative_methods": [
+      "ASTM D1037-20 (regional candidate; not declared interchangeable; spacing, tape, scoring and rating scale must be identified)"
+     ],
+     "pages": [
+      2
+     ],
+     "source_sections": "3, 5",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-301-R1-F01",
+       "kind": "cond",
+       "parameter": "thermal_cycles",
+       "operator": "=",
+       "value": 5,
+       "unit": "cycles",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-301-R1-F02",
+       "kind": "cond",
+       "parameter": "cycle_low_temperature",
+       "operator": "=",
+       "value": -20,
+       "unit": "°C",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-301-R1-F03",
+       "kind": "cond",
+       "parameter": "cycle_low_dwell",
+       "operator": "=",
+       "value": 2,
+       "unit": "h",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-301-R1-F04",
+       "kind": "cond",
+       "parameter": "cycle_high_temperature",
+       "operator": "=",
+       "value": 70,
+       "unit": "°C",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-301-R1-F05",
+       "kind": "cond",
+       "parameter": "cycle_high_dwell",
+       "operator": "=",
+       "value": 2,
+       "unit": "h",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-301-R1-F06",
+       "kind": "cond",
+       "parameter": "recovery_between_transfers",
+       "operator": "=",
+       "value": 30,
+       "unit": "min",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-301-R1-F07",
+       "kind": "cond",
+       "parameter": "timing",
+       "operator": "text",
+       "value": "before and after thermal cycling",
+       "unit": null,
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-301-R1-F08",
+       "kind": "crit",
+       "parameter": "adhesion_class_iso",
+       "operator": "between",
+       "value": [
+        0,
+        1
+       ],
+       "unit": "class",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-301-R1-F09",
+       "kind": "crit",
+       "parameter": "full_flake_lifting_at_scored_square",
+       "operator": "text",
+       "value": "lot failure",
+       "unit": null,
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-301-R1-F10",
+       "kind": "crit",
+       "parameter": "cut_through_to_bare_metal",
+       "operator": "text",
+       "value": "lot failure",
+       "unit": null,
+       "page": 2
+      }
+     ],
+     "review_flags": [
+      "Draft listed class 0-1 only for the ISO route; an ASTM route's class is issued by the customer later (not a number in the PDF)."
+     ],
+     "review": {
+      "ok": "Y",
+      "reviewer": "NW",
+      "comment": "ISO class 0-1 applies only to the ISO route; ASTM acceptance class is defined separately by the customer; key should not infer an ASTM equivalent rating.",
+      "resolution": "No change.",
+      "needs_recheck": false
+     },
+     "review_status": "reviewed"
+    },
+    {
+     "req_id": "CSP-EN-301-R2",
+     "test_item": "Specular gloss",
+     "bank_id": "COR-06",
+     "requested_method": "ASTM D1627-16",
+     "alternative_methods": [],
+     "pages": [
+      2
+     ],
+     "source_sections": "4",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-301-R2-F01",
+       "kind": "cond",
+       "parameter": "gloss_angle",
+       "operator": "=",
+       "value": 60,
+       "unit": "°",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-301-R2-F02",
+       "kind": "cond",
+       "parameter": "measurement_locations",
+       "operator": "=",
+       "value": 5,
+       "unit": "locations",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-301-R2-F03",
+       "kind": "cond",
+       "parameter": "thermal_cycles",
+       "operator": "=",
+       "value": 5,
+       "unit": "cycles",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-301-R2-F04",
+       "kind": "cond",
+       "parameter": "cycle_low_temperature",
+       "operator": "=",
+       "value": -20,
+       "unit": "°C",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-301-R2-F05",
+       "kind": "cond",
+       "parameter": "cycle_high_temperature",
+       "operator": "=",
+       "value": 70,
+       "unit": "°C",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-301-R2-F06",
+       "kind": "cond",
+       "parameter": "cycle_low_dwell",
+       "operator": "=",
+       "value": 2,
+       "unit": "h",
+       "page": 2,
+       "note": "shared: thermal-cycle protocol defined in Section 3"
+      },
+      {
+       "fact_id": "CSP-EN-301-R2-F07",
+       "kind": "cond",
+       "parameter": "cycle_high_dwell",
+       "operator": "=",
+       "value": 2,
+       "unit": "h",
+       "page": 2,
+       "note": "shared: thermal-cycle protocol defined in Section 3"
+      },
+      {
+       "fact_id": "CSP-EN-301-R2-F08",
+       "kind": "cond",
+       "parameter": "recovery_between_transfers",
+       "operator": "=",
+       "value": 30,
+       "unit": "min",
+       "page": 2,
+       "note": "shared: thermal-cycle protocol defined in Section 3"
+      },
+      {
+       "fact_id": "CSP-EN-301-R2-F09",
+       "kind": "crit",
+       "parameter": "gloss_mean_as_delivered",
+       "operator": "between",
+       "value": [
+        82,
+        92
+       ],
+       "unit": "GU",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-301-R2-F10",
+       "kind": "crit",
+       "parameter": "gloss_retention_after_cycling_each_location",
+       "operator": ">=",
+       "value": 90,
+       "unit": "% of own original value",
+       "page": 2
+      }
+     ],
+     "review_flags": [
+      "Section 4 says only 'after cycling'. The cycle count, temperatures, dwell and recovery are defined in Section 3 and reused here by reference (facts marked shared)."
+     ],
+     "review": {
+      "ok": "N",
+      "reviewer": "NW",
+      "comment": "Gloss 'after cycling' uses the Section 3 thermal-cycle protocol. Add the 2 h dwell at each temperature and the 30 min recovery as shared conditions that reference Section 3.",
+      "resolution": "Added three facts (low dwell, high dwell, recovery), marked shared from Section 3. Flag text corrected.",
+      "needs_recheck": true
+     },
+     "review_status": "revised - recheck"
+    },
+    {
+     "req_id": "CSP-EN-301-R3",
+     "test_item": "Colour difference",
+     "bank_id": "COR-11",
+     "requested_method": "ISO 60570:2025",
+     "alternative_methods": [],
+     "pages": [
+      2
+     ],
+     "source_sections": "4",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-301-R3-F01",
+       "kind": "cond",
+       "parameter": "illuminant",
+       "operator": "=",
+       "value": "D65",
+       "unit": null,
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-301-R3-F02",
+       "kind": "cond",
+       "parameter": "comparison_reference",
+       "operator": "text",
+       "value": "untouched master panel (buyer-specified)",
+       "unit": null,
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-301-R3-F03",
+       "kind": "cond",
+       "parameter": "measured_quantities",
+       "operator": "text",
+       "value": "L*, a*, b*",
+       "unit": null,
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-301-R3-F04",
+       "kind": "crit",
+       "parameter": "colour_difference_dE_ab",
+       "operator": "<=",
+       "value": 1.0,
+       "unit": "ΔE*ab",
+       "page": 2
+      }
+     ],
+     "review_flags": [
+      "The PDF says 'compare the same panel with an untouched master' in the section on handling; it does not say outright that the comparison is after the five cycles. Draft assumed after cycling. Reviewer to decide."
+     ],
+     "review": {
+      "ok": "Y",
+      "reviewer": "NW",
+      "comment": "PDF does not say colour difference is measured after thermal cycling; key correctly leaves timing unspecified. Do not infer it from the adjacent gloss requirement.",
+      "resolution": "No change. (Earlier flag assumed after cycling; the key itself has no timing fact.)",
+      "needs_recheck": false
+     },
+     "review_status": "reviewed"
+    },
+    {
+     "req_id": "CSP-EN-301-R4",
+     "test_item": "Dry film thickness",
+     "bank_id": "COR-04",
+     "requested_method": "ISO 60152:2025",
+     "alternative_methods": [],
+     "pages": [
+      1,
+      2
+     ],
+     "source_sections": "2; bank note",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-301-R4-F01",
+       "kind": "crit",
+       "parameter": "topcoat_thickness",
+       "operator": "between",
+       "value": [
+        42,
+        55
+       ],
+       "unit": "µm",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-301-R4-F02",
+       "kind": "rec",
+       "parameter": "total_dry_film_build",
+       "operator": "text",
+       "value": "recorded",
+       "unit": null,
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-301-R4-F03",
+       "kind": "prep",
+       "parameter": "cure_time",
+       "operator": "=",
+       "value": 20,
+       "unit": "min",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-301-R4-F04",
+       "kind": "prep",
+       "parameter": "cure_metal_temperature",
+       "operator": "=",
+       "value": 140,
+       "unit": "°C (±3)",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-301-R4-F05",
+       "kind": "prep",
+       "parameter": "conditioning_time",
+       "operator": "=",
+       "value": 7,
+       "unit": "days",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-301-R4-F06",
+       "kind": "prep",
+       "parameter": "conditioning_temperature",
+       "operator": "=",
+       "value": 23,
+       "unit": "°C (±2)",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-301-R4-F07",
+       "kind": "prep",
+       "parameter": "conditioning_humidity",
+       "operator": "=",
+       "value": 50,
+       "unit": "% RH (±5)",
+       "page": 1
+      }
+     ],
+     "review_flags": [
+      "Method designation appears only in the page-2 bank alignment note; the thickness limit is on page 1 and repeated in the page-2 summary."
+     ],
+     "review": {
+      "ok": "Y",
+      "reviewer": "NW",
+      "comment": "Thickness limit and preparation conditions are in Section 2; the method is only in the page-2 bank note. Curing and conditioning are shared specimen-preparation conditions.",
+      "resolution": "No change. Reviewer's remark about the method reference and 'answer leakage' is unclear; to clarify with reviewer.",
+      "needs_recheck": false
+     },
+     "review_status": "reviewed"
+    }
+   ]
+  },
+  {
+   "spec_id": "CSP-EN-302",
+   "pdf": "CSP-EN-302.pdf",
+   "pages": 2,
+   "requirements": [
+    {
+     "req_id": "CSP-EN-302-R1",
+     "test_item": "Neutral salt spray",
+     "bank_id": "COR-01",
+     "requested_method": "ISO 61882:2017",
+     "alternative_methods": [
+      "ASTM D2884-19 (regional candidate; customer must approve operating cycle and chamber controls first)"
+     ],
+     "pages": [
+      2
+     ],
+     "source_sections": "3, 5",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-302-R1-F01",
+       "kind": "cond",
+       "parameter": "exposure_duration",
+       "operator": "=",
+       "value": 720,
+       "unit": "h cumulative",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-302-R1-F02",
+       "kind": "cond",
+       "parameter": "interruption_logging_threshold",
+       "operator": ">",
+       "value": 1,
+       "unit": "h",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-302-R1-F03",
+       "kind": "cond",
+       "parameter": "photograph_times",
+       "operator": "text",
+       "value": "240, 480 and 720 h",
+       "unit": null,
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-302-R1-F04",
+       "kind": "cond",
+       "parameter": "unscribed_witness",
+       "operator": "text",
+       "value": "one per batch",
+       "unit": null,
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-302-R1-F05",
+       "kind": "crit",
+       "parameter": "face_rust_on_uncut_witness",
+       "operator": "text",
+       "value": "none visible",
+       "unit": null,
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-302-R1-F06",
+       "kind": "crit",
+       "parameter": "blistering_distance_from_panel_edge",
+       "operator": "<=",
+       "value": 3,
+       "unit": "mm",
+       "page": 2
+      }
+     ],
+     "review_flags": [
+      "Chamber temperature and salt concentration are not stated ('agreed operating set points')."
+     ],
+     "review": {
+      "ok": "Y",
+      "reviewer": "NW",
+      "comment": "720 h stated; chamber temperature and salt concentration are not given ('agreed operating set points'). Key correctly avoids inventing values.",
+      "resolution": "No change.",
+      "needs_recheck": false
+     },
+     "review_status": "reviewed"
+    },
+    {
+     "req_id": "CSP-EN-302-R2",
+     "test_item": "Scribe corrosion creep",
+     "bank_id": "COR-14",
+     "requested_method": "GB/T 50019-2024",
+     "alternative_methods": [],
+     "pages": [
+      1,
+      2
+     ],
+     "source_sections": "2, 4",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-302-R2-F01",
+       "kind": "cond",
+       "parameter": "measurement_stations",
+       "operator": "=",
+       "value": 6,
+       "unit": "stations (equally spaced)",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-302-R2-F02",
+       "kind": "cond",
+       "parameter": "scribe_cut_length",
+       "operator": "=",
+       "value": 80,
+       "unit": "mm (±5)",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-302-R2-F03",
+       "kind": "cond",
+       "parameter": "scribe_cut",
+       "operator": "text",
+       "value": "single straight through-film cut on centreline",
+       "unit": null,
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-302-R2-F04",
+       "kind": "crit",
+       "parameter": "creep_maximum_any_station",
+       "operator": "<=",
+       "value": 2.5,
+       "unit": "mm",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-302-R2-F05",
+       "kind": "crit",
+       "parameter": "creep_panel_mean",
+       "operator": "<=",
+       "value": 1.5,
+       "unit": "mm",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-302-R2-F06",
+       "kind": "rec",
+       "parameter": "creep_reporting",
+       "operator": "text",
+       "value": "mean and largest reading in mm for every panel",
+       "unit": null,
+       "page": 2
+      }
+     ],
+     "review_flags": [],
+     "review": null,
+     "review_status": "pending"
+    },
+    {
+     "req_id": "CSP-EN-302-R3",
+     "test_item": "Dry film thickness",
+     "bank_id": "COR-04",
+     "requested_method": "ISO 60706:2018",
+     "alternative_methods": [],
+     "pages": [
+      1,
+      2
+     ],
+     "source_sections": "2; bank note",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-302-R3-F01",
+       "kind": "prep",
+       "parameter": "total_film_build_target",
+       "operator": "between",
+       "value": [
+        160,
+        210
+       ],
+       "unit": "µm",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-302-R3-F02",
+       "kind": "cond",
+       "parameter": "measurement_points",
+       "operator": "=",
+       "value": 9,
+       "unit": "points",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-302-R3-F03",
+       "kind": "rec",
+       "parameter": "flag_any_point_below",
+       "operator": "=",
+       "value": 145,
+       "unit": "µm",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-302-R3-F04",
+       "kind": "prep",
+       "parameter": "ageing_before_cutting",
+       "operator": ">=",
+       "value": 96,
+       "unit": "h",
+       "page": 1
+      }
+     ],
+     "review_flags": [
+      "145 µm is a flag threshold (any point below it must be identified), not an acceptance limit. Key records it as a reporting duty."
+     ],
+     "review": {
+      "ok": "Y",
+      "reviewer": "NW",
+      "comment": "145 um is a reporting threshold, correctly typed rec. The 160-210 um range is a 'target' film build, so it should not read as a strict acceptance boundary.",
+      "resolution": "Changed kind of total_film_build_target from crit to prep.",
+      "needs_recheck": false
+     },
+     "review_status": "reviewed"
+    }
+   ]
+  },
+  {
+   "spec_id": "CSP-EN-303",
+   "pdf": "CSP-EN-303.pdf",
+   "pages": 2,
+   "requirements": [
+    {
+     "req_id": "CSP-EN-303-R1",
+     "test_item": "Compression set",
+     "bank_id": "PLR-11",
+     "requested_method": "ASTM D1025-19",
+     "alternative_methods": [],
+     "pages": [
+      1,
+      2
+     ],
+     "source_sections": "2, 3, 5",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-303-R1-F01",
+       "kind": "cond",
+       "parameter": "compression",
+       "operator": "=",
+       "value": 25,
+       "unit": "% nominal",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-303-R1-F02",
+       "kind": "cond",
+       "parameter": "compression_duration",
+       "operator": "=",
+       "value": 22,
+       "unit": "h",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-303-R1-F03",
+       "kind": "cond",
+       "parameter": "compression_temperature",
+       "operator": "=",
+       "value": 100,
+       "unit": "°C (±2)",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-303-R1-F04",
+       "kind": "cond",
+       "parameter": "recovery_time",
+       "operator": "=",
+       "value": 30,
+       "unit": "min unloaded",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-303-R1-F05",
+       "kind": "cond",
+       "parameter": "recovery_temperature",
+       "operator": "=",
+       "value": 23,
+       "unit": "°C (±2)",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-303-R1-F06",
+       "kind": "prep",
+       "parameter": "conditioning",
+       "operator": "=",
+       "value": 48,
+       "unit": "h at 23 ± 2 °C",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-303-R1-F07",
+       "kind": "rec",
+       "parameter": "readings",
+       "operator": "text",
+       "value": "t0, ts, tr and percent",
+       "unit": null,
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-303-R1-F08",
+       "kind": "crit",
+       "parameter": "compression_set_lot_mean",
+       "operator": "<=",
+       "value": 23,
+       "unit": "%",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-303-R1-F09",
+       "kind": "crit",
+       "parameter": "compression_set_any_specimen",
+       "operator": "<=",
+       "value": 28,
+       "unit": "%",
+       "page": 2
+      }
+     ],
+     "review_flags": [],
+     "review": null,
+     "review_status": "pending"
+    },
+    {
+     "req_id": "CSP-EN-303-R2",
+     "test_item": "Compression set (after oven aging)",
+     "bank_id": "PLR-11",
+     "requested_method": "ASTM D1065-26",
+     "alternative_methods": [],
+     "pages": [
+      1,
+      2
+     ],
+     "source_sections": "4, 5",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-303-R2-F01",
+       "kind": "prep",
+       "parameter": "oven_ageing_duration",
+       "operator": "=",
+       "value": 7,
+       "unit": "days",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-303-R2-F02",
+       "kind": "prep",
+       "parameter": "oven_ageing_temperature",
+       "operator": "=",
+       "value": 60,
+       "unit": "°C",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-303-R2-F03",
+       "kind": "cond",
+       "parameter": "compression",
+       "operator": "=",
+       "value": 25,
+       "unit": "% nominal",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-303-R2-F04",
+       "kind": "cond",
+       "parameter": "compression_duration",
+       "operator": "=",
+       "value": 22,
+       "unit": "h",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-303-R2-F05",
+       "kind": "cond",
+       "parameter": "compression_temperature",
+       "operator": "=",
+       "value": 100,
+       "unit": "°C (±2)",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-303-R2-F06",
+       "kind": "cond",
+       "parameter": "recovery_time",
+       "operator": "=",
+       "value": 30,
+       "unit": "min unloaded",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-303-R2-F07",
+       "kind": "cond",
+       "parameter": "recovery_temperature",
+       "operator": "=",
+       "value": 23,
+       "unit": "°C (±2)",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-303-R2-F08",
+       "kind": "rec",
+       "parameter": "readings",
+       "operator": "text",
+       "value": "t0, ts, tr and each calculated percent",
+       "unit": null,
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-303-R2-F09",
+       "kind": "crit",
+       "parameter": "aged_compression_set_lot_mean",
+       "operator": "<=",
+       "value": 25,
+       "unit": "%",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-303-R2-F10",
+       "kind": "crit",
+       "parameter": "aged_compression_set_any_coupon",
+       "operator": "<=",
+       "value": 30,
+       "unit": "%",
+       "page": 2
+      }
+     ],
+     "review_flags": [
+      "Same test item name as R1 with a different method and a separate coupon set; the system may merge them. Key keeps two requirements."
+     ],
+     "review": {
+      "ok": "N",
+      "reviewer": "NW",
+      "comment": "Keep R1 and R2 separate. R2 is missing recovery temperature (23 +/- 2 C) and the duty to record t0, ts, tr and each calculated percent.",
+      "resolution": "Added both facts. R1 and R2 stay separate.",
+      "needs_recheck": true
+     },
+     "review_status": "revised - recheck"
+    }
+   ]
+  },
+  {
+   "spec_id": "CSP-EN-304",
+   "pdf": "CSP-EN-304.pdf",
+   "pages": 2,
+   "requirements": [
+    {
+     "req_id": "CSP-EN-304-R1",
+     "test_item": "Charpy impact",
+     "bank_id": null,
+     "requested_method": "ASTM E1353-17 OR ISO 60357:2021",
+     "alternative_methods": [
+      "Either listed method is acceptable; report states which was used. Neither is stated as the default."
+     ],
+     "pages": [
+      1,
+      2
+     ],
+     "source_sections": "2, 3, 5",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-304-R1-F01",
+       "kind": "cond",
+       "parameter": "test_temperature",
+       "operator": "=",
+       "value": -20,
+       "unit": "°C (±2)",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-304-R1-F02",
+       "kind": "cond",
+       "parameter": "transfer_time_from_chamber",
+       "operator": "<=",
+       "value": 5,
+       "unit": "s",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-304-R1-F03",
+       "kind": "prep",
+       "parameter": "bars_per_bracket",
+       "operator": "=",
+       "value": 3,
+       "unit": "impact bars",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-304-R1-F04",
+       "kind": "prep",
+       "parameter": "brackets_per_charge",
+       "operator": "=",
+       "value": 3,
+       "unit": "brackets",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-304-R1-F05",
+       "kind": "rec",
+       "parameter": "bars_reported_per_charge",
+       "operator": "=",
+       "value": 9,
+       "unit": "bars (absorbed energy in J, fracture appearance each)",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-304-R1-F06",
+       "kind": "crit",
+       "parameter": "bracket_set_mean_absorbed_energy",
+       "operator": ">=",
+       "value": 42,
+       "unit": "J",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-304-R1-F07",
+       "kind": "crit",
+       "parameter": "lowest_individual_bar",
+       "operator": ">=",
+       "value": 30,
+       "unit": "J",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-304-R1-F08",
+       "kind": "crit",
+       "parameter": "unreported_lamination",
+       "operator": "text",
+       "value": "none",
+       "unit": null,
+       "page": 2
+      }
+     ],
+     "review_flags": [
+      "Two candidate methods with no stated default; the draft key picked ASTM E1353-17 as primary. Scorer should accept either."
+     ],
+     "review": {
+      "ok": "N",
+      "reviewer": "NW",
+      "comment": "Accept both methods with no primary. F03 is wrong: Section 2 has three impact bars from each of three brackets, nine per furnace charge. Keep per-bracket mean >=42 J and individual bar >=30 J.",
+      "resolution": "Replaced F03 with bars per bracket (3), brackets per charge (3) and bars reported per charge (9). Pages now 1 and 2.",
+      "needs_recheck": true
+     },
+     "review_status": "revised - recheck"
+    },
+    {
+     "req_id": "CSP-EN-304-R2",
+     "test_item": "Vickers microhardness",
+     "bank_id": null,
+     "requested_method": "ASTM E1075-25",
+     "alternative_methods": [],
+     "pages": [
+      2
+     ],
+     "source_sections": "4, 5",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-304-R2-F01",
+       "kind": "cond",
+       "parameter": "indents_minimum",
+       "operator": "=",
+       "value": 5,
+       "unit": "indents",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-304-R2-F02",
+       "kind": "cond",
+       "parameter": "indent_depths_below_surface",
+       "operator": "text",
+       "value": "about 0.5, 1, 2, 4 and 6 mm",
+       "unit": null,
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-304-R2-F03",
+       "kind": "crit",
+       "parameter": "hardness_traverse",
+       "operator": "between",
+       "value": [
+        285,
+        345
+       ],
+       "unit": "HV",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-304-R2-F04",
+       "kind": "crit",
+       "parameter": "adjacent_point_difference",
+       "operator": "<=",
+       "value": 45,
+       "unit": "HV",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-304-R2-F05",
+       "kind": "cond",
+       "parameter": "no_conversion",
+       "operator": "text",
+       "value": "do not convert Rockwell or Brinell to HV",
+       "unit": null,
+       "page": 2
+      }
+     ],
+     "review_flags": [],
+     "review": null,
+     "review_status": "pending"
+    }
+   ]
+  },
+  {
+   "spec_id": "CSP-EN-305",
+   "pdf": "CSP-EN-305.pdf",
+   "pages": 2,
+   "requirements": [
+    {
+     "req_id": "CSP-EN-305-R1",
+     "test_item": "Rub colorfastness",
+     "bank_id": "TEX-05",
+     "requested_method": "ISO 60147:2020",
+     "alternative_methods": [],
+     "pages": [
+      1,
+      2
+     ],
+     "source_sections": "3",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-305-R1-F01",
+       "kind": "cond",
+       "parameter": "rub_strokes",
+       "operator": "=",
+       "value": 10,
+       "unit": "back-and-forth",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-305-R1-F02",
+       "kind": "cond",
+       "parameter": "track_length",
+       "operator": "=",
+       "value": 50,
+       "unit": "mm",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-305-R1-F03",
+       "kind": "cond",
+       "parameter": "rub_force",
+       "operator": "=",
+       "value": 9,
+       "unit": "N (±1)",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-305-R1-F04",
+       "kind": "cond",
+       "parameter": "pad_conditions",
+       "operator": "text",
+       "value": "once dry; once wet to 95-105% moisture pickup",
+       "unit": null,
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-305-R1-F05",
+       "kind": "cond",
+       "parameter": "sites_per_piece",
+       "operator": ">=",
+       "value": 3,
+       "unit": "sites",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-305-R1-F06",
+       "kind": "prep",
+       "parameter": "conditioning_time",
+       "operator": "=",
+       "value": 24,
+       "unit": "h",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-305-R1-F07",
+       "kind": "prep",
+       "parameter": "conditioning_temperature",
+       "operator": "=",
+       "value": 20,
+       "unit": "°C (±2)",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-305-R1-F08",
+       "kind": "prep",
+       "parameter": "conditioning_humidity",
+       "operator": "=",
+       "value": 65,
+       "unit": "% RH (±5)",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-305-R1-F09",
+       "kind": "crit",
+       "parameter": "dry_stain_grade_every_site",
+       "operator": ">=",
+       "value": 4.5,
+       "unit": "grade (5-step)",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-305-R1-F10",
+       "kind": "crit",
+       "parameter": "wet_stain_grade_every_site",
+       "operator": ">=",
+       "value": 4.0,
+       "unit": "grade (5-step)",
+       "page": 2
+      }
+     ],
+     "review_flags": [
+      "Draft condition included 'five 40 °C wash cycles'. Section 3 does not say the rub test is done on washed pieces (two pieces per lot stay unwashed). Removed from the key; reviewer to confirm."
+     ],
+     "review": {
+      "ok": "Y",
+      "reviewer": "NW",
+      "comment": "Section 3 does not say whether the rub test uses washed or unwashed specimens; removing the wash condition is right; do not infer it.",
+      "resolution": "No change.",
+      "needs_recheck": false
+     },
+     "review_status": "reviewed"
+    },
+    {
+     "req_id": "CSP-EN-305-R2",
+     "test_item": "Martindale pilling",
+     "bank_id": "TEX-07",
+     "requested_method": "ISO 61030:2023",
+     "alternative_methods": [],
+     "pages": [
+      2
+     ],
+     "source_sections": "4",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-305-R2-F01",
+       "kind": "cond",
+       "parameter": "abrasion_cycles",
+       "operator": "=",
+       "value": 2000,
+       "unit": "rubbing cycles",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-305-R2-F02",
+       "kind": "prep",
+       "parameter": "after_wash",
+       "operator": "text",
+       "value": "after the fifth wash",
+       "unit": null,
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-305-R2-F03",
+       "kind": "cond",
+       "parameter": "observers",
+       "operator": "=",
+       "value": 3,
+       "unit": "independent observers (median)",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-305-R2-F04",
+       "kind": "crit",
+       "parameter": "appearance_grade_every_piece",
+       "operator": ">=",
+       "value": 4,
+       "unit": "grade (5-grade photo scale)",
+       "page": 2
+      }
+     ],
+     "review_flags": [],
+     "review": null,
+     "review_status": "pending"
+    },
+    {
+     "req_id": "CSP-EN-305-R3",
+     "test_item": "Dimensional change after laundering",
+     "bank_id": "TEX-06",
+     "requested_method": "ISO 60343:2018",
+     "alternative_methods": [],
+     "pages": [
+      1,
+      2
+     ],
+     "source_sections": "2, 4",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-305-R3-F01",
+       "kind": "cond",
+       "parameter": "reference_length",
+       "operator": "=",
+       "value": 250,
+       "unit": "mm",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-305-R3-F02",
+       "kind": "cond",
+       "parameter": "wash_cycles",
+       "operator": "=",
+       "value": 5,
+       "unit": "washes",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-305-R3-F03",
+       "kind": "cond",
+       "parameter": "wash_temperature",
+       "operator": "=",
+       "value": 40,
+       "unit": "°C",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-305-R3-F04",
+       "kind": "cond",
+       "parameter": "drying",
+       "operator": "text",
+       "value": "line-dry between cycles",
+       "unit": null,
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-305-R3-F05",
+       "kind": "crit",
+       "parameter": "dimensional_change_warp_and_weft",
+       "operator": "between",
+       "value": [
+        -3,
+        2
+       ],
+       "unit": "%",
+       "page": 2
+      }
+     ],
+     "review_flags": [],
+     "review": null,
+     "review_status": "pending"
+    }
+   ]
+  },
+  {
+   "spec_id": "CSP-EN-306",
+   "pdf": "CSP-EN-306.pdf",
+   "pages": 2,
+   "requirements": [
+    {
+     "req_id": "CSP-EN-306-R1",
+     "test_item": "Dielectric breakdown strength",
+     "bank_id": "ELE-03",
+     "requested_method": "ISO 60967:2026",
+     "alternative_methods": [],
+     "pages": [
+      1,
+      2
+     ],
+     "source_sections": "2, 3, 5",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-306-R1-F01",
+       "kind": "cond",
+       "parameter": "voltage_ramp",
+       "operator": "text",
+       "value": "controlled ramp agreed in advance",
+       "unit": null,
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-306-R1-F02",
+       "kind": "cond",
+       "parameter": "dry_conditioning_temperature",
+       "operator": "=",
+       "value": 23,
+       "unit": "°C (±2)",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-306-R1-F03",
+       "kind": "prep",
+       "parameter": "water_soak_duration",
+       "operator": "=",
+       "value": 168,
+       "unit": "h",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-306-R1-F04",
+       "kind": "prep",
+       "parameter": "water_soak_temperature",
+       "operator": "=",
+       "value": 40,
+       "unit": "°C (±2)",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-306-R1-F05",
+       "kind": "prep",
+       "parameter": "surface_dry_before_test",
+       "operator": "=",
+       "value": 1,
+       "unit": "min",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-306-R1-F06",
+       "kind": "crit",
+       "parameter": "breakdown_field_dry_individual",
+       "operator": ">=",
+       "value": 24,
+       "unit": "kV/mm",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-306-R1-F07",
+       "kind": "crit",
+       "parameter": "breakdown_field_after_soak_individual",
+       "operator": ">=",
+       "value": 19,
+       "unit": "kV/mm",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-306-R1-F08",
+       "kind": "crit",
+       "parameter": "tracking_or_longitudinal_split",
+       "operator": "text",
+       "value": "not permitted",
+       "unit": null,
+       "page": 2
+      }
+     ],
+     "review_flags": [],
+     "review": null,
+     "review_status": "pending"
+    },
+    {
+     "req_id": "CSP-EN-306-R2",
+     "test_item": "Insulation resistance",
+     "bank_id": "ELE-04",
+     "requested_method": "ISO 60465:2019",
+     "alternative_methods": [],
+     "pages": [
+      1,
+      2
+     ],
+     "source_sections": "4, 5",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-306-R2-F01",
+       "kind": "cond",
+       "parameter": "applied_voltage",
+       "operator": "=",
+       "value": 500,
+       "unit": "V DC",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-306-R2-F02",
+       "kind": "cond",
+       "parameter": "reading_time",
+       "operator": "=",
+       "value": 60,
+       "unit": "s",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-306-R2-F03",
+       "kind": "cond",
+       "parameter": "contact_wrap_length",
+       "operator": "=",
+       "value": 100,
+       "unit": "mm",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-306-R2-F04",
+       "kind": "prep",
+       "parameter": "water_soak_duration",
+       "operator": "=",
+       "value": 168,
+       "unit": "h",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-306-R2-F05",
+       "kind": "prep",
+       "parameter": "water_soak_temperature",
+       "operator": "=",
+       "value": 40,
+       "unit": "°C (±2)",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-306-R2-F06",
+       "kind": "crit",
+       "parameter": "resistance_after_soak",
+       "operator": ">=",
+       "value": 180,
+       "unit": "MΩ",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-306-R2-F07",
+       "kind": "rec",
+       "parameter": "time_since_water_removal",
+       "operator": "text",
+       "value": "reported",
+       "unit": null,
+       "page": 2
+      }
+     ],
+     "review_flags": [],
+     "review": null,
+     "review_status": "pending"
+    }
+   ]
+  },
+  {
+   "spec_id": "CSP-EN-307",
+   "pdf": "CSP-EN-307.pdf",
+   "pages": 2,
+   "requirements": [
+    {
+     "req_id": "CSP-EN-307-R1",
+     "test_item": "Water pH",
+     "bank_id": "ENV-02",
+     "requested_method": "ISO 60591:2024",
+     "alternative_methods": [
+      "ASTM D1592-25 (US candidate; needs prior purchaser approval, meter calibration and temperature-compensation details)"
+     ],
+     "pages": [
+      1,
+      2
+     ],
+     "source_sections": "3",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-307-R1-F01",
+       "kind": "cond",
+       "parameter": "sample_fraction",
+       "operator": "text",
+       "value": "unfiltered",
+       "unit": null,
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-307-R1-F02",
+       "kind": "cond",
+       "parameter": "measurement_temperature",
+       "operator": "=",
+       "value": 23,
+       "unit": "°C (±2)",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-307-R1-F03",
+       "kind": "crit",
+       "parameter": "ph_each_shift_sample",
+       "operator": "between",
+       "value": [
+        6.8,
+        7.6
+       ],
+       "unit": "pH",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-307-R1-F04",
+       "kind": "crit",
+       "parameter": "ph_drift_first_to_last_sample",
+       "operator": "<=",
+       "value": 0.4,
+       "unit": "pH units",
+       "page": 2
+      }
+     ],
+     "review_flags": [],
+     "review": null,
+     "review_status": "pending"
+    },
+    {
+     "req_id": "CSP-EN-307-R2",
+     "test_item": "Metals in water by ICP-MS",
+     "bank_id": "ENV-01",
+     "requested_method": "DIN EN ISO 60682:2024-08",
+     "alternative_methods": [],
+     "pages": [
+      1,
+      2
+     ],
+     "source_sections": "4",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-307-R2-F01",
+       "kind": "cond",
+       "parameter": "sample_fraction",
+       "operator": "text",
+       "value": "filtered aliquot",
+       "unit": null,
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-307-R2-F02",
+       "kind": "prep",
+       "parameter": "sample_storage_temperature",
+       "operator": "between",
+       "value": [
+        2,
+        8
+       ],
+       "unit": "°C",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-307-R2-F03",
+       "kind": "crit",
+       "parameter": "dissolved_iron",
+       "operator": "<=",
+       "value": 80,
+       "unit": "µg/L",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-307-R2-F04",
+       "kind": "crit",
+       "parameter": "dissolved_copper",
+       "operator": "<=",
+       "value": 20,
+       "unit": "µg/L",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-307-R2-F05",
+       "kind": "crit",
+       "parameter": "dissolved_lead",
+       "operator": "<=",
+       "value": 5,
+       "unit": "µg/L",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-307-R2-F06",
+       "kind": "rec",
+       "parameter": "below_reporting_limit",
+       "operator": "text",
+       "value": "show the limit, do not enter zero",
+       "unit": null,
+       "page": 2
+      }
+     ],
+     "review_flags": [],
+     "review": null,
+     "review_status": "pending"
+    },
+    {
+     "req_id": "CSP-EN-307-R3",
+     "test_item": "Turbidity",
+     "bank_id": "ENV-03",
+     "requested_method": "ISO 60197:2026",
+     "alternative_methods": [],
+     "pages": [
+      2
+     ],
+     "source_sections": "4, 5",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-307-R3-F01",
+       "kind": "cond",
+       "parameter": "sample_fraction",
+       "operator": "text",
+       "value": "unfiltered",
+       "unit": null,
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-307-R3-F02",
+       "kind": "cond",
+       "parameter": "instrument",
+       "operator": "text",
+       "value": "calibrated nephelometer",
+       "unit": null,
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-307-R3-F03",
+       "kind": "crit",
+       "parameter": "turbidity_any_shift_sample",
+       "operator": "<=",
+       "value": 1.2,
+       "unit": "NTU",
+       "page": 2
+      }
+     ],
+     "review_flags": [],
+     "review": null,
+     "review_status": "pending"
+    }
+   ]
+  },
+  {
+   "spec_id": "CSP-EN-308",
+   "pdf": "CSP-EN-308.pdf",
+   "pages": 2,
+   "requirements": [
+    {
+     "req_id": "CSP-EN-308-R1",
+     "test_item": "Izod impact resistance",
+     "bank_id": "PLR-03",
+     "requested_method": "ASTM D1012-17",
+     "alternative_methods": [],
+     "pages": [
+      1,
+      2
+     ],
+     "source_sections": "2, 3",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-308-R1-F01",
+       "kind": "cond",
+       "parameter": "cold_temperature",
+       "operator": "=",
+       "value": -10,
+       "unit": "°C (±2)",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-308-R1-F02",
+       "kind": "cond",
+       "parameter": "cold_hold_time",
+       "operator": "=",
+       "value": 4,
+       "unit": "h",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-308-R1-F03",
+       "kind": "cond",
+       "parameter": "room_temperature",
+       "operator": "=",
+       "value": 23,
+       "unit": "°C (±2)",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-308-R1-F04",
+       "kind": "cond",
+       "parameter": "bars_cold_per_run",
+       "operator": "=",
+       "value": 5,
+       "unit": "bars",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-308-R1-F05",
+       "kind": "cond",
+       "parameter": "bars_room_per_run",
+       "operator": "=",
+       "value": 5,
+       "unit": "bars",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-308-R1-F06",
+       "kind": "prep",
+       "parameter": "bar_thickness",
+       "operator": "=",
+       "value": 3.2,
+       "unit": "mm (±0.2)",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-308-R1-F07",
+       "kind": "prep",
+       "parameter": "pre_test_hold",
+       "operator": "=",
+       "value": 48,
+       "unit": "h at 23 ± 2 °C",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-308-R1-F08",
+       "kind": "crit",
+       "parameter": "impact_cold_each_bar",
+       "operator": ">=",
+       "value": 5.5,
+       "unit": "kJ/m²",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-308-R1-F09",
+       "kind": "crit",
+       "parameter": "impact_room_each_bar",
+       "operator": ">=",
+       "value": 8.5,
+       "unit": "kJ/m²",
+       "page": 2
+      }
+     ],
+     "review_flags": [],
+     "review": null,
+     "review_status": "pending"
+    },
+    {
+     "req_id": "CSP-EN-308-R2",
+     "test_item": "Heat deflection temperature",
+     "bank_id": "PLR-06",
+     "requested_method": "ISO 60221:2017",
+     "alternative_methods": [],
+     "pages": [
+      1,
+      2
+     ],
+     "source_sections": "4, 5",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-308-R2-F01",
+       "kind": "cond",
+       "parameter": "flexural_stress",
+       "operator": "=",
+       "value": 0.45,
+       "unit": "MPa",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-308-R2-F02",
+       "kind": "cond",
+       "parameter": "heating_rate",
+       "operator": "=",
+       "value": 2,
+       "unit": "°C/min (±0.2)",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-308-R2-F03",
+       "kind": "cond",
+       "parameter": "deflection_criterion",
+       "operator": "=",
+       "value": 0.25,
+       "unit": "mm additional",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-308-R2-F04",
+       "kind": "crit",
+       "parameter": "hdt_each_beam",
+       "operator": ">=",
+       "value": 87,
+       "unit": "°C",
+       "page": 2
+      }
+     ],
+     "review_flags": [],
+     "review": null,
+     "review_status": "pending"
+    }
+   ]
+  },
+  {
+   "spec_id": "CSP-EN-309",
+   "pdf": "CSP-EN-309.pdf",
+   "pages": 2,
+   "requirements": [
+    {
+     "req_id": "CSP-EN-309-R1",
+     "test_item": "Element migration from toys",
+     "bank_id": "CSG-02",
+     "requested_method": "ASTM F1558-24",
+     "alternative_methods": [],
+     "pages": [
+      1,
+      2
+     ],
+     "source_sections": "3",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-309-R1-F01",
+       "kind": "cond",
+       "parameter": "target_elements",
+       "operator": "text",
+       "value": "lead, cadmium, chromium",
+       "unit": null,
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-309-R1-F02",
+       "kind": "rec",
+       "parameter": "detection_and_reporting_limits",
+       "operator": "text",
+       "value": "reported with each result",
+       "unit": null,
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-309-R1-F03",
+       "kind": "crit",
+       "parameter": "extractable_lead",
+       "operator": "<=",
+       "value": 12,
+       "unit": "mg/kg",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-309-R1-F04",
+       "kind": "crit",
+       "parameter": "extractable_cadmium",
+       "operator": "<=",
+       "value": 3,
+       "unit": "mg/kg",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-309-R1-F05",
+       "kind": "crit",
+       "parameter": "extractable_chromium",
+       "operator": "<=",
+       "value": 25,
+       "unit": "mg/kg",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-309-R1-F06",
+       "kind": "prep",
+       "parameter": "surface_preparation",
+       "operator": "text",
+       "value": "no washing, sanding or solvent wipe unless directed in writing",
+       "unit": null,
+       "page": 1
+      }
+     ],
+     "review_flags": [
+      "Pilot limits are buyer limits and not legal thresholds (stated in section 1)."
+     ],
+     "review": {
+      "ok": "Y",
+      "reviewer": "NW",
+      "comment": "Pb, Cd, Cr limits are purchaser pilot limits, not regulatory thresholds; key captures them correctly.",
+      "resolution": "No change.",
+      "needs_recheck": false
+     },
+     "review_status": "reviewed"
+    },
+    {
+     "req_id": "CSP-EN-309-R2",
+     "test_item": "Toy mechanical safety (product impact)",
+     "bank_id": "CSG-01",
+     "requested_method": "ASTM F1151-24",
+     "alternative_methods": [],
+     "pages": [
+      2
+     ],
+     "source_sections": "4",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-309-R2-F01",
+       "kind": "cond",
+       "parameter": "specimens_per_lot",
+       "operator": "=",
+       "value": 6,
+       "unit": "as-received housings",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-309-R2-F02",
+       "kind": "crit",
+       "parameter": "outcome",
+       "operator": "text",
+       "value": "pass; no detached piece, no crack over 2 mm, no exposed sharp edge",
+       "unit": null,
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-309-R2-F03",
+       "kind": "crit",
+       "parameter": "crack_length_limit",
+       "operator": "<=",
+       "value": 2,
+       "unit": "mm",
+       "page": 2
+      }
+     ],
+     "review_flags": [],
+     "review": null,
+     "review_status": "pending"
+    }
+   ]
+  },
+  {
+   "spec_id": "CSP-EN-310",
+   "pdf": "CSP-EN-310.pdf",
+   "pages": 2,
+   "requirements": [
+    {
+     "req_id": "CSP-EN-310-R1",
+     "test_item": "Separator dimensional stability",
+     "bank_id": "ENE-03",
+     "requested_method": "ISO 60070:2020",
+     "alternative_methods": [
+      "ASTM F1070-20 (US facility candidate)",
+      "DIN EN ISO 60070:2026-05 (German facility candidate)"
+     ],
+     "pages": [
+      1,
+      2
+     ],
+     "source_sections": "2, 3, 4",
+     "facts": [
+      {
+       "fact_id": "CSP-EN-310-R1-F01",
+       "kind": "cond",
+       "parameter": "gauge_line_length",
+       "operator": "=",
+       "value": 100.0,
+       "unit": "mm",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-310-R1-F02",
+       "kind": "cond",
+       "parameter": "temperature_cycles",
+       "operator": "=",
+       "value": 5,
+       "unit": "cycles",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-310-R1-F03",
+       "kind": "cond",
+       "parameter": "cycle_low_temperature",
+       "operator": "=",
+       "value": 25,
+       "unit": "°C",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-310-R1-F04",
+       "kind": "cond",
+       "parameter": "cycle_high_temperature",
+       "operator": "=",
+       "value": 90,
+       "unit": "°C",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-310-R1-F05",
+       "kind": "cond",
+       "parameter": "final_hold_duration",
+       "operator": "=",
+       "value": 30,
+       "unit": "min unrestrained",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-310-R1-F06",
+       "kind": "cond",
+       "parameter": "final_hold_temperature",
+       "operator": "=",
+       "value": 105,
+       "unit": "°C (±2)",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-310-R1-F07",
+       "kind": "cond",
+       "parameter": "measure_after_cooling_to",
+       "operator": "=",
+       "value": 23,
+       "unit": "°C",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-310-R1-F08",
+       "kind": "prep",
+       "parameter": "as_received_thickness",
+       "operator": "between",
+       "value": [
+        17,
+        23
+       ],
+       "unit": "µm",
+       "page": 1
+      },
+      {
+       "fact_id": "CSP-EN-310-R1-F09",
+       "kind": "crit",
+       "parameter": "md_retention",
+       "operator": ">=",
+       "value": 97.0,
+       "unit": "%",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-310-R1-F10",
+       "kind": "crit",
+       "parameter": "td_retention",
+       "operator": ">=",
+       "value": 96.0,
+       "unit": "%",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-310-R1-F11",
+       "kind": "crit",
+       "parameter": "retention_upper_limit",
+       "operator": "<=",
+       "value": 102.0,
+       "unit": "%",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-310-R1-F12",
+       "kind": "crit",
+       "parameter": "edge_curl_above_level_plate",
+       "operator": "<=",
+       "value": 3,
+       "unit": "mm",
+       "page": 2
+      },
+      {
+       "fact_id": "CSP-EN-310-R1-F13",
+       "kind": "crit",
+       "parameter": "hole_tear_permanent_fold",
+       "operator": "text",
+       "value": "none allowed",
+       "unit": null,
+       "page": 2
+      }
+     ],
+     "review_flags": [],
+     "review": null,
+     "review_status": "pending"
+    }
+   ]
+  }
+ ]
+}

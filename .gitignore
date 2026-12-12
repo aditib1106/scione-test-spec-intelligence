@@ -282,3 +282,8 @@ trial-access.txt
 !/.railway/package.json
 !/.railway/package-lock.json
 !/.railway/README.md
+
+# Raw model output saved when an extraction fails, for diagnosis only.
+eval/predictions*/
+
+eval/.pytest_cache/

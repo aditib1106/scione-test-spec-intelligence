@@ -1,0 +1,1413 @@
+{
+ "schema_version": "0.1",
+ "document": {
+  "title": "Door Seal Memory - First Article Letter",
+  "identifier": "CSP-EN-303",
+  "revision": "Issue A"
+ },
+ "requirements": [
+  {
+   "id": "req_001",
+   "original_test_name": "Baseline compression set of flat EPDM coupons",
+   "requested_methods": [
+    {
+     "code": "ASTM D1025-19",
+     "revision": null,
+     "role": "primary"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "The customer requires a 25% nominal compression for 22 hours at 100 ± 2 °C, followed by 30 minutes of unloaded recovery at 23 ± 2 °C.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "For each specimen record initial thickness t0, compressed spacer height ts and thickness after recovery tr.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Provide twelve flat EPDM gasket coupons from each of three extrusion lots, plus five full-size rings for identification and geometry records only.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Condition coupons 48 hours at 23 ± 2 °C. No dressing or lubricant is permitted.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "Compression set, lot mean <=23%",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Compression set, any specimen <=28%",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "The baseline compression-set mean of each lot must not exceed 23%, and no individual coupon may exceed 28%.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "The door rings are retained samples, not a separate fit test.",
+    "The release tests below measure material compression set, not assembled-door fit.",
+    "This first-article request concerns the actual black production formulation, including its processing aids.",
+    "This aged-coupon result is a bank-linked material test; no door-fixture gap or feeler-blade inspection is required for this release."
+   ],
+   "special_instructions": [
+    "Report compression set as 100 × (t0 - tr) / (t0 - ts), in percent; a smaller number means better recovery. All three readings must be recorded, not just the computed percent.",
+    "Trace the coupons and rings to mixing, cure and post-cure records.",
+    "Return individual thickness readings, oven logs, calculated percentages and deviations with the first-article submission. Resolve ambiguous readings before repeating any test.",
+    "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+   ],
+   "evidence": [
+    {
+     "page": 1,
+     "section": null,
+     "quote": "PLR-11 Compression set: ASTM D1025-19 for baseline EPDM coupons."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Use ASTM D1025-19 as the referenced basis for quantifying compression set of the flat specimens. The customer requires a 25% nominal compression for 22 hours at 100 ± 2 °C, followed by 30 minutes of unloaded recovery at 23 ± 2 °C. For each specimen record initial thickness t0, compressed spacer height ts and thickness after recovery tr. Report compression set as 100 × (t0 - tr) / (t0 - ts), in percent; a smaller number means better recovery. All three readings must be recorded, not just the computed percent."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Compression set, lot mean                        <=23%"
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Compression set, any specimen                    <=28%"
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "The baseline compression-set mean of each lot must not exceed 23%, and no individual coupon may exceed 28%."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Provide twelve flat EPDM gasket coupons from each of three extrusion lots, plus five full-size rings for identification and geometry records only. Trace the coupons and rings to mixing, cure and post-cure records. Condition coupons 48 hours at 23 ± 2 °C. No dressing or lubricant is permitted. The release tests below measure material compression set, not assembled-door fit."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "This first-article request concerns the actual black production formulation, including its processing aids."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "The door rings are retained samples, not a separate fit test."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Return individual thickness readings, oven logs, calculated percentages and deviations with the first-article submission. Resolve ambiguous readings before repeating any test."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "This aged-coupon result is a bank-linked material test; no door-fixture gap or feeler-blade inspection is required for this release."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Use ASTM D1025-19 as the referenced basis for quantifying compression set of the flat specimens."
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_001_claim_1",
+     "parameter_id": "compression",
+     "label": "Compression",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "25",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "%",
+     "text_value": "25% nominal compression",
+     "availability": "supported",
+     "raw_text": "The customer requires a 25% nominal compression for 22 hours at 100 ± 2 °C",
+     "source_context": "Nominal compression of flat specimens",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_2",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "22",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "h",
+     "text_value": "22 hours at 100 ± 2 °C",
+     "availability": "supported",
+     "raw_text": "The customer requires a 25% nominal compression for 22 hours at 100 ± 2 °C",
+     "source_context": "Compression dwell",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_3",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "100",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": "100 ± 2 °C",
+     "availability": "supported",
+     "raw_text": "The customer requires a 25% nominal compression for 22 hours at 100 ± 2 °C",
+     "source_context": "During compression dwell",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_4",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "cycle_recovery",
+     "operator": "=",
+     "value": "30",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "minutes",
+     "text_value": "30 minutes of unloaded recovery at 23 ± 2 °C",
+     "availability": "supported",
+     "raw_text": "followed by 30 minutes of unloaded recovery at 23 ± 2 °C",
+     "source_context": "Unloaded recovery",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_5",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "cycle_recovery",
+     "operator": "=",
+     "value": "23",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": "23 ± 2 °C",
+     "availability": "supported",
+     "raw_text": "followed by 30 minutes of unloaded recovery at 23 ± 2 °C",
+     "source_context": "During unloaded recovery",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_6",
+     "parameter_id": "thickness",
+     "label": "Thickness",
+     "kind": "reporting",
+     "stage": "measurement",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Record initial thickness t0, compressed spacer height ts and thickness after recovery tr; all three readings must be recorded, not just the computed percent.",
+     "availability": "supported",
+     "raw_text": "For each specimen record initial thickness t0, compressed spacer height ts and thickness after recovery tr.",
+     "source_context": "For each specimen",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_7",
+     "parameter_id": "compression_set",
+     "label": "Compression Set",
+     "kind": "reporting",
+     "stage": "measurement",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "%",
+     "text_value": "Report compression set as 100 × (t0 - tr) / (t0 - ts), in percent; a smaller number means better recovery.",
+     "availability": "supported",
+     "raw_text": "Report compression set as 100 × (t0 - tr) / (t0 - ts), in percent; a smaller number means better recovery.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_8",
+     "parameter_id": "compression_set",
+     "label": "Compression Set",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": "<=",
+     "value": "23",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "%",
+     "text_value": "Compression set, lot mean <=23%",
+     "availability": "supported",
+     "raw_text": "Compression set, lot mean                        <=23%",
+     "source_context": "Lot mean",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_9",
+     "parameter_id": "compression_set",
+     "label": "Compression Set",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": "<=",
+     "value": "28",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "%",
+     "text_value": "Compression set, any specimen <=28%",
+     "availability": "supported",
+     "raw_text": "Compression set, any specimen                    <=28%",
+     "source_context": "Any individual specimen",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_10",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "12",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "coupons",
+     "text_value": "twelve flat EPDM gasket coupons from each of three extrusion lots",
+     "availability": "supported",
+     "raw_text": "Provide twelve flat EPDM gasket coupons from each of three extrusion lots",
+     "source_context": "From each of three extrusion lots; flat EPDM gasket coupons",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_11",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "lots",
+     "text_value": "three extrusion lots",
+     "availability": "supported",
+     "raw_text": "Provide twelve flat EPDM gasket coupons from each of three extrusion lots",
+     "source_context": "Extrusion lots",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_12",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "rings",
+     "text_value": "five full-size rings for identification and geometry records only",
+     "availability": "supported",
+     "raw_text": "plus five full-size rings for identification and geometry records only",
+     "source_context": "Full-size rings; identification and geometry records only",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_13",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "48",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "h",
+     "text_value": "Condition coupons 48 hours at 23 ± 2 °C",
+     "availability": "supported",
+     "raw_text": "Condition coupons 48 hours at 23 ± 2 °C.",
+     "source_context": "Coupons",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_14",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "23",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": "23 ± 2 °C",
+     "availability": "supported",
+     "raw_text": "Condition coupons 48 hours at 23 ± 2 °C.",
+     "source_context": "Coupon conditioning",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_15",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "No dressing or lubricant is permitted.",
+     "availability": "supported",
+     "raw_text": "No dressing or lubricant is permitted.",
+     "source_context": "Coupons",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_16",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "This first-article request concerns the actual black production formulation, including its processing aids.",
+     "availability": "supported",
+     "raw_text": "This first-article request concerns the actual black production formulation, including its processing aids.",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_17",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "The door rings are retained samples, not a separate fit test.",
+     "availability": "supported",
+     "raw_text": "The door rings are retained samples, not a separate fit test.",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_18",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "The release tests below measure material compression set, not assembled-door fit.",
+     "availability": "supported",
+     "raw_text": "The release tests below measure material compression set, not assembled-door fit.",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_19",
+     "parameter_id": "reporting",
+     "label": "Reporting",
+     "kind": "reporting",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Return individual thickness readings, oven logs, calculated percentages and deviations with the first-article submission.",
+     "availability": "supported",
+     "raw_text": "Return individual thickness readings, oven logs, calculated percentages and deviations with the first-article submission.",
+     "source_context": "First-article submission",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_20",
+     "parameter_id": "reporting",
+     "label": "Reporting",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Resolve ambiguous readings before repeating any test.",
+     "availability": "supported",
+     "raw_text": "Resolve ambiguous readings before repeating any test.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_21",
+     "parameter_id": "reporting",
+     "label": "Reporting",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+     "availability": "supported",
+     "raw_text": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_22",
+     "parameter_id": "reporting",
+     "label": "Reporting",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "This aged-coupon result is a bank-linked material test; no door-fixture gap or feeler-blade inspection is required for this release.",
+     "availability": "supported",
+     "raw_text": "This aged-coupon result is a bank-linked material test; no door-fixture gap or feeler-blade inspection is required for this release.",
+     "source_context": "Aged-coupon result",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  },
+  {
+   "id": "req_002",
+   "original_test_name": "Compression set after oven aging of flat EPDM coupons",
+   "requested_methods": [
+    {
+     "code": "ASTM D1065-26",
+     "revision": null,
+     "role": "primary"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "Seven days of oven aging at 60 °C on a separate set of flat EPDM gasket coupons.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Determine compression set in a jig at 25% nominal compression for 22 hours at 100 ± 2 °C, followed by 30 minutes of unloaded recovery at 23 ± 2 °C.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Provide twelve flat EPDM gasket coupons from each of three extrusion lots, plus five full-size rings for identification and geometry records only.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Condition coupons 48 hours at 23 ± 2 °C. No dressing or lubricant is permitted.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "Aged compression set, lot mean <=25%",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Aged compression set, any coupon <=30%",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "After oven aging, the lot mean must not exceed 25% and no individual coupon may exceed 30%.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "The door rings are retained samples, not a separate fit test.",
+    "The release tests below measure material compression set, not assembled-door fit.",
+    "This first-article request concerns the actual black production formulation, including its processing aids.",
+    "This aged-coupon result is a bank-linked material test; no door-fixture gap or feeler-blade inspection is required for this release."
+   ],
+   "special_instructions": [
+    "Record t0, ts, tr and each calculated percent.",
+    "Trace the coupons and rings to mixing, cure and post-cure records.",
+    "Return individual thickness readings, oven logs, calculated percentages and deviations with the first-article submission. Resolve ambiguous readings before repeating any test.",
+    "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+   ],
+   "evidence": [
+    {
+     "page": 1,
+     "section": null,
+     "quote": "PLR-11 Compression set: ASTM D1065-26 after oven aging."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "On a separate set of flat EPDM gasket coupons, use ASTM D1065-26 (PLR-11) after seven days of oven aging at 60 °C. Then determine compression set in a jig at 25% nominal compression for 22 hours at 100 ± 2 °C, followed by 30 minutes of unloaded recovery at 23 ± 2 °C. Record t0, ts, tr and each calculated percent."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Aged compression set, lot mean                    <=25%"
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Aged compression set, any coupon                  <=30%"
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "After oven aging, the lot mean must not exceed 25% and no individual coupon may exceed 30%."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Provide twelve flat EPDM gasket coupons from each of three extrusion lots, plus five full-size rings for identification and geometry records only. Trace the coupons and rings to mixing, cure and post-cure records. Condition coupons 48 hours at 23 ± 2 °C. No dressing or lubricant is permitted. The release tests below measure material compression set, not assembled-door fit."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "This first-article request concerns the actual black production formulation, including its processing aids."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "The door rings are retained samples, not a separate fit test."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Return individual thickness readings, oven logs, calculated percentages and deviations with the first-article submission. Resolve ambiguous readings before repeating any test."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "This aged-coupon result is a bank-linked material test; no door-fixture gap or feeler-blade inspection is required for this release."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "On a separate set of flat EPDM gasket coupons, use ASTM D1065-26 (PLR-11) after seven days of oven aging at 60 °C."
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_002_claim_1",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "exposure",
+     "operator": "=",
+     "value": "7",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "days",
+     "text_value": "seven days of oven aging",
+     "availability": "supported",
+     "raw_text": "use ASTM D1065-26 (PLR-11) after seven days of oven aging at 60 °C",
+     "source_context": "Oven aging; separate set of flat EPDM gasket coupons",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_2",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "exposure",
+     "operator": "=",
+     "value": "60",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "°C",
+     "text_value": "oven aging at 60 °C",
+     "availability": "supported",
+     "raw_text": "use ASTM D1065-26 (PLR-11) after seven days of oven aging at 60 °C",
+     "source_context": "Oven aging",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_3",
+     "parameter_id": "compression",
+     "label": "Compression",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "25",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "%",
+     "text_value": "25% nominal compression in a jig",
+     "availability": "supported",
+     "raw_text": "Then determine compression set in a jig at 25% nominal compression for 22 hours at 100 ± 2 °C",
+     "source_context": "In a jig",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_4",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "22",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "h",
+     "text_value": "22 hours at 100 ± 2 °C",
+     "availability": "supported",
+     "raw_text": "Then determine compression set in a jig at 25% nominal compression for 22 hours at 100 ± 2 °C",
+     "source_context": "Compression dwell after aging",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_5",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "100",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": "100 ± 2 °C",
+     "availability": "supported",
+     "raw_text": "Then determine compression set in a jig at 25% nominal compression for 22 hours at 100 ± 2 °C",
+     "source_context": "During compression dwell after aging",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_6",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "cycle_recovery",
+     "operator": "=",
+     "value": "30",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "minutes",
+     "text_value": "30 minutes of unloaded recovery at 23 ± 2 °C",
+     "availability": "supported",
+     "raw_text": "followed by 30 minutes of unloaded recovery at 23 ± 2 °C",
+     "source_context": "Unloaded recovery after aging",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_7",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "cycle_recovery",
+     "operator": "=",
+     "value": "23",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": "23 ± 2 °C",
+     "availability": "supported",
+     "raw_text": "followed by 30 minutes of unloaded recovery at 23 ± 2 °C",
+     "source_context": "During unloaded recovery after aging",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_8",
+     "parameter_id": "thickness",
+     "label": "Thickness",
+     "kind": "reporting",
+     "stage": "measurement",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Record t0, ts, tr and each calculated percent.",
+     "availability": "supported",
+     "raw_text": "Record t0, ts, tr and each calculated percent.",
+     "source_context": "Aged coupons",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_9",
+     "parameter_id": "compression_set",
+     "label": "Compression Set",
+     "kind": "criterion",
+     "stage": "after_aging",
+     "operator": "<=",
+     "value": "25",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "%",
+     "text_value": "Aged compression set, lot mean <=25%",
+     "availability": "supported",
+     "raw_text": "Aged compression set, lot mean                    <=25%",
+     "source_context": "Lot mean after oven aging",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_10",
+     "parameter_id": "compression_set",
+     "label": "Compression Set",
+     "kind": "criterion",
+     "stage": "after_aging",
+     "operator": "<=",
+     "value": "30",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "%",
+     "text_value": "Aged compression set, any coupon <=30%",
+     "availability": "supported",
+     "raw_text": "Aged compression set, any coupon                  <=30%",
+     "source_context": "Any individual coupon after oven aging",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_11",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "12",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "coupons",
+     "text_value": "twelve flat EPDM gasket coupons from each of three extrusion lots",
+     "availability": "supported",
+     "raw_text": "Provide twelve flat EPDM gasket coupons from each of three extrusion lots",
+     "source_context": "From each of three extrusion lots; flat EPDM gasket coupons",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_12",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "lots",
+     "text_value": "three extrusion lots",
+     "availability": "supported",
+     "raw_text": "Provide twelve flat EPDM gasket coupons from each of three extrusion lots",
+     "source_context": "Extrusion lots",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_13",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "rings",
+     "text_value": "five full-size rings for identification and geometry records only",
+     "availability": "supported",
+     "raw_text": "plus five full-size rings for identification and geometry records only",
+     "source_context": "Full-size rings; identification and geometry records only",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_14",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "48",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "h",
+     "text_value": "Condition coupons 48 hours at 23 ± 2 °C",
+     "availability": "supported",
+     "raw_text": "Condition coupons 48 hours at 23 ± 2 °C.",
+     "source_context": "Coupons",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_15",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "23",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": "23 ± 2 °C",
+     "availability": "supported",
+     "raw_text": "Condition coupons 48 hours at 23 ± 2 °C.",
+     "source_context": "Coupon conditioning",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_16",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "No dressing or lubricant is permitted.",
+     "availability": "supported",
+     "raw_text": "No dressing or lubricant is permitted.",
+     "source_context": "Coupons",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_17",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "This first-article request concerns the actual black production formulation, including its processing aids.",
+     "availability": "supported",
+     "raw_text": "This first-article request concerns the actual black production formulation, including its processing aids.",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_18",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "The door rings are retained samples, not a separate fit test.",
+     "availability": "supported",
+     "raw_text": "The door rings are retained samples, not a separate fit test.",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_19",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "The release tests below measure material compression set, not assembled-door fit.",
+     "availability": "supported",
+     "raw_text": "The release tests below measure material compression set, not assembled-door fit.",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_20",
+     "parameter_id": "reporting",
+     "label": "Reporting",
+     "kind": "reporting",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Return individual thickness readings, oven logs, calculated percentages and deviations with the first-article submission.",
+     "availability": "supported",
+     "raw_text": "Return individual thickness readings, oven logs, calculated percentages and deviations with the first-article submission.",
+     "source_context": "First-article submission",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_21",
+     "parameter_id": "reporting",
+     "label": "Reporting",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Resolve ambiguous readings before repeating any test.",
+     "availability": "supported",
+     "raw_text": "Resolve ambiguous readings before repeating any test.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_22",
+     "parameter_id": "reporting",
+     "label": "Reporting",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+     "availability": "supported",
+     "raw_text": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_23",
+     "parameter_id": "reporting",
+     "label": "Reporting",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "This aged-coupon result is a bank-linked material test; no door-fixture gap or feeler-blade inspection is required for this release.",
+     "availability": "supported",
+     "raw_text": "This aged-coupon result is a bank-linked material test; no door-fixture gap or feeler-blade inspection is required for this release.",
+     "source_context": "Aged-coupon result",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  },
+  {
+   "id": "req_003",
+   "original_test_name": "Lot hold decision on compression-set conditions",
+   "requested_methods": [],
+   "conditions": [],
+   "acceptance_criteria": [],
+   "applicability": [],
+   "special_instructions": [
+    "A lot failing either bank-linked compression-set condition is held."
+   ],
+   "evidence": [
+    {
+     "page": 2,
+     "section": null,
+     "quote": "A lot failing either bank-linked compression-set condition is held."
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_003_claim_1",
+     "parameter_id": "lot_release",
+     "label": "Lot Release",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "A lot failing either bank-linked compression-set condition is held.",
+     "availability": "supported",
+     "raw_text": "A lot failing either bank-linked compression-set condition is held.",
+     "source_context": "Either bank-linked compression-set condition",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  }
+ ],
+ "review_issues": [],
+ "document_notices": [
+  {
+   "kind": "synthetic_provenance",
+   "page": 1,
+   "quote": "Method IDs are synthetic; dwell and pass limits are buyer-set."
+  },
+  {
+   "kind": "synthetic_provenance",
+   "page": 2,
+   "quote": "Prepared for synthetic extraction and normalization benchmarking. All customer entities, acceptance limits and cited test-method designations in this document are fictional; no method is asserted to be a published or officially equivalent standard."
+  }
+ ]
+}

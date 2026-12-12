@@ -1,0 +1,99 @@
+ CSP-EN-305 | CUSTOMER SPECIFICATION
+
+ Uniform Fabric - Wear Trial Acceptance Memo
+ Mill quality brief / surface marking, fuzzing and size stability
+
+
+   Document                         CSP-EN-305 / Issue A
+
+   Issued                           20 October 2026
+
+   Customer owner                   Field Uniform Product Development
+
+   Covered supply                   Navy cotton-polyester woven workwear twill
+
+   Acceptance status                Pre-production qualification / customer sign-off required
+
+
+
+
+ 1. The problem we need you to solve
+ Our field technicians use the knees and forearms of this garment against rough painted surfaces. The previous
+ fabric still had enough strength after washing but left dark colour on light equipment and developed a fuzzy
+ grey patch at the elbow. For the new navy fabric, please check the visible transfer of dye, the loose-fibre
+ build-up on its face, and the size change after repeated home laundering. These checks are required on the
+ finished, dyed and finished fabric exactly as we would receive it; greige-cloth data will not be accepted.
+
+
+ 2. Samples and wash history
+ Send six 500 × 500 mm pieces from each of three production dye lots. Identify face and reverse, warp and
+ weft, dye date and finishing line. Before testing, condition the fabric for 24 hours at 20 ± 2 °C and 65 ± 5%
+ relative humidity. Reserve two pieces per lot as unwashed comparisons. Wash the remaining pieces five times
+ using our supplied detergent at a 40 °C cycle and line-dry them between cycles. Photograph the same marked
+ patch under diffuse daylight before and after the fifth wash.
+
+
+
+ Applicable synthetic test-method references
+
+ TEX-05 Rub colorfastness - ISO 60147:2020
+ TEX-07 Martindale pilling - ISO 61030:2023
+ TEX-06 Dimensional change after laundering - ISO 60343:2018
+
+ Method IDs are fictional; this memo's wash history, scales and release limits govern.
+
+
+
+
+CSP-EN-305 | CUSTOMER QUALITY DOCUMENT | SYNTHETIC BENCHMARK SAMPLE                                              1
+ 3. Does the navy surface leave a mark?
+ Move a white cotton rubbing pad ten back-and-forth strokes over a flat 50 mm track at 9 ± 1 N. Repeat once
+ with a dry pad and once with a pad wetted to 95-105% moisture pickup. Compare the pad with the supplied
+ five-step customer stain comparator, on which 5 means no visible transferred colour and 1 is severe staining.
+ Read at least three sites per piece. Every dry reading must reach 4.5 and every wet reading must reach 4.0;
+ grade each site separately before calculating a lot median.
+
+
+ 4. Will the face stay neat and will the cut pieces fit?
+ After the fifth wash, abrade another marked circular patch for 2,000 rubbing cycles against the agreed
+ reference fabric. Rate the amount of pills and loose surface fuzz on a five-grade purchaser photo scale, where 5
+ is unchanged. Record the median of three independent observers; every tested piece must score 4 or better.
+ Separately mark a 250 mm reference length along warp and weft before washing, remeasure after the fifth
+ cycle and calculate dimensional change = 100 × (final - original) / original. Both directions must remain within
+ -3% to +2%.
+
+
+ 5. Shipment acceptance
+ We will decide by dye lot. A failure at one individual transfer site, a grade below 4 on face appearance, or
+ movement outside either dimensional tolerance is cause to hold that lot. Please provide pad photographs,
+ observer grades, five-cycle wash records and the measured length before and after laundering. Where readings
+ disagree between observers, retain the item and request a joint review rather than taking a new and more
+ favourable sample. Apply the bank-listed methods named in this memo to the three test items;
+ the wash history, grading scales, acceptance limits and lot release remain customer-defined.
+
+
+ Acceptance summary for the receiving report
+
+   Buyer observation                                                  Minimum acceptance
+
+   Dry pad staining                                                   Grade >=4.5 at every site
+
+   Wet pad staining                                                   Grade >=4.0 at every site
+
+   Face after abrasion                                                Grade >=4 on purchaser scale
+
+   Dimensional movement                                               -3% to +2% warp and weft
+
+
+ For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing. Only the
+ customer-defined limits in this document govern this fictional purchase decision.
+
+
+ Prepared for synthetic extraction and normalization benchmarking. All customer entities, acceptance limits and cited test-method
+ designations in this document are fictional; no method is asserted to be a published or officially equivalent standard.
+
+
+
+
+CSP-EN-305 | CUSTOMER QUALITY DOCUMENT | SYNTHETIC BENCHMARK SAMPLE                                                                       2
+

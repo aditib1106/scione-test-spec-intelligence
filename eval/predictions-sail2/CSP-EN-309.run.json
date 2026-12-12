@@ -1,0 +1,17 @@
+{
+ "spec_id": "CSP-EN-309",
+ "run_id": "df466dc0-bc75-46bf-9d30-26ac58c3e518",
+ "provider": "sail",
+ "model": "zai-org/GLM-5.3",
+ "prompt_version": "customer_requirements_compact_v0.18",
+ "strategy": "inventory_compact_document",
+ "schema_version": "0.1",
+ "started_at": "2026-12-01T18:16:08.585760+00:00",
+ "latency_ms": 76243.47520014271,
+ "requirements": 2,
+ "review_issues": [
+  "req_001: shared source conditions contain an exception; verify their applicability to this test before accepting the draft.",
+  "req_001: shared source conditions contain an exception; verify their applicability to this test before accepting the draft.",
+  "req_002: shared source conditions contain an exception; verify their applicability to this test before accepting the draft."
+ ]
+}

@@ -1,0 +1,104 @@
+{
+  "runs": [
+    "results-sail",
+    "results-sail2"
+  ],
+  "documents": {
+    "always_succeeded": [
+      "CSP-EN-301",
+      "CSP-EN-302",
+      "CSP-EN-304",
+      "CSP-EN-305",
+      "CSP-EN-306",
+      "CSP-EN-307",
+      "CSP-EN-308",
+      "CSP-EN-309",
+      "CSP-EN-310"
+    ],
+    "sometimes_succeeded": [
+      "CSP-EN-303"
+    ],
+    "never_succeeded": [],
+    "note": "'never' lists only specs absent from every run's requirements file; a spec the runs were never asked for looks the same."
+  },
+  "per_run": [
+    {
+      "run": "results-sail",
+      "specs_scored": 9,
+      "requirements_in_key": 22,
+      "requirement_recall": 1.0,
+      "method_right_of_found": 1.0,
+      "facts_in_key": 142,
+      "fact_recall": 0.8028169014084507,
+      "value_ok": 0.9649122807017544,
+      "unit_ok": 0.9210526315789473,
+      "operator_ok": 0.956140350877193,
+      "page_ok": 1.0
+    },
+    {
+      "run": "results-sail2",
+      "specs_scored": 9,
+      "requirements_in_key": 22,
+      "requirement_recall": 0.9545454545454546,
+      "method_right_of_found": 1.0,
+      "facts_in_key": 142,
+      "fact_recall": 0.7535211267605634,
+      "value_ok": 0.9719626168224299,
+      "unit_ok": 0.9065420560747663,
+      "operator_ok": 0.9439252336448598,
+      "page_ok": 1.0
+    }
+  ],
+  "spread_over_common_specs": {
+    "requirement_recall": {
+      "runs": 2,
+      "low": 0.9545454545454546,
+      "high": 1.0,
+      "mean": 0.9772727272727273,
+      "range": 0.045454545454545414
+    },
+    "method_right_of_found": {
+      "runs": 2,
+      "low": 1.0,
+      "high": 1.0,
+      "mean": 1.0,
+      "range": 0.0
+    },
+    "fact_recall": {
+      "runs": 2,
+      "low": 0.7535211267605634,
+      "high": 0.8028169014084507,
+      "mean": 0.778169014084507,
+      "range": 0.04929577464788737
+    },
+    "value_ok": {
+      "runs": 2,
+      "low": 0.9649122807017544,
+      "high": 0.9719626168224299,
+      "mean": 0.9684374487620921,
+      "range": 0.0070503361206755155
+    },
+    "unit_ok": {
+      "runs": 2,
+      "low": 0.9065420560747663,
+      "high": 0.9210526315789473,
+      "mean": 0.9137973438268568,
+      "range": 0.014510575504181
+    },
+    "operator_ok": {
+      "runs": 2,
+      "low": 0.9439252336448598,
+      "high": 0.956140350877193,
+      "mean": 0.9500327922610263,
+      "range": 0.01221511723233315
+    },
+    "page_ok": {
+      "runs": 2,
+      "low": 1.0,
+      "high": 1.0,
+      "mean": 1.0,
+      "range": 0.0
+    }
+  },
+  "reading": "Rates cover only the specs that succeeded in every run, so they are comparable across runs. Document-level success is reported on its own above."
+}

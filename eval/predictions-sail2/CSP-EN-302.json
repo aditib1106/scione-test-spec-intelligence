@@ -1,0 +1,1427 @@
+{
+ "schema_version": "0.1",
+ "document": {
+  "title": "CSP-EN-302 - Dockside Equipment - Protective Finish Supply Clause",
+  "identifier": "CSP-EN-302 / Issue A",
+  "revision": "Issue A"
+ },
+ "requirements": [
+  {
+   "id": "req_001",
+   "original_test_name": "Continuous salt-atmosphere exposure",
+   "requested_methods": [
+    {
+     "code": "ISO 61882:2017",
+     "revision": null,
+     "role": "primary"
+    },
+    {
+     "code": "ASTM D2884-19",
+     "revision": null,
+     "role": "optional customer approval required"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "We need 720 cumulative hours of exposure at the agreed operating set points; interruptions longer than one hour must be logged with reason and duration.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "A non-scribed witness is to travel with each batch to distinguish general face rusting from damage spreading from the artificial cut.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Each delivery qualification shall include two production paint batches on grit-blasted mild-steel witnesses, with no less than six 100 × 150 mm panels from each batch.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Apply the full primer-and-finish system at the proposed production film build, target 160-210 µm total.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Panels must be aged for at least 96 hours at laboratory ambient conditions and photographed before being cut.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "Unscribed face rust: None visible.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "ASTM D2884-19 is available as a regional candidate if the customer approves its operating cycle and chamber controls before the trial.",
+    "Covered supply: Epoxy-primed marine anticorrosive coating panels for outdoor enclosure hardware.",
+    "Acceptance status: Pre-production qualification / customer sign-off required.",
+    "We will not accept an average that combines batches or two alternative methods.",
+    "Values from a different scale or preparation procedure must remain separate unless the buyer accepts a documented correlation.",
+    "The limits in this clause are customer limits; the named testing references only provide candidate means of obtaining a repeatable observation.",
+    "Only the customer-defined limits in this document govern this fictional purchase decision."
+   ],
+   "special_instructions": [
+    "At 240, 480 and 720 hours, photograph the marked area with a ruler in frame.",
+    "Mark the exact cut locations and submit before-and-after images, bath/chamber logs, actual paint thicknesses and every individual creep-distance reading.",
+    "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+    "Any visible rust on the face of an uncut witness, coating blistering beyond 3 mm from a panel edge, or evidence that a panel was replaced mid-run shall stop the approval."
+   ],
+   "evidence": [
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Run the continuous salt-atmosphere challenge with ISO 61882:2017. ASTM D2884-19 is available as a regional candidate if the customer approves its operating cycle and chamber controls before the trial. We need 720 cumulative hours of exposure at the agreed operating set points; interruptions longer than one hour must be logged with reason and duration. At 240, 480 and 720 hours, photograph the marked area with a ruler in frame. A non-scribed witness is to travel with each batch to distinguish general face rusting from damage spreading from the artificial cut."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Unscribed face rust                              None visible"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Each delivery qualification shall include two production paint batches on grit-blasted mild-steel witnesses, with no less than six 100 × 150 mm panels from each batch. Apply the full primer-and-finish system at the proposed production film build, target 160-210 µm total. Record individual dry-film thicknesses at nine marked points and identify any point below 145 µm. Panels must be aged for at least 96 hours at laboratory ambient conditions and photographed before being cut."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Covered supply             Epoxy-primed marine anticorrosive coating panels for outdoor enclosure hardware"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Acceptance status            Pre-production qualification / customer sign-off required"
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Any visible rust on the face of an uncut witness, coating blistering beyond 3 mm from a panel edge, or evidence that a panel was replaced mid-run shall stop the approval. Mark the exact cut locations and submit before-and-after images, bath/chamber logs, actual paint thicknesses and every individual creep-distance reading. We will not accept an average that combines batches or two alternative methods."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Values from a different scale or preparation procedure must remain separate unless the buyer accepts a documented correlation."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "The limits in this clause are customer limits; the named testing references only provide candidate means of obtaining a repeatable observation."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Only the customer-defined limits in this document govern this fictional purchase decision."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Run the continuous salt-atmosphere challenge with ISO 61882:2017."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "ASTM D2884-19 is available as a regional candidate if the customer approves its operating cycle and chamber controls before the trial."
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_001_claim_1",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "exposure",
+     "operator": "=",
+     "value": "720",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "h",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "We need 720 cumulative hours of exposure at the agreed operating set points",
+     "source_context": "cumulative hours; agreed operating set points",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_2",
+     "parameter_id": "interruption_logging",
+     "label": "Interruption Logging",
+     "kind": "instruction",
+     "stage": "exposure",
+     "operator": ">",
+     "value": "1",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "h",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "interruptions longer than one hour must be logged with reason and duration.",
+     "source_context": "interruptions longer than one hour",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_3",
+     "parameter_id": "exposure_interval_reporting",
+     "label": "Exposure Interval Reporting",
+     "kind": "reporting",
+     "stage": "exposure",
+     "operator": "=",
+     "value": "720",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "h",
+     "text_value": "720 h target, logged interruptions",
+     "availability": "supported",
+     "raw_text": "Exposure interval                                720 h target, logged interruptions",
+     "source_context": "receiving report acceptance summary",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_4",
+     "parameter_id": "photography_checkpoints",
+     "label": "Photography Checkpoints",
+     "kind": "reporting",
+     "stage": "exposure",
+     "operator": "one_of",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [
+      "240",
+      "480",
+      "720"
+     ],
+     "unit": "h",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "At 240, 480 and 720 hours, photograph the marked area with a ruler in frame.",
+     "source_context": "marked area with a ruler in frame",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_5",
+     "parameter_id": "reference_panel",
+     "label": "Reference Panel",
+     "kind": "condition",
+     "stage": "exposure",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "A non-scribed witness is to travel with each batch",
+     "availability": "supported",
+     "raw_text": "A non-scribed witness is to travel with each batch to distinguish general face rusting from damage spreading from the artificial cut.",
+     "source_context": "with each batch",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_6",
+     "parameter_id": "batch_count",
+     "label": "Batch Count",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": ">=",
+     "value": "2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "batches",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Each delivery qualification shall include two production paint batches on grit-blasted mild-steel witnesses",
+     "source_context": "production paint batches on grit-blasted mild-steel witnesses",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_7",
+     "parameter_id": "panel_count",
+     "label": "Panel Count",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": ">=",
+     "value": "6",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "panels",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "with no less than six 100 × 150 mm panels from each batch",
+     "source_context": "from each batch",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_8",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "grit-blasted mild-steel witnesses",
+     "availability": "supported",
+     "raw_text": "two production paint batches on grit-blasted mild-steel witnesses",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_9",
+     "parameter_id": "film_thickness",
+     "label": "Film Thickness",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "range",
+     "value": null,
+     "minimum": "160",
+     "maximum": "210",
+     "tolerance": null,
+     "values": [],
+     "unit": "µm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Apply the full primer-and-finish system at the proposed production film build, target 160-210 µm total.",
+     "source_context": "full primer-and-finish system, total",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_10",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": ">=",
+     "value": "96",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "h",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Panels must be aged for at least 96 hours at laboratory ambient conditions and photographed before being cut.",
+     "source_context": "laboratory ambient conditions",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_11",
+     "parameter_id": "face_rust",
+     "label": "Face Rust",
+     "kind": "criterion",
+     "stage": "after_aging",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "None visible",
+     "availability": "supported",
+     "raw_text": "Any visible rust on the face of an uncut witness ... shall stop the approval.",
+     "source_context": "face of an uncut witness",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_12",
+     "parameter_id": "edge_blister_distance",
+     "label": "Edge Blister Distance",
+     "kind": "instruction",
+     "stage": "after_aging",
+     "operator": ">",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "mm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "coating blistering beyond 3 mm from a panel edge ... shall stop the approval.",
+     "source_context": "from a panel edge; stops approval",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_13",
+     "parameter_id": "panel_replacement",
+     "label": "Panel Replacement",
+     "kind": "instruction",
+     "stage": "exposure",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "evidence that a panel was replaced mid-run shall stop the approval",
+     "availability": "supported",
+     "raw_text": "or evidence that a panel was replaced mid-run shall stop the approval.",
+     "source_context": "mid-run replacement stops approval",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_14",
+     "parameter_id": "reporting",
+     "label": "Reporting",
+     "kind": "reporting",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "before-and-after images, bath/chamber logs, actual paint thicknesses and every individual creep-distance reading",
+     "availability": "supported",
+     "raw_text": "Mark the exact cut locations and submit before-and-after images, bath/chamber logs, actual paint thicknesses and every individual creep-distance reading.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_15",
+     "parameter_id": "averaging_restriction",
+     "label": "Averaging Restriction",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "no average that combines batches or two alternative methods",
+     "availability": "supported",
+     "raw_text": "We will not accept an average that combines batches or two alternative methods.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_16",
+     "parameter_id": "limit_provenance",
+     "label": "Limit Provenance",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "customer limits; named testing references only provide candidate means of obtaining a repeatable observation",
+     "availability": "supported",
+     "raw_text": "The limits in this clause are customer limits; the named testing references only provide candidate means of obtaining a repeatable observation.",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  },
+  {
+   "id": "req_002",
+   "original_test_name": "Scribe-edge corrosion creep measurement",
+   "requested_methods": [
+    {
+     "code": "GB/T 50019-2024",
+     "revision": null,
+     "role": "measurement"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "A single straight through-film cut, 80 ± 5 mm long, is required on the centreline of four panels per batch.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Use the imaging approach identified by GB/T 50019-2024 to record creep at six equally spaced stations after carefully removing loose coating.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Each delivery qualification shall include two production paint batches on grit-blasted mild-steel witnesses, with no less than six 100 × 150 mm panels from each batch.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Apply the full primer-and-finish system at the proposed production film build, target 160-210 µm total.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Panels must be aged for at least 96 hours at laboratory ambient conditions and photographed before being cut.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "No creeping front may exceed 2.5 mm, and the panel mean may not exceed 1.5 mm.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "Covered supply: Epoxy-primed marine anticorrosive coating panels for outdoor enclosure hardware.",
+    "Acceptance status: Pre-production qualification / customer sign-off required.",
+    "We will not accept an average that combines batches or two alternative methods.",
+    "Values from a different scale or preparation procedure must remain separate unless the buyer accepts a documented correlation.",
+    "The limits in this clause are customer limits; the named testing references only provide candidate means of obtaining a repeatable observation.",
+    "Only the customer-defined limits in this document govern this fictional purchase decision."
+   ],
+   "special_instructions": [
+    "State the mean and largest reading in millimetres for every panel.",
+    "Mark the exact cut locations and submit before-and-after images, bath/chamber logs, actual paint thicknesses and every individual creep-distance reading.",
+    "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+    "Any visible rust on the face of an uncut witness, coating blistering beyond 3 mm from a panel edge, or evidence that a panel was replaced mid-run shall stop the approval."
+   ],
+   "evidence": [
+    {
+     "page": 2,
+     "section": null,
+     "quote": "The key measurement is not the total width of the scratch. It is the distance by which corrosion has advanced beneath intact paint from the original cut line. Use the imaging approach identified by GB/T 50019-2024 to record creep at six equally spaced stations after carefully removing loose coating, and state the mean and largest reading in millimetres for every panel. Values from a different scale or preparation procedure must remain separate unless the buyer accepts a documented correlation. No creeping front may exceed 2.5 mm, and the panel mean may not exceed 1.5 mm."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "A single straight through-film cut, 80 ± 5 mm long, is required on the centreline of four panels per batch."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Creep, mean per panel                                <=1.5 mm"
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Creep, maximum station                               <=2.5 mm"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Each delivery qualification shall include two production paint batches on grit-blasted mild-steel witnesses, with no less than six 100 × 150 mm panels from each batch. Apply the full primer-and-finish system at the proposed production film build, target 160-210 µm total. Record individual dry-film thicknesses at nine marked points and identify any point below 145 µm. Panels must be aged for at least 96 hours at laboratory ambient conditions and photographed before being cut."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Covered supply             Epoxy-primed marine anticorrosive coating panels for outdoor enclosure hardware"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Acceptance status            Pre-production qualification / customer sign-off required"
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Any visible rust on the face of an uncut witness, coating blistering beyond 3 mm from a panel edge, or evidence that a panel was replaced mid-run shall stop the approval. Mark the exact cut locations and submit before-and-after images, bath/chamber logs, actual paint thicknesses and every individual creep-distance reading. We will not accept an average that combines batches or two alternative methods."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Values from a different scale or preparation procedure must remain separate unless the buyer accepts a documented correlation."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "The limits in this clause are customer limits; the named testing references only provide candidate means of obtaining a repeatable observation."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Only the customer-defined limits in this document govern this fictional purchase decision."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Use the imaging approach identified by GB/T 50019-2024 to record creep at six equally spaced stations"
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_002_claim_1",
+     "parameter_id": "coating_creep",
+     "label": "Coating Creep",
+     "kind": "criterion",
+     "stage": "after_aging",
+     "operator": "<=",
+     "value": "2.5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "mm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "No creeping front may exceed 2.5 mm",
+     "source_context": "maximum station; creeping front",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_2",
+     "parameter_id": "coating_creep",
+     "label": "Coating Creep",
+     "kind": "criterion",
+     "stage": "after_aging",
+     "operator": "<=",
+     "value": "1.5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "mm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "the panel mean may not exceed 1.5 mm.",
+     "source_context": "panel mean",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_3",
+     "parameter_id": "measurement_locations",
+     "label": "Measurement Locations",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "6",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "stations",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "record creep at six equally spaced stations after carefully removing loose coating",
+     "source_context": "equally spaced stations; after carefully removing loose coating",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_4",
+     "parameter_id": "coating_creep",
+     "label": "Coating Creep",
+     "kind": "reporting",
+     "stage": "measurement",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "mean and largest reading in millimetres for every panel",
+     "availability": "supported",
+     "raw_text": "state the mean and largest reading in millimetres for every panel.",
+     "source_context": "for every panel",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_5",
+     "parameter_id": "cut_length",
+     "label": "Cut Length",
+     "kind": "condition",
+     "stage": "preparation",
+     "operator": "=",
+     "value": "80",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "5",
+     "values": [],
+     "unit": "mm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "A single straight through-film cut, 80 ± 5 mm long, is required on the centreline of four panels per batch.",
+     "source_context": "single straight through-film cut, centreline, four panels per batch",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_6",
+     "parameter_id": "batch_count",
+     "label": "Batch Count",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": ">=",
+     "value": "2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "batches",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Each delivery qualification shall include two production paint batches on grit-blasted mild-steel witnesses",
+     "source_context": "production paint batches on grit-blasted mild-steel witnesses",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_7",
+     "parameter_id": "panel_count",
+     "label": "Panel Count",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": ">=",
+     "value": "6",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "panels",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "with no less than six 100 × 150 mm panels from each batch",
+     "source_context": "from each batch",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_8",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "grit-blasted mild-steel witnesses",
+     "availability": "supported",
+     "raw_text": "two production paint batches on grit-blasted mild-steel witnesses",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_9",
+     "parameter_id": "film_thickness",
+     "label": "Film Thickness",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "range",
+     "value": null,
+     "minimum": "160",
+     "maximum": "210",
+     "tolerance": null,
+     "values": [],
+     "unit": "µm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Apply the full primer-and-finish system at the proposed production film build, target 160-210 µm total.",
+     "source_context": "full primer-and-finish system, total",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_10",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": ">=",
+     "value": "96",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "h",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Panels must be aged for at least 96 hours at laboratory ambient conditions and photographed before being cut.",
+     "source_context": "laboratory ambient conditions",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_11",
+     "parameter_id": "face_rust",
+     "label": "Face Rust",
+     "kind": "criterion",
+     "stage": "after_aging",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "None visible",
+     "availability": "supported",
+     "raw_text": "Any visible rust on the face of an uncut witness ... shall stop the approval.",
+     "source_context": "face of an uncut witness",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_12",
+     "parameter_id": "edge_blister_distance",
+     "label": "Edge Blister Distance",
+     "kind": "instruction",
+     "stage": "after_aging",
+     "operator": ">",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "mm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "coating blistering beyond 3 mm from a panel edge ... shall stop the approval.",
+     "source_context": "from a panel edge; stops approval",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_13",
+     "parameter_id": "panel_replacement",
+     "label": "Panel Replacement",
+     "kind": "instruction",
+     "stage": "exposure",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "evidence that a panel was replaced mid-run shall stop the approval",
+     "availability": "supported",
+     "raw_text": "or evidence that a panel was replaced mid-run shall stop the approval.",
+     "source_context": "mid-run replacement stops approval",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_14",
+     "parameter_id": "reporting",
+     "label": "Reporting",
+     "kind": "reporting",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "before-and-after images, bath/chamber logs, actual paint thicknesses and every individual creep-distance reading",
+     "availability": "supported",
+     "raw_text": "Mark the exact cut locations and submit before-and-after images, bath/chamber logs, actual paint thicknesses and every individual creep-distance reading.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_15",
+     "parameter_id": "averaging_restriction",
+     "label": "Averaging Restriction",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "no average that combines batches or two alternative methods",
+     "availability": "supported",
+     "raw_text": "We will not accept an average that combines batches or two alternative methods.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_16",
+     "parameter_id": "limit_provenance",
+     "label": "Limit Provenance",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "customer limits; named testing references only provide candidate means of obtaining a repeatable observation",
+     "availability": "supported",
+     "raw_text": "The limits in this clause are customer limits; the named testing references only provide candidate means of obtaining a repeatable observation.",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  },
+  {
+   "id": "req_003",
+   "original_test_name": "Dry-film thickness recording at marked points",
+   "requested_methods": [
+    {
+     "code": "ISO 60706:2018",
+     "revision": null,
+     "role": "measurement"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "Record individual dry-film thicknesses at nine marked points.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Each delivery qualification shall include two production paint batches on grit-blasted mild-steel witnesses, with no less than six 100 × 150 mm panels from each batch.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Apply the full primer-and-finish system at the proposed production film build, target 160-210 µm total.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Panels must be aged for at least 96 hours at laboratory ambient conditions and photographed before being cut.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [],
+   "applicability": [
+    "Covered supply: Epoxy-primed marine anticorrosive coating panels for outdoor enclosure hardware.",
+    "Acceptance status: Pre-production qualification / customer sign-off required.",
+    "The limits in this clause are customer limits; the named testing references only provide candidate means of obtaining a repeatable observation.",
+    "Only the customer-defined limits in this document govern this fictional purchase decision."
+   ],
+   "special_instructions": [
+    "Identify any point below 145 µm."
+   ],
+   "evidence": [
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Record individual dry-film thicknesses at nine marked points and identify any point below 145 µm."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "COR-04 Dry film thickness: ISO 60706:2018 on marine coating panels."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Each delivery qualification shall include two production paint batches on grit-blasted mild-steel witnesses, with no less than six 100 × 150 mm panels from each batch. Apply the full primer-and-finish system at the proposed production film build, target 160-210 µm total. Record individual dry-film thicknesses at nine marked points and identify any point below 145 µm. Panels must be aged for at least 96 hours at laboratory ambient conditions and photographed before being cut."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Covered supply             Epoxy-primed marine anticorrosive coating panels for outdoor enclosure hardware"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Acceptance status            Pre-production qualification / customer sign-off required"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "The limits in this clause are customer limits; the named testing references only provide candidate means of obtaining a repeatable observation."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Only the customer-defined limits in this document govern this fictional purchase decision."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "COR-04 Dry film thickness: ISO 60706:2018 on marine coating panels."
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_003_claim_1",
+     "parameter_id": "measurement_locations",
+     "label": "Measurement Locations",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "9",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "points",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Record individual dry-film thicknesses at nine marked points",
+     "source_context": "individual dry-film thicknesses, marked points",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_2",
+     "parameter_id": "film_thickness",
+     "label": "Film Thickness",
+     "kind": "instruction",
+     "stage": "measurement",
+     "operator": "<",
+     "value": "145",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "µm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "identify any point below 145 µm.",
+     "source_context": "identify any point below 145 µm; identification trigger, not a pass limit",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_3",
+     "parameter_id": "batch_count",
+     "label": "Batch Count",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": ">=",
+     "value": "2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "batches",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Each delivery qualification shall include two production paint batches on grit-blasted mild-steel witnesses",
+     "source_context": "production paint batches on grit-blasted mild-steel witnesses",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_4",
+     "parameter_id": "panel_count",
+     "label": "Panel Count",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": ">=",
+     "value": "6",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "panels",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "with no less than six 100 × 150 mm panels from each batch",
+     "source_context": "from each batch",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_5",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "grit-blasted mild-steel witnesses",
+     "availability": "supported",
+     "raw_text": "two production paint batches on grit-blasted mild-steel witnesses",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_6",
+     "parameter_id": "film_thickness",
+     "label": "Film Thickness",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "range",
+     "value": null,
+     "minimum": "160",
+     "maximum": "210",
+     "tolerance": null,
+     "values": [],
+     "unit": "µm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Apply the full primer-and-finish system at the proposed production film build, target 160-210 µm total.",
+     "source_context": "full primer-and-finish system, total",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_7",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": ">=",
+     "value": "96",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "h",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Panels must be aged for at least 96 hours at laboratory ambient conditions and photographed before being cut.",
+     "source_context": "laboratory ambient conditions",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_8",
+     "parameter_id": "limit_provenance",
+     "label": "Limit Provenance",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "customer limits; named testing references only provide candidate means of obtaining a repeatable observation",
+     "availability": "supported",
+     "raw_text": "The limits in this clause are customer limits; the named testing references only provide candidate means of obtaining a repeatable observation.",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  },
+  {
+   "id": "req_004",
+   "original_test_name": "Cabinet punched-edge appearance review",
+   "requested_methods": [],
+   "conditions": [],
+   "acceptance_criteria": [],
+   "applicability": [
+    "The limits in this clause are customer limits; the named testing references only provide candidate means of obtaining a repeatable observation.",
+    "Only the customer-defined limits in this document govern this fictional purchase decision."
+   ],
+   "special_instructions": [
+    "Production release also depends on a satisfactory review of the cabinet's real punched-edge appearance."
+   ],
+   "evidence": [
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Production release also depends on a satisfactory review of the cabinet's real punched-edge appearance."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "The limits in this clause are customer limits; the named testing references only provide candidate means of obtaining a repeatable observation."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Only the customer-defined limits in this document govern this fictional purchase decision."
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_004_claim_1",
+     "parameter_id": "punched_edge_appearance",
+     "label": "Punched Edge Appearance",
+     "kind": "reporting",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "satisfactory review of the cabinet's real punched-edge appearance",
+     "availability": "supported",
+     "raw_text": "Production release also depends on a satisfactory review of the cabinet's real punched-edge appearance.",
+     "source_context": "production release depends on it",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_004_claim_2",
+     "parameter_id": "limit_provenance",
+     "label": "Limit Provenance",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "customer limits; named testing references only provide candidate means of obtaining a repeatable observation",
+     "availability": "supported",
+     "raw_text": "The limits in this clause are customer limits; the named testing references only provide candidate means of obtaining a repeatable observation.",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  }
+ ],
+ "review_issues": [
+  "req_001: shared source conditions contain an exception; verify their applicability to this test before accepting the draft.",
+  "req_002: shared source conditions contain an exception; verify their applicability to this test before accepting the draft.",
+  "req_003: ISO 60706:2018 is cited only in the test-item bank alignment note; the body text requests dry-film thickness recording without naming a method."
+ ],
+ "document_notices": [
+  {
+   "kind": "synthetic_provenance",
+   "page": 2,
+   "quote": "Prepared for synthetic extraction and normalization benchmarking. All customer entities, acceptance limits and cited test-method designations in this document are fictional; no method is asserted to be a published or officially equivalent standard."
+  }
+ ]
+}

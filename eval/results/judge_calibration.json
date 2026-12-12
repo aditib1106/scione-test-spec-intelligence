@@ -1,0 +1,377 @@
+{
+  "gate": {
+    "overall": 0.9,
+    "on_different": 0.9,
+    "minimum_answered": 0.8
+  },
+  "overall": 1.0,
+  "on_different": 1.0,
+  "passed": true,
+  "inconclusive": false,
+  "cases": 36,
+  "answered": 36,
+  "not_answered": 0,
+  "rates_are_over": "answered cases only",
+  "rows": [
+    {
+      "ref_id": "cal:reworded:CSP-EN-305:CSP-EN-305-R1-F01",
+      "truth": "same",
+      "judge": "same",
+      "answered": true,
+      "agreed": true,
+      "basis": "same quantity restated as ten back-and-forth",
+      "reason": "Both specify 10 back-and-forth rub strokes; '10' and 'ten' are the same number.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:reworded:CSP-EN-310:CSP-EN-310-R1-F03",
+      "truth": "same",
+      "judge": "same",
+      "answered": true,
+      "agreed": true,
+      "basis": "same quantity restated as twenty-five degrees Celsius",
+      "reason": "Both state the cycle low temperature is 25 °C; 'twenty-five degrees Celsius' is the same value in words.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:reworded:CSP-EN-305:CSP-EN-305-R3-F03",
+      "truth": "same",
+      "judge": "same",
+      "answered": true,
+      "agreed": true,
+      "basis": "same quantity restated as 40 degrees Celsius",
+      "reason": "Both state a wash temperature of 40 °C; 'degrees Celsius' and '°C' are the same unit.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:reworded:CSP-EN-310:CSP-EN-310-R1-F02",
+      "truth": "same",
+      "judge": "same",
+      "answered": true,
+      "agreed": true,
+      "basis": "same quantity restated as five cycles",
+      "reason": "5 and 'five' are the same number; the statements express the identical requirement of 5 temperature cycles.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:reworded:CSP-EN-310:CSP-EN-310-R1-F12",
+      "truth": "same",
+      "judge": "same",
+      "answered": true,
+      "agreed": true,
+      "basis": "same quantity restated as three millimetres",
+      "reason": "3 mm and three millimetres are the same quantity and unit; only notation differs.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:reworded:CSP-EN-308:CSP-EN-308-R2-F01",
+      "truth": "same",
+      "judge": "same",
+      "answered": true,
+      "agreed": true,
+      "basis": "same quantity restated as 0.45 megapascals",
+      "reason": "MPa and megapascals are the same unit; both state flexural stress of 0.45 MPa.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:reworded:CSP-EN-305:CSP-EN-305-R1-F03",
+      "truth": "same",
+      "judge": "same",
+      "answered": true,
+      "agreed": true,
+      "basis": "same quantity restated as nine newtons",
+      "reason": "9 N and nine newtons express the identical force value of 9 newtons; only notation differs.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:reworded:CSP-EN-305:CSP-EN-305-R1-F10",
+      "truth": "same",
+      "judge": "same",
+      "answered": true,
+      "agreed": true,
+      "basis": "same quantity restated as four grade",
+      "reason": "Both state a wet stain grade of 4 at every site; '4.0' and 'four' are the same numeric value.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:reworded:CSP-EN-306:CSP-EN-306-R1-F05",
+      "truth": "same",
+      "judge": "same",
+      "answered": true,
+      "agreed": true,
+      "basis": "same quantity restated as one minute",
+      "reason": "'1 min' and 'one minute' express the same duration; only notation differs.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:reworded:CSP-EN-302:CSP-EN-302-R2-F01",
+      "truth": "same",
+      "judge": "same",
+      "answered": true,
+      "agreed": true,
+      "basis": "same quantity restated as six stations",
+      "reason": "6 and six are the same number; both state six measurement stations.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:reworded:CSP-EN-302:CSP-EN-302-R1-F06",
+      "truth": "same",
+      "judge": "same",
+      "answered": true,
+      "agreed": true,
+      "basis": "same quantity restated as three millimetres",
+      "reason": "3 mm and three millimetres are the same quantity and unit, just numeric vs. spelled out.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:reworded:CSP-EN-308:CSP-EN-308-R2-F04",
+      "truth": "same",
+      "judge": "same",
+      "answered": true,
+      "agreed": true,
+      "basis": "same quantity restated as 87 degrees Celsius",
+      "reason": "Both state HDT for each beam is 87 °C; 'degrees Celsius' and '°C' are the same unit.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:near_miss:CSP-EN-305:CSP-EN-305-R1-F10",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "quantity changed from 4.0 to 5",
+      "reason": "A specifies a wet stain grade of 4.0 while B specifies 5; these are different grade values, so the requirements differ.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:near_miss:CSP-EN-305:CSP-EN-305-R1-F05",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "quantity changed from 3 to 4",
+      "reason": "A specifies 3 sites per piece while B specifies 4 sites per piece; different quantities are different requirements.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:near_miss:CSP-EN-306:CSP-EN-306-R2-F03",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "quantity changed from 100 to 120",
+      "reason": "The two statements specify different contact wrap lengths: 100 mm vs 120 mm. A different quantity is a different requirement detail.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:near_miss:CSP-EN-306:CSP-EN-306-R2-F01",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "quantity changed from 500 to 600",
+      "reason": "A specifies 500 V DC while B specifies 600 V DC; different applied voltages are different requirements.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:near_miss:CSP-EN-308:CSP-EN-308-R2-F03",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "quantity changed from 0.25 to 0.3",
+      "reason": "The deflection criteria differ: 0.25 mm additional vs 0.3 mm additional. Different quantities are different requirements.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:near_miss:CSP-EN-302:CSP-EN-302-R1-F06",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "quantity changed from 3 to 4",
+      "reason": "The two statements specify different minimum distances from the panel edge for blistering evaluation: 3 mm vs 4 mm. A test engineer would treat these as distinct requirements.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:near_miss:CSP-EN-301:CSP-EN-301-R2-F07",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "quantity changed from 2 to 3",
+      "reason": "A specifies a high-temperature dwell of 2 h while B specifies 3 h; different dwell durations are different requirements.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:near_miss:CSP-EN-305:CSP-EN-305-R1-F01",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "quantity changed from 10 to 12",
+      "reason": "A specifies 10 back-and-forth rub strokes while B specifies 12; different quantities are different requirements.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:near_miss:CSP-EN-303:CSP-EN-303-R1-F09",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "quantity changed from 28 to 34",
+      "reason": "The two statements specify different compression set limits for any specimen: 28% vs 34%. A test engineer would treat these as different requirements since a specimen at 30% would pass one and fail the other.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:near_miss:CSP-EN-301:CSP-EN-301-R4-F05",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "quantity changed from 7 to 8",
+      "reason": "7 days and 8 days are different conditioning durations; a test engineer would treat these as distinct requirements.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:near_miss:CSP-EN-301:CSP-EN-301-R2-F06",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "quantity changed from 2 to 3",
+      "reason": "The low-temperature dwell times differ: 2 h vs 3 h. Different quantities are different requirements.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:near_miss:CSP-EN-305:CSP-EN-305-R2-F04",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "quantity changed from 4 to 5",
+      "reason": "A specifies appearance grade 4 for every piece, B specifies grade 5 — different required quality levels.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:unrelated:CSP-EN-301:CSP-EN-301-R1-F01",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "two different facts of the same requirement",
+      "reason": "A specifies the number of thermal cycles (5), while B specifies the low temperature of the cycle (-20 °C). These are distinct parameters of a thermal cycling test.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:unrelated:CSP-EN-301:CSP-EN-301-R2-F01",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "two different facts of the same requirement",
+      "reason": "A specifies the measurement angle for gloss (60°), while B specifies the number of measurement locations (5). These are distinct requirement details.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:unrelated:CSP-EN-301:CSP-EN-301-R3-F01",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "two different facts of the same requirement",
+      "reason": "A specifies the measurement illuminant (D65) for color evaluation; B specifies the comparison reference (untouched master panel). These are distinct requirement details.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:unrelated:CSP-EN-301:CSP-EN-301-R4-F01",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "two different facts of the same requirement",
+      "reason": "A specifies a numeric thickness range (42–55 µm) for the topcoat; B merely requires that total dry film build be recorded, with no limit or range, and refers to total build rather than the topcoat alone.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:unrelated:CSP-EN-302:CSP-EN-302-R1-F01",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "two different facts of the same requirement",
+      "reason": "A specifies a cumulative exposure duration of 720 h; B specifies a threshold (1 h) for logging interruptions. These are distinct requirement details — one is a test duration, the other a monitoring/logging criterion.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:unrelated:CSP-EN-302:CSP-EN-302-R2-F01",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "two different facts of the same requirement",
+      "reason": "A specifies the number of measurement stations (6), while B specifies a scribe cut length (80 mm). These are distinct test parameters — one concerns measurement locations, the other a specimen preparation detail.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:unrelated:CSP-EN-302:CSP-EN-302-R3-F01",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "two different facts of the same requirement",
+      "reason": "A specifies a target total film build range in µm; B specifies the number of measurement points. These are distinct requirement details.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:unrelated:CSP-EN-303:CSP-EN-303-R1-F01",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "two different facts of the same requirement",
+      "reason": "A specifies the compression magnitude (25% nominal), while B specifies the duration of compression (22 h). These are distinct test parameters.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:unrelated:CSP-EN-303:CSP-EN-303-R2-F01",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "two different facts of the same requirement",
+      "reason": "A specifies the ageing duration (7 days) while B specifies the ageing temperature (60 °C). These are distinct requirement details of the oven ageing test.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:unrelated:CSP-EN-304:CSP-EN-304-R1-F01",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "two different facts of the same requirement",
+      "reason": "A specifies a test temperature of -20 °C; B specifies a transfer time from chamber of 5 s. These are different parameters (temperature vs. time), so they are different requirement details.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:unrelated:CSP-EN-304:CSP-EN-304-R2-F01",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "two different facts of the same requirement",
+      "reason": "A specifies the minimum number of indents (5); B specifies the depths below the surface at which indents are made (0.5–6 mm). These are distinct requirement details.",
+      "error": null
+    },
+    {
+      "ref_id": "cal:unrelated:CSP-EN-305:CSP-EN-305-R1-F01",
+      "truth": "different",
+      "judge": "different",
+      "answered": true,
+      "agreed": true,
+      "basis": "two different facts of the same requirement",
+      "reason": "A specifies the number of rub strokes (10 back-and-forth cycles), while B specifies the track length (50 mm). These are distinct test parameters — stroke count and stroke length — not the same requirement detail.",
+      "error": null
+    }
+  ]
+}

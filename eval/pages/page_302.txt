@@ -1,0 +1,99 @@
+ CSP-EN-302 | CUSTOMER SPECIFICATION
+
+ Dockside Equipment - Protective Finish Supply Clause
+ Purchase quality annex / salt-fog staining and scribe-edge protection
+
+
+   Document                    CSP-EN-302 / Issue A
+
+   Issued                      20 October 2026
+
+   Customer owner              Marine Equipment Procurement & Reliability
+
+   Covered supply              Epoxy-primed marine anticorrosive coating panels for outdoor enclosure hardware
+
+   Acceptance status           Pre-production qualification / customer sign-off required
+
+
+
+
+ 1. Commercial purpose
+ We are adding a second fabrication site for the dockside control cabinets. The cabinets sit under intermittent
+ sea spray and are opened for maintenance throughout the year. A smooth coating certificate does not tell us
+ whether damage at a fastener hole will grow in service. Our purchase acceptance will therefore include the size
+ of the rusty halo around a deliberate scratch. The limits in this clause are customer limits; the named testing
+ references only provide candidate means of obtaining a repeatable observation.
+
+
+ 2. Witness preparation
+ Each delivery qualification shall include two production paint batches on grit-blasted mild-steel witnesses, with
+ no less than six 100 × 150 mm panels from each batch. Apply the full primer-and-finish system at the proposed
+ production film build, target 160-210 µm total. Record individual dry-film thicknesses at nine marked points
+ and identify any point below 145 µm. Panels must be aged for at least 96 hours at laboratory ambient
+ conditions and photographed before being cut. A single straight through-film cut, 80 ± 5 mm long, is required
+ on the centreline of four panels per batch.
+
+
+
+
+CSP-EN-302 | CUSTOMER QUALITY DOCUMENT | SYNTHETIC BENCHMARK SAMPLE                                                  1
+ 3. Salt mist as a service screen
+ Run the continuous salt-atmosphere challenge with ISO 61882:2017. ASTM D2884-19 is available as a
+ regional candidate if the customer approves its operating cycle and chamber controls before the trial. We need
+ 720 cumulative hours of exposure at the agreed operating set points; interruptions longer than one hour must
+ be logged with reason and duration. At 240, 480 and 720 hours, photograph the marked area with a ruler in
+ frame. A non-scribed witness is to travel with each batch to distinguish general face rusting from damage
+ spreading from the artificial cut.
+
+
+ 4. Measuring the stain creeping under the film
+ The key measurement is not the total width of the scratch. It is the distance by which corrosion has advanced
+ beneath intact paint from the original cut line. Use the imaging approach identified by GB/T 50019-2024 to
+ record creep at six equally spaced stations after carefully removing loose coating, and state the mean and
+ largest reading in millimetres for every panel. Values from a different scale or preparation procedure must
+ remain separate unless the buyer accepts a documented correlation. No creeping front may exceed 2.5 mm,
+ and the panel mean may not exceed 1.5 mm.
+
+
+ 5. Non-negotiable handling of results
+ Any visible rust on the face of an uncut witness, coating blistering beyond 3 mm from a panel edge, or evidence
+ that a panel was replaced mid-run shall stop the approval. Mark the exact cut locations and submit
+ before-and-after images, bath/chamber logs, actual paint thicknesses and every individual creep-distance
+ reading. We will not accept an average that combines batches or two alternative methods. Production release
+ also depends on a satisfactory review of the cabinet's real punched-edge appearance.
+
+
+ Acceptance summary for the receiving report
+
+   Evidence                                                           Customer acceptance
+
+   Exposure interval                                                  720 h target, logged interruptions
+
+   Creep, mean per panel                                              <=1.5 mm
+
+   Creep, maximum station                                             <=2.5 mm
+
+   Unscribed face rust                                                None visible
+
+
+ For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing. Only the
+ customer-defined limits in this document govern this fictional purchase decision.
+
+
+ Prepared for synthetic extraction and normalization benchmarking. All customer entities, acceptance limits and cited test-method
+ designations in this document are fictional; no method is asserted to be a published or officially equivalent standard.
+
+
+
+
+     Test-item bank alignment
+
+     COR-01 Neutral salt spray and COR-14 Scribe corrosion creep: cited in Sections 3-4.
+     COR-04 Dry film thickness: ISO 60706:2018 on marine coating panels.
+     Face rust and edge blisters are buyer acceptance observations after exposure.
+     All methods are synthetic; thickness and corrosion limits are buyer-set.
+
+
+
+CSP-EN-302 | CUSTOMER QUALITY DOCUMENT | SYNTHETIC BENCHMARK SAMPLE                                                                       2
+

@@ -1,0 +1,458 @@
+﻿spec,req_id,status,label,parameter_id,kind,requested,declared,reason,basis,check_id
+CSP-EN-301,req_001,unknown,Test / method,test_method,method,Dry film thickness (total build and separate topcoat thickness),,The requested test/method still needs an identity decision.,,req_001_method
+CSP-EN-301,req_001,unknown,film_thickness,film_thickness,reporting,total dry film build,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_1
+CSP-EN-301,req_001,unknown,topcoat_thickness,topcoat_thickness,reporting,separate topcoat thickness,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_2
+CSP-EN-301,req_001,unknown,topcoat_thickness,topcoat_thickness,criterion,42–55 µm,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_3
+CSP-EN-301,req_001,unknown,specimen_count,,condition,2 lots,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_4
+CSP-EN-301,req_001,unknown,panel_count,panel_count,condition,9 panels,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_5
+CSP-EN-301,req_001,unknown,specimen_material,specimen_material,condition,steel witnesses,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_6
+CSP-EN-301,req_001,unknown,panel_shape,panel_shape,condition,flat_panel,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_7
+CSP-EN-301,req_001,unknown,panel_count,,condition,3 panels,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_8
+CSP-EN-301,req_001,unknown,temperature,,condition,140 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_9
+CSP-EN-301,req_001,unknown,duration,duration,condition,20 min,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_10
+CSP-EN-301,req_001,unknown,duration,duration,condition,7 days,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_11
+CSP-EN-301,req_001,unknown,air_temperature,,condition,23 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_12
+CSP-EN-301,req_001,unknown,relative_humidity,,condition,50 %,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_13
+CSP-EN-301,req_001,unknown,measurement_locations,measurement_locations,condition,5 locations,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_14
+CSP-EN-301,req_001,unknown,reporting,reporting,reporting,panel-level scores,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_15
+CSP-EN-301,req_001,unknown,reporting,reporting,reporting,photos of the grids,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_16
+CSP-EN-301,req_001,unknown,reporting,reporting,reporting,all gloss readings,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_17
+CSP-EN-301,req_001,unknown,reporting,reporting,reporting,complete temperature-cycle record,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_18
+CSP-EN-301,req_001,unknown,reporting,reporting,condition,Do not conceal a failed panel inside a passing batch average.,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_19
+CSP-EN-301,req_001,unknown,reporting,reporting,condition,supplier must retain the recorded raw observations and submit any proposed deviations before testing,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_20
+CSP-EN-301,req_001,unknown,release_approval,release_approval,condition,Release requires written approval from Customer Materials Engineering.,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_21
+CSP-EN-301,req_002,unknown,Test / method,test_method,method,"Scored-grid paint retention (cross-cut adhesion, before and after thermal cycling)",,The requested test/method still needs an identity decision.,,req_002_method
+CSP-EN-301,req_002,unknown,Source association needs review,,scope,"Confirm source stage, context and applicability",,"Some source quantities need their stage, context or applicability checked. Review the source before confirming lab support.",,req_002_normalization_review
+CSP-EN-301,req_002,unknown,adhesion_class,adhesion_class,criterion,0 / 1,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_1
+CSP-EN-301,req_002,unknown,adhesion_class,,criterion,0 / 1,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_2
+CSP-EN-301,req_002,unknown,adhesion_class,adhesion_class,criterion,"if an ASTM route is approved, our team will issue the corresponding acceptance class before testing",,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_3
+CSP-EN-301,req_002,unknown,detached_grid_area,detached_grid_area,criterion,Any full flake lifting at a scored square ... is a lot failure,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_4
+CSP-EN-301,req_002,unknown,coating_creep,coating_creep,criterion,any cut-through to bare metal away from the intended score is a lot failure,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_5
+CSP-EN-301,req_002,unknown,cycles,cycles,condition,5 cycles,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_6
+CSP-EN-301,req_002,unknown,temperature,temperature,condition,-20 °C,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_7
+CSP-EN-301,req_002,unknown,duration,duration,condition,2 h,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_8
+CSP-EN-301,req_002,unknown,temperature,temperature,condition,70 °C,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_9
+CSP-EN-301,req_002,unknown,duration,duration,condition,30 min,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_10
+CSP-EN-301,req_002,unknown,specimen_count,,condition,2 lots,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_11
+CSP-EN-301,req_002,unknown,panel_count,panel_count,condition,9 panels,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_12
+CSP-EN-301,req_002,unknown,specimen_material,specimen_material,condition,steel witnesses,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_13
+CSP-EN-301,req_002,unknown,panel_shape,panel_shape,condition,flat_panel,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_14
+CSP-EN-301,req_002,unknown,panel_count,,condition,3 panels,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_15
+CSP-EN-301,req_002,unknown,temperature,,condition,140 °C,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_16
+CSP-EN-301,req_002,unknown,duration,duration,condition,20 min,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_17
+CSP-EN-301,req_002,unknown,duration,duration,condition,7 days,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_18
+CSP-EN-301,req_002,unknown,air_temperature,,condition,23 °C,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_19
+CSP-EN-301,req_002,unknown,relative_humidity,,condition,50 %,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_20
+CSP-EN-301,req_002,unknown,measurement_locations,measurement_locations,condition,5 locations,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_21
+CSP-EN-301,req_002,unknown,reporting,reporting,reporting,panel-level scores,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_22
+CSP-EN-301,req_002,unknown,reporting,reporting,reporting,photos of the grids,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_23
+CSP-EN-301,req_002,unknown,reporting,reporting,reporting,all gloss readings,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_24
+CSP-EN-301,req_002,unknown,reporting,reporting,reporting,complete temperature-cycle record,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_25
+CSP-EN-301,req_002,unknown,reporting,reporting,condition,Do not conceal a failed panel inside a passing batch average.,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_26
+CSP-EN-301,req_002,unknown,reporting,reporting,condition,supplier must retain the recorded raw observations and submit any proposed deviations before testing,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_27
+CSP-EN-301,req_002,unknown,release_approval,release_approval,condition,Release requires written approval from Customer Materials Engineering.,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_28
+CSP-EN-301,req_003,unknown,Test / method,test_method,method,"60° specular gloss, initial and post-cycle retention",,The requested test/method still needs an identity decision.,,req_003_method
+CSP-EN-301,req_003,unknown,measurement_angle,measurement_angle,condition,60 °,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_1
+CSP-EN-301,req_003,unknown,measurement_locations,measurement_locations,condition,5 locations,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_2
+CSP-EN-301,req_003,unknown,gloss,gloss,criterion,82–92 GU,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_3
+CSP-EN-301,req_003,unknown,gloss_retention,gloss_retention,criterion,>= 90 %,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_4
+CSP-EN-301,req_003,unknown,cycles,cycles,condition,5 cycles,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_5
+CSP-EN-301,req_003,unknown,temperature,temperature,condition,-20 °C,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_6
+CSP-EN-301,req_003,unknown,duration,duration,condition,2 h,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_7
+CSP-EN-301,req_003,unknown,temperature,temperature,condition,70 °C,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_8
+CSP-EN-301,req_003,unknown,duration,duration,condition,30 min,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_9
+CSP-EN-301,req_003,unknown,specimen_count,,condition,2 lots,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_10
+CSP-EN-301,req_003,unknown,panel_count,panel_count,condition,9 panels,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_11
+CSP-EN-301,req_003,unknown,specimen_material,specimen_material,condition,steel witnesses,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_12
+CSP-EN-301,req_003,unknown,panel_shape,panel_shape,condition,flat_panel,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_13
+CSP-EN-301,req_003,unknown,panel_count,,condition,3 panels,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_14
+CSP-EN-301,req_003,unknown,temperature,,condition,140 °C,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_15
+CSP-EN-301,req_003,unknown,duration,duration,condition,20 min,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_16
+CSP-EN-301,req_003,unknown,duration,duration,condition,7 days,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_17
+CSP-EN-301,req_003,unknown,air_temperature,,condition,23 °C,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_18
+CSP-EN-301,req_003,unknown,relative_humidity,,condition,50 %,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_19
+CSP-EN-301,req_003,unknown,measurement_locations,measurement_locations,condition,5 locations,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_20
+CSP-EN-301,req_003,unknown,reporting,reporting,reporting,panel-level scores,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_21
+CSP-EN-301,req_003,unknown,reporting,reporting,reporting,photos of the grids,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_22
+CSP-EN-301,req_003,unknown,reporting,reporting,reporting,all gloss readings,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_23
+CSP-EN-301,req_003,unknown,reporting,reporting,reporting,complete temperature-cycle record,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_24
+CSP-EN-301,req_003,unknown,reporting,reporting,condition,Do not conceal a failed panel inside a passing batch average.,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_25
+CSP-EN-301,req_003,unknown,reporting,reporting,condition,supplier must retain the recorded raw observations and submit any proposed deviations before testing,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_26
+CSP-EN-301,req_003,unknown,release_approval,release_approval,condition,Release requires written approval from Customer Materials Engineering.,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_27
+CSP-EN-301,req_004,unknown,Test / method,test_method,method,Colour difference versus untouched master panel,,The requested test/method still needs an identity decision.,,req_004_method
+CSP-EN-301,req_004,unknown,reference_panel,reference_panel,condition,untouched master,,The lab has no declaration for this parameter in the requested stage.,,req_004_claim_1
+CSP-EN-301,req_004,unknown,illuminant,illuminant,condition,D65,,The lab has no declaration for this parameter in the requested stage.,,req_004_claim_2
+CSP-EN-301,req_004,unknown,color_difference,,criterion,<= 1,,This source clause has been retained but has not been normalized reliably.,,req_004_claim_3
+CSP-EN-301,req_004,unknown,specimen_count,,condition,2 lots,,This source clause has been retained but has not been normalized reliably.,,req_004_claim_4
+CSP-EN-301,req_004,unknown,panel_count,panel_count,condition,9 panels,,The lab has no declaration for this parameter in the requested stage.,,req_004_claim_5
+CSP-EN-301,req_004,unknown,specimen_material,specimen_material,condition,steel witnesses,,The lab has no declaration for this parameter in the requested stage.,,req_004_claim_6
+CSP-EN-301,req_004,unknown,panel_shape,panel_shape,condition,flat_panel,,The lab has no declaration for this parameter in the requested stage.,,req_004_claim_7
+CSP-EN-301,req_004,unknown,panel_count,,condition,3 panels,,This source clause has been retained but has not been normalized reliably.,,req_004_claim_8
+CSP-EN-301,req_004,unknown,temperature,,condition,140 °C,,This source clause has been retained but has not been normalized reliably.,,req_004_claim_9
+CSP-EN-301,req_004,unknown,duration,duration,condition,20 min,,The lab has no declaration for this parameter in the requested stage.,,req_004_claim_10
+CSP-EN-301,req_004,unknown,duration,duration,condition,7 days,,The lab has no declaration for this parameter in the requested stage.,,req_004_claim_11
+CSP-EN-301,req_004,unknown,air_temperature,,condition,23 °C,,This source clause has been retained but has not been normalized reliably.,,req_004_claim_12
+CSP-EN-301,req_004,unknown,relative_humidity,,condition,50 %,,This source clause has been retained but has not been normalized reliably.,,req_004_claim_13
+CSP-EN-301,req_004,unknown,measurement_locations,measurement_locations,condition,5 locations,,The lab has no declaration for this parameter in the requested stage.,,req_004_claim_14
+CSP-EN-301,req_004,unknown,reporting,reporting,reporting,panel-level scores,,The lab has no declaration for this parameter in the requested stage.,,req_004_claim_15
+CSP-EN-301,req_004,unknown,reporting,reporting,reporting,photos of the grids,,The lab has no declaration for this parameter in the requested stage.,,req_004_claim_16
+CSP-EN-301,req_004,unknown,reporting,reporting,reporting,all gloss readings,,The lab has no declaration for this parameter in the requested stage.,,req_004_claim_17
+CSP-EN-301,req_004,unknown,reporting,reporting,reporting,complete temperature-cycle record,,The lab has no declaration for this parameter in the requested stage.,,req_004_claim_18
+CSP-EN-301,req_004,unknown,reporting,reporting,condition,Do not conceal a failed panel inside a passing batch average.,,The lab has no declaration for this parameter in the requested stage.,,req_004_claim_19
+CSP-EN-301,req_004,unknown,reporting,reporting,condition,supplier must retain the recorded raw observations and submit any proposed deviations before testing,,The lab has no declaration for this parameter in the requested stage.,,req_004_claim_20
+CSP-EN-301,req_004,unknown,release_approval,release_approval,condition,Release requires written approval from Customer Materials Engineering.,,The lab has no declaration for this parameter in the requested stage.,,req_004_claim_21
+CSP-EN-302,req_001,unknown,Test / method,test_method,method,Continuous salt-atmosphere exposure,,The requested test/method still needs an identity decision.,,req_001_method
+CSP-EN-302,req_001,unknown,duration,duration,condition,720 h,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_1
+CSP-EN-302,req_001,unknown,interruption_logging,interruption_logging,condition,> 1 h,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_2
+CSP-EN-302,req_001,unknown,exposure_interval_reporting,exposure_interval_reporting,reporting,720 h,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_3
+CSP-EN-302,req_001,unknown,photography_checkpoints,photography_checkpoints,reporting,240 / 480 / 720 h,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_4
+CSP-EN-302,req_001,unknown,reference_panel,reference_panel,condition,A non-scribed witness is to travel with each batch,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_5
+CSP-EN-302,req_001,unknown,batch_count,batch_count,condition,>= 2 batches,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_6
+CSP-EN-302,req_001,unknown,panel_count,panel_count,condition,>= 6 panels,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_7
+CSP-EN-302,req_001,unknown,specimen_material,specimen_material,condition,grit-blasted mild-steel witnesses,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_8
+CSP-EN-302,req_001,unknown,film_thickness,film_thickness,condition,160–210 µm,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_9
+CSP-EN-302,req_001,unknown,duration,duration,condition,>= 96 h,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_10
+CSP-EN-302,req_001,unknown,face_rust,face_rust,criterion,None visible,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_11
+CSP-EN-302,req_001,unknown,edge_blister_distance,edge_blister_distance,condition,> 3 mm,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_12
+CSP-EN-302,req_001,unknown,panel_replacement,panel_replacement,condition,evidence that a panel was replaced mid-run shall stop the approval,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_13
+CSP-EN-302,req_001,unknown,reporting,reporting,reporting,"before-and-after images, bath/chamber logs, actual paint thicknesses and every individual creep-distance reading",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_14
+CSP-EN-302,req_001,unknown,averaging_restriction,averaging_restriction,condition,no average that combines batches or two alternative methods,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_15
+CSP-EN-302,req_001,unknown,limit_provenance,limit_provenance,condition,customer limits; named testing references only provide candidate means of obtaining a repeatable observation,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_16
+CSP-EN-302,req_002,unknown,Test / method,test_method,method,Scribe-edge corrosion creep measurement,,The requested test/method still needs an identity decision.,,req_002_method
+CSP-EN-302,req_002,unknown,coating_creep,coating_creep,criterion,<= 2.5 mm,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_1
+CSP-EN-302,req_002,unknown,coating_creep,coating_creep,criterion,<= 1.5 mm,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_2
+CSP-EN-302,req_002,unknown,measurement_locations,measurement_locations,condition,6 locations,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_3
+CSP-EN-302,req_002,unknown,coating_creep,coating_creep,reporting,mean and largest reading in millimetres for every panel,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_4
+CSP-EN-302,req_002,unknown,cut_length,,condition,80 mm,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_5
+CSP-EN-302,req_002,unknown,batch_count,batch_count,condition,>= 2 batches,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_6
+CSP-EN-302,req_002,unknown,panel_count,panel_count,condition,>= 6 panels,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_7
+CSP-EN-302,req_002,unknown,specimen_material,specimen_material,condition,grit-blasted mild-steel witnesses,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_8
+CSP-EN-302,req_002,unknown,film_thickness,film_thickness,condition,160–210 µm,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_9
+CSP-EN-302,req_002,unknown,duration,duration,condition,>= 96 h,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_10
+CSP-EN-302,req_002,unknown,face_rust,face_rust,criterion,None visible,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_11
+CSP-EN-302,req_002,unknown,edge_blister_distance,edge_blister_distance,condition,> 3 mm,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_12
+CSP-EN-302,req_002,unknown,panel_replacement,panel_replacement,condition,evidence that a panel was replaced mid-run shall stop the approval,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_13
+CSP-EN-302,req_002,unknown,reporting,reporting,reporting,"before-and-after images, bath/chamber logs, actual paint thicknesses and every individual creep-distance reading",,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_14
+CSP-EN-302,req_002,unknown,averaging_restriction,averaging_restriction,condition,no average that combines batches or two alternative methods,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_15
+CSP-EN-302,req_002,unknown,limit_provenance,limit_provenance,condition,customer limits; named testing references only provide candidate means of obtaining a repeatable observation,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_16
+CSP-EN-302,req_003,unknown,Test / method,test_method,method,Dry-film thickness recording at marked points,,The requested test/method still needs an identity decision.,,req_003_method
+CSP-EN-302,req_003,unknown,measurement_locations,measurement_locations,condition,9 locations,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_1
+CSP-EN-302,req_003,unknown,film_thickness,film_thickness,condition,< 145 µm,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_2
+CSP-EN-302,req_003,unknown,batch_count,batch_count,condition,>= 2 batches,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_3
+CSP-EN-302,req_003,unknown,panel_count,panel_count,condition,>= 6 panels,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_4
+CSP-EN-302,req_003,unknown,specimen_material,specimen_material,condition,grit-blasted mild-steel witnesses,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_5
+CSP-EN-302,req_003,unknown,film_thickness,film_thickness,condition,160–210 µm,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_6
+CSP-EN-302,req_003,unknown,duration,duration,condition,>= 96 h,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_7
+CSP-EN-302,req_003,unknown,limit_provenance,limit_provenance,condition,customer limits; named testing references only provide candidate means of obtaining a repeatable observation,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_8
+CSP-EN-302,req_004,unknown,Test / method,test_method,method,Cabinet punched-edge appearance review,,The requested test/method still needs an identity decision.,,req_004_method
+CSP-EN-302,req_004,unknown,punched_edge_appearance,punched_edge_appearance,reporting,satisfactory review of the cabinet's real punched-edge appearance,,The lab has no declaration for this parameter in the requested stage.,,req_004_claim_1
+CSP-EN-302,req_004,unknown,limit_provenance,limit_provenance,condition,customer limits; named testing references only provide candidate means of obtaining a repeatable observation,,The lab has no declaration for this parameter in the requested stage.,,req_004_claim_2
+CSP-EN-303,req_001,unknown,Test / method,test_method,method,Baseline compression set of flat EPDM coupons,,The requested test/method still needs an identity decision.,,req_001_method
+CSP-EN-303,req_001,unknown,compression,compression,condition,25 %,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_1
+CSP-EN-303,req_001,unknown,duration,duration,condition,22 h,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_2
+CSP-EN-303,req_001,unknown,temperature,,condition,100 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_3
+CSP-EN-303,req_001,unknown,duration,duration,condition,30 min,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_4
+CSP-EN-303,req_001,unknown,temperature,,condition,23 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_5
+CSP-EN-303,req_001,unknown,thickness,thickness,reporting,"Record initial thickness t0, compressed spacer height ts and thickness after recovery tr; all three readings must be recorded, not just the computed percent.",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_6
+CSP-EN-303,req_001,unknown,compression_set,compression_set,reporting,"Report compression set as 100 × (t0 - tr) / (t0 - ts), in percent; a smaller number means better recovery. %",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_7
+CSP-EN-303,req_001,unknown,compression_set,compression_set,criterion,<= 23 %,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_8
+CSP-EN-303,req_001,unknown,compression_set,compression_set,criterion,<= 28 %,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_9
+CSP-EN-303,req_001,unknown,specimen_count,,condition,12 coupons,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_10
+CSP-EN-303,req_001,unknown,specimen_count,,condition,3 lots,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_11
+CSP-EN-303,req_001,unknown,specimen_count,,condition,5 rings,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_12
+CSP-EN-303,req_001,unknown,duration,duration,condition,48 h,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_13
+CSP-EN-303,req_001,unknown,temperature,,condition,23 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_14
+CSP-EN-303,req_001,unknown,specimen_material,specimen_material,condition,No dressing or lubricant is permitted.,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_15
+CSP-EN-303,req_001,unknown,specimen_material,specimen_material,condition,"This first-article request concerns the actual black production formulation, including its processing aids.",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_16
+CSP-EN-303,req_001,unknown,specimen_material,specimen_material,condition,"The door rings are retained samples, not a separate fit test.",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_17
+CSP-EN-303,req_001,unknown,specimen_material,specimen_material,condition,"The release tests below measure material compression set, not assembled-door fit.",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_18
+CSP-EN-303,req_001,unknown,reporting,reporting,reporting,"Return individual thickness readings, oven logs, calculated percentages and deviations with the first-article submission.",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_19
+CSP-EN-303,req_001,unknown,reporting,reporting,condition,Resolve ambiguous readings before repeating any test.,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_20
+CSP-EN-303,req_001,unknown,reporting,reporting,condition,"For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_21
+CSP-EN-303,req_001,unknown,reporting,reporting,condition,This aged-coupon result is a bank-linked material test; no door-fixture gap or feeler-blade inspection is required for this release.,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_22
+CSP-EN-303,req_002,unknown,Test / method,test_method,method,Compression set after oven aging of flat EPDM coupons,,The requested test/method still needs an identity decision.,,req_002_method
+CSP-EN-303,req_002,unknown,duration,duration,condition,7 days,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_1
+CSP-EN-303,req_002,unknown,temperature,temperature,condition,60 °C,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_2
+CSP-EN-303,req_002,unknown,compression,compression,condition,25 %,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_3
+CSP-EN-303,req_002,unknown,duration,duration,condition,22 h,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_4
+CSP-EN-303,req_002,unknown,temperature,,condition,100 °C,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_5
+CSP-EN-303,req_002,unknown,duration,duration,condition,30 min,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_6
+CSP-EN-303,req_002,unknown,temperature,,condition,23 °C,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_7
+CSP-EN-303,req_002,unknown,thickness,thickness,reporting,"Record t0, ts, tr and each calculated percent.",,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_8
+CSP-EN-303,req_002,unknown,compression_set,compression_set,criterion,<= 25 %,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_9
+CSP-EN-303,req_002,unknown,compression_set,compression_set,criterion,<= 30 %,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_10
+CSP-EN-303,req_002,unknown,specimen_count,,condition,12 coupons,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_11
+CSP-EN-303,req_002,unknown,specimen_count,,condition,3 lots,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_12
+CSP-EN-303,req_002,unknown,specimen_count,,condition,5 rings,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_13
+CSP-EN-303,req_002,unknown,duration,duration,condition,48 h,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_14
+CSP-EN-303,req_002,unknown,temperature,,condition,23 °C,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_15
+CSP-EN-303,req_002,unknown,specimen_material,specimen_material,condition,No dressing or lubricant is permitted.,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_16
+CSP-EN-303,req_002,unknown,specimen_material,specimen_material,condition,"This first-article request concerns the actual black production formulation, including its processing aids.",,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_17
+CSP-EN-303,req_002,unknown,specimen_material,specimen_material,condition,"The door rings are retained samples, not a separate fit test.",,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_18
+CSP-EN-303,req_002,unknown,specimen_material,specimen_material,condition,"The release tests below measure material compression set, not assembled-door fit.",,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_19
+CSP-EN-303,req_002,unknown,reporting,reporting,reporting,"Return individual thickness readings, oven logs, calculated percentages and deviations with the first-article submission.",,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_20
+CSP-EN-303,req_002,unknown,reporting,reporting,condition,Resolve ambiguous readings before repeating any test.,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_21
+CSP-EN-303,req_002,unknown,reporting,reporting,condition,"For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_22
+CSP-EN-303,req_002,unknown,reporting,reporting,condition,This aged-coupon result is a bank-linked material test; no door-fixture gap or feeler-blade inspection is required for this release.,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_23
+CSP-EN-303,req_003,unknown,Test / method,test_method,method,Lot hold decision on compression-set conditions,,The requested test/method still needs an identity decision.,,req_003_method
+CSP-EN-303,req_003,unknown,lot_release,lot_release,condition,A lot failing either bank-linked compression-set condition is held.,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_1
+CSP-EN-304,req_001,unknown,Test / method,test_method,method,Charpy impact absorbed energy at -20 °C,,The requested test/method still needs an identity decision.,,req_001_method
+CSP-EN-304,req_001,unknown,impact_energy,impact_energy,reporting,"Record absorbed energy for all nine bars in joules, and note the fracture appearance for each. J",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_1
+CSP-EN-304,req_001,unknown,fracture_appearance,fracture_appearance,reporting,note the fracture appearance for each,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_2
+CSP-EN-304,req_001,unknown,panel_count,,condition,3 brackets,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_3
+CSP-EN-304,req_001,unknown,specimen_count,,condition,3 impact bars,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_4
+CSP-EN-304,req_001,unknown,specimen_count,,reporting,9 bars,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_5
+CSP-EN-304,req_001,unknown,specimen_material,specimen_material,condition,Quenched and tempered forged steel mounting brackets,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_6
+CSP-EN-304,req_001,unknown,evaluation_granularity,evaluation_granularity,condition,Results are evaluated by source bracket and charge; the nine-bar grand average cannot rescue one underperforming bracket.,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_7
+CSP-EN-304,req_001,unknown,specimen_photographs,specimen_photographs,condition,The report must attach specimen photographs and indicate which alternative impact method was actually used.,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_8
+CSP-EN-304,req_001,unknown,raw_observation_retention,raw_observation_retention,condition,"For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_9
+CSP-EN-304,req_001,unknown,temperature,,condition,-20 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_10
+CSP-EN-304,req_001,unknown,duration,duration,condition,<= 5 s,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_11
+CSP-EN-304,req_001,unknown,conditioning_deviation_approval,conditioning_deviation_approval,condition,any departure from the method's normal specimen conditioning must be explicitly approved,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_12
+CSP-EN-304,req_001,unknown,impact_energy,impact_energy,criterion,>= 42 J,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_13
+CSP-EN-304,req_001,unknown,impact_energy,impact_energy,criterion,>= 30 J,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_14
+CSP-EN-304,req_001,unknown,fracture_lamination,fracture_lamination,criterion,no single fracture may show an unreported lamination,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_15
+CSP-EN-304,req_002,unknown,Test / method,test_method,method,Vickers microhardness traverse below surface,,The requested test/method still needs an identity decision.,,req_002_method
+CSP-EN-304,req_002,unknown,Source association needs review,,scope,"Confirm source stage, context and applicability",,"Some source quantities need their stage, context or applicability checked. Review the source before confirming lab support.",,req_002_normalization_review
+CSP-EN-304,req_002,unknown,panel_count,,condition,3 brackets,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_1
+CSP-EN-304,req_002,unknown,specimen_count,,condition,3 impact bars,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_2
+CSP-EN-304,req_002,unknown,specimen_count,,reporting,9 bars,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_3
+CSP-EN-304,req_002,unknown,specimen_material,specimen_material,condition,Quenched and tempered forged steel mounting brackets,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_4
+CSP-EN-304,req_002,unknown,evaluation_granularity,evaluation_granularity,condition,Results are evaluated by source bracket and charge; the nine-bar grand average cannot rescue one underperforming bracket.,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_5
+CSP-EN-304,req_002,unknown,specimen_photographs,specimen_photographs,condition,The report must attach specimen photographs and indicate which alternative impact method was actually used.,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_6
+CSP-EN-304,req_002,unknown,raw_observation_retention,raw_observation_retention,condition,"For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_7
+CSP-EN-304,req_002,unknown,measurement_locations,,condition,>= 5 indents,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_8
+CSP-EN-304,req_002,unknown,distance,distance,condition,0.5 / 1 / 2 / 4 / 6 mm,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_9
+CSP-EN-304,req_002,unknown,inclusion_avoidance,inclusion_avoidance,condition,avoiding visible inclusions,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_10
+CSP-EN-304,req_002,unknown,vickers_hardness,vickers_hardness,criterion,285–345 HV,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_11
+CSP-EN-304,req_002,unknown,vickers_hardness,,criterion,<= 45 HV,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_12
+CSP-EN-304,req_002,unknown,hardness_conversion_prohibition,hardness_conversion_prohibition,condition,Do not convert a Rockwell or Brinell number into an HV result for this acceptance file.,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_13
+CSP-EN-304,req_002,unknown,vickers_hardness,vickers_hardness,reporting,"Report load designation, diagonal readings and individual HV values.",,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_14
+CSP-EN-305,req_001,unknown,Test / method,test_method,method,Rub colorfastness (dry and wet pad staining),,The requested test/method still needs an identity decision.,,req_001_method
+CSP-EN-305,req_001,unknown,cycles,,condition,10 strokes,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_1
+CSP-EN-305,req_001,unknown,distance,distance,condition,50 mm,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_2
+CSP-EN-305,req_001,unknown,force,,condition,9 N,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_3
+CSP-EN-305,req_001,unknown,moisture_pickup,moisture_pickup,condition,95–105 %,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_4
+CSP-EN-305,req_001,unknown,measurement_locations,,condition,>= 3 sites,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_5
+CSP-EN-305,req_001,unknown,stain_grade,,criterion,>= 4.5 grade,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_6
+CSP-EN-305,req_001,unknown,stain_grade,,criterion,>= 4 grade,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_7
+CSP-EN-305,req_001,unknown,stain_comparator,stain_comparator,condition,"supplied five-step customer stain comparator, on which 5 means no visible transferred colour and 1 is severe staining",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_8
+CSP-EN-305,req_001,unknown,duration,duration,condition,24 h,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_9
+CSP-EN-305,req_001,unknown,air_temperature,,condition,20 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_10
+CSP-EN-305,req_001,unknown,relative_humidity,,condition,65 %,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_11
+CSP-EN-305,req_001,unknown,cycles,,condition,5 washes,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_12
+CSP-EN-305,req_001,unknown,water_temperature,water_temperature,condition,40 °C,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_13
+CSP-EN-305,req_001,unknown,specimen_count,,condition,6 pieces,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_14
+CSP-EN-305,req_001,unknown,specimen_count,,condition,3 dye lots,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_15
+CSP-EN-305,req_001,unknown,specimen_count,,condition,2 pieces,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_16
+CSP-EN-305,req_001,unknown,specimen_material,specimen_material,condition,"finished, dyed and finished fabric exactly as we would receive it; greige-cloth data will not be accepted",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_17
+CSP-EN-305,req_001,unknown,lot_release,lot_release,condition,"Decision by dye lot; failure at one individual transfer site, grade below 4 on face appearance, or movement outside either dimensional tolerance is cause to hold that lot",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_18
+CSP-EN-305,req_001,unknown,method_applicability,method_applicability,condition,"Apply the bank-listed methods named in this memo to the three test items; the wash history, grading scales, acceptance limits and lot release remain customer-defined.",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_19
+CSP-EN-305,req_002,unknown,Test / method,test_method,method,Martindale pilling / face appearance after abrasion,,The requested test/method still needs an identity decision.,,req_002_method
+CSP-EN-305,req_002,unknown,cycles,,condition,2000 rubbing cycles,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_1
+CSP-EN-305,req_002,unknown,reference_panel,reference_panel,condition,agreed reference fabric,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_2
+CSP-EN-305,req_002,unknown,observer_count,,condition,3 observers,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_3
+CSP-EN-305,req_002,unknown,pilling_grade,,criterion,>= 4 grade,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_4
+CSP-EN-305,req_002,unknown,duration,duration,condition,24 h,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_5
+CSP-EN-305,req_002,unknown,air_temperature,,condition,20 °C,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_6
+CSP-EN-305,req_002,unknown,relative_humidity,,condition,65 %,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_7
+CSP-EN-305,req_002,unknown,cycles,,condition,5 washes,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_8
+CSP-EN-305,req_002,unknown,water_temperature,water_temperature,condition,40 °C,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_9
+CSP-EN-305,req_002,unknown,specimen_count,,condition,6 pieces,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_10
+CSP-EN-305,req_002,unknown,specimen_count,,condition,3 dye lots,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_11
+CSP-EN-305,req_002,unknown,specimen_count,,condition,2 pieces,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_12
+CSP-EN-305,req_002,unknown,specimen_material,specimen_material,condition,"finished, dyed and finished fabric exactly as we would receive it; greige-cloth data will not be accepted",,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_13
+CSP-EN-305,req_002,unknown,lot_release,lot_release,condition,"Decision by dye lot; failure at one individual transfer site, grade below 4 on face appearance, or movement outside either dimensional tolerance is cause to hold that lot",,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_14
+CSP-EN-305,req_002,unknown,method_applicability,method_applicability,condition,"Apply the bank-listed methods named in this memo to the three test items; the wash history, grading scales, acceptance limits and lot release remain customer-defined.",,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_15
+CSP-EN-305,req_003,supported,Test / method,test_method,method,Dimensional change after laundering,,The requested test/method is present in the selected lab declaration.,,req_003_method
+CSP-EN-305,req_003,unknown,specimen_length,specimen_length,condition,250 mm,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_1
+CSP-EN-305,req_003,unknown,dimensional_change,,criterion,-3–2 %,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_2
+CSP-EN-305,req_003,supported,duration,duration,condition,24 h,1–336 h,The requested setting or range is covered by this lab declaration in the same context.,,req_003_claim_3
+CSP-EN-305,req_003,unknown,air_temperature,,condition,20 °C,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_4
+CSP-EN-305,req_003,unknown,relative_humidity,,condition,65 %,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_5
+CSP-EN-305,req_003,unknown,cycles,,condition,5 washes,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_6
+CSP-EN-305,req_003,unknown,water_temperature,water_temperature,condition,40 °C,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_7
+CSP-EN-305,req_003,unknown,specimen_count,,condition,6 pieces,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_8
+CSP-EN-305,req_003,unknown,specimen_count,,condition,3 dye lots,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_9
+CSP-EN-305,req_003,unknown,specimen_count,,condition,2 pieces,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_10
+CSP-EN-305,req_003,unknown,specimen_material,specimen_material,condition,"finished, dyed and finished fabric exactly as we would receive it; greige-cloth data will not be accepted",,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_11
+CSP-EN-305,req_003,unknown,lot_release,lot_release,condition,"Decision by dye lot; failure at one individual transfer site, grade below 4 on face appearance, or movement outside either dimensional tolerance is cause to hold that lot",,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_12
+CSP-EN-305,req_003,unknown,method_applicability,method_applicability,condition,"Apply the bank-listed methods named in this memo to the three test items; the wash history, grading scales, acceptance limits and lot release remain customer-defined.",,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_13
+CSP-EN-306,req_001,unknown,Test / method,test_method,method,Dielectric breakdown field to breakdown (dry and after 168 h water soak),,The requested test/method still needs an identity decision.,,req_001_method
+CSP-EN-306,req_001,unknown,Source association needs review,,scope,"Confirm source stage, context and applicability",,"Some source quantities need their stage, context or applicability checked. Review the source before confirming lab support.",,req_001_normalization_review
+CSP-EN-306,req_001,unknown,breakdown_voltage,breakdown_voltage,reporting,"log the first sustained breakdown voltage Vb in kV, not the setting at which the power supply trips after failure",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_1
+CSP-EN-306,req_001,unknown,voltage_ramp,voltage_ramp,condition,controlled ramp agreed with us in advance,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_2
+CSP-EN-306,req_001,unknown,electrode_configuration,electrode_configuration,condition,including the electrode configuration used by the testing laboratory,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_3
+CSP-EN-306,req_001,unknown,field_to_breakdown,field_to_breakdown,reporting,"Report E = Vb / t, where t is the minimum measured wall thickness in mm, so E is expressed in kV/mm.",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_4
+CSP-EN-306,req_001,unknown,field_to_breakdown,field_to_breakdown,criterion,>= 24 kV/mm,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_5
+CSP-EN-306,req_001,unknown,field_to_breakdown,field_to_breakdown,criterion,>= 19 kV/mm,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_6
+CSP-EN-306,req_001,unknown,edge_initiated_failure_identification,edge_initiated_failure_identification,condition,"The report shall identify whether damage initiated from a cut edge; edge-initiated failures must be assessed, not silently deleted.",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_7
+CSP-EN-306,req_001,unknown,specimen_count,,condition,10 sections,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_8
+CSP-EN-306,req_001,unknown,specimen_count,,condition,3 runs,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_9
+CSP-EN-306,req_001,unknown,specimen_length,specimen_length,condition,>= 200 mm,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_10
+CSP-EN-306,req_001,unknown,specimen_length,,condition,300 mm,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_11
+CSP-EN-306,req_001,unknown,air_temperature,,condition,23 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_12
+CSP-EN-306,req_001,unknown,water_temperature,,condition,40 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_13
+CSP-EN-306,req_001,unknown,duration,duration,condition,168 h,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_14
+CSP-EN-306,req_001,unknown,duration,duration,condition,1 min,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_15
+CSP-EN-306,req_001,unknown,specimen_material,specimen_material,condition,Test cut-outs must come from trial-extruded production cable rather than separately moulded plaques.,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_16
+CSP-EN-306,req_001,unknown,longitudinal_split_tracking,longitudinal_split_tracking,criterion,Any visible longitudinal split or carbon tracking is a failure even if a calculated field exceeds the limit.,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_17
+CSP-EN-306,req_001,unknown,lot_review_deliverables,lot_review_deliverables,reporting,"individual breakdown voltages, thickness maps, resistance values, photos, water temperature trace and a signed deviation log",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_18
+CSP-EN-306,req_001,unknown,raw_observation_retention,raw_observation_retention,condition,the supplier must retain the recorded raw observations and submit any proposed deviations before testing,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_19
+CSP-EN-306,req_001,unknown,measurement_locations,,condition,8 locations,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_20
+CSP-EN-306,req_001,unknown,film_thickness,film_thickness,condition,use the smallest intact wall thickness for the electrical-field calculation,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_21
+CSP-EN-306,req_002,unknown,Test / method,test_method,method,"Insulation resistance after water soak (megohmmeter, 500 V DC)",,The requested test/method still needs an identity decision.,,req_002_method
+CSP-EN-306,req_002,unknown,Source association needs review,,scope,"Confirm source stage, context and applicability",,"Some source quantities need their stage, context or applicability checked. Review the source before confirming lab support.",,req_002_normalization_review
+CSP-EN-306,req_002,unknown,test_voltage,test_voltage,condition,500 V,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_1
+CSP-EN-306,req_002,unknown,duration,duration,condition,60 s,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_2
+CSP-EN-306,req_002,unknown,contact_wrap_length,contact_wrap_length,condition,100 mm,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_3
+CSP-EN-306,req_002,unknown,insulation_resistance,insulation_resistance,criterion,>= 180 MΩ,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_4
+CSP-EN-306,req_002,unknown,insulation_resistance,insulation_resistance,reporting,report MOhm and elapsed time since removal from water,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_5
+CSP-EN-306,req_002,unknown,damaged_specimen_handling,damaged_specimen_handling,condition,Flag damaged specimens for review; replacement requires the buyer's written consent.,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_6
+CSP-EN-306,req_002,unknown,water_hold_adaptation,water_hold_adaptation,condition,"The 168 h water hold is a buyer adaptation to the bank's humidity-conditioned route, not an identical condition.",,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_7
+CSP-EN-306,req_002,unknown,specimen_count,,condition,10 sections,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_8
+CSP-EN-306,req_002,unknown,specimen_count,,condition,3 runs,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_9
+CSP-EN-306,req_002,unknown,specimen_length,specimen_length,condition,>= 200 mm,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_10
+CSP-EN-306,req_002,unknown,specimen_length,,condition,300 mm,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_11
+CSP-EN-306,req_002,unknown,air_temperature,,condition,23 °C,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_12
+CSP-EN-306,req_002,unknown,water_temperature,,condition,40 °C,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_13
+CSP-EN-306,req_002,unknown,duration,duration,condition,168 h,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_14
+CSP-EN-306,req_002,unknown,duration,duration,condition,1 min,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_15
+CSP-EN-306,req_002,unknown,specimen_material,specimen_material,condition,Test cut-outs must come from trial-extruded production cable rather than separately moulded plaques.,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_16
+CSP-EN-306,req_002,unknown,longitudinal_split_tracking,longitudinal_split_tracking,criterion,Any visible longitudinal split or carbon tracking is a failure even if a calculated field exceeds the limit.,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_17
+CSP-EN-306,req_002,unknown,lot_review_deliverables,lot_review_deliverables,reporting,"individual breakdown voltages, thickness maps, resistance values, photos, water temperature trace and a signed deviation log",,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_18
+CSP-EN-306,req_002,unknown,raw_observation_retention,raw_observation_retention,condition,the supplier must retain the recorded raw observations and submit any proposed deviations before testing,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_19
+CSP-EN-307,req_001,unknown,Test / method,test_method,method,pH on unfiltered fraction with start-to-end drift check,,The requested test/method still needs an identity decision.,,req_001_method
+CSP-EN-307,req_001,unknown,water_temperature,,condition,23 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_1
+CSP-EN-307,req_001,unknown,ph,ph,criterion,6.8–7.6,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_2
+CSP-EN-307,req_001,unknown,ph_drift,ph_drift,criterion,<= 0.4 pH unit,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_3
+CSP-EN-307,req_001,unknown,specimen_count,,condition,3 specimens,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_4
+CSP-EN-307,req_001,unknown,specimen_count,,condition,500 mL,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_5
+CSP-EN-307,req_001,unknown,duration,duration,condition,2 min,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_6
+CSP-EN-307,req_001,unknown,temperature,temperature,condition,2–8 °C,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_7
+CSP-EN-307,req_002,unknown,Test / method,test_method,method,"Dissolved metals (Fe, Cu, Pb) on filtered aliquot by ICP-MS",,The requested test/method still needs an identity decision.,,req_002_method
+CSP-EN-307,req_002,unknown,dissolved_iron,dissolved_iron,criterion,<= 80 µg/L,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_1
+CSP-EN-307,req_002,unknown,dissolved_copper,dissolved_copper,criterion,<= 20 µg/L,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_2
+CSP-EN-307,req_002,unknown,dissolved_lead,dissolved_lead,criterion,<= 5 µg/L,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_3
+CSP-EN-307,req_002,unknown,dissolved_metals_reporting,dissolved_metals_reporting,reporting,"Report dissolved iron, copper and lead individually in µg/L, including filtration pore size, dilution factors and laboratory reporting limits.",,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_4
+CSP-EN-307,req_002,unknown,below_reporting_limit_reporting,below_reporting_limit_reporting,condition,values below reporting limit must be shown with the limit and not entered as zero,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_5
+CSP-EN-307,req_002,unknown,specimen_count,,condition,3 specimens,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_6
+CSP-EN-307,req_002,unknown,specimen_count,,condition,500 mL,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_7
+CSP-EN-307,req_002,unknown,duration,duration,condition,2 min,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_8
+CSP-EN-307,req_002,unknown,temperature,temperature,condition,2–8 °C,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_9
+CSP-EN-307,req_003,unknown,Test / method,test_method,method,Turbidity of unfiltered rinse sample by nephelometer,,The requested test/method still needs an identity decision.,,req_003_method
+CSP-EN-307,req_003,unknown,turbidity,turbidity,criterion,<= 1.2 NTU,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_1
+CSP-EN-307,req_003,unknown,equipment,equipment,condition,using a calibrated nephelometer,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_2
+CSP-EN-307,req_003,unknown,specimen_count,,condition,3 specimens,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_3
+CSP-EN-307,req_003,unknown,specimen_count,,condition,500 mL,,This source clause has been retained but has not been normalized reliably.,,req_003_claim_4
+CSP-EN-307,req_003,unknown,duration,duration,condition,2 min,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_5
+CSP-EN-307,req_003,unknown,temperature,temperature,condition,2–8 °C,,The lab has no declaration for this parameter in the requested stage.,,req_003_claim_6
+CSP-EN-308,req_001,unknown,Test / method,test_method,method,"Notched-bar pendulum (Izod) impact resistance, cold and room temperature",,The requested test/method still needs an identity decision.,,req_001_method
+CSP-EN-308,req_001,unknown,Source association needs review,,scope,"Confirm source stage, context and applicability",,"Some source quantities need their stage, context or applicability checked. Review the source before confirming lab support.",,req_001_normalization_review
+CSP-EN-308,req_001,unknown,specimen_count,,condition,5 bars,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_1
+CSP-EN-308,req_001,unknown,temperature,,condition,-10 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_2
+CSP-EN-308,req_001,unknown,duration,duration,condition,4 h,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_3
+CSP-EN-308,req_001,unknown,specimen_count,,condition,5 bars,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_4
+CSP-EN-308,req_001,unknown,temperature,,condition,23 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_5
+CSP-EN-308,req_001,unknown,impact_energy,impact_energy,reporting,"Record incident pendulum energy, residual swing energy and the energy absorbed by the specimen; normalize the absorbed energy to the measured cross-section at the notch and report kJ/m²",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_6
+CSP-EN-308,req_001,unknown,impact_energy,,criterion,>= 5.5 kJ/m²,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_7
+CSP-EN-308,req_001,unknown,impact_energy,,criterion,>= 8.5 kJ/m²,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_8
+CSP-EN-308,req_001,unknown,scope,scope,condition,A break that starts outside the notch must be separately photographed and explained rather than counted as a passing result.,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_9
+CSP-EN-308,req_001,unknown,specimen_material,specimen_material,condition,black production ABS with the intended masterbatch at the actual production dosage,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_10
+CSP-EN-308,req_001,unknown,specimen_count,,condition,10 notched bars,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_11
+CSP-EN-308,req_001,unknown,specimen_count,,condition,6 flexural bars,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_12
+CSP-EN-308,req_001,unknown,specimen_count,,condition,6 whole covers,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_13
+CSP-EN-308,req_001,unknown,specimen_count,,condition,3 tool runs,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_14
+CSP-EN-308,req_001,unknown,film_thickness,,condition,3.2 mm,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_15
+CSP-EN-308,req_001,unknown,duration,duration,condition,48 h,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_16
+CSP-EN-308,req_001,unknown,temperature,,condition,23 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_17
+CSP-EN-308,req_001,unknown,equipment,equipment,condition,"Record part mass, moisture history, melt temperature, mould temperature and the cavity used",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_18
+CSP-EN-308,req_001,unknown,measurement_locations,measurement_locations,condition,measure the actual width and ligament thickness beside the notch for every bar locations,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_19
+CSP-EN-308,req_001,unknown,scope,scope,condition,Covered supply: Injection-moulded ABS sensor enclosure covers; pre-production qualification / customer sign-off required,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_20
+CSP-EN-308,req_001,unknown,scope,scope,condition,Conditions and release limits in this memo remain purchaser-defined; a resin data sheet cannot release this part.,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_21
+CSP-EN-308,req_001,unknown,scope,scope,condition,"Evaluate by tool run, not as a pooled set; one HDT result below 87 °C or one unacceptable impact result places the run on hold",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_22
+CSP-EN-308,req_001,unknown,scope,scope,condition,submit any proposed deviations before testing,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_23
+CSP-EN-308,req_001,unknown,scope,scope,condition,An alternative fixture requires prior buyer approval with a side-by-side pilot comparison.,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_24
+CSP-EN-308,req_001,unknown,scope,scope,condition,"Whole covers are archive samples, not a separate sag test; no whole-cover roof-sag measurement is included",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_25
+CSP-EN-308,req_002,unknown,Test / method,test_method,method,Heat deflection temperature under 0.45 MPa flexural stress,,The requested test/method still needs an identity decision.,,req_002_method
+CSP-EN-308,req_002,unknown,Source association needs review,,scope,"Confirm source stage, context and applicability",,"Some source quantities need their stage, context or applicability checked. Review the source before confirming lab support.",,req_002_normalization_review
+CSP-EN-308,req_002,unknown,pressure,pressure,condition,0.45 MPa,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_1
+CSP-EN-308,req_002,unknown,temperature,,condition,2 °C/min,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_2
+CSP-EN-308,req_002,unknown,distance,distance,reporting,0.25 mm,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_3
+CSP-EN-308,req_002,unknown,temperature,temperature,criterion,>= 87 °C,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_4
+CSP-EN-308,req_002,unknown,scope,scope,condition,Retain beam dimensions and raw traces.,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_5
+CSP-EN-308,req_002,unknown,specimen_material,specimen_material,condition,black production ABS with the intended masterbatch at the actual production dosage,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_6
+CSP-EN-308,req_002,unknown,specimen_count,,condition,10 notched bars,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_7
+CSP-EN-308,req_002,unknown,specimen_count,,condition,6 flexural bars,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_8
+CSP-EN-308,req_002,unknown,specimen_count,,condition,6 whole covers,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_9
+CSP-EN-308,req_002,unknown,specimen_count,,condition,3 tool runs,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_10
+CSP-EN-308,req_002,unknown,film_thickness,,condition,3.2 mm,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_11
+CSP-EN-308,req_002,unknown,duration,duration,condition,48 h,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_12
+CSP-EN-308,req_002,unknown,temperature,,condition,23 °C,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_13
+CSP-EN-308,req_002,unknown,equipment,equipment,condition,"Record part mass, moisture history, melt temperature, mould temperature and the cavity used",,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_14
+CSP-EN-308,req_002,unknown,measurement_locations,measurement_locations,condition,measure the actual width and ligament thickness beside the notch for every bar locations,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_15
+CSP-EN-308,req_002,unknown,scope,scope,condition,Covered supply: Injection-moulded ABS sensor enclosure covers; pre-production qualification / customer sign-off required,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_16
+CSP-EN-308,req_002,unknown,scope,scope,condition,Conditions and release limits in this memo remain purchaser-defined; a resin data sheet cannot release this part.,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_17
+CSP-EN-308,req_002,unknown,scope,scope,condition,"Evaluate by tool run, not as a pooled set; one HDT result below 87 °C or one unacceptable impact result places the run on hold",,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_18
+CSP-EN-308,req_002,unknown,scope,scope,condition,submit any proposed deviations before testing,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_19
+CSP-EN-308,req_002,unknown,scope,scope,condition,An alternative fixture requires prior buyer approval with a side-by-side pilot comparison.,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_20
+CSP-EN-308,req_002,unknown,scope,scope,condition,"Whole covers are archive samples, not a separate sag test; no whole-cover roof-sag measurement is included",,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_21
+CSP-EN-309,req_001,unknown,Test / method,test_method,method,Extractable elements from finished shell surface,,The requested test/method still needs an identity decision.,,req_001_method
+CSP-EN-309,req_001,unknown,element_concentration,element_concentration,reporting,"Individual mass-based concentration for each targeted element, expressed in mg/kg of the original specimen, with detection and reporting limits",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_1
+CSP-EN-309,req_001,unknown,element_concentration,element_concentration,criterion,<= 12 mg/kg,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_2
+CSP-EN-309,req_001,unknown,element_concentration,element_concentration,criterion,<= 3 mg/kg,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_3
+CSP-EN-309,req_001,unknown,element_concentration,element_concentration,criterion,<= 25 mg/kg,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_4
+CSP-EN-309,req_001,unknown,target_elements,target_elements,condition,"The customer watch list is lead, cadmium and chromium.",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_5
+CSP-EN-309,req_001,unknown,specimen_count,,condition,12 housings,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_6
+CSP-EN-309,req_001,unknown,specimen_count,,condition,3 lots,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_7
+CSP-EN-309,req_001,unknown,specimen_count,,condition,6 housings,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_8
+CSP-EN-309,req_001,unknown,specimen_material,specimen_material,condition,Coloured plastic toy outer housing after moulding and finishing,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_9
+CSP-EN-309,req_001,unknown,surface_area_to_volume_ratio,surface_area_to_volume_ratio,reporting,The surface area to extraction volume ratio must be recorded for each preparation.,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_10
+CSP-EN-309,req_001,unknown,surface_treatment_prohibition,surface_treatment_prohibition,condition,"No washing, sanding or solvent wipe is allowed unless directed in writing",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_11
+CSP-EN-309,req_001,unknown,lot_hold_rule,lot_hold_rule,condition,One confirmed element-limit exceedance or a failed product-impact outcome places the affected moulding lot on hold.,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_12
+CSP-EN-309,req_001,unknown,records_submission,records_submission,condition,"Provide raw element results, blanks, calculations, product-impact-rig settings, outcome photos and an explanation of rejected extractions.",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_13
+CSP-EN-309,req_001,unknown,deviation_approval,deviation_approval,condition,The supplier must retain the recorded raw observations and submit any proposed deviations before testing.,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_14
+CSP-EN-309,req_001,unknown,measurement_uncertainty,measurement_uncertainty,reporting,The actual reporting limit must be supplied; 'below detection' alone is insufficient.,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_15
+CSP-EN-309,req_002,unknown,Test / method,test_method,method,Product-impact mechanical safety of finished housings,,The requested test/method still needs an identity decision.,,req_002_method
+CSP-EN-309,req_002,unknown,specimen_count,,condition,6 housings,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_1
+CSP-EN-309,req_002,unknown,rig_settings,rig_settings,reporting,"Record rig settings, impact location, specimen orientation and the pass/fail outcome for each housing.",,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_2
+CSP-EN-309,req_002,unknown,crack_length,crack_length,criterion,< 2 mm,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_3
+CSP-EN-309,req_002,unknown,post_impact_defects,post_impact_defects,criterion,No detached piece and no exposed sharp edge after impact,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_4
+CSP-EN-309,req_002,unknown,post_impact_outcome,post_impact_outcome,criterion,Pass; no detach/crack/sharp edge,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_5
+CSP-EN-309,req_002,unknown,specimen_count,,condition,12 housings,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_6
+CSP-EN-309,req_002,unknown,specimen_count,,condition,3 lots,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_7
+CSP-EN-309,req_002,unknown,specimen_count,,condition,6 housings,,This source clause has been retained but has not been normalized reliably.,,req_002_claim_8
+CSP-EN-309,req_002,unknown,specimen_material,specimen_material,condition,Coloured plastic toy outer housing after moulding and finishing,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_9
+CSP-EN-309,req_002,unknown,surface_area_to_volume_ratio,surface_area_to_volume_ratio,reporting,The surface area to extraction volume ratio must be recorded for each preparation.,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_10
+CSP-EN-309,req_002,unknown,surface_treatment_prohibition,surface_treatment_prohibition,condition,"No washing, sanding or solvent wipe is allowed unless directed in writing",,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_11
+CSP-EN-309,req_002,unknown,lot_hold_rule,lot_hold_rule,condition,One confirmed element-limit exceedance or a failed product-impact outcome places the affected moulding lot on hold.,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_12
+CSP-EN-309,req_002,unknown,records_submission,records_submission,condition,"Provide raw element results, blanks, calculations, product-impact-rig settings, outcome photos and an explanation of rejected extractions.",,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_13
+CSP-EN-309,req_002,unknown,deviation_approval,deviation_approval,condition,The supplier must retain the recorded raw observations and submit any proposed deviations before testing.,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_14
+CSP-EN-310,req_001,unknown,Test / method,test_method,method,MD/TD gauge-line length retention after thermal cycling,,The requested test/method still needs an identity decision.,,req_001_method
+CSP-EN-310,req_001,unknown,Source association needs review,,scope,"Confirm source stage, context and applicability",,"Some source quantities need their stage, context or applicability checked. Review the source before confirming lab support.",,req_001_normalization_review
+CSP-EN-310,req_001,unknown,cycles,cycles,condition,5 cycles,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_1
+CSP-EN-310,req_001,unknown,temperature,temperature,condition,25–90 °C,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_2
+CSP-EN-310,req_001,unknown,temperature,,condition,105 °C,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_3
+CSP-EN-310,req_001,unknown,duration,duration,condition,30 min,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_4
+CSP-EN-310,req_001,unknown,temperature,temperature,condition,23 °C,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_5
+CSP-EN-310,req_001,unknown,length_retention,length_retention,reporting,"retention = 100 × (final gauge length / initial gauge length), expressed as a percent",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_6
+CSP-EN-310,req_001,unknown,length_retention,length_retention,criterion,>= 97 %,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_7
+CSP-EN-310,req_001,unknown,length_retention,length_retention,criterion,<= 102 %,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_8
+CSP-EN-310,req_001,unknown,length_retention,length_retention,criterion,>= 96 %,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_9
+CSP-EN-310,req_001,unknown,edge_curl_height,,criterion,<= 3 mm,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_10
+CSP-EN-310,req_001,unknown,visual_defects,visual_defects,criterion,"No specimen may have a hole, tear, permanent fold or edge curl",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_11
+CSP-EN-310,req_001,unknown,reporting,reporting,reporting,"Report MD and TD separately for every specimen, together with absolute changes in millimetres and photographs against a flat gridded background.",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_12
+CSP-EN-310,req_001,unknown,specimen_count,specimen_count,condition,5 specimens,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_13
+CSP-EN-310,req_001,unknown,specimen_count,,condition,3 master rolls,,This source clause has been retained but has not been normalized reliably.,,req_001_claim_14
+CSP-EN-310,req_001,unknown,specimen_length,specimen_length,condition,>= 150 mm,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_15
+CSP-EN-310,req_001,unknown,distance,distance,condition,100 mm,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_16
+CSP-EN-310,req_001,unknown,measurement_resolution,measurement_resolution,condition,0.1 mm,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_17
+CSP-EN-310,req_001,unknown,measurement_locations,measurement_locations,condition,9 locations,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_18
+CSP-EN-310,req_001,unknown,film_thickness,film_thickness,criterion,17–23 µm,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_19
+CSP-EN-310,req_001,unknown,release_statistic,release_statistic,condition,Neither the best location on one roll nor a combined MD/TD average is an acceptable release statistic.,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_20
+CSP-EN-310,req_001,unknown,roll_failure_rule,roll_failure_rule,criterion,A roll fails if any valid specimen violates a numerical or visual limit.,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_21
+CSP-EN-310,req_001,unknown,deliverables,deliverables,condition,"individual before/after gauge lengths, thickness-map readings, thermal chamber trace, any fixture drawings, the exact referenced method edition and a summary of deviations",,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_22
+CSP-EN-310,req_001,unknown,pre_run_agreement,pre_run_agreement,condition,Agree specimen restraint and measurement conditions before the run.,,The lab has no declaration for this parameter in the requested stage.,,req_001_claim_23
+CSP-EN-310,req_002,unknown,Test / method,test_method,method,As-received film thickness qualification (sampling condition),,The requested test/method still needs an identity decision.,,req_002_method
+CSP-EN-310,req_002,unknown,film_thickness,film_thickness,criterion,17–23 µm,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_1
+CSP-EN-310,req_002,unknown,measurement_locations,measurement_locations,condition,9 locations,,The lab has no declaration for this parameter in the requested stage.,,req_002_claim_2

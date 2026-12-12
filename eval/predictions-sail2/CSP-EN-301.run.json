@@ -1,0 +1,15 @@
+{
+ "spec_id": "CSP-EN-301",
+ "run_id": "cd7b0a2a-f703-48a9-95b0-dab527f82efc",
+ "provider": "sail",
+ "model": "zai-org/GLM-5.3",
+ "prompt_version": "customer_requirements_compact_v0.18",
+ "strategy": "inventory_compact_document",
+ "schema_version": "0.1",
+ "started_at": "2026-12-01T18:04:16.972965+00:00",
+ "latency_ms": 116601.48630000185,
+ "requirements": 4,
+ "review_issues": [
+  "req_001: The source cites ISO 60152:2025 only in the test-item bank alignment; the body of Section 2 does not name a method for the thickness measurement."
+ ]
+}

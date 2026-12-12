@@ -1,0 +1,17 @@
+﻿spec,req,status,item,method_ok,pred_id,pred_methods,key_methods
+CSP-EN-301,CSP-EN-301-R4,found,Dry film thickness,True,req_001,ISO 60152:2025,ISO 60152:2025
+CSP-EN-301,CSP-EN-301-R1,found,Cross-cut adhesion,False,req_002,ISO 60038:2021 2021; ASTM D1037-20 20-,ISO 60038:2021
+CSP-EN-301,CSP-EN-301-R2,found,Specular gloss,False,req_003,ASTM D1627-16 16,ASTM D1627-16
+CSP-EN-301,CSP-EN-301-R3,missing,Colour difference,,,,ISO 60570:2025
+CSP-EN-301,req_004,added,Color difference,,,ISO 60570:2025 2025,
+CSP-EN-302,CSP-EN-302-R3,found,Dry film thickness,True,req_001,ISO 60706:2018,ISO 60706:2018
+CSP-EN-302,CSP-EN-302-R1,found,Neutral salt spray,False,req_002,ISO 61882:2017 2017; ASTM D2884-19 19,ISO 61882:2017
+CSP-EN-302,CSP-EN-302-R2,found,Scribe corrosion creep,False,req_003,GB/T 50019-2024 2024,GB/T 50019-2024
+CSP-EN-303,CSP-EN-303-R1,found,Compression set,True,req_001,ASTM D1025-19,ASTM D1025-19
+CSP-EN-303,CSP-EN-303-R2,found,Compression set (after oven aging),True,req_002,ASTM D1065-26,ASTM D1065-26
+CSP-EN-304,CSP-EN-304-R1,found,Charpy impact,True,req_001,ASTM E1353-17; ISO 60357:2021,ASTM E1353-17; ISO 60357:2021
+CSP-EN-304,CSP-EN-304-R2,found,Vickers microhardness,True,req_002,ASTM E1075-25,ASTM E1075-25
+CSP-EN-305,CSP-EN-305-R1,found,Rub colorfastness,True,req_001,ISO 60147:2020,ISO 60147:2020
+CSP-EN-305,CSP-EN-305-R2,found,Martindale pilling,True,req_002,ISO 61030:2023,ISO 61030:2023
+CSP-EN-305,CSP-EN-305-R3,found,Dimensional change after laundering,True,req_003,ISO 60343:2018,ISO 60343:2018
+CSP-EN-310,CSP-EN-310-R1,found,Separator dimensional stability,False,req_001,ISO 60070:2020 2020; ASTM F1070-20 2020; DIN EN ISO 60070:2026-05 2026-05,ISO 60070:2020

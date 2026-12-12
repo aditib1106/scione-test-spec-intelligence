@@ -1,0 +1,100 @@
+ CSP-EN-309 | CUSTOMER SPECIFICATION
+
+ Learning Toy Shell - Colourant Control Supplement
+ First-shipment quality schedule / extractable colourant residues
+
+
+   Document                          CSP-EN-309 / Issue A
+
+   Issued                            20 October 2026
+
+   Customer owner                    Early Learning Product Assurance
+
+   Covered supply                    Coloured plastic toy outer housing after moulding and finishing
+
+   Acceptance status                 Pre-production qualification / customer sign-off required
+
+
+
+
+ 1. Approval question
+ We are changing the orange colourant in a hand-held learning toy. What matters to us is not merely which
+ elements are present in the virgin pigment powder, but what could be released from a finished shell through
+ the agreed extraction contact. The values below are internal purchaser limits for this pilot and must not be
+ represented as legal compliance thresholds. Regulatory certification, if required for the sales market, will be
+ assessed separately and is not established by this document.
+
+
+ 2. Sampling and test pieces
+ Select twelve finished housings from each of three moulding lots, covering the colour's normal dose range.
+ Before destructive testing, weigh and photograph each housing, record cavity number and identify any paint,
+ surface print or mould-release residue. Prepare equal-area surface portions from six of the twelve and retain
+ the remainder for physical checks. The surface area to extraction volume ratio must be recorded for each
+ preparation. No washing, sanding or solvent wipe is allowed unless directed in writing, since those steps could
+ remove the very residue being assessed.
+
+
+
+    Bank alignment note
+
+    CSG-02 Element migration from toys: ASTM F1558-24, cited in Section 3.
+    CSG-01 Toy mechanical safety: ASTM F1151-24, product impact rig.
+    The post-impact pass/fail observations and limits are buyer-set.
+    IDs are synthetic; pilot results are not legal certification.
+
+
+
+
+CSP-EN-309 | CUSTOMER QUALITY DOCUMENT | SYNTHETIC BENCHMARK SAMPLE                                                1
+ 3. What comes out of the finished surface
+ Reference ASTM F1558-24 for the measurement of extractable elements from the prepared material. Record
+ the individual mass-based concentration for each targeted element, expressed in mg/kg of the original
+ specimen, together with its detection and reporting limits. The customer watch list is lead, cadmium and
+ chromium. Our pilot limits are Pb <=12 mg/kg, Cd <=3 mg/kg and Cr <=25 mg/kg for every valid extraction. A
+ laboratory result described only as 'below detection' is insufficient unless the actual reporting limit is also
+ supplied.
+
+
+ 4. Product-impact mechanical safety
+ Use the six as-received finished housings per lot for ASTM F1151-24 (CSG-01), the bank-listed
+ product-impact-rig mechanical-safety route for plastic toy housings. Record rig settings, impact location,
+ specimen orientation and the pass/fail outcome for each housing. After impact, note any detached piece,
+ crack longer than 2 mm or exposed sharp edge. These are buyer acceptance observations of the bank test
+ outcome, not separate compression, torque or cotton-swab test methods.
+
+
+ Buyer acceptance summary
+
+   Pilot check                                                        Customer-specific maximum
+
+   Extractable lead                                                   12 mg/kg
+
+   Extractable cadmium                                                3 mg/kg
+
+   Extractable chromium                                               25 mg/kg
+
+   Post-impact mechanical outcome                                     Pass; no detach/crack/sharp edge
+
+
+
+
+ 5. Shipping hold and records
+ One confirmed element-limit exceedance or a failed product-impact outcome places the affected moulding lot
+ on hold. Do not substitute lower-concentration lots to obscure a failure. Provide raw element results, blanks,
+ calculations, product-impact-rig settings, outcome photos and an explanation of rejected extractions. A
+ passing pilot confirms only the contractual requirements here and does not certify the toy for
+ consumer-safety legislation.
+
+
+ For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing. Only the
+ customer-defined limits in this document govern this fictional purchase decision.
+
+
+ Prepared for synthetic extraction and normalization benchmarking. All customer entities, acceptance limits and cited test-method
+ designations in this document are fictional; no method is asserted to be a published or officially equivalent standard.
+
+
+
+
+CSP-EN-309 | CUSTOMER QUALITY DOCUMENT | SYNTHETIC BENCHMARK SAMPLE                                                                       2
+

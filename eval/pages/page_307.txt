@@ -1,0 +1,99 @@
+ CSP-EN-307 | CUSTOMER SPECIFICATION
+
+ Final Rinse Loop - Purchased Water Release Terms
+ Incoming-water contract supplement / assay, haze and pH stability
+
+
+   Document                        CSP-EN-307 / Issue A
+
+   Issued                          20 October 2026
+
+   Customer owner                  Precision Surface Cleaning Operations
+
+   Covered supply                  Treated process-water samples from final-rinse holding tank
+
+   Acceptance status               Pre-production qualification / customer sign-off required
+
+
+
+
+ 1. Service expectation
+ The final rinse is the last liquid contacting our coated fasteners before drying. A batch can look completely
+ clear in a sample bottle and still leave a metallic residue that discolours bright parts. For that reason,
+ acceptance is based on actual liquid from the tank outlet on the day of delivery. The supplier's daily instrument
+ printout is not a substitute for traceable retained samples. This annex specifies what must be measured and the
+ customer acceptance windows that apply to the delivered water.
+
+
+ 2. Collection and custody
+ Take one 500 mL sample at start-up, one at mid-shift and one before shutdown, directly from the circulating
+ return after flushing the port for two minutes. Use clean plastic bottles for trace-element measurements and a
+ separate bottle for unfiltered field readings. Label collection time, sampling point, tank temperature, operator
+ and sanitization work performed in the preceding 24 hours. Keep the elemental-analysis portion cooled to 2-8
+ °C and document any preservation acid; do not add preservative to the pH portion.
+
+
+
+
+    Bank alignment note
+
+    ENV-02 Water pH and ENV-01 Metals by ICP-MS: methods cited in Section 3-4.
+    ENV-03 Turbidity: ISO 60197:2026 on unfiltered process water.
+    Sample handling and the 1.2 NTU release limit are buyer requirements.
+    All method IDs are synthetic bank entries, not official standards.
+
+
+
+
+CSP-EN-307 | CUSTOMER QUALITY DOCUMENT | SYNTHETIC BENCHMARK SAMPLE                                                  1
+ 3. Acidity drift, not just a single pH number
+ The acidity reading should be made on the unfiltered fraction, by reference to ISO 60591:2024. A US
+ laboratory may instead propose ASTM D1592-25 for the same pH question if it provides meter calibration and
+ temperature-compensation details. The purchaser must approve the alternative in advance; do not pool
+ numbers generated using a different temperature basis without review. At 23 ± 2 °C the acceptable pH interval
+ is 6.8-7.6, and the change between the first and last shift sample must be no greater than 0.4 pH unit.
+
+
+ 4. Invisible metallic carryover
+ For a separate filtered aliquot, use DIN EN ISO 60682:2024-08 as the referenced trace-metal measurement
+ route. Report dissolved iron, copper and lead individually in µg/L, including filtration pore size, dilution factors
+ and laboratory reporting limits. Our lot limits are Fe <=80 µg/L, Cu <=20 µg/L and Pb <=5 µg/L; values below
+ reporting limit must be shown with the limit and not entered as zero. We also require the unfiltered rinse
+ sample's turbidity using a calibrated nephelometer, in NTU. Apply ISO 60197:2026 (ENV-03)
+ to the unfiltered water fraction; the 1.2 NTU release limit is buyer-specified.
+
+
+ 5. Exceptions and release logic
+ Cloudiness may not exceed 1.2 NTU at any shift sample. A single pH excursion, a metal concentration above its
+ assigned limit, or evidence of an unpreserved and untraceable sample holds the delivery. Do not report a
+ three-sample average as the acceptance value when one sample failed. The certificate must attach the pH
+ meter calibration log, blank and spike recoveries for metals, full analyte results, turbidity readings and
+ chain-of-custody information. Water may be released only when our receiving engineer countersigns the batch
+ report.
+
+
+ Acceptance summary for the receiving report
+
+   Customer measurement                                               Limit
+
+   pH, individual shift sample                                        6.8-7.6
+
+   Start-to-end pH drift                                              <=0.4 pH unit
+
+   Dissolved Fe / Cu / Pb                                             <=80 / 20 / 5 µg/L
+
+   Cloudiness of unfiltered sample                                    <=1.2 NTU
+
+
+ For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing. Only the
+ customer-defined limits in this document govern this fictional purchase decision.
+
+
+ Prepared for synthetic extraction and normalization benchmarking. All customer entities, acceptance limits and cited test-method
+ designations in this document are fictional; no method is asserted to be a published or officially equivalent standard.
+
+
+
+
+CSP-EN-307 | CUSTOMER QUALITY DOCUMENT | SYNTHETIC BENCHMARK SAMPLE                                                                       2
+

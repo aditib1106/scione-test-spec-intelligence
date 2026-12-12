@@ -1,0 +1,1526 @@
+{
+ "schema_version": "0.1",
+ "document": {
+  "title": "Uniform Fabric - Wear Trial Acceptance Memo",
+  "identifier": "CSP-EN-305",
+  "revision": "Issue A"
+ },
+ "requirements": [
+  {
+   "id": "req_001",
+   "original_test_name": "Rub colorfastness (dry and wet pad staining)",
+   "requested_methods": [
+    {
+     "code": "ISO 60147:2020",
+     "revision": null,
+     "role": "primary"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "Move a white cotton rubbing pad ten back-and-forth strokes over a flat 50 mm track at 9 ± 1 N.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Repeat once with a dry pad and once with a pad wetted to 95-105% moisture pickup.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Read at least three sites per piece.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Before testing, condition the fabric for 24 hours at 20 ± 2 °C and 65 ± 5% relative humidity.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Wash the remaining pieces five times using our supplied detergent at a 40 °C cycle and line-dry them between cycles.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Send six 500 × 500 mm pieces from each of three production dye lots. Identify face and reverse, warp and weft, dye date and finishing line.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Reserve two pieces per lot as unwashed comparisons.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "Every dry reading must reach 4.5 and every wet reading must reach 4.0; grade each site separately before calculating a lot median.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Compare the pad with the supplied five-step customer stain comparator, on which 5 means no visible transferred colour and 1 is severe staining.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "These checks are required on the finished, dyed and finished fabric exactly as we would receive it; greige-cloth data will not be accepted.",
+    "We will decide by dye lot. A failure at one individual transfer site, a grade below 4 on face appearance, or movement outside either dimensional tolerance is cause to hold that lot.",
+    "Apply the bank-listed methods named in this memo to the three test items; the wash history, grading scales, acceptance limits and lot release remain customer-defined."
+   ],
+   "special_instructions": [
+    "Grade each site separately before calculating a lot median.",
+    "Photograph the same marked patch under diffuse daylight before and after the fifth wash.",
+    "Please provide pad photographs, observer grades, five-cycle wash records and the measured length before and after laundering.",
+    "Where readings disagree between observers, retain the item and request a joint review rather than taking a new and more favourable sample.",
+    "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+   ],
+   "evidence": [
+    {
+     "page": 1,
+     "section": null,
+     "quote": "TEX-05 Rub colorfastness - ISO 60147:2020"
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Move a white cotton rubbing pad ten back-and-forth strokes over a flat 50 mm track at 9 ± 1 N. Repeat once with a dry pad and once with a pad wetted to 95-105% moisture pickup. Compare the pad with the supplied five-step customer stain comparator, on which 5 means no visible transferred colour and 1 is severe staining."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Read at least three sites per piece. Every dry reading must reach 4.5 and every wet reading must reach 4.0; grade each site separately before calculating a lot median."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Dry pad staining                                    Grade >=4.5 at every site"
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Wet pad staining                                   Grade >=4.0 at every site"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Send six 500 × 500 mm pieces from each of three production dye lots. Identify face and reverse, warp and weft, dye date and finishing line. Before testing, condition the fabric for 24 hours at 20 ± 2 °C and 65 ± 5% relative humidity. Reserve two pieces per lot as unwashed comparisons. Wash the remaining pieces five times using our supplied detergent at a 40 °C cycle and line-dry them between cycles. Photograph the same marked patch under diffuse daylight before and after the fifth wash."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "These checks are required on the finished, dyed and finished fabric exactly as we would receive it; greige-cloth data will not be accepted."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "We will decide by dye lot. A failure at one individual transfer site, a grade below 4 on face appearance, or movement outside either dimensional tolerance is cause to hold that lot. Please provide pad photographs, observer grades, five-cycle wash records and the measured length before and after laundering. Where readings disagree between observers, retain the item and request a joint review rather than taking a new and more favourable sample."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Apply the bank-listed methods named in this memo to the three test items; the wash history, grading scales, acceptance limits and lot release remain customer-defined."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "TEX-05 Rub colorfastness - ISO 60147:2020"
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_001_claim_1",
+     "parameter_id": "cycles",
+     "label": "Cycles",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "10",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "strokes",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Move a white cotton rubbing pad ten back-and-forth strokes over a flat 50 mm track at 9 ± 1 N.",
+     "source_context": "back-and-forth strokes",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_2",
+     "parameter_id": "distance",
+     "label": "Distance",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "50",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "mm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Move a white cotton rubbing pad ten back-and-forth strokes over a flat 50 mm track at 9 ± 1 N.",
+     "source_context": "flat track",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_3",
+     "parameter_id": "force",
+     "label": "Force",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "9",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "1",
+     "values": [],
+     "unit": "N",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Move a white cotton rubbing pad ten back-and-forth strokes over a flat 50 mm track at 9 ± 1 N.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_4",
+     "parameter_id": "moisture_pickup",
+     "label": "Moisture Pickup",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "range",
+     "value": null,
+     "minimum": "95",
+     "maximum": "105",
+     "tolerance": null,
+     "values": [],
+     "unit": "%",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Repeat once with a dry pad and once with a pad wetted to 95-105% moisture pickup.",
+     "source_context": "wetted pad",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_5",
+     "parameter_id": "measurement_locations",
+     "label": "Measurement Locations",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": ">=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "sites",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Read at least three sites per piece.",
+     "source_context": "per piece",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_6",
+     "parameter_id": "stain_grade",
+     "label": "Stain Grade",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": ">=",
+     "value": "4.5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "grade",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Every dry reading must reach 4.5 and every wet reading must reach 4.0; grade each site separately before calculating a lot median.",
+     "source_context": "dry pad, every site",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_7",
+     "parameter_id": "stain_grade",
+     "label": "Stain Grade",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": ">=",
+     "value": "4.0",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "grade",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Every dry reading must reach 4.5 and every wet reading must reach 4.0; grade each site separately before calculating a lot median.",
+     "source_context": "wet pad, every site",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_8",
+     "parameter_id": "stain_comparator",
+     "label": "Stain Comparator",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "supplied five-step customer stain comparator, on which 5 means no visible transferred colour and 1 is severe staining",
+     "availability": "supported",
+     "raw_text": "Compare the pad with the supplied five-step customer stain comparator, on which 5 means no visible transferred colour and 1 is severe staining.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_9",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "24",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "h",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Before testing, condition the fabric for 24 hours at 20 ± 2 °C and 65 ± 5% relative humidity.",
+     "source_context": "Before testing",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_10",
+     "parameter_id": "air_temperature",
+     "label": "Air Temperature",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "20",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "condition the fabric for 24 hours at 20 ± 2 °C and 65 ± 5% relative humidity.",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_11",
+     "parameter_id": "relative_humidity",
+     "label": "Relative Humidity",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "65",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "5",
+     "values": [],
+     "unit": "%",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "condition the fabric for 24 hours at 20 ± 2 °C and 65 ± 5% relative humidity.",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_12",
+     "parameter_id": "cycles",
+     "label": "Cycles",
+     "kind": "condition",
+     "stage": "exposure",
+     "operator": "=",
+     "value": "5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "washes",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Wash the remaining pieces five times using our supplied detergent at a 40 °C cycle and line-dry them between cycles.",
+     "source_context": "using our supplied detergent; line-dry between cycles",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_13",
+     "parameter_id": "water_temperature",
+     "label": "Water Temperature",
+     "kind": "condition",
+     "stage": "exposure",
+     "operator": "=",
+     "value": "40",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Wash the remaining pieces five times using our supplied detergent at a 40 °C cycle and line-dry them between cycles.",
+     "source_context": "wash cycle",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_14",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "6",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "pieces",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Send six 500 × 500 mm pieces from each of three production dye lots.",
+     "source_context": "from each of three production dye lots",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_15",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "dye lots",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Send six 500 × 500 mm pieces from each of three production dye lots.",
+     "source_context": "production dye lots",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_16",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "pieces",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Reserve two pieces per lot as unwashed comparisons.",
+     "source_context": "per lot, unwashed comparisons",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_17",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "finished, dyed and finished fabric exactly as we would receive it; greige-cloth data will not be accepted",
+     "availability": "supported",
+     "raw_text": "These checks are required on the finished, dyed and finished fabric exactly as we would receive it; greige-cloth data will not be accepted.",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_18",
+     "parameter_id": "lot_release",
+     "label": "Lot Release",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Decision by dye lot; failure at one individual transfer site, grade below 4 on face appearance, or movement outside either dimensional tolerance is cause to hold that lot",
+     "availability": "supported",
+     "raw_text": "We will decide by dye lot. A failure at one individual transfer site, a grade below 4 on face appearance, or movement outside either dimensional tolerance is cause to hold that lot.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_19",
+     "parameter_id": "method_applicability",
+     "label": "Method Applicability",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Apply the bank-listed methods named in this memo to the three test items; the wash history, grading scales, acceptance limits and lot release remain customer-defined.",
+     "availability": "supported",
+     "raw_text": "Apply the bank-listed methods named in this memo to the three test items; the wash history, grading scales, acceptance limits and lot release remain customer-defined.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  },
+  {
+   "id": "req_002",
+   "original_test_name": "Martindale pilling / face appearance after abrasion",
+   "requested_methods": [
+    {
+     "code": "ISO 61030:2023",
+     "revision": null,
+     "role": "primary"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "After the fifth wash, abrade another marked circular patch for 2,000 rubbing cycles against the agreed reference fabric.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Rate the amount of pills and loose surface fuzz on a five-grade purchaser photo scale, where 5 is unchanged.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Record the median of three independent observers.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Before testing, condition the fabric for 24 hours at 20 ± 2 °C and 65 ± 5% relative humidity.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Wash the remaining pieces five times using our supplied detergent at a 40 °C cycle and line-dry them between cycles.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Send six 500 × 500 mm pieces from each of three production dye lots. Identify face and reverse, warp and weft, dye date and finishing line.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Reserve two pieces per lot as unwashed comparisons.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "Every tested piece must score 4 or better.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "These checks are required on the finished, dyed and finished fabric exactly as we would receive it; greige-cloth data will not be accepted.",
+    "We will decide by dye lot. A failure at one individual transfer site, a grade below 4 on face appearance, or movement outside either dimensional tolerance is cause to hold that lot.",
+    "Apply the bank-listed methods named in this memo to the three test items; the wash history, grading scales, acceptance limits and lot release remain customer-defined."
+   ],
+   "special_instructions": [
+    "Photograph the same marked patch under diffuse daylight before and after the fifth wash.",
+    "Please provide pad photographs, observer grades, five-cycle wash records and the measured length before and after laundering.",
+    "Where readings disagree between observers, retain the item and request a joint review rather than taking a new and more favourable sample.",
+    "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+   ],
+   "evidence": [
+    {
+     "page": 1,
+     "section": null,
+     "quote": "TEX-07 Martindale pilling - ISO 61030:2023"
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "After the fifth wash, abrade another marked circular patch for 2,000 rubbing cycles against the agreed reference fabric. Rate the amount of pills and loose surface fuzz on a five-grade purchaser photo scale, where 5 is unchanged. Record the median of three independent observers; every tested piece must score 4 or better."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Face after abrasion                                  Grade >=4 on purchaser scale"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Send six 500 × 500 mm pieces from each of three production dye lots. Identify face and reverse, warp and weft, dye date and finishing line. Before testing, condition the fabric for 24 hours at 20 ± 2 °C and 65 ± 5% relative humidity. Reserve two pieces per lot as unwashed comparisons. Wash the remaining pieces five times using our supplied detergent at a 40 °C cycle and line-dry them between cycles. Photograph the same marked patch under diffuse daylight before and after the fifth wash."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "These checks are required on the finished, dyed and finished fabric exactly as we would receive it; greige-cloth data will not be accepted."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "We will decide by dye lot. A failure at one individual transfer site, a grade below 4 on face appearance, or movement outside either dimensional tolerance is cause to hold that lot. Please provide pad photographs, observer grades, five-cycle wash records and the measured length before and after laundering. Where readings disagree between observers, retain the item and request a joint review rather than taking a new and more favourable sample."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Apply the bank-listed methods named in this memo to the three test items; the wash history, grading scales, acceptance limits and lot release remain customer-defined."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "TEX-07 Martindale pilling - ISO 61030:2023"
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_002_claim_1",
+     "parameter_id": "cycles",
+     "label": "Cycles",
+     "kind": "condition",
+     "stage": "after_cycle",
+     "operator": "=",
+     "value": "2000",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "rubbing cycles",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "After the fifth wash, abrade another marked circular patch for 2,000 rubbing cycles against the agreed reference fabric.",
+     "source_context": "after the fifth wash; against the agreed reference fabric; marked circular patch",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_2",
+     "parameter_id": "reference_panel",
+     "label": "Reference Panel",
+     "kind": "condition",
+     "stage": "after_cycle",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "agreed reference fabric",
+     "availability": "supported",
+     "raw_text": "abrade another marked circular patch for 2,000 rubbing cycles against the agreed reference fabric.",
+     "source_context": "abrasion counterface",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_3",
+     "parameter_id": "observer_count",
+     "label": "Observer Count",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "observers",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Record the median of three independent observers; every tested piece must score 4 or better.",
+     "source_context": "independent observers; median recorded",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_4",
+     "parameter_id": "pilling_grade",
+     "label": "Pilling Grade",
+     "kind": "criterion",
+     "stage": "after_cycle",
+     "operator": ">=",
+     "value": "4",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "grade",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Record the median of three independent observers; every tested piece must score 4 or better.",
+     "source_context": "five-grade purchaser photo scale, where 5 is unchanged; every tested piece",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_5",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "24",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "h",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Before testing, condition the fabric for 24 hours at 20 ± 2 °C and 65 ± 5% relative humidity.",
+     "source_context": "Before testing",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_6",
+     "parameter_id": "air_temperature",
+     "label": "Air Temperature",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "20",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "condition the fabric for 24 hours at 20 ± 2 °C and 65 ± 5% relative humidity.",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_7",
+     "parameter_id": "relative_humidity",
+     "label": "Relative Humidity",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "65",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "5",
+     "values": [],
+     "unit": "%",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "condition the fabric for 24 hours at 20 ± 2 °C and 65 ± 5% relative humidity.",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_8",
+     "parameter_id": "cycles",
+     "label": "Cycles",
+     "kind": "condition",
+     "stage": "exposure",
+     "operator": "=",
+     "value": "5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "washes",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Wash the remaining pieces five times using our supplied detergent at a 40 °C cycle and line-dry them between cycles.",
+     "source_context": "using our supplied detergent; line-dry between cycles",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_9",
+     "parameter_id": "water_temperature",
+     "label": "Water Temperature",
+     "kind": "condition",
+     "stage": "exposure",
+     "operator": "=",
+     "value": "40",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Wash the remaining pieces five times using our supplied detergent at a 40 °C cycle and line-dry them between cycles.",
+     "source_context": "wash cycle",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_10",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "6",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "pieces",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Send six 500 × 500 mm pieces from each of three production dye lots.",
+     "source_context": "from each of three production dye lots",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_11",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "dye lots",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Send six 500 × 500 mm pieces from each of three production dye lots.",
+     "source_context": "production dye lots",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_12",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "pieces",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Reserve two pieces per lot as unwashed comparisons.",
+     "source_context": "per lot, unwashed comparisons",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_13",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "finished, dyed and finished fabric exactly as we would receive it; greige-cloth data will not be accepted",
+     "availability": "supported",
+     "raw_text": "These checks are required on the finished, dyed and finished fabric exactly as we would receive it; greige-cloth data will not be accepted.",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_14",
+     "parameter_id": "lot_release",
+     "label": "Lot Release",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Decision by dye lot; failure at one individual transfer site, grade below 4 on face appearance, or movement outside either dimensional tolerance is cause to hold that lot",
+     "availability": "supported",
+     "raw_text": "We will decide by dye lot. A failure at one individual transfer site, a grade below 4 on face appearance, or movement outside either dimensional tolerance is cause to hold that lot.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_15",
+     "parameter_id": "method_applicability",
+     "label": "Method Applicability",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Apply the bank-listed methods named in this memo to the three test items; the wash history, grading scales, acceptance limits and lot release remain customer-defined.",
+     "availability": "supported",
+     "raw_text": "Apply the bank-listed methods named in this memo to the three test items; the wash history, grading scales, acceptance limits and lot release remain customer-defined.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  },
+  {
+   "id": "req_003",
+   "original_test_name": "Dimensional change after laundering",
+   "requested_methods": [
+    {
+     "code": "ISO 60343:2018",
+     "revision": null,
+     "role": "primary"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "Separately mark a 250 mm reference length along warp and weft before washing, remeasure after the fifth cycle.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Before testing, condition the fabric for 24 hours at 20 ± 2 °C and 65 ± 5% relative humidity.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Wash the remaining pieces five times using our supplied detergent at a 40 °C cycle and line-dry them between cycles.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Send six 500 × 500 mm pieces from each of three production dye lots. Identify face and reverse, warp and weft, dye date and finishing line.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Reserve two pieces per lot as unwashed comparisons.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "Both directions must remain within -3% to +2%.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "These checks are required on the finished, dyed and finished fabric exactly as we would receive it; greige-cloth data will not be accepted.",
+    "We will decide by dye lot. A failure at one individual transfer site, a grade below 4 on face appearance, or movement outside either dimensional tolerance is cause to hold that lot.",
+    "Apply the bank-listed methods named in this memo to the three test items; the wash history, grading scales, acceptance limits and lot release remain customer-defined."
+   ],
+   "special_instructions": [
+    "Calculate dimensional change = 100 × (final - original) / original.",
+    "Photograph the same marked patch under diffuse daylight before and after the fifth wash.",
+    "Please provide pad photographs, observer grades, five-cycle wash records and the measured length before and after laundering.",
+    "Where readings disagree between observers, retain the item and request a joint review rather than taking a new and more favourable sample.",
+    "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+   ],
+   "evidence": [
+    {
+     "page": 1,
+     "section": null,
+     "quote": "TEX-06 Dimensional change after laundering - ISO 60343:2018"
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Separately mark a 250 mm reference length along warp and weft before washing, remeasure after the fifth cycle and calculate dimensional change = 100 × (final - original) / original. Both directions must remain within -3% to +2%."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Dimensional movement                           -3% to +2% warp and weft"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Send six 500 × 500 mm pieces from each of three production dye lots. Identify face and reverse, warp and weft, dye date and finishing line. Before testing, condition the fabric for 24 hours at 20 ± 2 °C and 65 ± 5% relative humidity. Reserve two pieces per lot as unwashed comparisons. Wash the remaining pieces five times using our supplied detergent at a 40 °C cycle and line-dry them between cycles. Photograph the same marked patch under diffuse daylight before and after the fifth wash."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "These checks are required on the finished, dyed and finished fabric exactly as we would receive it; greige-cloth data will not be accepted."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "We will decide by dye lot. A failure at one individual transfer site, a grade below 4 on face appearance, or movement outside either dimensional tolerance is cause to hold that lot. Please provide pad photographs, observer grades, five-cycle wash records and the measured length before and after laundering. Where readings disagree between observers, retain the item and request a joint review rather than taking a new and more favourable sample."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Apply the bank-listed methods named in this memo to the three test items; the wash history, grading scales, acceptance limits and lot release remain customer-defined."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "TEX-06 Dimensional change after laundering - ISO 60343:2018"
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_003_claim_1",
+     "parameter_id": "specimen_length",
+     "label": "Specimen Length",
+     "kind": "condition",
+     "stage": "initial",
+     "operator": "=",
+     "value": "250",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "mm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Separately mark a 250 mm reference length along warp and weft before washing, remeasure after the fifth cycle",
+     "source_context": "reference length along warp and weft",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_2",
+     "parameter_id": "dimensional_change",
+     "label": "Dimensional Change",
+     "kind": "criterion",
+     "stage": "after_cycle",
+     "operator": "range",
+     "value": null,
+     "minimum": "-3",
+     "maximum": "2",
+     "tolerance": null,
+     "values": [],
+     "unit": "%",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Both directions must remain within -3% to +2%.",
+     "source_context": "warp and weft, after the fifth cycle",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_3",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "24",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "h",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Before testing, condition the fabric for 24 hours at 20 ± 2 °C and 65 ± 5% relative humidity.",
+     "source_context": "Before testing",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_4",
+     "parameter_id": "air_temperature",
+     "label": "Air Temperature",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "20",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "condition the fabric for 24 hours at 20 ± 2 °C and 65 ± 5% relative humidity.",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_5",
+     "parameter_id": "relative_humidity",
+     "label": "Relative Humidity",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "65",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "5",
+     "values": [],
+     "unit": "%",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "condition the fabric for 24 hours at 20 ± 2 °C and 65 ± 5% relative humidity.",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_6",
+     "parameter_id": "cycles",
+     "label": "Cycles",
+     "kind": "condition",
+     "stage": "exposure",
+     "operator": "=",
+     "value": "5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "washes",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Wash the remaining pieces five times using our supplied detergent at a 40 °C cycle and line-dry them between cycles.",
+     "source_context": "using our supplied detergent; line-dry between cycles",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_7",
+     "parameter_id": "water_temperature",
+     "label": "Water Temperature",
+     "kind": "condition",
+     "stage": "exposure",
+     "operator": "=",
+     "value": "40",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Wash the remaining pieces five times using our supplied detergent at a 40 °C cycle and line-dry them between cycles.",
+     "source_context": "wash cycle",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_8",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "6",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "pieces",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Send six 500 × 500 mm pieces from each of three production dye lots.",
+     "source_context": "from each of three production dye lots",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_9",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "dye lots",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Send six 500 × 500 mm pieces from each of three production dye lots.",
+     "source_context": "production dye lots",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_10",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "pieces",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Reserve two pieces per lot as unwashed comparisons.",
+     "source_context": "per lot, unwashed comparisons",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_11",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "finished, dyed and finished fabric exactly as we would receive it; greige-cloth data will not be accepted",
+     "availability": "supported",
+     "raw_text": "These checks are required on the finished, dyed and finished fabric exactly as we would receive it; greige-cloth data will not be accepted.",
+     "source_context": null,
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_12",
+     "parameter_id": "lot_release",
+     "label": "Lot Release",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Decision by dye lot; failure at one individual transfer site, grade below 4 on face appearance, or movement outside either dimensional tolerance is cause to hold that lot",
+     "availability": "supported",
+     "raw_text": "We will decide by dye lot. A failure at one individual transfer site, a grade below 4 on face appearance, or movement outside either dimensional tolerance is cause to hold that lot.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_13",
+     "parameter_id": "method_applicability",
+     "label": "Method Applicability",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Apply the bank-listed methods named in this memo to the three test items; the wash history, grading scales, acceptance limits and lot release remain customer-defined.",
+     "availability": "supported",
+     "raw_text": "Apply the bank-listed methods named in this memo to the three test items; the wash history, grading scales, acceptance limits and lot release remain customer-defined.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  }
+ ],
+ "review_issues": [],
+ "document_notices": [
+  {
+   "kind": "synthetic_provenance",
+   "page": 1,
+   "quote": "Method IDs are fictional; this memo's wash history, scales and release limits govern."
+  },
+  {
+   "kind": "synthetic_provenance",
+   "page": 2,
+   "quote": "Prepared for synthetic extraction and normalization benchmarking. All customer entities, acceptance limits and cited test-method designations in this document are fictional; no method is asserted to be a published or officially equivalent standard."
+  }
+ ]
+}

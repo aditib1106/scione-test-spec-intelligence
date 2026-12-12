@@ -1,0 +1,17 @@
+{
+ "spec_id": "CSP-EN-302",
+ "run_id": "4ea9a7fb-03a3-40d7-9e6b-63a750bc8273",
+ "provider": "sail",
+ "model": "zai-org/GLM-5.3",
+ "prompt_version": "customer_requirements_compact_v0.18",
+ "strategy": "inventory_compact_document",
+ "schema_version": "0.1",
+ "started_at": "2026-12-01T18:06:14.269869+00:00",
+ "latency_ms": 90900.40299994871,
+ "requirements": 4,
+ "review_issues": [
+  "req_001: shared source conditions contain an exception; verify their applicability to this test before accepting the draft.",
+  "req_002: shared source conditions contain an exception; verify their applicability to this test before accepting the draft.",
+  "req_003: ISO 60706:2018 is cited only in the test-item bank alignment note; the body text requests dry-film thickness recording without naming a method."
+ ]
+}

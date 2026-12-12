@@ -1,0 +1,17 @@
+{
+ "spec_id": "CSP-EN-301",
+ "run_id": "3ba33a5e-a79b-4eae-b0a0-ee00d8ecdd39",
+ "provider": "sail",
+ "model": "zai-org/GLM-5.3",
+ "prompt_version": "customer_requirements_compact_v0.18",
+ "strategy": "inventory_compact_document",
+ "schema_version": "0.1",
+ "started_at": "2026-12-01T07:42:53.381914+00:00",
+ "latency_ms": 249696.84580003377,
+ "requirements": 4,
+ "review_issues": [
+  "req_001: role for ASTM D1037-20 lacks a literal, applicable source quotation; no automatic method-role selection was accepted.",
+  "req_001: The ASTM D1037-20 acceptance class is not defined in the document; the customer will issue it before testing if that route is approved.",
+  "req_004: ISO 60152:2025 is cited only in the test-item bank alignment (COR-04), not in the body procedure text; its role for this measurement rests on that alignment statement."
+ ]
+}

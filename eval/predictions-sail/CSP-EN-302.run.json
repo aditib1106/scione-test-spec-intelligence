@@ -1,0 +1,15 @@
+{
+ "spec_id": "CSP-EN-302",
+ "run_id": "03d068b6-ca3d-4745-8414-88fd6368b689",
+ "provider": "sail",
+ "model": "zai-org/GLM-5.3",
+ "prompt_version": "customer_requirements_compact_v0.18",
+ "strategy": "inventory_compact_document",
+ "schema_version": "0.1",
+ "started_at": "2026-12-01T07:47:03.431535+00:00",
+ "latency_ms": 154286.80569992866,
+ "requirements": 4,
+ "review_issues": [
+  "req_004: No numeric acceptance limit or method is stated for the punched-edge appearance review; 'satisfactory' is undefined in the source."
+ ]
+}

@@ -1,0 +1,1298 @@
+{
+ "schema_version": "0.1",
+ "document": {
+  "title": "Final Rinse Loop - Purchased Water Release Terms",
+  "identifier": "CSP-EN-307 / Issue A",
+  "revision": "Issue A"
+ },
+ "requirements": [
+  {
+   "id": "req_001",
+   "original_test_name": "pH on unfiltered fraction with start-to-end drift check",
+   "requested_methods": [
+    {
+     "code": "ISO 60591:2024",
+     "revision": null,
+     "role": "primary"
+    },
+    {
+     "code": "ASTM D1592-25",
+     "revision": null,
+     "role": "optional customer approval required"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "The acidity reading should be made on the unfiltered fraction, by reference to ISO 60591:2024.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "At 23 ± 2 °C the acceptable pH interval is 6.8-7.6",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Take one 500 mL sample at start-up, one at mid-shift and one before shutdown, directly from the circulating return after flushing the port for two minutes. Use clean plastic bottles for trace-element measurements and a separate bottle for unfiltered field readings.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Keep the elemental-analysis portion cooled to 2-8 °C and document any preservation acid; do not add preservative to the pH portion.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Label collection time, sampling point, tank temperature, operator and sanitization work performed in the preceding 24 hours.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "At 23 ± 2 °C the acceptable pH interval is 6.8-7.6, and the change between the first and last shift sample must be no greater than 0.4 pH unit.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "pH, individual shift sample: 6.8-7.6",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Start-to-end pH drift: <=0.4 pH unit",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Cloudiness may not exceed 1.2 NTU at any shift sample.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "A single pH excursion, a metal concentration above its assigned limit, or evidence of an unpreserved and untraceable sample holds the delivery.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "A US laboratory may instead propose ASTM D1592-25 for the same pH question if it provides meter calibration and temperature-compensation details. The purchaser must approve the alternative in advance; do not pool numbers generated using a different temperature basis without review.",
+    "Covered supply: Treated process-water samples from final-rinse holding tank.",
+    "Acceptance is based on actual liquid from the tank outlet on the day of delivery. The supplier's daily instrument printout is not a substitute for traceable retained samples.",
+    "Do not report a three-sample average as the acceptance value when one sample failed."
+   ],
+   "special_instructions": [
+    "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+    "The certificate must attach the pH meter calibration log, blank and spike recoveries for metals, full analyte results, turbidity readings and chain-of-custody information.",
+    "Water may be released only when our receiving engineer countersigns the batch report."
+   ],
+   "evidence": [
+    {
+     "page": 2,
+     "section": null,
+     "quote": "The acidity reading should be made on the unfiltered fraction, by reference to ISO 60591:2024. A US laboratory may instead propose ASTM D1592-25 for the same pH question if it provides meter calibration and temperature-compensation details. The purchaser must approve the alternative in advance; do not pool numbers generated using a different temperature basis without review. At 23 ± 2 °C the acceptable pH interval is 6.8-7.6, and the change between the first and last shift sample must be no greater than 0.4 pH unit."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "pH, individual shift sample                                 6.8-7.6"
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Start-to-end pH drift                                  <=0.4 pH unit"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Take one 500 mL sample at start-up, one at mid-shift and one before shutdown, directly from the circulating return after flushing the port for two minutes. Use clean plastic bottles for trace-element measurements and a separate bottle for unfiltered field readings. Label collection time, sampling point, tank temperature, operator and sanitization work performed in the preceding 24 hours. Keep the elemental-analysis portion cooled to 2-8 °C and document any preservation acid; do not add preservative to the pH portion."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Covered supply              Treated process-water samples from final-rinse holding tank"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "acceptance is based on actual liquid from the tank outlet on the day of delivery. The supplier's daily instrument printout is not a substitute for traceable retained samples."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Cloudiness may not exceed 1.2 NTU at any shift sample. A single pH excursion, a metal concentration above its assigned limit, or evidence of an unpreserved and untraceable sample holds the delivery. Do not report a three-sample average as the acceptance value when one sample failed. The certificate must attach the pH meter calibration log, blank and spike recoveries for metals, full analyte results, turbidity readings and chain-of-custody information. Water may be released only when our receiving engineer countersigns the batch report."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "The acidity reading should be made on the unfiltered fraction, by reference to ISO 60591:2024."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "A US laboratory may instead propose ASTM D1592-25 for the same pH question if it provides meter calibration and temperature-compensation details. The purchaser must approve the alternative in advance"
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_001_claim_1",
+     "parameter_id": "water_temperature",
+     "label": "Water Temperature",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "23",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "At 23 ± 2 °C the acceptable pH interval is 6.8-7.6",
+     "source_context": "unfiltered fraction",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_2",
+     "parameter_id": "ph",
+     "label": "Ph",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": "range",
+     "value": null,
+     "minimum": "6.8",
+     "maximum": "7.6",
+     "tolerance": null,
+     "values": [],
+     "unit": "pH",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "At 23 ± 2 °C the acceptable pH interval is 6.8-7.6",
+     "source_context": "individual shift sample, unfiltered fraction",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_3",
+     "parameter_id": "ph_drift",
+     "label": "Ph Drift",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": "<=",
+     "value": "0.4",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "pH unit",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "the change between the first and last shift sample must be no greater than 0.4 pH unit",
+     "source_context": "between the first and last shift sample",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_4",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "1",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "samples",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Take one 500 mL sample at start-up, one at mid-shift and one before shutdown",
+     "source_context": "at start-up, mid-shift and before shutdown; directly from the circulating return",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_5",
+     "parameter_id": "sample_volume",
+     "label": "Sample Volume",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "500",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "mL",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Take one 500 mL sample at start-up, one at mid-shift and one before shutdown",
+     "source_context": "per sample",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_6",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "minutes",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "directly from the circulating return after flushing the port for two minutes",
+     "source_context": "port flushing before sampling",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_7",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "range",
+     "value": null,
+     "minimum": "2",
+     "maximum": "8",
+     "tolerance": null,
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Keep the elemental-analysis portion cooled to 2-8 °C",
+     "source_context": "elemental-analysis portion",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_8",
+     "parameter_id": "turbidity",
+     "label": "Turbidity",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": "<=",
+     "value": "1.2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "NTU",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Cloudiness may not exceed 1.2 NTU at any shift sample.",
+     "source_context": "at any shift sample",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_9",
+     "parameter_id": "release_hold",
+     "label": "Release Hold",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "A single pH excursion, a metal concentration above its assigned limit, or evidence of an unpreserved and untraceable sample holds the delivery.",
+     "availability": "supported",
+     "raw_text": "A single pH excursion, a metal concentration above its assigned limit, or evidence of an unpreserved and untraceable sample holds the delivery.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_10",
+     "parameter_id": "acceptance_statistic",
+     "label": "Acceptance Statistic",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Do not report a three-sample average as the acceptance value when one sample failed.",
+     "availability": "supported",
+     "raw_text": "Do not report a three-sample average as the acceptance value when one sample failed.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_11",
+     "parameter_id": "certificate_attachments",
+     "label": "Certificate Attachments",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "The certificate must attach the pH meter calibration log, blank and spike recoveries for metals, full analyte results, turbidity readings and chain-of-custody information.",
+     "availability": "supported",
+     "raw_text": "The certificate must attach the pH meter calibration log, blank and spike recoveries for metals, full analyte results, turbidity readings and chain-of-custody information.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_12",
+     "parameter_id": "release_approval",
+     "label": "Release Approval",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Water may be released only when our receiving engineer countersigns the batch report.",
+     "availability": "supported",
+     "raw_text": "Water may be released only when our receiving engineer countersigns the batch report.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  },
+  {
+   "id": "req_002",
+   "original_test_name": "Dissolved metals (Fe, Cu, Pb) on filtered aliquot by ICP-MS",
+   "requested_methods": [
+    {
+     "code": "DIN EN ISO 60682:2024-08",
+     "revision": null,
+     "role": "primary"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "For a separate filtered aliquot, use DIN EN ISO 60682:2024-08 as the referenced trace-metal measurement route.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Take one 500 mL sample at start-up, one at mid-shift and one before shutdown, directly from the circulating return after flushing the port for two minutes. Use clean plastic bottles for trace-element measurements and a separate bottle for unfiltered field readings.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Keep the elemental-analysis portion cooled to 2-8 °C and document any preservation acid; do not add preservative to the pH portion.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Label collection time, sampling point, tank temperature, operator and sanitization work performed in the preceding 24 hours.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "Our lot limits are Fe <=80 µg/L, Cu <=20 µg/L and Pb <=5 µg/L",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Dissolved Fe / Cu / Pb: <=80 / 20 / 5 µg/L",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Cloudiness may not exceed 1.2 NTU at any shift sample.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "A single pH excursion, a metal concentration above its assigned limit, or evidence of an unpreserved and untraceable sample holds the delivery.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "Covered supply: Treated process-water samples from final-rinse holding tank.",
+    "Acceptance is based on actual liquid from the tank outlet on the day of delivery. The supplier's daily instrument printout is not a substitute for traceable retained samples.",
+    "Do not report a three-sample average as the acceptance value when one sample failed."
+   ],
+   "special_instructions": [
+    "Report dissolved iron, copper and lead individually in µg/L, including filtration pore size, dilution factors and laboratory reporting limits.",
+    "Values below reporting limit must be shown with the limit and not entered as zero.",
+    "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+    "The certificate must attach the pH meter calibration log, blank and spike recoveries for metals, full analyte results, turbidity readings and chain-of-custody information.",
+    "Water may be released only when our receiving engineer countersigns the batch report."
+   ],
+   "evidence": [
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For a separate filtered aliquot, use DIN EN ISO 60682:2024-08 as the referenced trace-metal measurement route. Report dissolved iron, copper and lead individually in µg/L, including filtration pore size, dilution factors and laboratory reporting limits. Our lot limits are Fe <=80 µg/L, Cu <=20 µg/L and Pb <=5 µg/L; values below reporting limit must be shown with the limit and not entered as zero."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Dissolved Fe / Cu / Pb                            <=80 / 20 / 5 µg/L"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Take one 500 mL sample at start-up, one at mid-shift and one before shutdown, directly from the circulating return after flushing the port for two minutes. Use clean plastic bottles for trace-element measurements and a separate bottle for unfiltered field readings. Label collection time, sampling point, tank temperature, operator and sanitization work performed in the preceding 24 hours. Keep the elemental-analysis portion cooled to 2-8 °C and document any preservation acid; do not add preservative to the pH portion."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Covered supply              Treated process-water samples from final-rinse holding tank"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "acceptance is based on actual liquid from the tank outlet on the day of delivery. The supplier's daily instrument printout is not a substitute for traceable retained samples."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Cloudiness may not exceed 1.2 NTU at any shift sample. A single pH excursion, a metal concentration above its assigned limit, or evidence of an unpreserved and untraceable sample holds the delivery. Do not report a three-sample average as the acceptance value when one sample failed. The certificate must attach the pH meter calibration log, blank and spike recoveries for metals, full analyte results, turbidity readings and chain-of-custody information. Water may be released only when our receiving engineer countersigns the batch report."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For a separate filtered aliquot, use DIN EN ISO 60682:2024-08 as the referenced trace-metal measurement route."
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_002_claim_1",
+     "parameter_id": "dissolved_iron",
+     "label": "Dissolved Iron",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": "<=",
+     "value": "80",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "µg/L",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Our lot limits are Fe <=80 µg/L, Cu <=20 µg/L and Pb <=5 µg/L",
+     "source_context": "dissolved, filtered aliquot, lot limit",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_2",
+     "parameter_id": "dissolved_copper",
+     "label": "Dissolved Copper",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": "<=",
+     "value": "20",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "µg/L",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Our lot limits are Fe <=80 µg/L, Cu <=20 µg/L and Pb <=5 µg/L",
+     "source_context": "dissolved, filtered aliquot, lot limit",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_3",
+     "parameter_id": "dissolved_lead",
+     "label": "Dissolved Lead",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": "<=",
+     "value": "5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "µg/L",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Our lot limits are Fe <=80 µg/L, Cu <=20 µg/L and Pb <=5 µg/L",
+     "source_context": "dissolved, filtered aliquot, lot limit",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_4",
+     "parameter_id": "metals_reporting",
+     "label": "Metals Reporting",
+     "kind": "reporting",
+     "stage": "measurement",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Report dissolved iron, copper and lead individually in µg/L, including filtration pore size, dilution factors and laboratory reporting limits.",
+     "availability": "supported",
+     "raw_text": "Report dissolved iron, copper and lead individually in µg/L, including filtration pore size, dilution factors and laboratory reporting limits.",
+     "source_context": "filtered aliquot",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_5",
+     "parameter_id": "below_limit_reporting",
+     "label": "Below Limit Reporting",
+     "kind": "instruction",
+     "stage": "measurement",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "values below reporting limit must be shown with the limit and not entered as zero",
+     "availability": "supported",
+     "raw_text": "values below reporting limit must be shown with the limit and not entered as zero",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_6",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "1",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "samples",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Take one 500 mL sample at start-up, one at mid-shift and one before shutdown",
+     "source_context": "at start-up, mid-shift and before shutdown; directly from the circulating return",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_7",
+     "parameter_id": "sample_volume",
+     "label": "Sample Volume",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "500",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "mL",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Take one 500 mL sample at start-up, one at mid-shift and one before shutdown",
+     "source_context": "per sample",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_8",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "minutes",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "directly from the circulating return after flushing the port for two minutes",
+     "source_context": "port flushing before sampling",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_9",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "range",
+     "value": null,
+     "minimum": "2",
+     "maximum": "8",
+     "tolerance": null,
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Keep the elemental-analysis portion cooled to 2-8 °C",
+     "source_context": "elemental-analysis portion",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_10",
+     "parameter_id": "turbidity",
+     "label": "Turbidity",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": "<=",
+     "value": "1.2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "NTU",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Cloudiness may not exceed 1.2 NTU at any shift sample.",
+     "source_context": "at any shift sample",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_11",
+     "parameter_id": "release_hold",
+     "label": "Release Hold",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "A single pH excursion, a metal concentration above its assigned limit, or evidence of an unpreserved and untraceable sample holds the delivery.",
+     "availability": "supported",
+     "raw_text": "A single pH excursion, a metal concentration above its assigned limit, or evidence of an unpreserved and untraceable sample holds the delivery.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_12",
+     "parameter_id": "acceptance_statistic",
+     "label": "Acceptance Statistic",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Do not report a three-sample average as the acceptance value when one sample failed.",
+     "availability": "supported",
+     "raw_text": "Do not report a three-sample average as the acceptance value when one sample failed.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_13",
+     "parameter_id": "certificate_attachments",
+     "label": "Certificate Attachments",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "The certificate must attach the pH meter calibration log, blank and spike recoveries for metals, full analyte results, turbidity readings and chain-of-custody information.",
+     "availability": "supported",
+     "raw_text": "The certificate must attach the pH meter calibration log, blank and spike recoveries for metals, full analyte results, turbidity readings and chain-of-custody information.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_14",
+     "parameter_id": "release_approval",
+     "label": "Release Approval",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Water may be released only when our receiving engineer countersigns the batch report.",
+     "availability": "supported",
+     "raw_text": "Water may be released only when our receiving engineer countersigns the batch report.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  },
+  {
+   "id": "req_003",
+   "original_test_name": "Turbidity of unfiltered sample by nephelometer",
+   "requested_methods": [
+    {
+     "code": "ISO 60197:2026",
+     "revision": null,
+     "role": "primary"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "We also require the unfiltered rinse sample's turbidity using a calibrated nephelometer, in NTU.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Apply ISO 60197:2026 (ENV-03) to the unfiltered water fraction",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Take one 500 mL sample at start-up, one at mid-shift and one before shutdown, directly from the circulating return after flushing the port for two minutes. Use clean plastic bottles for trace-element measurements and a separate bottle for unfiltered field readings.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Keep the elemental-analysis portion cooled to 2-8 °C and document any preservation acid; do not add preservative to the pH portion.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Label collection time, sampling point, tank temperature, operator and sanitization work performed in the preceding 24 hours.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "the 1.2 NTU release limit is buyer-specified",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Cloudiness of unfiltered sample: <=1.2 NTU",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Cloudiness may not exceed 1.2 NTU at any shift sample.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "A single pH excursion, a metal concentration above its assigned limit, or evidence of an unpreserved and untraceable sample holds the delivery.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "Covered supply: Treated process-water samples from final-rinse holding tank.",
+    "Acceptance is based on actual liquid from the tank outlet on the day of delivery. The supplier's daily instrument printout is not a substitute for traceable retained samples.",
+    "Do not report a three-sample average as the acceptance value when one sample failed."
+   ],
+   "special_instructions": [
+    "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+    "The certificate must attach the pH meter calibration log, blank and spike recoveries for metals, full analyte results, turbidity readings and chain-of-custody information.",
+    "Water may be released only when our receiving engineer countersigns the batch report."
+   ],
+   "evidence": [
+    {
+     "page": 2,
+     "section": null,
+     "quote": "We also require the unfiltered rinse sample's turbidity using a calibrated nephelometer, in NTU. Apply ISO 60197:2026 (ENV-03) to the unfiltered water fraction; the 1.2 NTU release limit is buyer-specified."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Cloudiness of unfiltered sample                         <=1.2 NTU"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Take one 500 mL sample at start-up, one at mid-shift and one before shutdown, directly from the circulating return after flushing the port for two minutes. Use clean plastic bottles for trace-element measurements and a separate bottle for unfiltered field readings. Label collection time, sampling point, tank temperature, operator and sanitization work performed in the preceding 24 hours. Keep the elemental-analysis portion cooled to 2-8 °C and document any preservation acid; do not add preservative to the pH portion."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Covered supply              Treated process-water samples from final-rinse holding tank"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "acceptance is based on actual liquid from the tank outlet on the day of delivery. The supplier's daily instrument printout is not a substitute for traceable retained samples."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Cloudiness may not exceed 1.2 NTU at any shift sample. A single pH excursion, a metal concentration above its assigned limit, or evidence of an unpreserved and untraceable sample holds the delivery. Do not report a three-sample average as the acceptance value when one sample failed. The certificate must attach the pH meter calibration log, blank and spike recoveries for metals, full analyte results, turbidity readings and chain-of-custody information. Water may be released only when our receiving engineer countersigns the batch report."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Apply ISO 60197:2026 (ENV-03) to the unfiltered water fraction; the 1.2 NTU release limit is buyer-specified."
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_003_claim_1",
+     "parameter_id": "equipment",
+     "label": "Equipment",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "using a calibrated nephelometer, in NTU",
+     "availability": "supported",
+     "raw_text": "We also require the unfiltered rinse sample's turbidity using a calibrated nephelometer, in NTU.",
+     "source_context": "unfiltered rinse sample",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_2",
+     "parameter_id": "turbidity",
+     "label": "Turbidity",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": "<=",
+     "value": "1.2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "NTU",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "the 1.2 NTU release limit is buyer-specified",
+     "source_context": "unfiltered water fraction, buyer-specified release limit",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_3",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "1",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "samples",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Take one 500 mL sample at start-up, one at mid-shift and one before shutdown",
+     "source_context": "at start-up, mid-shift and before shutdown; directly from the circulating return",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_4",
+     "parameter_id": "sample_volume",
+     "label": "Sample Volume",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "500",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "mL",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Take one 500 mL sample at start-up, one at mid-shift and one before shutdown",
+     "source_context": "per sample",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_5",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "minutes",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "directly from the circulating return after flushing the port for two minutes",
+     "source_context": "port flushing before sampling",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_6",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "range",
+     "value": null,
+     "minimum": "2",
+     "maximum": "8",
+     "tolerance": null,
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Keep the elemental-analysis portion cooled to 2-8 °C",
+     "source_context": "elemental-analysis portion",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_7",
+     "parameter_id": "turbidity",
+     "label": "Turbidity",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": "<=",
+     "value": "1.2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "NTU",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Cloudiness may not exceed 1.2 NTU at any shift sample.",
+     "source_context": "at any shift sample",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_8",
+     "parameter_id": "release_hold",
+     "label": "Release Hold",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "A single pH excursion, a metal concentration above its assigned limit, or evidence of an unpreserved and untraceable sample holds the delivery.",
+     "availability": "supported",
+     "raw_text": "A single pH excursion, a metal concentration above its assigned limit, or evidence of an unpreserved and untraceable sample holds the delivery.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_9",
+     "parameter_id": "acceptance_statistic",
+     "label": "Acceptance Statistic",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Do not report a three-sample average as the acceptance value when one sample failed.",
+     "availability": "supported",
+     "raw_text": "Do not report a three-sample average as the acceptance value when one sample failed.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_10",
+     "parameter_id": "certificate_attachments",
+     "label": "Certificate Attachments",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "The certificate must attach the pH meter calibration log, blank and spike recoveries for metals, full analyte results, turbidity readings and chain-of-custody information.",
+     "availability": "supported",
+     "raw_text": "The certificate must attach the pH meter calibration log, blank and spike recoveries for metals, full analyte results, turbidity readings and chain-of-custody information.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_003_claim_11",
+     "parameter_id": "release_approval",
+     "label": "Release Approval",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Water may be released only when our receiving engineer countersigns the batch report.",
+     "availability": "supported",
+     "raw_text": "Water may be released only when our receiving engineer countersigns the batch report.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  }
+ ],
+ "review_issues": [],
+ "document_notices": [
+  {
+   "kind": "synthetic_provenance",
+   "page": 1,
+   "quote": "All method IDs are synthetic bank entries, not official standards."
+  },
+  {
+   "kind": "synthetic_provenance",
+   "page": 2,
+   "quote": "Prepared for synthetic extraction and normalization benchmarking. All customer entities, acceptance limits and cited test-method designations in this document are fictional; no method is asserted to be a published or officially equivalent standard."
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+﻿spec,req_id,item,baseline_verdict,verdict,report_status,changes
+CSP-EN-301,CSP-EN-301-R1,Cross-cut adhesion,needs_information,needs_information,in_house,
+CSP-EN-301,CSP-EN-301-R2,Specular gloss,needs_information,needs_information,in_house,
+CSP-EN-301,CSP-EN-301-R3,Colour difference,needs_information,needs_information,in_house,
+CSP-EN-301,CSP-EN-301-R4,Dry film thickness,needs_information,needs_information,in_house,
+CSP-EN-302,CSP-EN-302-R1,Neutral salt spray,needs_information,needs_information,in_house,blistering_distance_from_panel_edge: 3 mm -> 3000 µm
+CSP-EN-302,CSP-EN-302-R2,Scribe corrosion creep,needs_information,needs_information,in_house,scribe_cut_length: 80 mm -> 80000 µm; creep_maximum_any_station: 2.5 mm -> 2500.0 µm; creep_panel_mean: 1.5 mm -> 1500.0 µm
+CSP-EN-302,CSP-EN-302-R3,Dry film thickness,needs_information,needs_information,in_house,ageing_before_cutting: 96 h -> 4 days
+CSP-EN-303,CSP-EN-303-R1,Compression set,needs_information,needs_information,in_house,conditioning: 48 h -> 2 days
+CSP-EN-303,CSP-EN-303-R2,Compression set (after oven aging),needs_information,needs_information,needs_review,
+CSP-EN-304,CSP-EN-304-R1,Charpy impact,needs_information,needs_information,needs_review,
+CSP-EN-304,CSP-EN-304-R2,Vickers microhardness,gap,gap,test_gap,
+CSP-EN-305,CSP-EN-305-R1,Rub colorfastness,needs_information,needs_information,in_house,track_length: 50 mm -> 50000 µm; conditioning_time: 24 h -> 1 days
+CSP-EN-305,CSP-EN-305-R2,Martindale pilling,gap,gap,test_gap,
+CSP-EN-305,CSP-EN-305-R3,Dimensional change after laundering,needs_information,needs_information,in_house,reference_length: 250 mm -> 250000 µm
+CSP-EN-306,CSP-EN-306-R1,Dielectric breakdown strength,gap,gap,test_gap,water_soak_duration: 168 h -> 7 days
+CSP-EN-306,CSP-EN-306-R2,Insulation resistance,needs_information,needs_information,in_house,contact_wrap_length: 100 mm -> 100000 µm; water_soak_duration: 168 h -> 7 days
+CSP-EN-307,CSP-EN-307-R1,Water pH,needs_information,needs_information,in_house,
+CSP-EN-307,CSP-EN-307-R2,Metals in water by ICP-MS,needs_information,needs_information,in_house,
+CSP-EN-307,CSP-EN-307-R3,Turbidity,needs_information,needs_information,in_house,
+CSP-EN-308,CSP-EN-308-R1,Izod impact resistance,needs_information,needs_information,in_house,bar_thickness: 3.2 mm -> 3200.0 µm; pre_test_hold: 48 h -> 2 days
+CSP-EN-308,CSP-EN-308-R2,Heat deflection temperature,needs_information,needs_information,in_house,
+CSP-EN-309,CSP-EN-309-R1,Element migration from toys,needs_information,needs_information,in_house,
+CSP-EN-309,CSP-EN-309-R2,Toy mechanical safety (product impact),needs_information,needs_information,needs_review,crack_length_limit: 2 mm -> 2000 µm
+CSP-EN-310,CSP-EN-310-R1,Separator dimensional stability,needs_information,needs_information,in_house,gauge_line_length: 100.0 mm -> 100000.0 µm; edge_curl_above_level_plate: 3 mm -> 3000 µm

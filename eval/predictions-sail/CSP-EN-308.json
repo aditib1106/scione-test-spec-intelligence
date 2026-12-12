@@ -1,0 +1,1241 @@
+{
+ "schema_version": "0.1",
+ "document": {
+  "title": "Sensor Cover - Drawing Revision Acceptance Note",
+  "identifier": "CSP-EN-308",
+  "revision": "Issue A"
+ },
+ "requirements": [
+  {
+   "id": "req_001",
+   "original_test_name": "Notched-bar pendulum impact (Izod) on moulded ABS bars, cold and room temperature",
+   "requested_methods": [
+    {
+     "code": "ASTM D1012-17",
+     "revision": null,
+     "role": "primary"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "A pendulum impact is to strike each vertically mounted notched bar once.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "For each run, cool five bars at -10 ± 2 °C for four hours and test the other five at 23 ± 2 °C.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Normalize the absorbed energy to the measured cross-section at the notch and report kJ/m².",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Use black production ABS with the intended masterbatch at the actual production dosage. Mould ten notched bars, six rectangular flexural bars and six whole covers from each of three independent tool runs.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Bars shall be 3.2 ± 0.2 mm thick; measure the actual width and ligament thickness beside the notch for every bar.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "All samples are held for 48 hours at 23 ± 2 °C before allocation to either the cold-drop or hot-bending check.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Record part mass, moisture history, melt temperature, mould temperature and the cavity used.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "No cold bar may measure below 5.5 kJ/m², no room-temperature bar below 8.5 kJ/m².",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Notch-strike response, cold: >=5.5 kJ/m² individually; Notch-strike response, room temp.: >=8.5 kJ/m² individually.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "One HDT result below 87 °C or one unacceptable impact result places the run on hold.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "A break that starts outside the notch must be separately photographed and explained rather than counted as a passing result.",
+    "Covered supply: Injection-moulded ABS sensor enclosure covers; pre-production qualification / customer sign-off required.",
+    "Conditions and release limits in this memo remain purchaser-defined; a resin data sheet cannot release this part.",
+    "Evaluate by tool run, not as a pooled set.",
+    "The whole covers are retained for drawing review, not a separate thermal test.",
+    "Whole covers are archive samples, not a separate sag test.",
+    "No whole-cover roof-sag measurement is included in this bank-aligned test schedule."
+   ],
+   "special_instructions": [
+    "Record incident pendulum energy, residual swing energy and the energy absorbed by the specimen.",
+    "The impact and HDT evidence shall travel with the tooling submission. Include raw pendulum energies, cross-section calculations, thermal-deflection traces, beam photographs, tool settings and corrective action.",
+    "An alternative fixture requires prior buyer approval with a side-by-side pilot comparison.",
+    "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+   ],
+   "evidence": [
+    {
+     "page": 1,
+     "section": null,
+     "quote": "PLR-03 Izod impact resistance: ASTM D1012-17."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "A pendulum impact is to strike each vertically mounted notched bar once. For each run, cool five bars at -10 ± 2 °C for four hours and test the other five at 23 ± 2 °C. Record incident pendulum energy, residual swing energy and the energy absorbed by the specimen; normalize the absorbed energy to the measured cross-section at the notch and report kJ/m². No cold bar may measure below 5.5 kJ/m², no room-temperature bar below 8.5 kJ/m², and a break that starts outside the notch must be separately photographed and explained rather than counted as a passing result."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Notch-strike response, cold                            >=5.5 kJ/m² individually"
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Notch-strike response, room temp.                      >=8.5 kJ/m² individually"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Use black production ABS with the intended masterbatch at the actual production dosage. Mould ten notched bars, six rectangular flexural bars and six whole covers from each of three independent tool runs. Record part mass, moisture history, melt temperature, mould temperature and the cavity used. Bars shall be 3.2 ± 0.2 mm thick; measure the actual width and ligament thickness beside the notch for every bar. All samples are held for 48 hours at 23 ± 2 °C before allocation to either the cold-drop or hot-bending check."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Covered supply               Injection-moulded ABS sensor enclosure covers"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Acceptance status            Pre-production qualification / customer sign-off required"
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "The impact and HDT evidence shall travel with the tooling submission. Evaluate by tool run, not as a pooled set. One HDT result below 87 °C or one unacceptable impact result places the run on hold. Include raw pendulum energies, cross-section calculations, thermal-deflection traces, beam photographs, tool settings and corrective action. An alternative fixture requires prior buyer approval with a side-by-side pilot comparison."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "The whole covers are retained for drawing review, not a separate thermal test."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Whole covers are archive samples, not a separate sag test."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "No whole-cover roof-sag measurement is included in this bank-aligned test schedule."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "PLR-03 Izod impact resistance: ASTM D1012-17."
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_001_claim_1",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "exposure",
+     "operator": "=",
+     "value": "5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "bars",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "For each run, cool five bars at -10 ± 2 °C for four hours and test the other five at 23 ± 2 °C.",
+     "source_context": "per run, cold group",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_2",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "bars",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "test the other five at 23 ± 2 °C",
+     "source_context": "per run, room-temperature group",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_3",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "exposure",
+     "operator": "=",
+     "value": "-10",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "cool five bars at -10 ± 2 °C for four hours",
+     "source_context": "cold group",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_4",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "exposure",
+     "operator": "=",
+     "value": "4",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "h",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "cool five bars at -10 ± 2 °C for four hours",
+     "source_context": "cold group",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_5",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "23",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "test the other five at 23 ± 2 °C",
+     "source_context": "room-temperature group",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_6",
+     "parameter_id": "impact_energy",
+     "label": "Impact Energy",
+     "kind": "reporting",
+     "stage": "measurement",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Record incident pendulum energy, residual swing energy and the energy absorbed by the specimen; normalize the absorbed energy to the measured cross-section at the notch and report kJ/m².",
+     "availability": "supported",
+     "raw_text": "Record incident pendulum energy, residual swing energy and the energy absorbed by the specimen; normalize the absorbed energy to the measured cross-section at the notch and report kJ/m².",
+     "source_context": "normalized to measured cross-section at the notch",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_7",
+     "parameter_id": "impact_energy",
+     "label": "Impact Energy",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": ">=",
+     "value": "5.5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "kJ/m²",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "No cold bar may measure below 5.5 kJ/m²",
+     "source_context": "cold bars, individually",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_8",
+     "parameter_id": "impact_energy",
+     "label": "Impact Energy",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": ">=",
+     "value": "8.5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "kJ/m²",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "no room-temperature bar below 8.5 kJ/m²",
+     "source_context": "room-temperature bars, individually",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_9",
+     "parameter_id": "out_of_notch_break_handling",
+     "label": "Out Of Notch Break Handling",
+     "kind": "instruction",
+     "stage": "measurement",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "A break that starts outside the notch must be separately photographed and explained rather than counted as a passing result.",
+     "availability": "supported",
+     "raw_text": "a break that starts outside the notch must be separately photographed and explained rather than counted as a passing result",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_10",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "black production ABS with the intended masterbatch at the actual production dosage",
+     "availability": "supported",
+     "raw_text": "Use black production ABS with the intended masterbatch at the actual production dosage.",
+     "source_context": "trial material",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_11",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "10",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "notched bars",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Mould ten notched bars, six rectangular flexural bars and six whole covers from each of three independent tool runs.",
+     "source_context": "from each of three independent tool runs",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_12",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "6",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "flexural bars",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Mould ten notched bars, six rectangular flexural bars and six whole covers from each of three independent tool runs.",
+     "source_context": "rectangular; from each of three independent tool runs",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_13",
+     "parameter_id": "panel_count",
+     "label": "Panel Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "6",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "whole covers",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Mould ten notched bars, six rectangular flexural bars and six whole covers from each of three independent tool runs.",
+     "source_context": "whole covers retained for drawing review, not a separate thermal test; from each of three independent tool runs",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_14",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "tool runs",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "from each of three independent tool runs",
+     "source_context": "independent tool runs",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_15",
+     "parameter_id": "film_thickness",
+     "label": "Film Thickness",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3.2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "0.2",
+     "values": [],
+     "unit": "mm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Bars shall be 3.2 ± 0.2 mm thick",
+     "source_context": "bars",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_16",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "48",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "h",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "All samples are held for 48 hours at 23 ± 2 °C before allocation to either the cold-drop or hot-bending check.",
+     "source_context": "all samples, before allocation",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_17",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "23",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "All samples are held for 48 hours at 23 ± 2 °C before allocation to either the cold-drop or hot-bending check.",
+     "source_context": "all samples, before allocation",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_18",
+     "parameter_id": "evaluation_grouping",
+     "label": "Evaluation Grouping",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Evaluate by tool run, not as a pooled set.",
+     "availability": "supported",
+     "raw_text": "Evaluate by tool run, not as a pooled set.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_19",
+     "parameter_id": "run_hold_trigger",
+     "label": "Run Hold Trigger",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "One HDT result below 87 °C or one unacceptable impact result places the run on hold.",
+     "availability": "supported",
+     "raw_text": "One HDT result below 87 °C or one unacceptable impact result places the run on hold.",
+     "source_context": "rejection/hold trigger, not an acceptance predicate",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_20",
+     "parameter_id": "alternative_fixture_approval",
+     "label": "Alternative Fixture Approval",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "An alternative fixture requires prior buyer approval with a side-by-side pilot comparison.",
+     "availability": "supported",
+     "raw_text": "An alternative fixture requires prior buyer approval with a side-by-side pilot comparison.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_21",
+     "parameter_id": "deviation_submission",
+     "label": "Deviation Submission",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "The supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+     "availability": "supported",
+     "raw_text": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+     "source_context": "for release review",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  },
+  {
+   "id": "req_002",
+   "original_test_name": "Heat deflection temperature of injection-moulded ABS beams under 0.45 MPa flexural stress",
+   "requested_methods": [
+    {
+     "code": "ISO 60221:2017",
+     "revision": null,
+     "role": "primary"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "Place each injection-moulded ABS beam under 0.45 MPa flexural stress in the HDT bath, using ISO 60221:2017 (PLR-06).",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Raise temperature at 2 ± 0.2 °C/min while logging midpoint deflection.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Use black production ABS with the intended masterbatch at the actual production dosage. Mould ten notched bars, six rectangular flexural bars and six whole covers from each of three independent tool runs.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Bars shall be 3.2 ± 0.2 mm thick; measure the actual width and ligament thickness beside the notch for every bar.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "All samples are held for 48 hours at 23 ± 2 °C before allocation to either the cold-drop or hot-bending check.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Record part mass, moisture history, melt temperature, mould temperature and the cavity used.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "Report the temperature at 0.25 mm additional deflection from loaded start, in °C, for every beam; each result must be at least 87 °C.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Loaded-beam softening point: >=87 °C.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "One HDT result below 87 °C or one unacceptable impact result places the run on hold.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "Covered supply: Injection-moulded ABS sensor enclosure covers; pre-production qualification / customer sign-off required.",
+    "Conditions and release limits in this memo remain purchaser-defined; a resin data sheet cannot release this part.",
+    "Evaluate by tool run, not as a pooled set.",
+    "The whole covers are retained for drawing review, not a separate thermal test.",
+    "Whole covers are archive samples, not a separate sag test.",
+    "No whole-cover roof-sag measurement is included in this bank-aligned test schedule."
+   ],
+   "special_instructions": [
+    "Retain beam dimensions and raw traces.",
+    "The impact and HDT evidence shall travel with the tooling submission. Include raw pendulum energies, cross-section calculations, thermal-deflection traces, beam photographs, tool settings and corrective action.",
+    "An alternative fixture requires prior buyer approval with a side-by-side pilot comparison.",
+    "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+   ],
+   "evidence": [
+    {
+     "page": 1,
+     "section": null,
+     "quote": "PLR-06 Heat deflection temperature: ISO 60221:2017."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Place each injection-moulded ABS beam under 0.45 MPa flexural stress in the HDT bath, using ISO 60221:2017 (PLR-06). Raise temperature at 2 ± 0.2 °C/min while logging midpoint deflection. Report the temperature at 0.25 mm additional deflection from loaded start, in °C, for every beam; each result must be at least 87 °C. Retain beam dimensions and raw traces."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Loaded-beam softening point                       >=87 °C"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Use black production ABS with the intended masterbatch at the actual production dosage. Mould ten notched bars, six rectangular flexural bars and six whole covers from each of three independent tool runs. Record part mass, moisture history, melt temperature, mould temperature and the cavity used. Bars shall be 3.2 ± 0.2 mm thick; measure the actual width and ligament thickness beside the notch for every bar. All samples are held for 48 hours at 23 ± 2 °C before allocation to either the cold-drop or hot-bending check."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Covered supply               Injection-moulded ABS sensor enclosure covers"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Acceptance status            Pre-production qualification / customer sign-off required"
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "The impact and HDT evidence shall travel with the tooling submission. Evaluate by tool run, not as a pooled set. One HDT result below 87 °C or one unacceptable impact result places the run on hold. Include raw pendulum energies, cross-section calculations, thermal-deflection traces, beam photographs, tool settings and corrective action. An alternative fixture requires prior buyer approval with a side-by-side pilot comparison."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "The whole covers are retained for drawing review, not a separate thermal test."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Whole covers are archive samples, not a separate sag test."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "No whole-cover roof-sag measurement is included in this bank-aligned test schedule."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Place each injection-moulded ABS beam under 0.45 MPa flexural stress in the HDT bath, using ISO 60221:2017 (PLR-06)."
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_002_claim_1",
+     "parameter_id": "pressure",
+     "label": "Pressure",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "0.45",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "MPa",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Place each injection-moulded ABS beam under 0.45 MPa flexural stress in the HDT bath",
+     "source_context": "flexural stress, HDT bath",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_2",
+     "parameter_id": "temperature_ramp_rate",
+     "label": "Temperature Ramp Rate",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "0.2",
+     "values": [],
+     "unit": "°C/min",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Raise temperature at 2 ± 0.2 °C/min while logging midpoint deflection.",
+     "source_context": "while logging midpoint deflection",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_3",
+     "parameter_id": "deflection_at_report",
+     "label": "Deflection At Report",
+     "kind": "reporting",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "0.25",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "mm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Report the temperature at 0.25 mm additional deflection from loaded start, in °C, for every beam",
+     "source_context": "additional deflection from loaded start; every beam",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_4",
+     "parameter_id": "heat_deflection_temperature",
+     "label": "Heat Deflection Temperature",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": ">=",
+     "value": "87",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "each result must be at least 87 °C",
+     "source_context": "every beam, individually",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_5",
+     "parameter_id": "raw_trace_retention",
+     "label": "Raw Trace Retention",
+     "kind": "instruction",
+     "stage": "measurement",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Retain beam dimensions and raw traces.",
+     "availability": "supported",
+     "raw_text": "Retain beam dimensions and raw traces.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_6",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "black production ABS with the intended masterbatch at the actual production dosage",
+     "availability": "supported",
+     "raw_text": "Use black production ABS with the intended masterbatch at the actual production dosage.",
+     "source_context": "trial material",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_7",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "10",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "notched bars",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Mould ten notched bars, six rectangular flexural bars and six whole covers from each of three independent tool runs.",
+     "source_context": "from each of three independent tool runs",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_8",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "6",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "flexural bars",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Mould ten notched bars, six rectangular flexural bars and six whole covers from each of three independent tool runs.",
+     "source_context": "rectangular; from each of three independent tool runs",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_9",
+     "parameter_id": "panel_count",
+     "label": "Panel Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "6",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "whole covers",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Mould ten notched bars, six rectangular flexural bars and six whole covers from each of three independent tool runs.",
+     "source_context": "whole covers retained for drawing review, not a separate thermal test; from each of three independent tool runs",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_10",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "tool runs",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "from each of three independent tool runs",
+     "source_context": "independent tool runs",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_11",
+     "parameter_id": "film_thickness",
+     "label": "Film Thickness",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3.2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "0.2",
+     "values": [],
+     "unit": "mm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Bars shall be 3.2 ± 0.2 mm thick",
+     "source_context": "bars",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_12",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "48",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "h",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "All samples are held for 48 hours at 23 ± 2 °C before allocation to either the cold-drop or hot-bending check.",
+     "source_context": "all samples, before allocation",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_13",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "conditioning",
+     "operator": "=",
+     "value": "23",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "All samples are held for 48 hours at 23 ± 2 °C before allocation to either the cold-drop or hot-bending check.",
+     "source_context": "all samples, before allocation",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_14",
+     "parameter_id": "evaluation_grouping",
+     "label": "Evaluation Grouping",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Evaluate by tool run, not as a pooled set.",
+     "availability": "supported",
+     "raw_text": "Evaluate by tool run, not as a pooled set.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_15",
+     "parameter_id": "run_hold_trigger",
+     "label": "Run Hold Trigger",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "One HDT result below 87 °C or one unacceptable impact result places the run on hold.",
+     "availability": "supported",
+     "raw_text": "One HDT result below 87 °C or one unacceptable impact result places the run on hold.",
+     "source_context": "rejection/hold trigger, not an acceptance predicate",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_16",
+     "parameter_id": "alternative_fixture_approval",
+     "label": "Alternative Fixture Approval",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "An alternative fixture requires prior buyer approval with a side-by-side pilot comparison.",
+     "availability": "supported",
+     "raw_text": "An alternative fixture requires prior buyer approval with a side-by-side pilot comparison.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_17",
+     "parameter_id": "deviation_submission",
+     "label": "Deviation Submission",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "The supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+     "availability": "supported",
+     "raw_text": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+     "source_context": "for release review",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  }
+ ],
+ "review_issues": [],
+ "document_notices": [
+  {
+   "kind": "synthetic_provenance",
+   "page": 1,
+   "quote": "Method IDs are fictional; test conditions and limits are buyer-set."
+  },
+  {
+   "kind": "synthetic_provenance",
+   "page": 2,
+   "quote": "Prepared for synthetic extraction and normalization benchmarking. All customer entities, acceptance limits and cited test-method designations in this document are fictional; no method is asserted to be a published or officially equivalent standard."
+  }
+ ]
+}

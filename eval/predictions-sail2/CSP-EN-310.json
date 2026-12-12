@@ -1,0 +1,871 @@
+{
+ "schema_version": "0.1",
+ "document": {
+  "title": "Battery Film - Thermal Shape-Keeping Rider",
+  "identifier": "CSP-EN-310 / Issue A",
+  "revision": "Issue A"
+ },
+ "requirements": [
+  {
+   "id": "req_001",
+   "original_test_name": "MD/TD gauge-line length retention after thermal cycling",
+   "requested_methods": [
+    {
+     "code": "ISO 60070:2020",
+     "revision": null,
+     "role": "primary"
+    },
+    {
+     "code": "ASTM F1070-20",
+     "revision": null,
+     "role": "alternative"
+    },
+    {
+     "code": "DIN EN ISO 60070:2026-05",
+     "revision": null,
+     "role": "alternative"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "The customer-specific challenge consists of five cycles between 25 °C and 90 °C, followed by a 30-minute, unrestrained hold at 105 ± 2 °C. Cool to 23 °C before measuring the marked gauge lines again.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "For each direction calculate retention as 100 × (final gauge length / initial gauge length), expressed as a percent.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "From each of three separate master rolls remove five specimens near the operator side, five from the centre and five near the drive side. Each specimen must be at least 150 × 150 mm and free of folding damage. Use two mutually perpendicular 100.0 mm gauge lines to mark the machine (MD) and transverse (TD) directions. Measure each line to 0.1 mm and record film thickness at nine locations, avoiding the gauge ink.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "The as-received thickness shall be 17-23 µm; do not average a thick edge with a thin centre to conceal a local outlier.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Agree specimen restraint and measurement conditions before the run.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "At the end of the customer cycle, MD retention must remain at least 97.0% and TD retention at least 96.0%; a value over 102.0% in either direction is also unacceptable.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "No specimen may have a hole, tear, permanent fold or edge curl standing more than 3 mm above a level plate.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "MD length retention after cycle 97.0%-102.0%; TD length retention after cycle 96.0%-102.0%; Edge curl above flat plate <=3 mm; no tears or holes.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "A roll fails if any valid specimen violates a numerical or visual limit.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Neither the best location on one roll nor a combined MD/TD average is an acceptable release statistic.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "Curl, tears and holes are customer acceptance observations after the thermal cycle.",
+    "As-received thickness is a sampling/material qualification condition, not a test method.",
+    "The purchasing decision will be made on actual coated production roll material in the machine direction and the transverse direction, not on supplier coupons cut from a laboratory sheet.",
+    "The roll position and direction are part of every measurement record.",
+    "No alternative procedure may be substituted after seeing the first set of results.",
+    "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+    "These are candidate routes for the same buyer question and must not be reported as officially equivalent."
+   ],
+   "special_instructions": [
+    "Report MD and TD separately for every specimen, together with absolute changes in millimetres and photographs against a flat gridded background.",
+    "The supplier shall return individual before/after gauge lengths, thickness-map readings, thermal chamber trace, any fixture drawings, the exact referenced method edition and a summary of deviations."
+   ],
+   "evidence": [
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For the dimensional-retention property, ISO 60070:2020 is the default test reference. A US facility may propose ASTM F1070-20, while a German facility may propose DIN EN ISO 60070:2026-05."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "The customer-specific challenge consists of five cycles between 25 °C and 90 °C, followed by a 30-minute, unrestrained hold at 105 ± 2 °C. Cool to 23 °C before measuring the marked gauge lines again."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For each direction calculate retention as 100 × (final gauge length / initial gauge length), expressed as a percent. Report MD and TD separately for every specimen, together with absolute changes in millimetres and photographs against a flat gridded background. At the end of the customer cycle, MD retention must remain at least 97.0% and TD retention at least 96.0%; a value over 102.0% in either direction is also unacceptable. No specimen may have a hole, tear, permanent fold or edge curl standing more than 3 mm above a level plate."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Acceptance summary for the receiving report Customer screening measure Limit on each valid specimen Thickness as received 17-23 µm MD length retention after cycle 97.0%-102.0% TD length retention after cycle 96.0%-102.0% Edge curl above flat plate <=3 mm; no tears or holes"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "From each of three separate master rolls remove five specimens near the operator side, five from the centre and five near the drive side. Each specimen must be at least 150 × 150 mm and free of folding damage. Use two mutually perpendicular 100.0 mm gauge lines to mark the machine (MD) and transverse (TD) directions. Measure each line to 0.1 mm and record film thickness at nine locations, avoiding the gauge ink."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "The as-received thickness shall be 17-23 µm; do not average a thick edge with a thin centre to conceal a local outlier."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "As-received thickness is a sampling/material qualification condition, not a test method."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "The purchasing decision will be made on actual coated production roll material in the machine direction and the transverse direction, not on supplier coupons cut from a laboratory sheet."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "The roll position and direction are part of every measurement record. Neither the best location on one roll nor a combined MD/TD average is an acceptable release statistic. A roll fails if any valid specimen violates a numerical or visual limit. The supplier shall return individual before/after gauge lengths, thickness-map readings, thermal chamber trace, any fixture drawings, the exact referenced method edition and a summary of deviations. No alternative procedure may be substituted after seeing the first set of results."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "These are candidate routes for the same buyer question and must not be reported as officially equivalent. Agree specimen restraint and measurement conditions before the run."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For the dimensional-retention property, ISO 60070:2020 is the default test reference."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "A US facility may propose ASTM F1070-20"
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "while a German facility may propose DIN EN ISO 60070:2026-05"
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_001_claim_1",
+     "parameter_id": "cycles",
+     "label": "Cycles",
+     "kind": "condition",
+     "stage": "thermal_cycle",
+     "operator": "=",
+     "value": "5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "cycles",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "The customer-specific challenge consists of five cycles between 25 °C and 90 °C, followed by a 30-minute, unrestrained hold at 105 ± 2 °C.",
+     "source_context": "between 25 °C and 90 °C",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_2",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "thermal_cycle",
+     "operator": "range",
+     "value": null,
+     "minimum": "25",
+     "maximum": "90",
+     "tolerance": null,
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "five cycles between 25 °C and 90 °C",
+     "source_context": "five cycles",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_3",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "exposure",
+     "operator": "=",
+     "value": "105",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": "2",
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "followed by a 30-minute, unrestrained hold at 105 ± 2 °C",
+     "source_context": "unrestrained hold",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_4",
+     "parameter_id": "duration",
+     "label": "Duration",
+     "kind": "condition",
+     "stage": "exposure",
+     "operator": "=",
+     "value": "30",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "minutes",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "followed by a 30-minute, unrestrained hold at 105 ± 2 °C",
+     "source_context": "unrestrained hold at 105 ± 2 °C",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_5",
+     "parameter_id": "temperature",
+     "label": "Temperature",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "23",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "°C",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Cool to 23 °C before measuring the marked gauge lines again.",
+     "source_context": "before measuring the marked gauge lines again",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_6",
+     "parameter_id": "length_retention",
+     "label": "Length Retention",
+     "kind": "reporting",
+     "stage": "after_cycle",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "retention = 100 × (final gauge length / initial gauge length), expressed as a percent",
+     "availability": "supported",
+     "raw_text": "For each direction calculate retention as 100 × (final gauge length / initial gauge length), expressed as a percent.",
+     "source_context": "for each direction",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_7",
+     "parameter_id": "length_retention",
+     "label": "Length Retention",
+     "kind": "criterion",
+     "stage": "after_cycle",
+     "operator": ">=",
+     "value": "97.0",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "%",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "MD retention must remain at least 97.0%",
+     "source_context": "MD; at the end of the customer cycle",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_8",
+     "parameter_id": "length_retention",
+     "label": "Length Retention",
+     "kind": "criterion",
+     "stage": "after_cycle",
+     "operator": "<=",
+     "value": "102.0",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "%",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "a value over 102.0% in either direction is also unacceptable",
+     "source_context": "MD; either direction",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_9",
+     "parameter_id": "length_retention",
+     "label": "Length Retention",
+     "kind": "criterion",
+     "stage": "after_cycle",
+     "operator": ">=",
+     "value": "96.0",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "%",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "TD retention at least 96.0%",
+     "source_context": "TD; at the end of the customer cycle",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_10",
+     "parameter_id": "length_retention",
+     "label": "Length Retention",
+     "kind": "criterion",
+     "stage": "after_cycle",
+     "operator": "<=",
+     "value": "102.0",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "%",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "a value over 102.0% in either direction is also unacceptable",
+     "source_context": "TD; either direction",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_11",
+     "parameter_id": "edge_curl_height",
+     "label": "Edge Curl Height",
+     "kind": "criterion",
+     "stage": "after_cycle",
+     "operator": "<=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "mm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "edge curl standing more than 3 mm above a level plate",
+     "source_context": "above a level plate; no specimen may have a hole, tear, permanent fold or edge curl",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_12",
+     "parameter_id": "visual_defects",
+     "label": "Visual Defects",
+     "kind": "criterion",
+     "stage": "after_cycle",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "No specimen may have a hole, tear, permanent fold or edge curl",
+     "availability": "supported",
+     "raw_text": "No specimen may have a hole, tear, permanent fold or edge curl standing more than 3 mm above a level plate.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_13",
+     "parameter_id": "reporting",
+     "label": "Reporting",
+     "kind": "reporting",
+     "stage": "after_cycle",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Report MD and TD separately for every specimen, together with absolute changes in millimetres and photographs against a flat gridded background.",
+     "availability": "supported",
+     "raw_text": "Report MD and TD separately for every specimen, together with absolute changes in millimetres and photographs against a flat gridded background.",
+     "source_context": "MD and TD separately for every specimen",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_14",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "5",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "specimens",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "From each of three separate master rolls remove five specimens near the operator side, five from the centre and five near the drive side.",
+     "source_context": "per roll position (operator side, centre, drive side)",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_15",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "master rolls",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "From each of three separate master rolls remove five specimens near the operator side, five from the centre and five near the drive side.",
+     "source_context": "three separate master rolls",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_16",
+     "parameter_id": "specimen_length",
+     "label": "Specimen Length",
+     "kind": "condition",
+     "stage": "general",
+     "operator": ">=",
+     "value": "150",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "mm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Each specimen must be at least 150 × 150 mm and free of folding damage.",
+     "source_context": "150 × 150 mm specimen size; free of folding damage",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_17",
+     "parameter_id": "distance",
+     "label": "Distance",
+     "kind": "condition",
+     "stage": "initial",
+     "operator": "=",
+     "value": "100.0",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "mm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Use two mutually perpendicular 100.0 mm gauge lines to mark the machine (MD) and transverse (TD) directions.",
+     "source_context": "two mutually perpendicular gauge lines, MD and TD",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_18",
+     "parameter_id": "measurement_resolution",
+     "label": "Measurement Resolution",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "=",
+     "value": "0.1",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "mm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "Measure each line to 0.1 mm and record film thickness at nine locations, avoiding the gauge ink.",
+     "source_context": "each gauge line",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_19",
+     "parameter_id": "measurement_locations",
+     "label": "Measurement Locations",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "9",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "locations",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "record film thickness at nine locations, avoiding the gauge ink",
+     "source_context": "film thickness; avoiding the gauge ink",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_20",
+     "parameter_id": "film_thickness",
+     "label": "Film Thickness",
+     "kind": "criterion",
+     "stage": "initial",
+     "operator": "range",
+     "value": null,
+     "minimum": "17",
+     "maximum": "23",
+     "tolerance": null,
+     "values": [],
+     "unit": "µm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "The as-received thickness shall be 17-23 µm; do not average a thick edge with a thin centre to conceal a local outlier.",
+     "source_context": "as-received; do not average a thick edge with a thin centre to conceal a local outlier",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_21",
+     "parameter_id": "release_statistic",
+     "label": "Release Statistic",
+     "kind": "scope",
+     "stage": "after_cycle",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Neither the best location on one roll nor a combined MD/TD average is an acceptable release statistic.",
+     "availability": "supported",
+     "raw_text": "Neither the best location on one roll nor a combined MD/TD average is an acceptable release statistic.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_22",
+     "parameter_id": "roll_failure_rule",
+     "label": "Roll Failure Rule",
+     "kind": "criterion",
+     "stage": "after_cycle",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "A roll fails if any valid specimen violates a numerical or visual limit.",
+     "availability": "supported",
+     "raw_text": "A roll fails if any valid specimen violates a numerical or visual limit.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_23",
+     "parameter_id": "deliverables",
+     "label": "Deliverables",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "individual before/after gauge lengths, thickness-map readings, thermal chamber trace, any fixture drawings, the exact referenced method edition and a summary of deviations",
+     "availability": "supported",
+     "raw_text": "The supplier shall return individual before/after gauge lengths, thickness-map readings, thermal chamber trace, any fixture drawings, the exact referenced method edition and a summary of deviations.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_24",
+     "parameter_id": "pre_run_agreement",
+     "label": "Pre Run Agreement",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Agree specimen restraint and measurement conditions before the run.",
+     "availability": "supported",
+     "raw_text": "Agree specimen restraint and measurement conditions before the run.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  },
+  {
+   "id": "req_002",
+   "original_test_name": "As-received film thickness qualification (sampling condition)",
+   "requested_methods": [],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "The as-received thickness shall be 17-23 µm; do not average a thick edge with a thin centre to conceal a local outlier.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "record film thickness at nine locations, avoiding the gauge ink",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "Thickness as received 17-23 µm (limit on each valid specimen).",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "As-received thickness is a sampling/material qualification condition, not a test method."
+   ],
+   "special_instructions": [],
+   "evidence": [
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Measure each line to 0.1 mm and record film thickness at nine locations, avoiding the gauge ink. The as-received thickness shall be 17-23 µm; do not average a thick edge with a thin centre to conceal a local outlier."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "As-received thickness is a sampling/material qualification condition, not a test method."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Thickness as received                               17-23 µm"
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_002_claim_1",
+     "parameter_id": "film_thickness",
+     "label": "Film Thickness",
+     "kind": "criterion",
+     "stage": "initial",
+     "operator": "range",
+     "value": null,
+     "minimum": "17",
+     "maximum": "23",
+     "tolerance": null,
+     "values": [],
+     "unit": "µm",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "The as-received thickness shall be 17-23 µm; do not average a thick edge with a thin centre to conceal a local outlier.",
+     "source_context": "as-received; do not average a thick edge with a thin centre to conceal a local outlier",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_2",
+     "parameter_id": "measurement_locations",
+     "label": "Measurement Locations",
+     "kind": "condition",
+     "stage": "initial",
+     "operator": "=",
+     "value": "9",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "locations",
+     "text_value": null,
+     "availability": "supported",
+     "raw_text": "record film thickness at nine locations, avoiding the gauge ink",
+     "source_context": "film thickness; avoiding the gauge ink",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  }
+ ],
+ "review_issues": [
+  "req_002: The source explicitly states as-received thickness is a sampling/material qualification condition, not a test method; retained as a customer acceptance condition with its limit rather than a measurement test."
+ ],
+ "document_notices": [
+  {
+   "kind": "synthetic_provenance",
+   "page": 1,
+   "quote": "The method IDs are synthetic bank references; no official equivalence is asserted."
+  },
+  {
+   "kind": "synthetic_provenance",
+   "page": 2,
+   "quote": "Prepared for synthetic extraction and normalization benchmarking. All customer entities, acceptance limits and cited test-method designations in this document are fictional; no method is asserted to be a published or officially equivalent standard."
+  }
+ ]
+}

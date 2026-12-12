@@ -1,0 +1,162 @@
+﻿spec,req_id,item,fact,parameter,kind,role,unit,dimension,outcome,registry_note
+CSP-EN-301,CSP-EN-301-R1,Cross-cut adhesion,CSP-EN-301-R1-F01,thermal_cycles,cond,condition,cycles,cycles,expressible,cycles
+CSP-EN-301,CSP-EN-301-R1,Cross-cut adhesion,CSP-EN-301-R1-F02,cycle_low_temperature,cond,condition,°C,temperature,expressible,"temperature, water_temperature, air_temperature"
+CSP-EN-301,CSP-EN-301-R1,Cross-cut adhesion,CSP-EN-301-R1-F03,cycle_low_dwell,cond,condition,h,time,expressible,duration
+CSP-EN-301,CSP-EN-301-R1,Cross-cut adhesion,CSP-EN-301-R1-F04,cycle_high_temperature,cond,condition,°C,temperature,expressible,"temperature, water_temperature, air_temperature"
+CSP-EN-301,CSP-EN-301-R1,Cross-cut adhesion,CSP-EN-301-R1-F05,cycle_high_dwell,cond,condition,h,time,expressible,duration
+CSP-EN-301,CSP-EN-301-R1,Cross-cut adhesion,CSP-EN-301-R1-F06,recovery_between_transfers,cond,condition,min,time,expressible,duration
+CSP-EN-301,CSP-EN-301-R1,Cross-cut adhesion,CSP-EN-301-R1-F07,timing,cond,condition,,,qualitative,no unit; wording or category requirement
+CSP-EN-301,CSP-EN-301-R1,Cross-cut adhesion,CSP-EN-301-R1-F08,adhesion_class_iso,crit,reporting,class,adhesion_class,expressible,adhesion_class
+CSP-EN-301,CSP-EN-301-R1,Cross-cut adhesion,CSP-EN-301-R1-F09,full_flake_lifting_at_scored_square,crit,reporting,,,qualitative,no unit; wording or category requirement
+CSP-EN-301,CSP-EN-301-R1,Cross-cut adhesion,CSP-EN-301-R1-F10,cut_through_to_bare_metal,crit,reporting,,,qualitative,no unit; wording or category requirement
+CSP-EN-301,CSP-EN-301-R2,Specular gloss,CSP-EN-301-R2-F01,gloss_angle,cond,condition,°,angle,expressible,measurement_angle
+CSP-EN-301,CSP-EN-301-R2,Specular gloss,CSP-EN-301-R2-F02,measurement_locations,cond,condition,locations,locations,named,measurement_locations
+CSP-EN-301,CSP-EN-301-R2,Specular gloss,CSP-EN-301-R2-F03,thermal_cycles,cond,condition,cycles,cycles,expressible,cycles
+CSP-EN-301,CSP-EN-301-R2,Specular gloss,CSP-EN-301-R2-F04,cycle_low_temperature,cond,condition,°C,temperature,expressible,"temperature, water_temperature, air_temperature"
+CSP-EN-301,CSP-EN-301-R2,Specular gloss,CSP-EN-301-R2-F05,cycle_high_temperature,cond,condition,°C,temperature,expressible,"temperature, water_temperature, air_temperature"
+CSP-EN-301,CSP-EN-301-R2,Specular gloss,CSP-EN-301-R2-F06,cycle_low_dwell,cond,condition,h,time,expressible,duration
+CSP-EN-301,CSP-EN-301-R2,Specular gloss,CSP-EN-301-R2-F07,cycle_high_dwell,cond,condition,h,time,expressible,duration
+CSP-EN-301,CSP-EN-301-R2,Specular gloss,CSP-EN-301-R2-F08,recovery_between_transfers,cond,condition,min,time,expressible,duration
+CSP-EN-301,CSP-EN-301-R2,Specular gloss,CSP-EN-301-R2-F09,gloss_mean_as_delivered,crit,reporting,GU,gloss,expressible,"gloss, gloss_spread"
+CSP-EN-301,CSP-EN-301-R2,Specular gloss,CSP-EN-301-R2-F10,gloss_retention_after_cycling_each_location,crit,reporting,% of own original value,fraction,expressible,"gloss_retention, detached_grid_area, elongation_at_break"
+CSP-EN-301,CSP-EN-301-R3,Colour difference,CSP-EN-301-R3-F01,illuminant,cond,condition,,,named,illuminant
+CSP-EN-301,CSP-EN-301-R3,Colour difference,CSP-EN-301-R3-F02,comparison_reference,cond,condition,,,qualitative,no unit; wording or category requirement
+CSP-EN-301,CSP-EN-301-R3,Colour difference,CSP-EN-301-R3-F03,measured_quantities,cond,condition,,,qualitative,no unit; wording or category requirement
+CSP-EN-301,CSP-EN-301-R3,Colour difference,CSP-EN-301-R3-F04,colour_difference_dE_ab,crit,reporting,ΔE*ab,color_ab,expressible,color_difference
+CSP-EN-301,CSP-EN-301-R4,Dry film thickness,CSP-EN-301-R4-F01,topcoat_thickness,crit,reporting,µm,length,named,topcoat_thickness
+CSP-EN-301,CSP-EN-301-R4,Dry film thickness,CSP-EN-301-R4-F02,total_dry_film_build,rec,reporting,,,qualitative,no unit; wording or category requirement
+CSP-EN-301,CSP-EN-301-R4,Dry film thickness,CSP-EN-301-R4-F03,cure_time,prep,condition,min,time,expressible,duration
+CSP-EN-301,CSP-EN-301-R4,Dry film thickness,CSP-EN-301-R4-F04,cure_metal_temperature,prep,condition,°C,temperature,named,temperature
+CSP-EN-301,CSP-EN-301-R4,Dry film thickness,CSP-EN-301-R4-F05,conditioning_time,prep,condition,days,time,expressible,duration
+CSP-EN-301,CSP-EN-301-R4,Dry film thickness,CSP-EN-301-R4-F06,conditioning_temperature,prep,condition,°C,temperature,named,temperature
+CSP-EN-301,CSP-EN-301-R4,Dry film thickness,CSP-EN-301-R4-F07,conditioning_humidity,prep,condition,% RH,humidity,expressible,relative_humidity
+CSP-EN-302,CSP-EN-302-R1,Neutral salt spray,CSP-EN-302-R1-F01,exposure_duration,cond,condition,h cumulative,time,expressible,duration
+CSP-EN-302,CSP-EN-302-R1,Neutral salt spray,CSP-EN-302-R1-F02,interruption_logging_threshold,cond,condition,h,time,expressible,duration
+CSP-EN-302,CSP-EN-302-R1,Neutral salt spray,CSP-EN-302-R1-F03,photograph_times,cond,condition,,,qualitative,no unit; wording or category requirement
+CSP-EN-302,CSP-EN-302-R1,Neutral salt spray,CSP-EN-302-R1-F04,unscribed_witness,cond,condition,,,qualitative,no unit; wording or category requirement
+CSP-EN-302,CSP-EN-302-R1,Neutral salt spray,CSP-EN-302-R1-F05,face_rust_on_uncut_witness,crit,reporting,,,qualitative,no unit; wording or category requirement
+CSP-EN-302,CSP-EN-302-R1,Neutral salt spray,CSP-EN-302-R1-F06,blistering_distance_from_panel_edge,crit,reporting,mm,length,expressible,"film_thickness, topcoat_thickness, coating_creep"
+CSP-EN-302,CSP-EN-302-R2,Scribe corrosion creep,CSP-EN-302-R2-F01,measurement_stations,cond,condition,stations,locations,expressible,measurement_locations
+CSP-EN-302,CSP-EN-302-R2,Scribe corrosion creep,CSP-EN-302-R2-F02,scribe_cut_length,cond,condition,mm,length,expressible,"distance, spacing, specimen_length"
+CSP-EN-302,CSP-EN-302-R2,Scribe corrosion creep,CSP-EN-302-R2-F03,scribe_cut,cond,condition,,,qualitative,no unit; wording or category requirement
+CSP-EN-302,CSP-EN-302-R2,Scribe corrosion creep,CSP-EN-302-R2-F04,creep_maximum_any_station,crit,reporting,mm,length,expressible,"film_thickness, topcoat_thickness, coating_creep"
+CSP-EN-302,CSP-EN-302-R2,Scribe corrosion creep,CSP-EN-302-R2-F05,creep_panel_mean,crit,reporting,mm,length,expressible,"film_thickness, topcoat_thickness, coating_creep"
+CSP-EN-302,CSP-EN-302-R2,Scribe corrosion creep,CSP-EN-302-R2-F06,creep_reporting,rec,reporting,,,qualitative,no unit; wording or category requirement
+CSP-EN-302,CSP-EN-302-R3,Dry film thickness,CSP-EN-302-R3-F01,total_film_build_target,prep,condition,µm,length,expressible,"distance, spacing, specimen_length"
+CSP-EN-302,CSP-EN-302-R3,Dry film thickness,CSP-EN-302-R3-F02,measurement_points,cond,condition,points,locations,expressible,measurement_locations
+CSP-EN-302,CSP-EN-302-R3,Dry film thickness,CSP-EN-302-R3-F03,flag_any_point_below,rec,reporting,µm,length,expressible,"film_thickness, topcoat_thickness, coating_creep"
+CSP-EN-302,CSP-EN-302-R3,Dry film thickness,CSP-EN-302-R3-F04,ageing_before_cutting,prep,condition,h,time,expressible,duration
+CSP-EN-303,CSP-EN-303-R1,Compression set,CSP-EN-303-R1-F01,compression,cond,condition,% nominal,fraction,absent,registry has no condition parameter of dimension fraction
+CSP-EN-303,CSP-EN-303-R1,Compression set,CSP-EN-303-R1-F02,compression_duration,cond,condition,h,time,expressible,duration
+CSP-EN-303,CSP-EN-303-R1,Compression set,CSP-EN-303-R1-F03,compression_temperature,cond,condition,°C,temperature,expressible,"temperature, water_temperature, air_temperature"
+CSP-EN-303,CSP-EN-303-R1,Compression set,CSP-EN-303-R1-F04,recovery_time,cond,condition,min unloaded,time,expressible,duration
+CSP-EN-303,CSP-EN-303-R1,Compression set,CSP-EN-303-R1-F05,recovery_temperature,cond,condition,°C,temperature,named,temperature
+CSP-EN-303,CSP-EN-303-R1,Compression set,CSP-EN-303-R1-F06,conditioning,prep,condition,h,time,expressible,duration
+CSP-EN-303,CSP-EN-303-R1,Compression set,CSP-EN-303-R1-F07,readings,rec,reporting,,,qualitative,no unit; wording or category requirement
+CSP-EN-303,CSP-EN-303-R1,Compression set,CSP-EN-303-R1-F08,compression_set_lot_mean,crit,reporting,%,fraction,expressible,"gloss_retention, detached_grid_area, elongation_at_break"
+CSP-EN-303,CSP-EN-303-R1,Compression set,CSP-EN-303-R1-F09,compression_set_any_specimen,crit,reporting,%,fraction,expressible,"gloss_retention, detached_grid_area, elongation_at_break"
+CSP-EN-303,CSP-EN-303-R2,Compression set (after oven aging),CSP-EN-303-R2-F01,oven_ageing_duration,prep,condition,days,time,expressible,duration
+CSP-EN-303,CSP-EN-303-R2,Compression set (after oven aging),CSP-EN-303-R2-F02,oven_ageing_temperature,prep,condition,°C,temperature,expressible,"temperature, water_temperature, air_temperature"
+CSP-EN-303,CSP-EN-303-R2,Compression set (after oven aging),CSP-EN-303-R2-F03,compression,cond,condition,% nominal,fraction,absent,registry has no condition parameter of dimension fraction
+CSP-EN-303,CSP-EN-303-R2,Compression set (after oven aging),CSP-EN-303-R2-F04,compression_duration,cond,condition,h,time,expressible,duration
+CSP-EN-303,CSP-EN-303-R2,Compression set (after oven aging),CSP-EN-303-R2-F05,compression_temperature,cond,condition,°C,temperature,expressible,"temperature, water_temperature, air_temperature"
+CSP-EN-303,CSP-EN-303-R2,Compression set (after oven aging),CSP-EN-303-R2-F06,recovery_time,cond,condition,min unloaded,time,expressible,duration
+CSP-EN-303,CSP-EN-303-R2,Compression set (after oven aging),CSP-EN-303-R2-F07,recovery_temperature,cond,condition,°C,temperature,named,temperature
+CSP-EN-303,CSP-EN-303-R2,Compression set (after oven aging),CSP-EN-303-R2-F08,readings,rec,reporting,,,qualitative,no unit; wording or category requirement
+CSP-EN-303,CSP-EN-303-R2,Compression set (after oven aging),CSP-EN-303-R2-F09,aged_compression_set_lot_mean,crit,reporting,%,fraction,expressible,"gloss_retention, detached_grid_area, elongation_at_break"
+CSP-EN-303,CSP-EN-303-R2,Compression set (after oven aging),CSP-EN-303-R2-F10,aged_compression_set_any_coupon,crit,reporting,%,fraction,expressible,"gloss_retention, detached_grid_area, elongation_at_break"
+CSP-EN-304,CSP-EN-304-R1,Charpy impact,CSP-EN-304-R1-F01,test_temperature,cond,condition,°C,temperature,expressible,"temperature, water_temperature, air_temperature"
+CSP-EN-304,CSP-EN-304-R1,Charpy impact,CSP-EN-304-R1-F02,transfer_time_from_chamber,cond,condition,s,time,expressible,duration
+CSP-EN-304,CSP-EN-304-R1,Charpy impact,CSP-EN-304-R1-F03,bars_per_bracket,prep,condition,impact bars,,unknown_unit,unit 'impact bars' not in the product's units
+CSP-EN-304,CSP-EN-304-R1,Charpy impact,CSP-EN-304-R1-F04,brackets_per_charge,prep,condition,brackets,,unknown_unit,unit 'brackets' not in the product's units
+CSP-EN-304,CSP-EN-304-R1,Charpy impact,CSP-EN-304-R1-F05,bars_reported_per_charge,rec,reporting,bars,,unknown_unit,unit 'bars' not in the product's units
+CSP-EN-304,CSP-EN-304-R1,Charpy impact,CSP-EN-304-R1-F06,bracket_set_mean_absorbed_energy,crit,reporting,J,energy,expressible,impact_energy
+CSP-EN-304,CSP-EN-304-R1,Charpy impact,CSP-EN-304-R1-F07,lowest_individual_bar,crit,reporting,J,energy,expressible,impact_energy
+CSP-EN-304,CSP-EN-304-R1,Charpy impact,CSP-EN-304-R1-F08,unreported_lamination,crit,reporting,,,qualitative,no unit; wording or category requirement
+CSP-EN-304,CSP-EN-304-R2,Vickers microhardness,CSP-EN-304-R2-F01,indents_minimum,cond,condition,indents,,unknown_unit,unit 'indents' not in the product's units
+CSP-EN-304,CSP-EN-304-R2,Vickers microhardness,CSP-EN-304-R2-F02,indent_depths_below_surface,cond,condition,,,qualitative,no unit; wording or category requirement
+CSP-EN-304,CSP-EN-304-R2,Vickers microhardness,CSP-EN-304-R2-F03,hardness_traverse,crit,reporting,HV,hardness_vickers,expressible,vickers_hardness
+CSP-EN-304,CSP-EN-304-R2,Vickers microhardness,CSP-EN-304-R2-F04,adjacent_point_difference,crit,reporting,HV,hardness_vickers,expressible,vickers_hardness
+CSP-EN-304,CSP-EN-304-R2,Vickers microhardness,CSP-EN-304-R2-F05,no_conversion,cond,condition,,,qualitative,no unit; wording or category requirement
+CSP-EN-305,CSP-EN-305-R1,Rub colorfastness,CSP-EN-305-R1-F01,rub_strokes,cond,condition,back-and-forth,,unknown_unit,unit 'back-and-forth' not in the product's units
+CSP-EN-305,CSP-EN-305-R1,Rub colorfastness,CSP-EN-305-R1-F02,track_length,cond,condition,mm,length,expressible,"distance, spacing, specimen_length"
+CSP-EN-305,CSP-EN-305-R1,Rub colorfastness,CSP-EN-305-R1-F03,rub_force,cond,condition,N,force,expressible,force
+CSP-EN-305,CSP-EN-305-R1,Rub colorfastness,CSP-EN-305-R1-F04,pad_conditions,cond,condition,,,qualitative,no unit; wording or category requirement
+CSP-EN-305,CSP-EN-305-R1,Rub colorfastness,CSP-EN-305-R1-F05,sites_per_piece,cond,condition,sites,,unknown_unit,unit 'sites' not in the product's units
+CSP-EN-305,CSP-EN-305-R1,Rub colorfastness,CSP-EN-305-R1-F06,conditioning_time,prep,condition,h,time,expressible,duration
+CSP-EN-305,CSP-EN-305-R1,Rub colorfastness,CSP-EN-305-R1-F07,conditioning_temperature,prep,condition,°C,temperature,named,temperature
+CSP-EN-305,CSP-EN-305-R1,Rub colorfastness,CSP-EN-305-R1-F08,conditioning_humidity,prep,condition,% RH,humidity,expressible,relative_humidity
+CSP-EN-305,CSP-EN-305-R1,Rub colorfastness,CSP-EN-305-R1-F09,dry_stain_grade_every_site,crit,reporting,grade,,unknown_unit,unit 'grade' not in the product's units
+CSP-EN-305,CSP-EN-305-R1,Rub colorfastness,CSP-EN-305-R1-F10,wet_stain_grade_every_site,crit,reporting,grade,,unknown_unit,unit 'grade' not in the product's units
+CSP-EN-305,CSP-EN-305-R2,Martindale pilling,CSP-EN-305-R2-F01,abrasion_cycles,cond,condition,rubbing cycles,,unknown_unit,unit 'rubbing cycles' not in the product's units
+CSP-EN-305,CSP-EN-305-R2,Martindale pilling,CSP-EN-305-R2-F02,after_wash,prep,condition,,,qualitative,no unit; wording or category requirement
+CSP-EN-305,CSP-EN-305-R2,Martindale pilling,CSP-EN-305-R2-F03,observers,cond,condition,independent observers,,unknown_unit,unit 'independent observers' not in the product's units
+CSP-EN-305,CSP-EN-305-R2,Martindale pilling,CSP-EN-305-R2-F04,appearance_grade_every_piece,crit,reporting,grade,,unknown_unit,unit 'grade' not in the product's units
+CSP-EN-305,CSP-EN-305-R3,Dimensional change after laundering,CSP-EN-305-R3-F01,reference_length,cond,condition,mm,length,expressible,"distance, spacing, specimen_length"
+CSP-EN-305,CSP-EN-305-R3,Dimensional change after laundering,CSP-EN-305-R3-F02,wash_cycles,cond,condition,washes,,unknown_unit,unit 'washes' not in the product's units
+CSP-EN-305,CSP-EN-305-R3,Dimensional change after laundering,CSP-EN-305-R3-F03,wash_temperature,cond,condition,°C,temperature,expressible,"temperature, water_temperature, air_temperature"
+CSP-EN-305,CSP-EN-305-R3,Dimensional change after laundering,CSP-EN-305-R3-F04,drying,cond,condition,,,qualitative,no unit; wording or category requirement
+CSP-EN-305,CSP-EN-305-R3,Dimensional change after laundering,CSP-EN-305-R3-F05,dimensional_change_warp_and_weft,crit,reporting,%,fraction,expressible,"gloss_retention, detached_grid_area, elongation_at_break"
+CSP-EN-306,CSP-EN-306-R1,Dielectric breakdown strength,CSP-EN-306-R1-F01,voltage_ramp,cond,condition,,,qualitative,no unit; wording or category requirement
+CSP-EN-306,CSP-EN-306-R1,Dielectric breakdown strength,CSP-EN-306-R1-F02,dry_conditioning_temperature,cond,condition,°C,temperature,expressible,"temperature, water_temperature, air_temperature"
+CSP-EN-306,CSP-EN-306-R1,Dielectric breakdown strength,CSP-EN-306-R1-F03,water_soak_duration,prep,condition,h,time,expressible,duration
+CSP-EN-306,CSP-EN-306-R1,Dielectric breakdown strength,CSP-EN-306-R1-F04,water_soak_temperature,prep,condition,°C,temperature,expressible,"temperature, water_temperature, air_temperature"
+CSP-EN-306,CSP-EN-306-R1,Dielectric breakdown strength,CSP-EN-306-R1-F05,surface_dry_before_test,prep,condition,min,time,expressible,duration
+CSP-EN-306,CSP-EN-306-R1,Dielectric breakdown strength,CSP-EN-306-R1-F06,breakdown_field_dry_individual,crit,reporting,kV/mm,,unknown_unit,unit 'kV/mm' not in the product's units
+CSP-EN-306,CSP-EN-306-R1,Dielectric breakdown strength,CSP-EN-306-R1-F07,breakdown_field_after_soak_individual,crit,reporting,kV/mm,,unknown_unit,unit 'kV/mm' not in the product's units
+CSP-EN-306,CSP-EN-306-R1,Dielectric breakdown strength,CSP-EN-306-R1-F08,tracking_or_longitudinal_split,crit,reporting,,,qualitative,no unit; wording or category requirement
+CSP-EN-306,CSP-EN-306-R2,Insulation resistance,CSP-EN-306-R2-F01,applied_voltage,cond,condition,V DC,,unknown_unit,unit 'V DC' not in the product's units
+CSP-EN-306,CSP-EN-306-R2,Insulation resistance,CSP-EN-306-R2-F02,reading_time,cond,condition,s,time,expressible,duration
+CSP-EN-306,CSP-EN-306-R2,Insulation resistance,CSP-EN-306-R2-F03,contact_wrap_length,cond,condition,mm,length,expressible,"distance, spacing, specimen_length"
+CSP-EN-306,CSP-EN-306-R2,Insulation resistance,CSP-EN-306-R2-F04,water_soak_duration,prep,condition,h,time,expressible,duration
+CSP-EN-306,CSP-EN-306-R2,Insulation resistance,CSP-EN-306-R2-F05,water_soak_temperature,prep,condition,°C,temperature,expressible,"temperature, water_temperature, air_temperature"
+CSP-EN-306,CSP-EN-306-R2,Insulation resistance,CSP-EN-306-R2-F06,resistance_after_soak,crit,reporting,MΩ,,unknown_unit,unit 'MΩ' not in the product's units
+CSP-EN-306,CSP-EN-306-R2,Insulation resistance,CSP-EN-306-R2-F07,time_since_water_removal,rec,reporting,,,qualitative,no unit; wording or category requirement
+CSP-EN-307,CSP-EN-307-R1,Water pH,CSP-EN-307-R1-F01,sample_fraction,cond,condition,,,qualitative,no unit; wording or category requirement
+CSP-EN-307,CSP-EN-307-R1,Water pH,CSP-EN-307-R1-F02,measurement_temperature,cond,condition,°C,temperature,expressible,"temperature, water_temperature, air_temperature"
+CSP-EN-307,CSP-EN-307-R1,Water pH,CSP-EN-307-R1-F03,ph_each_shift_sample,crit,reporting,pH,,unknown_unit,unit 'pH' not in the product's units
+CSP-EN-307,CSP-EN-307-R1,Water pH,CSP-EN-307-R1-F04,ph_drift_first_to_last_sample,crit,reporting,pH units,,unknown_unit,unit 'pH units' not in the product's units
+CSP-EN-307,CSP-EN-307-R2,Metals in water by ICP-MS,CSP-EN-307-R2-F01,sample_fraction,cond,condition,,,qualitative,no unit; wording or category requirement
+CSP-EN-307,CSP-EN-307-R2,Metals in water by ICP-MS,CSP-EN-307-R2-F02,sample_storage_temperature,prep,condition,°C,temperature,expressible,"temperature, water_temperature, air_temperature"
+CSP-EN-307,CSP-EN-307-R2,Metals in water by ICP-MS,CSP-EN-307-R2-F03,dissolved_iron,crit,reporting,µg/L,,unknown_unit,unit 'µg/L' not in the product's units
+CSP-EN-307,CSP-EN-307-R2,Metals in water by ICP-MS,CSP-EN-307-R2-F04,dissolved_copper,crit,reporting,µg/L,,unknown_unit,unit 'µg/L' not in the product's units
+CSP-EN-307,CSP-EN-307-R2,Metals in water by ICP-MS,CSP-EN-307-R2-F05,dissolved_lead,crit,reporting,µg/L,,unknown_unit,unit 'µg/L' not in the product's units
+CSP-EN-307,CSP-EN-307-R2,Metals in water by ICP-MS,CSP-EN-307-R2-F06,below_reporting_limit,rec,reporting,,,qualitative,no unit; wording or category requirement
+CSP-EN-307,CSP-EN-307-R3,Turbidity,CSP-EN-307-R3-F01,sample_fraction,cond,condition,,,qualitative,no unit; wording or category requirement
+CSP-EN-307,CSP-EN-307-R3,Turbidity,CSP-EN-307-R3-F02,instrument,cond,condition,,,named,equipment
+CSP-EN-307,CSP-EN-307-R3,Turbidity,CSP-EN-307-R3-F03,turbidity_any_shift_sample,crit,reporting,NTU,,unknown_unit,unit 'NTU' not in the product's units
+CSP-EN-308,CSP-EN-308-R1,Izod impact resistance,CSP-EN-308-R1-F01,cold_temperature,cond,condition,°C,temperature,expressible,"temperature, water_temperature, air_temperature"
+CSP-EN-308,CSP-EN-308-R1,Izod impact resistance,CSP-EN-308-R1-F02,cold_hold_time,cond,condition,h,time,expressible,duration
+CSP-EN-308,CSP-EN-308-R1,Izod impact resistance,CSP-EN-308-R1-F03,room_temperature,cond,condition,°C,temperature,expressible,"temperature, water_temperature, air_temperature"
+CSP-EN-308,CSP-EN-308-R1,Izod impact resistance,CSP-EN-308-R1-F04,bars_cold_per_run,cond,condition,bars,,unknown_unit,unit 'bars' not in the product's units
+CSP-EN-308,CSP-EN-308-R1,Izod impact resistance,CSP-EN-308-R1-F05,bars_room_per_run,cond,condition,bars,,unknown_unit,unit 'bars' not in the product's units
+CSP-EN-308,CSP-EN-308-R1,Izod impact resistance,CSP-EN-308-R1-F06,bar_thickness,prep,condition,mm,length,expressible,"distance, spacing, specimen_length"
+CSP-EN-308,CSP-EN-308-R1,Izod impact resistance,CSP-EN-308-R1-F07,pre_test_hold,prep,condition,h,time,expressible,duration
+CSP-EN-308,CSP-EN-308-R1,Izod impact resistance,CSP-EN-308-R1-F08,impact_cold_each_bar,crit,reporting,kJ/m²,,unknown_unit,unit 'kJ/m²' not in the product's units
+CSP-EN-308,CSP-EN-308-R1,Izod impact resistance,CSP-EN-308-R1-F09,impact_room_each_bar,crit,reporting,kJ/m²,,unknown_unit,unit 'kJ/m²' not in the product's units
+CSP-EN-308,CSP-EN-308-R2,Heat deflection temperature,CSP-EN-308-R2-F01,flexural_stress,cond,condition,MPa,pressure,expressible,pressure
+CSP-EN-308,CSP-EN-308-R2,Heat deflection temperature,CSP-EN-308-R2-F02,heating_rate,cond,condition,°C/min,,unknown_unit,unit '°C/min' not in the product's units
+CSP-EN-308,CSP-EN-308-R2,Heat deflection temperature,CSP-EN-308-R2-F03,deflection_criterion,cond,condition,mm additional,length,expressible,"distance, spacing, specimen_length"
+CSP-EN-308,CSP-EN-308-R2,Heat deflection temperature,CSP-EN-308-R2-F04,hdt_each_beam,crit,reporting,°C,temperature,absent,registry has no reporting parameter of dimension temperature
+CSP-EN-309,CSP-EN-309-R1,Element migration from toys,CSP-EN-309-R1-F01,target_elements,cond,condition,,,qualitative,no unit; wording or category requirement
+CSP-EN-309,CSP-EN-309-R1,Element migration from toys,CSP-EN-309-R1-F02,detection_and_reporting_limits,rec,reporting,,,qualitative,no unit; wording or category requirement
+CSP-EN-309,CSP-EN-309-R1,Element migration from toys,CSP-EN-309-R1-F03,extractable_lead,crit,reporting,mg/kg,,unknown_unit,unit 'mg/kg' not in the product's units
+CSP-EN-309,CSP-EN-309-R1,Element migration from toys,CSP-EN-309-R1-F04,extractable_cadmium,crit,reporting,mg/kg,,unknown_unit,unit 'mg/kg' not in the product's units
+CSP-EN-309,CSP-EN-309-R1,Element migration from toys,CSP-EN-309-R1-F05,extractable_chromium,crit,reporting,mg/kg,,unknown_unit,unit 'mg/kg' not in the product's units
+CSP-EN-309,CSP-EN-309-R1,Element migration from toys,CSP-EN-309-R1-F06,surface_preparation,prep,condition,,,qualitative,no unit; wording or category requirement
+CSP-EN-309,CSP-EN-309-R2,Toy mechanical safety (product impact),CSP-EN-309-R2-F01,specimens_per_lot,cond,condition,as-received housings,,unknown_unit,unit 'as-received housings' not in the product's units
+CSP-EN-309,CSP-EN-309-R2,Toy mechanical safety (product impact),CSP-EN-309-R2-F02,outcome,crit,reporting,,,qualitative,no unit; wording or category requirement
+CSP-EN-309,CSP-EN-309-R2,Toy mechanical safety (product impact),CSP-EN-309-R2-F03,crack_length_limit,crit,reporting,mm,length,expressible,"film_thickness, topcoat_thickness, coating_creep"
+CSP-EN-310,CSP-EN-310-R1,Separator dimensional stability,CSP-EN-310-R1-F01,gauge_line_length,cond,condition,mm,length,expressible,"distance, spacing, specimen_length"
+CSP-EN-310,CSP-EN-310-R1,Separator dimensional stability,CSP-EN-310-R1-F02,temperature_cycles,cond,condition,cycles,cycles,expressible,cycles
+CSP-EN-310,CSP-EN-310-R1,Separator dimensional stability,CSP-EN-310-R1-F03,cycle_low_temperature,cond,condition,°C,temperature,expressible,"temperature, water_temperature, air_temperature"
+CSP-EN-310,CSP-EN-310-R1,Separator dimensional stability,CSP-EN-310-R1-F04,cycle_high_temperature,cond,condition,°C,temperature,expressible,"temperature, water_temperature, air_temperature"
+CSP-EN-310,CSP-EN-310-R1,Separator dimensional stability,CSP-EN-310-R1-F05,final_hold_duration,cond,condition,min unrestrained,time,expressible,duration
+CSP-EN-310,CSP-EN-310-R1,Separator dimensional stability,CSP-EN-310-R1-F06,final_hold_temperature,cond,condition,°C,temperature,expressible,"temperature, water_temperature, air_temperature"
+CSP-EN-310,CSP-EN-310-R1,Separator dimensional stability,CSP-EN-310-R1-F07,measure_after_cooling_to,cond,condition,°C,temperature,expressible,"temperature, water_temperature, air_temperature"
+CSP-EN-310,CSP-EN-310-R1,Separator dimensional stability,CSP-EN-310-R1-F08,as_received_thickness,prep,condition,µm,length,expressible,"distance, spacing, specimen_length"
+CSP-EN-310,CSP-EN-310-R1,Separator dimensional stability,CSP-EN-310-R1-F09,md_retention,crit,reporting,%,fraction,expressible,"gloss_retention, detached_grid_area, elongation_at_break"
+CSP-EN-310,CSP-EN-310-R1,Separator dimensional stability,CSP-EN-310-R1-F10,td_retention,crit,reporting,%,fraction,expressible,"gloss_retention, detached_grid_area, elongation_at_break"
+CSP-EN-310,CSP-EN-310-R1,Separator dimensional stability,CSP-EN-310-R1-F11,retention_upper_limit,crit,reporting,%,fraction,expressible,"gloss_retention, detached_grid_area, elongation_at_break"
+CSP-EN-310,CSP-EN-310-R1,Separator dimensional stability,CSP-EN-310-R1-F12,edge_curl_above_level_plate,crit,reporting,mm,length,expressible,"film_thickness, topcoat_thickness, coating_creep"
+CSP-EN-310,CSP-EN-310-R1,Separator dimensional stability,CSP-EN-310-R1-F13,hole_tear_permanent_fold,crit,reporting,,,qualitative,no unit; wording or category requirement

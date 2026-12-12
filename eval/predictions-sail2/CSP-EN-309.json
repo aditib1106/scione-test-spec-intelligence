@@ -1,0 +1,1026 @@
+{
+ "schema_version": "0.1",
+ "document": {
+  "title": "Learning Toy Shell - Colourant Control Supplement",
+  "identifier": "CSP-EN-309",
+  "revision": "Issue A"
+ },
+ "requirements": [
+  {
+   "id": "req_001",
+   "original_test_name": "Extractable elements from finished shell surface",
+   "requested_methods": [
+    {
+     "code": "ASTM F1558-24",
+     "revision": null,
+     "role": "primary"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "Reference ASTM F1558-24 for the measurement of extractable elements from the prepared material.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Record the individual mass-based concentration for each targeted element, expressed in mg/kg of the original specimen, together with its detection and reporting limits.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "The customer watch list is lead, cadmium and chromium.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Select twelve finished housings from each of three moulding lots, covering the colour's normal dose range.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Before destructive testing, weigh and photograph each housing, record cavity number and identify any paint, surface print or mould-release residue.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Prepare equal-area surface portions from six of the twelve and retain the remainder for physical checks.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "The surface area to extraction volume ratio must be recorded for each preparation.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "No washing, sanding or solvent wipe is allowed unless directed in writing, since those steps could remove the very residue being assessed.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "A laboratory result described only as 'below detection' is insufficient unless the actual reporting limit is also supplied.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "Our pilot limits are Pb <=12 mg/kg, Cd <=3 mg/kg and Cr <=25 mg/kg for every valid extraction.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Extractable lead: 12 mg/kg customer-specific maximum.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Extractable cadmium: 3 mg/kg customer-specific maximum.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Extractable chromium: 25 mg/kg customer-specific maximum.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "The values are internal purchaser limits for this pilot and must not be represented as legal compliance thresholds.",
+    "What matters is not merely which elements are present in the virgin pigment powder, but what could be released from a finished shell through the agreed extraction contact.",
+    "Covered supply: Coloured plastic toy outer housing after moulding and finishing.",
+    "Acceptance status: Pre-production qualification / customer sign-off required.",
+    "The values below are internal purchaser limits for this pilot and must not be represented as legal compliance thresholds. Regulatory certification, if required for the sales market, will be assessed separately and is not established by this document."
+   ],
+   "special_instructions": [
+    "One confirmed element-limit exceedance or a failed product-impact outcome places the affected moulding lot on hold. Do not substitute lower-concentration lots to obscure a failure.",
+    "Provide raw element results, blanks, calculations, product-impact-rig settings, outcome photos and an explanation of rejected extractions.",
+    "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing. Only the customer-defined limits in this document govern this fictional purchase decision."
+   ],
+   "evidence": [
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Reference ASTM F1558-24 for the measurement of extractable elements from the prepared material. Record the individual mass-based concentration for each targeted element, expressed in mg/kg of the original specimen, together with its detection and reporting limits. The customer watch list is lead, cadmium and chromium. Our pilot limits are Pb <=12 mg/kg, Cd <=3 mg/kg and Cr <=25 mg/kg for every valid extraction. A laboratory result described only as 'below detection' is insufficient unless the actual reporting limit is also supplied."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Extractable lead                                 12 mg/kg"
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Extractable cadmium                              3 mg/kg"
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Extractable chromium                              25 mg/kg"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "We are changing the orange colourant in a hand-held learning toy. What matters to us is not merely which elements are present in the virgin pigment powder, but what could be released from a finished shell through the agreed extraction contact."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Select twelve finished housings from each of three moulding lots, covering the colour's normal dose range. Before destructive testing, weigh and photograph each housing, record cavity number and identify any paint, surface print or mould-release residue. Prepare equal-area surface portions from six of the twelve and retain the remainder for physical checks. The surface area to extraction volume ratio must be recorded for each preparation. No washing, sanding or solvent wipe is allowed unless directed in writing, since those steps could remove the very residue being assessed."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Covered supply              Coloured plastic toy outer housing after moulding and finishing"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Acceptance status            Pre-production qualification / customer sign-off required"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "The values below are internal purchaser limits for this pilot and must not be represented as legal compliance thresholds. Regulatory certification, if required for the sales market, will be assessed separately and is not established by this document."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "One confirmed element-limit exceedance or a failed product-impact outcome places the affected moulding lot on hold. Do not substitute lower-concentration lots to obscure a failure. Provide raw element results, blanks, calculations, product-impact-rig settings, outcome photos and an explanation of rejected extractions. A passing pilot confirms only the contractual requirements here and does not certify the toy for consumer-safety legislation."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing. Only the customer-defined limits in this document govern this fictional purchase decision."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "A laboratory result described only as 'below detection' is insufficient unless the actual reporting limit is also supplied."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Reference ASTM F1558-24 for the measurement of extractable elements from the prepared material."
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_001_claim_1",
+     "parameter_id": "element_concentration",
+     "label": "Element Concentration",
+     "kind": "reporting",
+     "stage": "measurement",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Individual mass-based concentration for each targeted element, expressed in mg/kg of the original specimen, with detection and reporting limits",
+     "availability": "supported",
+     "raw_text": "Record the individual mass-based concentration for each targeted element, expressed in mg/kg of the original specimen, together with its detection and reporting limits.",
+     "source_context": "Per targeted element; mg/kg of the original specimen",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_2",
+     "parameter_id": "element_concentration",
+     "label": "Element Concentration",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": "<=",
+     "value": "12",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "mg/kg",
+     "text_value": "Extractable lead maximum",
+     "availability": "supported",
+     "raw_text": "Our pilot limits are Pb <=12 mg/kg, Cd <=3 mg/kg and Cr <=25 mg/kg for every valid extraction.",
+     "source_context": "Pb; for every valid extraction",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_3",
+     "parameter_id": "element_concentration",
+     "label": "Element Concentration",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": "<=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "mg/kg",
+     "text_value": "Extractable cadmium maximum",
+     "availability": "supported",
+     "raw_text": "Our pilot limits are Pb <=12 mg/kg, Cd <=3 mg/kg and Cr <=25 mg/kg for every valid extraction.",
+     "source_context": "Cd; for every valid extraction",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_4",
+     "parameter_id": "element_concentration",
+     "label": "Element Concentration",
+     "kind": "criterion",
+     "stage": "measurement",
+     "operator": "<=",
+     "value": "25",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "mg/kg",
+     "text_value": "Extractable chromium maximum",
+     "availability": "supported",
+     "raw_text": "Our pilot limits are Pb <=12 mg/kg, Cd <=3 mg/kg and Cr <=25 mg/kg for every valid extraction.",
+     "source_context": "Cr; for every valid extraction",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_5",
+     "parameter_id": "target_elements",
+     "label": "Target Elements",
+     "kind": "condition",
+     "stage": "measurement",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "The customer watch list is lead, cadmium and chromium.",
+     "availability": "supported",
+     "raw_text": "The customer watch list is lead, cadmium and chromium.",
+     "source_context": "Customer watch list",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_6",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "12",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "housings",
+     "text_value": "twelve finished housings from each of three moulding lots",
+     "availability": "supported",
+     "raw_text": "Select twelve finished housings from each of three moulding lots, covering the colour's normal dose range.",
+     "source_context": "From each of three moulding lots; covering the colour's normal dose range",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_7",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "lots",
+     "text_value": "three moulding lots",
+     "availability": "supported",
+     "raw_text": "Select twelve finished housings from each of three moulding lots, covering the colour's normal dose range.",
+     "source_context": "Moulding lots sampled",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_8",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "preparation",
+     "operator": "=",
+     "value": "6",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "housings",
+     "text_value": "Prepare equal-area surface portions from six of the twelve",
+     "availability": "supported",
+     "raw_text": "Prepare equal-area surface portions from six of the twelve and retain the remainder for physical checks.",
+     "source_context": "Of the twelve selected per lot; equal-area surface portions",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_9",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Coloured plastic toy outer housing after moulding and finishing",
+     "availability": "supported",
+     "raw_text": "Covered supply              Coloured plastic toy outer housing after moulding and finishing",
+     "source_context": "Covered supply",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_10",
+     "parameter_id": "surface_area_to_volume_ratio",
+     "label": "Surface Area To Volume Ratio",
+     "kind": "reporting",
+     "stage": "preparation",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "The surface area to extraction volume ratio must be recorded for each preparation.",
+     "availability": "supported",
+     "raw_text": "The surface area to extraction volume ratio must be recorded for each preparation.",
+     "source_context": "For each preparation",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_11",
+     "parameter_id": "surface_treatment_prohibition",
+     "label": "Surface Treatment Prohibition",
+     "kind": "condition",
+     "stage": "preparation",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "No washing, sanding or solvent wipe is allowed unless directed in writing",
+     "availability": "supported",
+     "raw_text": "No washing, sanding or solvent wipe is allowed unless directed in writing, since those steps could remove the very residue being assessed.",
+     "source_context": "Unless directed in writing",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_12",
+     "parameter_id": "lot_hold_rule",
+     "label": "Lot Hold Rule",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "One confirmed element-limit exceedance or a failed product-impact outcome places the affected moulding lot on hold.",
+     "availability": "supported",
+     "raw_text": "One confirmed element-limit exceedance or a failed product-impact outcome places the affected moulding lot on hold. Do not substitute lower-concentration lots to obscure a failure.",
+     "source_context": "Affected moulding lot",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_13",
+     "parameter_id": "records_submission",
+     "label": "Records Submission",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Provide raw element results, blanks, calculations, product-impact-rig settings, outcome photos and an explanation of rejected extractions.",
+     "availability": "supported",
+     "raw_text": "Provide raw element results, blanks, calculations, product-impact-rig settings, outcome photos and an explanation of rejected extractions.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_14",
+     "parameter_id": "deviation_approval",
+     "label": "Deviation Approval",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "The supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+     "availability": "supported",
+     "raw_text": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+     "source_context": "For release review",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_001_claim_15",
+     "parameter_id": "measurement_uncertainty",
+     "label": "Measurement Uncertainty",
+     "kind": "reporting",
+     "stage": "measurement",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "The actual reporting limit must be supplied; 'below detection' alone is insufficient.",
+     "availability": "supported",
+     "raw_text": "A laboratory result described only as 'below detection' is insufficient unless the actual reporting limit is also supplied.",
+     "source_context": "For extractable element results",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  },
+  {
+   "id": "req_002",
+   "original_test_name": "Product-impact mechanical safety of finished housings",
+   "requested_methods": [
+    {
+     "code": "ASTM F1151-24",
+     "revision": null,
+     "role": "primary"
+    }
+   ],
+   "conditions": [
+    {
+     "name": "Customer condition",
+     "raw_value": "Use the six as-received finished housings per lot for ASTM F1151-24 (CSG-01), the bank-listed product-impact-rig mechanical-safety route for plastic toy housings.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Record rig settings, impact location, specimen orientation and the pass/fail outcome for each housing.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Select twelve finished housings from each of three moulding lots, covering the colour's normal dose range.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Before destructive testing, weigh and photograph each housing, record cavity number and identify any paint, surface print or mould-release residue.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "Prepare equal-area surface portions from six of the twelve and retain the remainder for physical checks.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "The surface area to extraction volume ratio must be recorded for each preparation.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer condition",
+     "raw_value": "No washing, sanding or solvent wipe is allowed unless directed in writing, since those steps could remove the very residue being assessed.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "name": "Customer criterion",
+     "raw_value": "After impact, note any detached piece, crack longer than 2 mm or exposed sharp edge.",
+     "unit": null,
+     "context": null
+    },
+    {
+     "name": "Customer criterion",
+     "raw_value": "Post-impact mechanical outcome: Pass; no detach/crack/sharp edge.",
+     "unit": null,
+     "context": null
+    }
+   ],
+   "applicability": [
+    "These are buyer acceptance observations of the bank test outcome, not separate compression, torque or cotton-swab test methods.",
+    "Covered supply: Coloured plastic toy outer housing after moulding and finishing.",
+    "Acceptance status: Pre-production qualification / customer sign-off required.",
+    "The values below are internal purchaser limits for this pilot and must not be represented as legal compliance thresholds. Regulatory certification, if required for the sales market, will be assessed separately and is not established by this document."
+   ],
+   "special_instructions": [
+    "One confirmed element-limit exceedance or a failed product-impact outcome places the affected moulding lot on hold. Do not substitute lower-concentration lots to obscure a failure.",
+    "Provide raw element results, blanks, calculations, product-impact-rig settings, outcome photos and an explanation of rejected extractions.",
+    "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing. Only the customer-defined limits in this document govern this fictional purchase decision."
+   ],
+   "evidence": [
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Use the six as-received finished housings per lot for ASTM F1151-24 (CSG-01), the bank-listed product-impact-rig mechanical-safety route for plastic toy housings. Record rig settings, impact location, specimen orientation and the pass/fail outcome for each housing. After impact, note any detached piece, crack longer than 2 mm or exposed sharp edge. These are buyer acceptance observations of the bank test outcome, not separate compression, torque or cotton-swab test methods."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Post-impact mechanical outcome                           Pass; no detach/crack/sharp edge"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Select twelve finished housings from each of three moulding lots, covering the colour's normal dose range. Before destructive testing, weigh and photograph each housing, record cavity number and identify any paint, surface print or mould-release residue. Prepare equal-area surface portions from six of the twelve and retain the remainder for physical checks. The surface area to extraction volume ratio must be recorded for each preparation. No washing, sanding or solvent wipe is allowed unless directed in writing, since those steps could remove the very residue being assessed."
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Covered supply              Coloured plastic toy outer housing after moulding and finishing"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "Acceptance status            Pre-production qualification / customer sign-off required"
+    },
+    {
+     "page": 1,
+     "section": null,
+     "quote": "The values below are internal purchaser limits for this pilot and must not be represented as legal compliance thresholds. Regulatory certification, if required for the sales market, will be assessed separately and is not established by this document."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "One confirmed element-limit exceedance or a failed product-impact outcome places the affected moulding lot on hold. Do not substitute lower-concentration lots to obscure a failure. Provide raw element results, blanks, calculations, product-impact-rig settings, outcome photos and an explanation of rejected extractions. A passing pilot confirms only the contractual requirements here and does not certify the toy for consumer-safety legislation."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing. Only the customer-defined limits in this document govern this fictional purchase decision."
+    },
+    {
+     "page": 2,
+     "section": null,
+     "quote": "Use the six as-received finished housings per lot for ASTM F1151-24 (CSG-01), the bank-listed product-impact-rig mechanical-safety route for plastic toy housings."
+    }
+   ],
+   "atomic_claims": [
+    {
+     "id": "req_002_claim_1",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "6",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "housings",
+     "text_value": "Six as-received finished housings per lot",
+     "availability": "supported",
+     "raw_text": "Use the six as-received finished housings per lot for ASTM F1151-24 (CSG-01), the bank-listed product-impact-rig mechanical-safety route for plastic toy housings.",
+     "source_context": "As-received; per lot",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_2",
+     "parameter_id": "rig_settings",
+     "label": "Rig Settings",
+     "kind": "reporting",
+     "stage": "measurement",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Record rig settings, impact location, specimen orientation and the pass/fail outcome for each housing.",
+     "availability": "supported",
+     "raw_text": "Record rig settings, impact location, specimen orientation and the pass/fail outcome for each housing.",
+     "source_context": "For each housing",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_3",
+     "parameter_id": "crack_length",
+     "label": "Crack Length",
+     "kind": "criterion",
+     "stage": "after_cycle",
+     "operator": "<",
+     "value": "2",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "mm",
+     "text_value": "No crack longer than 2 mm after impact",
+     "availability": "supported",
+     "raw_text": "After impact, note any detached piece, crack longer than 2 mm or exposed sharp edge.",
+     "source_context": "After impact; buyer acceptance observation",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_4",
+     "parameter_id": "post_impact_defects",
+     "label": "Post Impact Defects",
+     "kind": "criterion",
+     "stage": "after_cycle",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "No detached piece and no exposed sharp edge after impact",
+     "availability": "supported",
+     "raw_text": "After impact, note any detached piece, crack longer than 2 mm or exposed sharp edge.",
+     "source_context": "After impact; buyer acceptance observation",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_5",
+     "parameter_id": "post_impact_outcome",
+     "label": "Post Impact Outcome",
+     "kind": "criterion",
+     "stage": "after_cycle",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Pass; no detach/crack/sharp edge",
+     "availability": "supported",
+     "raw_text": "Post-impact mechanical outcome                           Pass; no detach/crack/sharp edge",
+     "source_context": "Buyer acceptance summary",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_6",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "12",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "housings",
+     "text_value": "twelve finished housings from each of three moulding lots",
+     "availability": "supported",
+     "raw_text": "Select twelve finished housings from each of three moulding lots, covering the colour's normal dose range.",
+     "source_context": "From each of three moulding lots; covering the colour's normal dose range",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_7",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "general",
+     "operator": "=",
+     "value": "3",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "lots",
+     "text_value": "three moulding lots",
+     "availability": "supported",
+     "raw_text": "Select twelve finished housings from each of three moulding lots, covering the colour's normal dose range.",
+     "source_context": "Moulding lots sampled",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_8",
+     "parameter_id": "specimen_count",
+     "label": "Specimen Count",
+     "kind": "condition",
+     "stage": "preparation",
+     "operator": "=",
+     "value": "6",
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": "housings",
+     "text_value": "Prepare equal-area surface portions from six of the twelve",
+     "availability": "supported",
+     "raw_text": "Prepare equal-area surface portions from six of the twelve and retain the remainder for physical checks.",
+     "source_context": "Of the twelve selected per lot; equal-area surface portions",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_9",
+     "parameter_id": "specimen_material",
+     "label": "Specimen Material",
+     "kind": "scope",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Coloured plastic toy outer housing after moulding and finishing",
+     "availability": "supported",
+     "raw_text": "Covered supply              Coloured plastic toy outer housing after moulding and finishing",
+     "source_context": "Covered supply",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_10",
+     "parameter_id": "surface_area_to_volume_ratio",
+     "label": "Surface Area To Volume Ratio",
+     "kind": "reporting",
+     "stage": "preparation",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "The surface area to extraction volume ratio must be recorded for each preparation.",
+     "availability": "supported",
+     "raw_text": "The surface area to extraction volume ratio must be recorded for each preparation.",
+     "source_context": "For each preparation",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_11",
+     "parameter_id": "surface_treatment_prohibition",
+     "label": "Surface Treatment Prohibition",
+     "kind": "condition",
+     "stage": "preparation",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "No washing, sanding or solvent wipe is allowed unless directed in writing",
+     "availability": "supported",
+     "raw_text": "No washing, sanding or solvent wipe is allowed unless directed in writing, since those steps could remove the very residue being assessed.",
+     "source_context": "Unless directed in writing",
+     "source_pages": [
+      1
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_12",
+     "parameter_id": "lot_hold_rule",
+     "label": "Lot Hold Rule",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "text",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "One confirmed element-limit exceedance or a failed product-impact outcome places the affected moulding lot on hold.",
+     "availability": "supported",
+     "raw_text": "One confirmed element-limit exceedance or a failed product-impact outcome places the affected moulding lot on hold. Do not substitute lower-concentration lots to obscure a failure.",
+     "source_context": "Affected moulding lot",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_13",
+     "parameter_id": "records_submission",
+     "label": "Records Submission",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "Provide raw element results, blanks, calculations, product-impact-rig settings, outcome photos and an explanation of rejected extractions.",
+     "availability": "supported",
+     "raw_text": "Provide raw element results, blanks, calculations, product-impact-rig settings, outcome photos and an explanation of rejected extractions.",
+     "source_context": null,
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    },
+    {
+     "id": "req_002_claim_14",
+     "parameter_id": "deviation_approval",
+     "label": "Deviation Approval",
+     "kind": "instruction",
+     "stage": "general",
+     "operator": "required",
+     "value": null,
+     "minimum": null,
+     "maximum": null,
+     "tolerance": null,
+     "values": [],
+     "unit": null,
+     "text_value": "The supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+     "availability": "supported",
+     "raw_text": "For release review, the supplier must retain the recorded raw observations and submit any proposed deviations before testing.",
+     "source_context": "For release review",
+     "source_pages": [
+      2
+     ],
+     "normalization_state": "parsed",
+     "configuration": null,
+     "sequence": null
+    }
+   ]
+  }
+ ],
+ "review_issues": [
+  "req_001: shared source conditions contain an exception; verify their applicability to this test before accepting the draft.",
+  "req_001: shared source conditions contain an exception; verify their applicability to this test before accepting the draft.",
+  "req_002: shared source conditions contain an exception; verify their applicability to this test before accepting the draft."
+ ],
+ "document_notices": [
+  {
+   "kind": "synthetic_provenance",
+   "page": 1,
+   "quote": "CSP-EN-309  | CUSTOMER QUALITY DOCUMENT  | SYNTHETIC BENCHMARK SAMPLE"
+  },
+  {
+   "kind": "synthetic_provenance",
+   "page": 2,
+   "quote": "Prepared for synthetic extraction and normalization benchmarking. All customer entities, acceptance limits and cited test-method designations in this document are fictional; no method is asserted to be a published or officially equivalent standard."
+  }
+ ]
+}
