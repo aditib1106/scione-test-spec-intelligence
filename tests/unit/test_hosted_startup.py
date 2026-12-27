@@ -13,7 +13,25 @@ from scione.deployment import (
     initialize_hosted_storage,
     prepare_data_directory,
     prepare_host_environment,
+    trusted_proxy_ips,
 )
+
+
+def test_trusted_proxies_default_to_loopback_and_allow_an_explicit_ingress():
+    assert trusted_proxy_ips({}) == "127.0.0.1"
+    railway = {"RAILWAY_SERVICE_ID": "example"}
+    assert trusted_proxy_ips(railway) == "*"
+    proxy_ips = "192.0.2.1, 198.51.100.0/28, ::1"
+    for host in ({}, railway):
+        assert trusted_proxy_ips({**host, "SCIONE_TRUSTED_PROXY_IPS": proxy_ips}) == (
+            "192.0.2.1,198.51.100.0/28,::1"
+        )
+
+
+@pytest.mark.parametrize("value", ["*", "", "localhost", "::/0", "0.0.0.0/0", "127.0.0.1,"])
+def test_invalid_ingress_configuration_is_rejected(value):
+    with pytest.raises(ConfigurationError, match="SCIONE_TRUSTED_PROXY_IPS"):
+        trusted_proxy_ips({"SCIONE_TRUSTED_PROXY_IPS": value})
 
 
 def test_hosted_defaults_use_railway_origin_without_overwriting_operator_settings():

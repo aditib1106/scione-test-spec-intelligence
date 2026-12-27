@@ -21,8 +21,7 @@ WORKDIR /app
 RUN groupadd --gid 10001 scione \
     && useradd --uid 10001 --gid scione --no-create-home --shell /usr/sbin/nologin scione
 COPY pyproject.toml uv.lock README.md ./
-# Keep uv and its cache in the exporter stage. Only its hash-locked requirements
-# enter the runtime image; this also works on Railway's Docker builder.
+# Only the hash-locked runtime requirements leave the exporter stage.
 COPY --from=locked-requirements /requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir --require-hashes -r /tmp/requirements.txt \
     && rm /tmp/requirements.txt
@@ -34,5 +33,5 @@ ENV SCIONE_ENVIRONMENT=production \
     SCIONE_FRONTEND_DIR=/app/frontend/dist
 EXPOSE 8080
 # Startup prepares the mounted volume, drops root privileges, applies additive
-# migrations and then serves the API/frontend on Railway's assigned PORT.
+# migrations and then serves the API and frontend on PORT (default 8080).
 CMD ["python", "-m", "scione.deployment"]
