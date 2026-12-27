@@ -117,9 +117,7 @@ test("PDF review keeps primary actions visible and secondary operations availabl
   await expect(
     page.getByRole("menuitem", { name: "Analysis settings", exact: true }),
   ).toBeVisible();
-  await expect(
-    page.getByRole("menuitem", { name: "OCR · coming soon", exact: true }),
-  ).toBeDisabled();
+  await expect(page.getByRole("menuitem", { name: /OCR/ })).toHaveCount(0);
   await page.keyboard.press("Escape");
 
   const sourceAccordion = page.getByRole("button", {

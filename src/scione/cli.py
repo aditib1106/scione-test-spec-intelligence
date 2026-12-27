@@ -23,6 +23,14 @@ def build_parser() -> argparse.ArgumentParser:
 
     configure_cli(subparsers)
 
+    check = subparsers.add_parser(
+        "check-provider", help="Validate server model settings without sending a request."
+    )
+    check.add_argument(
+        "--live", action="store_true",
+        help="Send one synthetic structured request. Provider charges may apply.",
+    )
+
     serve_parser = subparsers.add_parser(
         "serve", help="Run the local MUI workspace and its Python API. Build frontend first."
     )
@@ -63,6 +71,11 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+
+    if args.command == "check-provider":
+        from scione.providers.check import check_provider
+
+        return check_provider(live=args.live)
 
     if args.command == "accounts":
         import os

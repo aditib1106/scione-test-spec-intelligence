@@ -34,7 +34,6 @@ import UploadFileOutlinedIcon from "@mui/icons-material/UploadFileOutlined";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import DocumentScannerOutlinedIcon from "@mui/icons-material/DocumentScannerOutlined";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import MoreHorizRoundedIcon from "@mui/icons-material/MoreHorizRounded";
 import ExtractionEvidence from "../components/ExtractionEvidence";
@@ -253,9 +252,14 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
   const selectedProvider = workspace.providers.find(
     (item) => item.id === provider,
   );
-  const requiresUsageAcknowledgment = ["gemini", "fireworks", "sail"].includes(
-    provider,
-  );
+  const requiresUsageAcknowledgment = [
+    "gemini",
+    "fireworks",
+    "sail",
+    "openai",
+    "azure_openai",
+    "compatible",
+  ].includes(provider);
   const [model, setModel] = useState(selectedProvider?.model ?? "");
   const [strategy, setStrategy] = useState<
     | "inventory_compact_document"
@@ -860,8 +864,13 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
     }
   };
 
+  const needsReadableText =
+    data?.document.extraction_status === "empty" ||
+    data?.document.extraction_status === "possible_scanned_pdf";
+
   const analyze = async () => {
     if (
+      needsReadableText ||
       analysisSubmitting.current ||
       analyzing ||
       (canDevelop && !permission) ||
@@ -1318,16 +1327,17 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
             Generate report
           </Button>
         )}
-        <Tooltip title="Document actions">
-          <IconButton
-            size="small"
-            aria-label="Document actions"
-            disabled={data?.document_id !== documentId}
-            onClick={(event) => setDocumentActions(event.currentTarget)}
-          >
-            <MoreHorizRoundedIcon />
-          </IconButton>
-        </Tooltip>
+        {data?.run && data.document_id === documentId && !needsReadableText && (
+          <Tooltip title="Document actions">
+            <IconButton
+              size="small"
+              aria-label="Document actions"
+              onClick={(event) => setDocumentActions(event.currentTarget)}
+            >
+              <MoreHorizRoundedIcon />
+            </IconButton>
+          </Tooltip>
+        )}
       </Stack>
     </Stack>
   );
@@ -1429,13 +1439,6 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
               >
                 Add PDF
               </Button>
-              <Typography
-                variant="caption"
-                color="text.secondary"
-                sx={{ alignSelf: "center" }}
-              >
-                Scanned PDFs: OCR coming soon.
-              </Typography>
             </Stack>
             <Typography
               variant="caption"
@@ -1443,7 +1446,7 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
               display="block"
               sx={{ mt: 2 }}
             >
-              Text PDFs · up to 25 MB / 200 pages
+              PDFs with selectable text · Up to 25 MB and 200 pages
             </Typography>
           </Paper>
         )}
@@ -1462,19 +1465,23 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
         )}
         {!loading && data && data.document_id === documentId && (
           <>
-            {data.document.warnings.map((warning, index) => (
-              <Alert severity="warning" key={index}>
-                {canDevelop
-                  ? warning
-                  : /multimodal ingestion|text is sparse/i.test(warning)
-                    ? "Some text may not be readable. Check the PDF before confirming its requirements."
+            {!needsReadableText &&
+              data.document.warnings.map((warning, index) => (
+                <Alert severity="warning" key={index}>
+                  {canDevelop
+                    ? warning
                     : warning.replace(
                         "No text was extracted from pages:",
                         "No readable text on pages:",
                       )}
+                </Alert>
+              ))}
+            {needsReadableText ? (
+              <Alert severity="warning">
+                This PDF has too little readable text for analysis. Use Add PDF
+                to upload a searchable copy. For scans, run OCR first.
               </Alert>
-            ))}
-            {canDevelop ? (
+            ) : canDevelop ? (
               <Box hidden={Boolean(data.run) && !analysisOpen}>
                 <Accordion
                   expanded={analysisOpen}
@@ -1617,7 +1624,9 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
                                 size="small"
                                 label="Model"
                                 value={model}
-                                disabled={analyzing}
+                                disabled={
+                                  analyzing || provider === "compatible"
+                                }
                                 onChange={(event) => {
                                   setModel(event.target.value);
                                   setPermission(false);
@@ -1680,9 +1689,11 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
                             }
                             label={
                               <Typography variant="body2">
-                                {provider === "gemini"
-                                  ? "I understand this uses my Google project's API quota and may incur charges"
-                                  : `I understand this uses my ${selectedProvider?.label ?? "provider"} API quota or credits and may incur charges`}
+                                {provider === "compatible"
+                                  ? "I understand this uses the configured model service and its resources."
+                                  : provider === "gemini"
+                                    ? "I understand this uses my Google project's API quota and may incur charges"
+                                    : `I understand this uses my ${selectedProvider?.label ?? "provider"} API quota or credits and may incur charges`}
                               </Typography>
                             }
                           />
@@ -2329,8 +2340,9 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
                       No extraction yet
                     </Typography>
                     <Typography variant="body2" color="text.secondary">
-                      Your PDF is saved. Choose Analyze PDF above to extract its
-                      test requirements.
+                      {needsReadableText
+                        ? "You can still read the original PDF here."
+                        : "Your PDF is saved. Choose Analyze PDF above to extract its test requirements."}
                     </Typography>
                   </Box>
                 )}
@@ -2368,10 +2380,6 @@ export default function Specifications({ workspace, onRefresh }: PageProps) {
               Analyze again
             </MenuItem>
           ))}
-        <MenuItem disabled>
-          <DocumentScannerOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
-          OCR · coming soon
-        </MenuItem>
       </Menu>
       <Menu
         anchorEl={reviewActions}

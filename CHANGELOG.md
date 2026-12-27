@@ -7,6 +7,39 @@ the deployed commit and environment. Do not include credentials or private accou
 
 ## Unreleased
 
+### Preparing a new installation
+
+- Added an illustrated lab guide, an AI workflow with a worked comparison and
+  an installation overview for the receiving team under `docs/guides/`.
+- Set `MODEL_PROVIDER` explicitly on upgrade. The `compatible` profile connects
+  extraction and matching to a local Chat Completions server, a company gateway
+  or a hosted endpoint. Dedicated OpenAI and Azure OpenAI v1 profiles are also
+  available. Run `scione check-provider` to check configuration
+  offline. The optional `--live` flag sends a synthetic probe.
+- The organization bootstrap option creates a named, empty lab with two roles.
+  A separate multi-lab sample setup remains available for staging.
+- An authenticated local preview keeps existing account changes on restart.
+  The web application hides local reset controls when external SQL is configured.
+- The hosted startup command accepts `SCIONE_TRUSTED_PROXY_IPS` for a verified
+  ingress address or dedicated network. The self-hosted and Azure guides cover
+  proxy configuration, database TLS verification and persistent volume setup.
+- Tests check source quotations against the distributed CSP-EN-301 PDF.
+  The evaluation runner validates selected PDF identifiers before provider calls.
+- A [self-hosted runbook](docs/deployment/self-hosted.md) covers the shared container,
+  authentication, persistence and acceptance. `scripts/prepare_deployment.py --accounts-only`
+  generates a separate set of credentials without requiring a model key.
+- Streamlit is an optional dependency for the older file-backed interface.
+  Use the [development guide](docs/development.md) for its launch command.
+- PDF review directs users to supply searchable text when a scan has too little
+  readable content for analysis. [OCR integration notes](docs/architecture/pdf-input.md)
+  describe the input contract.
+- Catalog builds use reviewed method IDs and lab declarations in
+  `docs/reference-data/`. The runtime excerpt and frozen lab baseline are byte-identical.
+- The Railway guide now refers to operator-managed infrastructure. The retired
+  pilot's project and volume definition has been removed from the repository.
+- The [evaluation guide](eval/README.md) records the input and scoring provenance
+  of the historical runs. Duplicate extraction outputs have been consolidated.
+
 ### Operator handoff
 
 - Reapplying a synthetic capability profile with `--merge-existing` skips the

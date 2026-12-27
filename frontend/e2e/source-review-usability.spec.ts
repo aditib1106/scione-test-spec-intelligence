@@ -74,7 +74,7 @@ test("source review groups fields, locates citations, and adds or removes a miss
   await expect(
     page.getByRole("combobox", { name: "Selected test", exact: true }),
   ).toBeVisible();
-  await expect(await documentAction(page, "OCR · coming soon")).toBeDisabled();
+  await expect(await documentAction(page, "Analysis settings")).toBeEnabled();
   await page.keyboard.press("Escape");
 
   const previewRequest = page.waitForRequest(

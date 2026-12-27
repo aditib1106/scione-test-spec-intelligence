@@ -35,6 +35,20 @@ test("new providers are selectable, reset consent, and never run on selection", 
       available: true,
       output_limit: 9216,
     },
+    ...["OpenAI", "Azure OpenAI"].map((label) => ({
+      id: label.toLowerCase().replace(" ", "_"),
+      label,
+      model: "deployment-blue",
+      available: true,
+      output_limit: 12288,
+    })),
+    {
+      id: "compatible",
+      label: "Configured model service",
+      model: "internal-model",
+      available: true,
+      output_limit: 8192,
+    },
     {
       id: "gemini",
       label: "Gemini",
@@ -116,6 +130,27 @@ test("new providers are selectable, reset consent, and never run on selection", 
   await expect(page.getByLabel("Max output tokens per request")).toHaveValue(
     "9216",
   );
+  for (const name of ["OpenAI", "Azure OpenAI"]) {
+    await page.getByRole("combobox", { name: "Provider", exact: true }).click();
+    await page.getByRole("option", { name, exact: true }).click();
+    await expect(page.getByLabel("Model", { exact: true })).toHaveValue(
+      "deployment-blue",
+    );
+    await expect(allowSending).not.toBeChecked();
+    await expect(
+      page.getByRole("checkbox", {
+        name: new RegExp("I understand this uses my " + name),
+      }),
+    ).not.toBeChecked();
+    await expect(analyze).toBeDisabled();
+  }
+  await page.getByRole("combobox", { name: "Provider", exact: true }).click();
+  await page.getByRole("option", { name: "Configured model service" }).click();
+  await expect(page.getByLabel("Model", { exact: true })).toBeDisabled();
+  await expect(page.getByLabel("Model", { exact: true })).toHaveValue(
+    "internal-model",
+  );
+  await expect(analyze).toBeDisabled();
   expect(modelPosts).toBe(0);
   const stillSaved = (await (
     await request.get(`/api/specifications/${documentId}`)
@@ -157,6 +192,13 @@ test("new providers are selectable, reset consent, and never run on selection", 
   await expect(start).toBeDisabled();
   await expect(dialog.getByLabel("Matching model")).toHaveValue("sail-fixture");
   await expect(dialog.getByLabel("Maximum output tokens")).toHaveValue("9216");
+  await dialog.getByRole("combobox", { name: "Model provider" }).click();
+  await page.getByRole("option", { name: "Configured model service" }).click();
+  await expect(dialog.getByLabel("Matching model")).toBeDisabled();
+  await expect(dialog.getByLabel("Matching model")).toHaveValue(
+    "internal-model",
+  );
+  await expect(start).toBeDisabled();
   await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
   expect(modelPosts).toBe(0);
 });

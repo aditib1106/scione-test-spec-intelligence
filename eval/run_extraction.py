@@ -4,15 +4,13 @@ Produces one `<SPEC-ID>.json` per PDF in the CustomerExtraction shape that
 `scione-eval extract` reads, so the extraction step can be scored without
 driving the web app by hand.
 
-This calls the configured model provider, so it costs API calls and needs a
-working `.env` (MODEL_PROVIDER plus that provider's key). It cannot run in an
-environment without network access to the provider.
+Requires a reachable model service configured as in docs/model-configuration.md.
+Hosted inference may incur charges.
 
-    py eval/run_extraction.py --pdfs <folder of CSP-EN-*.pdf> --out eval/predictions
+    python eval/run_extraction.py --pdfs /path/to/specs --out local_data/evaluation/fresh-predictions
 
-Each PDF is run once. Nothing is retried automatically: a failed document is
-reported and skipped, so a partial run is visible rather than silently short.
-Use --only to redo single specs.
+Each PDF runs once. The script reports and skips failed documents.
+Use --only to retry individual specifications.
 """
 from __future__ import annotations
 
@@ -30,16 +28,30 @@ from scione.providers.factory import create_configured_provider
 from scione.schemas import TextReadingOrder
 from scione.specifications import CustomerExtractionError, CustomerRequirementRunner
 
-SPEC_ID = re.compile(r"CSP-EN-\d{3}", re.IGNORECASE)
+SPEC_ID = re.compile(r"CSP-EN-\d{3}(?!\d)", re.IGNORECASE)
 
 
-def spec_id_of(pdf: Path) -> str:
-    match = SPEC_ID.search(pdf.name)
-    if match is None:
-        raise SystemExit(
-            f"{pdf.name}: the spec id has to be in the filename, e.g. CSP-EN-301.pdf"
-        )
-    return match.group(0).upper()
+def selected_pdfs(folder: Path, only: list[str] | None) -> dict[str, Path]:
+    """Validate the whole selection before making any billable provider calls."""
+    wanted = {item.upper() for item in only or []}
+    selected = {}
+    for pdf in sorted(folder.glob("*.pdf")):
+        if not pdf.is_file():
+            continue
+        ids = {s.upper() for s in SPEC_ID.findall(pdf.name)}
+        if wanted and not wanted.intersection(ids):
+            continue
+        if len(ids) != 1:
+            raise SystemExit(f"{pdf.name}: expected one spec ID, e.g. CSP-EN-301.pdf")
+        spec = ids.pop()
+        if spec in selected:
+            raise SystemExit(f"Multiple PDFs for {spec}. Select a directory with one per ID.")
+        selected[spec] = pdf
+    if missing := wanted.difference(selected):
+        raise SystemExit(f"Missing requested PDFs: {', '.join(sorted(missing))}")
+    if not selected:
+        raise SystemExit(f"No PDFs to run in {folder}")
+    return selected
 
 
 def _record_failure(out: Path, spec: str, error: BaseException) -> None:
@@ -84,7 +96,9 @@ def _record_failure(out: Path, spec: str, error: BaseException) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("--pdfs", required=True, type=Path,
                         help="folder holding the specification PDFs")
     parser.add_argument("--out", required=True, type=Path,
@@ -105,32 +119,25 @@ def main(argv: list[str] | None = None) -> int:
                         help="defaults to what the web app uses")
     args = parser.parse_args(argv)
 
-    pdfs = sorted(p for p in args.pdfs.glob("*.pdf"))
-    if args.only:
-        wanted = {item.upper() for item in args.only}
-        pdfs = [p for p in pdfs if spec_id_of(p) in wanted]
-    if not pdfs:
-        raise SystemExit(f"No PDFs to run in {args.pdfs}")
+    pdfs = selected_pdfs(args.pdfs, args.only)
 
     try:
         settings = Settings()
         provider = create_configured_provider(settings)
     except ConfigurationError as error:
-        # The provider key is missing or still a placeholder. Say so plainly;
-        # there is nothing useful to do without it.
         raise SystemExit(f"Provider not configured: {error}") from error
 
     args.out.mkdir(parents=True, exist_ok=True)
     ingestor = PyMuPDFTextIngestor(reading_order=TextReadingOrder(args.reading_order))
     written, failed = [], []
 
-    for pdf in pdfs:
-        spec = spec_id_of(pdf)
+    for spec, pdf in pdfs.items():
         print(f"{spec}: extracting ...", flush=True)
         try:
             document = ingestor.ingest(pdf)
             run = CustomerRequirementRunner(
-                provider, source_pdf_bytes=pdf.read_bytes()
+                provider, source_pdf_bytes=pdf.read_bytes(),
+                max_input_characters=settings.scione_customer_input_character_limit,
             ).run(document, strategy=args.strategy)
         except (IngestionError, CustomerExtractionError, ValueError) as error:
             print(f"{spec}: FAILED - {error}", flush=True)
@@ -169,8 +176,7 @@ def main(argv: list[str] | None = None) -> int:
         for spec, error in failed:
             print(f"  {spec}: {error}")
         print("\nRe-run just those with --only " + " ".join(spec for spec, _ in failed))
-        print("Each failure's detail, including the fields the model got wrong, is in "
-              f"{args.out}\\<SPEC>.failure.json")
+        print(f"See {args.out / '<SPEC>.failure.json'} for validation details.")
     return 1 if failed and not written else 0
 
 

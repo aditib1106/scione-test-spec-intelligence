@@ -221,23 +221,22 @@ __marimo__/
 .DS_Store
 **/.DS_Store
 
-# Client/project reference PDFs stay local, except the approved demo specifications.
-/docs/**/*.pdf
+# Keep customer inputs and historical meeting/authoring materials private.
+*.pdf
 !/docs/samples/MS-PNT-410_demo_spec.pdf
 !/docs/samples/CSP-EN-301_demo_spec.pdf
-
-# Client feedback originals and annotated review copies remain local.
-/docs/Feedback 2026-11-19.docx
-/docs/Feedback 2026-11-19 - Implementation Review*.docx
-/docs/~$*.docx
-/docs/GMT20261119-210058_Recording.transcript.vtt
-/docs/Feedback 2026-11-19 - Further Review 2026-11-24*.docx
-
-# Local copies of the team's bank inputs. The exact CSV is packaged losslessly
-# as catalogs/data/synthetic_method_bank_v1.csv.gz; retain the small audit below.
-/docs/Generated Customer Spec/*.csv
-/docs/Generated Customer Spec/*.xlsx
-!/docs/Generated Customer Spec/Customer Spec Method Reference Audit - 2026-10-29.xlsx
+!/docs/guides/SciOne_User_Guide.pdf
+!/docs/guides/SciOne_AI_Workflow.pdf
+!/docs/guides/SciOne_Deployment_Overview.pdf
+*.docx
+*.xlsx
+*.vtt
+/docs/Generated Customer Spec/
+/docs/Lap Capability & Gap report/
+/docs/user-guide/
+/docs/reference-data/*
+!/docs/reference-data/method_ids.csv
+!/docs/reference-data/lab_capability.csv
 
 # Local runtime data
 /runs/
@@ -267,23 +266,43 @@ TEAM_ACCESS.txt
 trial-access.txt
 .aws/
 .ssh/
+.codex/
+.agents/
+.npmrc
 *.sqlite3
 *.sqlite3-*
-/(Liyang's provided SPEC) MS-PNT-410 Material Performance Standard Exterior Topcoat System.pdf
+*.pem
+*.key
+*.p12
+*.pfx
+*.db
+*.db-*
+*.sql
+*.sql.gz
+*.env
+*.env.pending
+*.json.pending
 
 # Personal planning and experiment notes; keep source fixtures and public docs tracked.
 /docs/plans/
 /docs/evaluation/
 /docs/architecture/capability_pipeline.md
 
-# Versioned Railway infrastructure only; local bindings, caches and SDK installs stay private.
-/.railway/*
-!/.railway/railway.ts
-!/.railway/package.json
-!/.railway/package-lock.json
-!/.railway/README.md
+# Local infrastructure state and release bundles.
+/.railway/
+/handoff/
+*.zip
+*.tar.gz
 
-# Raw model output saved when an extraction fails, for diagnosis only.
+# Keep historical benchmark inputs. Write new model trials under local_data/.
 eval/predictions*/
-
-eval/.pytest_cache/
+!eval/predictions-sail/
+!eval/predictions-sail2/
+eval/predictions-sail*/*
+!eval/predictions-sail*/CSP-EN-30[1-9].json
+!eval/predictions-sail*/CSP-EN-310.json
+!eval/predictions-sail*/CSP-EN-30[1-9].run.json
+!eval/predictions-sail*/CSP-EN-310.run.json
+!eval/predictions-sail/CSP-EN-303.failure.json
+eval/predictions-sail/CSP-EN-303.json
+eval/predictions-sail/CSP-EN-303.run.json

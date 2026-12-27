@@ -51,3 +51,41 @@ def test_private_outputs_refuse_symlinks(tmp_path):
     with pytest.raises(ValueError, match="symlinks"):
         SCRIPT["write_private"](link, {"secret": "fixture"})
     assert target.read_text() == "unchanged"
+
+
+def test_accounts_only_skips_railway_and_provider_settings(tmp_path, monkeypatch, capsys):
+    main = SCRIPT["main"]
+    monkeypatch.setitem(main.__globals__, "PRIVATE", tmp_path)
+    monkeypatch.setitem(main.__globals__, "Settings", lambda: pytest.fail("Read provider settings"))
+    previous = tmp_path / "account-credentials.json"
+    previous.write_text("existing operator data")
+    assert main(["--accounts-only"]) == 0
+    current = tmp_path / "self-hosted/account-credentials.json"
+    initial = current.read_bytes()
+    assert main(["--accounts-only"]) == 0
+    assert current.read_bytes() == initial
+    assert previous.read_text() == "existing operator data"
+    assert not (tmp_path / "railway-variables.json").exists()
+    output = capsys.readouterr().out
+    accounts = json.loads(initial)
+    assert len(accounts) == 5
+    assert all(account["password"] not in output for account in accounts)
+
+
+def test_organization_setup_is_empty_private_and_separate_from_trials(tmp_path, monkeypatch):
+    main = SCRIPT["main"]
+    monkeypatch.setitem(main.__globals__, "PRIVATE", tmp_path)
+    args = ["--accounts-only", "--lab-name", "Regional Materials Lab"]
+    assert main(args) == 0
+    path = tmp_path / "organization/account-credentials.json"
+    first = path.read_bytes()
+    accounts = json.loads(first)
+    assert {row["role"] for row in accounts} == {"lab", "maintainer"}
+    assert {row["lab_name"] for row in accounts} == {"Regional Materials Lab"}
+    assert not any(row["seed_development_lab"] for row in accounts)
+    assert len({row["password"] for row in accounts}) == 2
+    assert main(args) == 0
+    assert main(["--accounts-only", "--lab-name", "Different lab"]) == 1
+    assert main(["--accounts-only"]) == 0
+    assert path.read_bytes() == first
+    assert len(json.loads((tmp_path / "self-hosted/account-credentials.json").read_bytes())) == 5

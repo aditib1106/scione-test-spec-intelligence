@@ -43,27 +43,46 @@ def account_configuration(path: Path) -> list[dict]:
     return accounts
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--setup-only", action="store_true")
     parser.add_argument("--workspace-dir", type=Path, help="Use a separate local demo workspace.")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     root = (args.workspace_dir or ROOT / "local_data" / "trial-preview").expanduser().absolute()
-    if root.is_relative_to(ROOT) and not root.is_relative_to(ROOT / "local_data"):
+    if ".." in root.parts or (
+        root.is_relative_to(ROOT) and not root.is_relative_to(ROOT / "local_data")
+    ):
         parser.error(
             "Keep private demo workspaces under ignored local_data or outside the checkout."
         )
+    settings = Settings(
+        scione_environment="development",
+        scione_auth_enabled=True,
+        scione_workspace_dir=root,
+        scione_database_url=None,
+        scione_auth_database_url=None,
+        scione_cookie_secure=False,
+        scione_public_url=f"http://127.0.0.1:{args.port}",
+        scione_allowed_hosts=["localhost", "127.0.0.1", "[::1]"],
+        scione_trusted_origins=[],
+        scione_bootstrap_accounts=None,
+    )
     credentials = root / "private" / "account-credentials.json"
-    settings = Settings().model_copy(update={
-        "scione_environment": "development", "scione_auth_enabled": True,
-        "scione_workspace_dir": root, "scione_database_url": None,
-        "scione_auth_database_url": None, "scione_cookie_secure": False,
-        "scione_public_url": f"http://127.0.0.1:{args.port}",
-        "scione_bootstrap_accounts": SecretStr(json.dumps(account_configuration(credentials))),
-    })
+    # Only retry an interrupted first launch. Once provisioned, the account
+    # database owns usernames and passwords, even if the CLI updates its file.
+    pending = credentials.with_name(".bootstrap-pending")
+    provisioning = not (root / "auth.sqlite3").exists() or pending.exists()
+    if provisioning:
+        accounts = account_configuration(credentials)
+        if not pending.exists():
+            pending.touch(mode=0o600, exist_ok=False)
+        settings.scione_bootstrap_accounts = SecretStr(json.dumps(accounts))
     initialize_hosted_storage(settings, attempts=1)
-    print(f"Private login details: {credentials}")
+    if provisioning:
+        pending.unlink()
+        settings.scione_bootstrap_accounts = None
+        print(f"Private login details: {credentials}")
     print(
         "The preview uses separate local storage. "
         "Existing MySQL and local demo data are unchanged."

@@ -347,75 +347,79 @@ export default function Developer({ workspace, onRefresh }: PageProps) {
           </Box>
         </Paper>
       )}
-      <Accordion
-        elevation={0}
-        sx={{
-          mt: 4,
-          border: "1px solid",
-          borderColor: "divider",
-          "&:before": { display: "none" },
-        }}
-      >
-        <AccordionSummary expandIcon={<ExpandMoreRounded />}>
-          <Typography variant="body2" color="text.secondary">
-            Workspace maintenance
-          </Typography>
-        </AccordionSummary>
-        <AccordionDetails>
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-            Return to first use by moving lab entries, uploads, analyses,
-            reviews and reports into a recovery backup. Credentials and source
-            assets stay in place.
-          </Typography>
-          <Button
-            color="error"
-            variant="outlined"
-            onClick={() => {
-              setResetOpen(true);
-              setAcknowledged(false);
-              setResetError("");
+      {workspace.can_reset_workspace && (
+        <>
+          <Accordion
+            elevation={0}
+            sx={{
+              mt: 4,
+              border: "1px solid",
+              borderColor: "divider",
+              "&:before": { display: "none" },
             }}
           >
-            Reset demo workspace
-          </Button>
-        </AccordionDetails>
-      </Accordion>
-      <Dialog
-        open={resetOpen}
-        onClose={resetting ? undefined : () => setResetOpen(false)}
-        maxWidth="sm"
-      >
-        <DialogTitle>Reset demo workspace?</DialogTitle>
-        <DialogContent>
-          <Typography variant="body2" sx={{ mb: 2 }}>
-            Finish any running analysis first. Saved state will be moved to a
-            private recovery backup.
-          </Typography>
-          {resetError && <Alert severity="error">{resetError}</Alert>}
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={acknowledged}
-                onChange={(event) => setAcknowledged(event.target.checked)}
-              />
-            }
-            label="I want to back up and clear this local demo"
-          />
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setResetOpen(false)} disabled={resetting}>
-            Cancel
-          </Button>
-          <Button
-            color="error"
-            variant="contained"
-            disabled={resetting || !acknowledged}
-            onClick={() => void reset()}
+            <AccordionSummary expandIcon={<ExpandMoreRounded />}>
+              <Typography variant="body2" color="text.secondary">
+                Workspace maintenance
+              </Typography>
+            </AccordionSummary>
+            <AccordionDetails>
+              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                Return to first use by moving lab entries, uploads, analyses,
+                reviews and reports into a recovery backup. Credentials and
+                source assets stay in place.
+              </Typography>
+              <Button
+                color="error"
+                variant="outlined"
+                onClick={() => {
+                  setResetOpen(true);
+                  setAcknowledged(false);
+                  setResetError("");
+                }}
+              >
+                Reset demo workspace
+              </Button>
+            </AccordionDetails>
+          </Accordion>
+          <Dialog
+            open={resetOpen}
+            onClose={resetting ? undefined : () => setResetOpen(false)}
+            maxWidth="sm"
           >
-            {resetting ? "Resetting…" : "Reset to first use"}
-          </Button>
-        </DialogActions>
-      </Dialog>
+            <DialogTitle>Reset demo workspace?</DialogTitle>
+            <DialogContent>
+              <Typography variant="body2" sx={{ mb: 2 }}>
+                Finish any running analysis first. Saved state will be moved to
+                a private recovery backup.
+              </Typography>
+              {resetError && <Alert severity="error">{resetError}</Alert>}
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={acknowledged}
+                    onChange={(event) => setAcknowledged(event.target.checked)}
+                  />
+                }
+                label="I want to back up and clear this local demo"
+              />
+            </DialogContent>
+            <DialogActions>
+              <Button onClick={() => setResetOpen(false)} disabled={resetting}>
+                Cancel
+              </Button>
+              <Button
+                color="error"
+                variant="contained"
+                disabled={resetting || !acknowledged}
+                onClick={() => void reset()}
+              >
+                {resetting ? "Resetting…" : "Reset to first use"}
+              </Button>
+            </DialogActions>
+          </Dialog>
+        </>
+      )}
     </Box>
   );
 }

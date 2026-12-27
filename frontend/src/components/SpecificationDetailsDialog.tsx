@@ -334,7 +334,8 @@ export default function SpecificationDetailsDialog({
                 color="text.secondary"
                 sx={{ mb: 1.5 }}
               >
-                Text-based PDF, up to 25 MB. OCR for scans is coming soon.
+                Choose a PDF with selectable text (up to 25 MB and 200 pages).
+                For scans, run OCR first and upload the searchable copy.
               </Typography>
               {file && (
                 <Stack direction="row" gap={1.25} sx={{ mb: 1.5 }}>

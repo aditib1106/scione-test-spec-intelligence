@@ -161,7 +161,7 @@ test("selected PDF can be replaced, removed and reselected without uploading or 
   await expect(dialog.getByRole("button", { name: /OCR/ })).toHaveCount(0);
   await expect(
     dialog.getByText(
-      "Text-based PDF, up to 25 MB. OCR for scans is coming soon.",
+      "For scans, run OCR first and upload the searchable copy.",
     ),
   ).toBeVisible();
 

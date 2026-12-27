@@ -143,6 +143,7 @@ export interface ProviderOption {
   output_limit: number;
 }
 export interface Workspace {
+  can_reset_workspace?: boolean;
   lab: LabProfile;
   capability_creation?: {
     lab_id: string;

@@ -7,6 +7,7 @@ the same image and environment contract behind an HTTPS reverse proxy.
 
 from __future__ import annotations
 
+import ipaddress
 import json
 import logging
 import os
@@ -33,6 +34,30 @@ def prepare_host_environment(environ=None) -> None:
             env["SCIONE_ALLOWED_HOSTS"] = json.dumps(
                 [host, "healthcheck.railway.app", "localhost", "127.0.0.1", "[::1]"]
             )
+
+
+def trusted_proxy_ips(environ=None) -> str:
+    """Trust forwarded headers only from explicitly selected ingress addresses."""
+    env = os.environ if environ is None else environ
+    configured = env.get("SCIONE_TRUSTED_PROXY_IPS")
+    if configured is None:
+        return "*" if env.get("RAILWAY_SERVICE_ID") else "127.0.0.1"
+    trusted = []
+    try:
+        for part in configured.split(","):
+            value = part.strip()
+            if "/" in value:
+                network = ipaddress.ip_network(value)
+                if network.prefixlen == 0:
+                    raise ValueError
+                trusted.append(str(network))
+            else:
+                trusted.append(str(ipaddress.ip_address(value)))
+    except ValueError:
+        raise ConfigurationError(
+            "SCIONE_TRUSTED_PROXY_IPS requires specific proxy IPs or CIDRs separated by commas."
+        ) from None
+    return ",".join(trusted)
 
 
 def hosted_port(value: str | None) -> int:
@@ -158,6 +183,7 @@ def main() -> int:
         prepare_host_environment()
         settings = Settings()
         port = hosted_port(os.environ.get("PORT"))
+        proxies = trusted_proxy_ips()
         if settings.scione_environment == "production":
             url = settings.scione_database_url
             if url is None or make_url(url.get_secret_value()).get_backend_name() != "mysql":
@@ -183,9 +209,7 @@ def main() -> int:
     uvicorn.run(
         "scione.api.app:app", host="0.0.0.0", port=port, workers=1,
         proxy_headers=True,
-        forwarded_allow_ips=(
-            "*" if os.environ.get("RAILWAY_SERVICE_ID") else "127.0.0.1"
-        ),
+        forwarded_allow_ips=proxies,
         timeout_graceful_shutdown=30,
     )
     return 0

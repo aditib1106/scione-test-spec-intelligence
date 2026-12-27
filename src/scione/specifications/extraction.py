@@ -14,6 +14,7 @@ from uuid import uuid4
 from pydantic import ValidationError
 
 from scione.catalogs.extraction_context import extraction_catalog_guidance
+from scione.config import PARALLEL_PROVIDERS
 from scione.inference_progress import ProgressProvider, ProgressReporter
 from scione.ingestion.context_inventory import source_context_guidance
 from scione.prompts.customer_requirements import (
@@ -663,7 +664,7 @@ class CustomerRequirementRunner:
         )
         started_clock = perf_counter()
         parallel_source_chunks = bool(
-            chunks and self.provider.provider_name in {"sail", "fireworks"}
+            chunks and self.provider.provider_name in PARALLEL_PROVIDERS
         )
         wave_width = self.max_concurrent_chunks if parallel_source_chunks else 1
         extractions: list[CustomerExtraction] = []

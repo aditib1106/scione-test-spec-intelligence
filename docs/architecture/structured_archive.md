@@ -241,11 +241,13 @@ tools retain model settings, original history and eval downloads. Failed runs pr
 received output and usage where available without replacing a successful result.
 
 Matching plans use `whole_requirement_batches_v7`: preflighted whole-test batches,
-at most eight calls. Sail/Fireworks use `matching_keyed_v5` output and waves of at most
-two concurrent calls; in-flight results are saved and later waves stop after a known
-failure. The exact source test/claim keys are required by the native schema. Each row's
-catalog/capability ID choices and lab-claim links are bounded to that row's candidates;
-unresolved identity can use null, and candidate-free rows have empty unresolved links.
+at most eight calls, or sixteen for workspace documents over ten pages.
+See [inference policy](inference_policy.md) for concurrency by profile. In-flight
+results are saved and later waves stop after a known failure. Sail and Fireworks
+use the keyed schema `matching_keyed_v5`, which requires each source test and claim
+key. Other profiles return arrays. The application checks that links belong
+to the supplied candidates. An unresolved identity may be null. Rows without
+candidates keep empty unresolved links.
 Runtime validation still checks the actual selected capability's claim ownership,
 cross-field identity, complete coverage and scientific compatibility. Schema-valid
 output remains a fallible proposal. No partial plan is accepted. Source extraction
@@ -304,8 +306,8 @@ hosted configuration remains one replica and one worker.
 Switching engines or servers does not copy data. Document IDs/run IDs and source artifacts
 must migrate together. A production client setup should own the database, object storage,
 credentials, authentication and backup policy. See the
-[deployment/handoff guides](../deployment/railway.md) for hosted setup; Unreleased
-repository updates are not automatically applied to a running pilot.
+[self-hosted runbook](../deployment/self-hosted.md) for installation and recovery.
+Deploy a new image to apply a repository update to a running service.
 
 Embedded reset closes connections and moves database/files into recovery storage. A
 configured external database blocks reset rather than performing a partial destructive

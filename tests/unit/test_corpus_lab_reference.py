@@ -66,7 +66,7 @@ def test_shared_lab_limits_cover_ordinary_requests_and_preserve_real_gaps():
                and c.availability == "unsupported" for c in gloss)
 
 
-def test_model_authored_reference_is_source_cited_and_frozen_to_the_single_lab():
+def test_model_authored_reference_is_source_cited_and_frozen_to_the_single_lab(source_pdf_path):
     data = json.loads(REFERENCE.read_text())
     assert "not human/client-validated gold" in data["authoring_status"]
     assert data["lab_policy_sha256"] == hashlib.sha256(POLICY.read_bytes()).hexdigest()
@@ -78,9 +78,9 @@ def test_model_authored_reference_is_source_cited_and_frozen_to_the_single_lab()
         "supported", "gap", "not_offered", "needs_information", "informational"
     }
     assert all(a["source_page"] >= 1 and a["source_quote"] for a in assertions)
-    # The full development PDFs are deliberately optional, not packaged test inputs.
+    # Only CSP-EN-301 ships with this corpus. Check additional PDFs when present.
     for doc in data["documents"]:
-        path = ROOT / "docs/Generated Customer Spec" / doc["file_name"]
+        path = source_pdf_path("docs/Generated Customer Spec/" + doc["file_name"])
         if not path.exists():
             continue
         assert hashlib.sha256(path.read_bytes()).hexdigest() == doc["source_sha256"]

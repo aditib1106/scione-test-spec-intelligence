@@ -43,6 +43,20 @@ key.md
 **/trial-access.txt
 **/*.sqlite3
 **/*.sqlite3-*
+**/*.db
+**/*.db-*
+**/*.env
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.sql
+**/*.sql.gz
+**/*.json.pending
+**/*.env.pending
+**/*.zip
+**/*.tar.gz
+handoff/
 *.log
 .DS_Store
 

@@ -80,11 +80,11 @@ def build_development_lab(root: Path) -> dict:
     independently authored laboratory service limits, not inferred CSV parsing or
     a copy of customer acceptance thresholds.
     """
-    source = root / "docs/Lap Capability & Gap report/lab_capability.csv"
+    source = root / "docs/reference-data/lab_capability.csv"
     with source.open(encoding="utf-8-sig", newline="") as stream:
         rows = list(csv.DictReader(stream))
     policy_path = root / "src/scione/catalogs/data/development_lab_policy_v2.json"
-    policy = json.loads(policy_path.read_text())
+    policy = json.loads(policy_path.read_bytes())
     catalog, bank = load_reference_catalog(), load_synthetic_method_bank()
     original_rows = {}
     for index, row in enumerate(rows, 1):
@@ -143,9 +143,10 @@ def build_development_lab(root: Path) -> dict:
     return {
         "baseline_id": "team_lab_development_v2", "synthetic": True,
         "policy_id": policy["policy_id"],
-        "policy_file": str(policy_path.relative_to(root)),
+        "policy_file": policy_path.relative_to(root).as_posix(),
         "policy_sha256": hashlib.sha256(policy_path.read_bytes()).hexdigest(),
-        "source_csv": str(source.relative_to(root)),
+        # Preserve the original provenance label in the byte-pinned v1 baseline.
+        "source_csv": "docs/Lap Capability & Gap report/lab_capability.csv",
         "source_csv_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
         "source_row_count": len(rows),
         "original_source_method_count": len(original_rows),
@@ -166,5 +167,5 @@ if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
     payload = build_development_lab(root)
     destination = root / "src/scione/catalogs/data/development_lab_baseline_v1.json"
-    destination.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+    destination.write_bytes((json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode())
     print(f"Built {len(payload['lab']['capabilities'])} explicit synthetic lab declarations.")
