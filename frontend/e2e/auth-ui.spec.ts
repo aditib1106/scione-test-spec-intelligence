@@ -143,6 +143,39 @@ test("sign-in gates private workspace requests and lab logout clears the old vie
   ).toBeNull();
 });
 
+test("PDFs without enough readable text offer a searchable replacement before analysis", async ({
+  page,
+  request,
+}) => {
+  const { document_id: id } = await (
+    await request.post("/api/specifications/worked-example")
+  ).json();
+  const source = await (await request.get(`/api/specifications/${id}`)).json();
+  await sessionRoute(page, () => labSession);
+  await page.route(`**/api/specifications/${id}`, (route) =>
+    route.fulfill({
+      json: {
+        ...source,
+        run: null,
+        review: null,
+        document: { ...source.document, extraction_status: "empty" },
+      },
+    }),
+  );
+  await page.goto(`/specifications?document=${id}`);
+  await expect(page.getByText(/too little readable text/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Analyze PDF" })).toHaveCount(
+    0,
+  );
+  await expect(
+    page.getByRole("button", { name: "Document actions" }),
+  ).toHaveCount(0);
+  await page.getByRole("button", { name: "Add PDF", exact: true }).click();
+  await expect(
+    page.getByRole("dialog").getByText(/run OCR first/),
+  ).toBeVisible();
+});
+
 test("lab review uses one analysis action and keeps model controls out of the interface", async ({
   page,
   request,
@@ -191,7 +224,7 @@ test("lab review uses one analysis action and keeps model controls out of the in
   await page.goto(`/specifications?document=${id}`);
   await expect(
     page.getByRole("button", { name: "Document actions", exact: true }),
-  ).toBeDisabled();
+  ).toHaveCount(0);
   showDocument();
   await expect(await documentAction(page, "Analyze again")).toBeVisible();
   await page.keyboard.press("Escape");

@@ -13,7 +13,7 @@ import uvicorn
 from scione.api.tenancy import TenantWorkspaceRegistry
 from scione.auth import AuthManager
 from scione.auth.passwords import hash_password
-from scione.config import Settings
+from scione.config import PROVIDERS, Settings
 from scione.providers.gemini import GeminiModelProvider
 from scione.providers.groq import GroqModelProvider
 from scione.providers.openai_compatible import OpenAICompatibleModelProvider
@@ -75,8 +75,10 @@ def main():
     with TemporaryDirectory(prefix="scione-auth-browser-") as directory:
         root = Path(directory).resolve()
         Settings.model_config["env_file"] = None
-        for key in ("GROQ_API_KEY", "GEMINI_API_KEY", "FIREWORKS_API_KEY", "SAIL_API_KEY"):
-            os.environ[key] = ""
+        prefixes = ("SCIONE_", *(provider.upper() + "_" for provider in PROVIDERS))
+        for key in list(os.environ):
+            if key.upper() == "MODEL_PROVIDER" or key.upper().startswith(prefixes):
+                del os.environ[key]
         for provider in (GroqModelProvider, GeminiModelProvider, OpenAICompatibleModelProvider):
             provider.generate_structured = reject_provider
         settings = Settings(
@@ -89,10 +91,6 @@ def main():
             scione_public_url=f"http://127.0.0.1:{args.port}",
             scione_auth_enabled=True,
             scione_cookie_secure=False,
-            groq_api_key=None,
-            gemini_api_key=None,
-            fireworks_api_key=None,
-            sail_api_key=None,
         )
         manager = AuthManager(settings)
         manager.initialize()

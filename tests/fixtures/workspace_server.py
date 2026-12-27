@@ -14,7 +14,7 @@ import uvicorn
 from shared_demo import seed_shared_demo
 
 from scione.catalogs import FileLabStore, load_reference_catalog
-from scione.config import Settings
+from scione.config import PROVIDERS, Settings
 from scione.providers.gemini import GeminiModelProvider
 from scione.providers.groq import GroqModelProvider
 from scione.providers.openai_compatible import OpenAICompatibleModelProvider
@@ -55,11 +55,11 @@ def main():
         # the disposable holder so test resets cannot accumulate in system temp.
         root = Path(directory).resolve() / "workspace"
         root.mkdir()
+        prefixes = ("SCIONE_", *(provider.upper() + "_" for provider in PROVIDERS))
+        for name in list(os.environ):
+            if name.upper() == "MODEL_PROVIDER" or name.upper().startswith(prefixes):
+                del os.environ[name]
         os.environ["SCIONE_WORKSPACE_DIR"] = str(root)
-        os.environ["GROQ_API_KEY"] = ""
-        os.environ["GEMINI_API_KEY"] = ""
-        os.environ["FIREWORKS_API_KEY"] = ""
-        os.environ["SAIL_API_KEY"] = ""
         Settings.model_config["env_file"] = None
         GroqModelProvider.generate_structured = reject_provider
         GeminiModelProvider.generate_structured = reject_provider
@@ -73,10 +73,6 @@ def main():
                 _env_file=None,
                 scione_workspace_dir=root,
                 scione_database_url=None,
-                groq_api_key=None,
-                gemini_api_key=None,
-                fireworks_api_key=None,
-                sail_api_key=None,
             )
         )
         uvicorn.run(app, host="127.0.0.1", port=args.port)

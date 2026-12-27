@@ -565,7 +565,7 @@ export default function MatchingControls({
                   label="Matching model"
                   fullWidth
                   value={model}
-                  disabled={busy}
+                  disabled={busy || providerId === "compatible"}
                   inputProps={{ maxLength: 200 }}
                   onChange={(event) => {
                     setModel(event.target.value);
@@ -605,8 +605,10 @@ export default function MatchingControls({
             label={
               <Typography variant="body2" sx={{ pt: 0.5 }}>
                 I allow sending the extracted specification and my lab
-                declarations to {provider?.label || "the selected provider"}.
-                API usage may incur charges.
+                declarations to{" "}
+                {providerId === "compatible"
+                  ? "the configured model service."
+                  : `${provider?.label || "the selected provider"}. API usage may incur charges.`}
               </Typography>
             }
           />
