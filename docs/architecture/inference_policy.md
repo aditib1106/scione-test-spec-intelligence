@@ -1,33 +1,35 @@
 # Inference policy
 
-The workspace defaults to Sail / GLM-5.3 for specification extraction and semantic
-correspondence. Code performs the final unit, numeric range and capability checks.
-This is a development baseline validated on a small synthetic sample, not a claim
-of optimal model choice or production accuracy.
+Select the provider and model in [Model configuration](../model-configuration.md).
+The server uses the selected service for both extraction and semantic alignment.
+Code checks source evidence, candidate ownership, units, numeric ranges and coverage.
+Historical model runs in the evaluation directory describe specific experiments.
 
-| Setting                                           | Default                                                                                                             |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Provider / model                                  | Sail / `zai-org/GLM-5.3`                                                                                            |
-| Temperature                                       | 0; reduces sampling variation without guaranteeing determinism                                                      |
-| Reasoning / completion window                     | low / ASAP                                                                                                          |
-| Completion ceiling                                | 12,288 tokens, including provider-counted reasoning                                                                 |
-| Owned HTTP client deadline                        | 300 seconds per local HTTP operation                                                                                |
-| Guided extraction / semantic matching             | Two serial extraction calls for fitting sources; oversized sources use the bounded chunk plan below. Matching defaults to eight calls; workspace PDFs longer than ten pages allow sixteen |
-| Long-document parallelism                        | `SCIONE_LONG_DOCUMENT_PARALLELISM=4`, allowed 1–4; applies to Sail/Fireworks chunk/batch waves for workspace PDFs longer than ten pages |
-| Automatic retries, repair calls or model fallback | None                                                                                                                |
+| Setting | Policy |
+| --- | --- |
+| Provider | Explicit server choice. No default or automatic fallback. |
+| Local model servers and gateways | `compatible` sends Chat Completions to one operator-selected endpoint. Select strict schema, JSON object or prompt-only output. Application validation applies to every mode. Work within each job is sequential. |
+| OpenAI and Azure OpenAI | Chat Completions with strict structured responses, 12,288 completion tokens and 300 seconds per request by default. Sampling and reasoning use deployment defaults. |
+| Extraction | Two serial calls for fitting documents with guided extraction. Longer sources use the bounded chunk plan below. |
+| Matching | Up to eight batches, or sixteen for workspace PDFs over ten pages. |
+| Parallelism | OpenAI, Azure OpenAI, Sail and Fireworks support concurrent chunks and batches. The long-document setting defaults to four and accepts 1–4. |
+| Automatic retries | The application makes a single attempt for each planned call. |
 
-Other models remain selectable. A new model needs validation of its schema and
-reasoning support, token budget and task quality. Changing a model ID does not
-establish equivalent behavior or account limits. See the official
-[Sail models](https://docs.sailresearch.com/models) and
-[API support](https://docs.sailresearch.com/support).
+The compatible, OpenAI and Azure OpenAI adapters use the array-based matching contract. The full task
+constraints remain in the prompt. To stay within provider limits, the strict wire
+schema uses the underlying record types, with every field required and additional
+properties disallowed. The existing application validators still enforce conditional
+rules, source citations and complete ID coverage. Azure resource identity is hashed
+into the matching cache settings. Revalidate outputs after a deployment change,
+especially when a model is replaced under an existing deployment name.
 
 ## Validation and recovery
 
 1. Check source text status and input character budgets before inference. Do not
    silently truncate a document or candidate list.
-2. Request native JSON Schema output, including cross-field rules for numeric
-   operators and value counts, unresolved links and candidate selections.
+2. Supply the task schema through the selected adapter. Where supported, request
+   native structured output. The compatible profile can use JSON object mode
+   or prompt-only instructions. Local validation applies to all modes.
 3. Validate the returned JSON, finite numbers, duplicate keys, completion status,
    schema, exact ID coverage and candidate boundaries locally. Check source pages,
    quotations, quantities, units, operators and context separately.
@@ -184,7 +186,7 @@ All windows must complete before saving a new run. Any provider/schema/source-sc
 failure preserves previous results and all completed/failed call artifacts; no partial
 extraction is accepted and no automatic retry occurs. The private raw-response manifest
 records page coverage, context-only rows, original requests and untouched responses.
-Sail/Fireworks long-document chunk extraction uses the configured wave width, default
+OpenAI, Azure OpenAI, Sail and Fireworks long-document chunk extraction uses the configured wave width, default
 four and maximum four; operators can lower it to 1 or 2 for provider quotas. All admitted
 responses are retained before parsing; a failed wave starts no later wave. Calls and
 merged facts stay in source order. Per-call latency/usage remain separate; the parent
@@ -279,10 +281,11 @@ Complex matching uses `whole_requirement_batches_v7`: preflight every complete-t
 batch before any network call, normally at most eight requests, with no retries.
 Workspace PDFs longer than ten pages allow at most sixteen. The matching
 input guard defaults to 120,000 characters per request, including schema/prompt.
-Sail and Fireworks use keyed correspondence output. For workspace PDFs longer than
-ten pages, waves follow `SCIONE_LONG_DOCUMENT_PARALLELISM` (default four, allowed
-1–4); shorter matching batches retain their existing two-call wave limit. Other
-providers remain sequential. Every in-flight response or
+Sail and Fireworks use keyed correspondence output. Those two profiles and the
+dedicated OpenAI and Azure OpenAI profiles follow `SCIONE_LONG_DOCUMENT_PARALLELISM`
+for workspace PDFs longer than ten pages (default four, allowed 1–4).
+Shorter matching batches for those profiles use at most two calls per wave.
+Other profiles remain sequential. Every in-flight response or
 failure is retained, no later wave starts after a known failure, and a partial plan
 never becomes an accepted comparison. An indivisible test exceeding the guard fails
 before inference. The parent artifact is an
@@ -331,14 +334,14 @@ lab links and semantic bridges are cleared on the validated copy; original propo
 remain in the artifact. This is an unresolved identity requiring review, not an
 unsupported-test verdict, and cannot discard the other valid items in a batch.
 
-Sail/Fireworks execute bounded whole-test waves in an operation-scoped thread pool:
+OpenAI, Azure OpenAI, Sail and Fireworks execute bounded whole-test waves in an operation-scoped thread pool:
 the long-document setting defaults to four calls, while shorter batches retain the
 two-call limit. Every request is preflighted before that pool starts. A failed wave
 retains all admitted attempts, starts no later wave and accepts no partial result. Workers
 finish before that operation completes; no recurring queue or automatic retry is created.
 The soft output-planning budget scales with the provider ceiling and is capped at
 eighty claims; a larger indivisible test still receives its own guarded request.
-Free providers remain sequential. Parallel parent latency is elapsed wall time; child
+All remaining profiles process batches sequentially. Parallel parent latency is elapsed wall time; child
 artifacts retain individual measured latency and usage.
 
 One complete, source-located nonnumeric descriptive clause can use an explicit AI text
@@ -582,7 +585,7 @@ new model result. Synthetic development probes are not production accuracy claim
   The backend blocks concurrent AI operations for one document and releases that
   guard after failure.
 - Leaving a page stops browser waiting. Complex matching can finish its already
-  started bounded plan; Sail/Fireworks can have up to the configured long-document
+  started bounded plan; OpenAI, Azure OpenAI, Sail and Fireworks can have up to the configured long-document
   width (default four) in flight, or two for shorter batched matching. It does
   not submit retries. Users can keep viewing a saved report and reopen the elapsed
   progress display without starting another operation. The

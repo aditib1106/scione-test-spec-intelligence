@@ -1,12 +1,13 @@
 # Railway trial deployment and handoff
 
-The original Railway pilot has been retired. These instructions provision a new
-project. For a different host, start with the [container and storage requirements](azure-handoff.md#current-application-contract).
+Use this guide for a new Railway project. The previous pilot has been retired.
+For other hosts, use the [self-hosted runbook](self-hosted.md) or the
+[Azure provisioning plan](azure-handoff.md).
 
 The application is one Docker service serving React and FastAPI, with private
-MySQL and a persistent application volume. Provider calls use a server-side API
-key. No local database, uploaded document, password file or `.env` is included in
-the image or CLI upload.
+MySQL and a persistent application volume. Store any required model credentials
+in the service's private variables. No local database, uploaded document,
+password file or `.env` is included in the image or CLI upload.
 
 ## Storage and accounts
 
@@ -39,7 +40,15 @@ requires shared inference leases and object storage before adding replicas.
 
 ## Prepare locally
 
-From the repository root, with development dependencies installed:
+Select the [model service](../model-configuration.md) and supply any required key privately.
+Verify that the deployed container can reach the service. A model running only
+on your workstation's loopback interface is unreachable from the hosted app.
+If using `COMPATIBLE_CA_FILE`, the preparation script copies only its path.
+Provision the trusted CA bundle separately on the application service, set the
+variable to its in-container path and verify that UID 10001 can read it. Run
+the [connection checks](../model-configuration.md#verify-the-connection) there.
+
+This host-specific command uses those settings to prepare Railway variables.
 
 ```bash
 uv run python scripts/prepare_deployment.py
@@ -101,37 +110,6 @@ and the same fixed synthetic capability declarations; actual lab users may edit
 or remove them. These declarations are demonstration data, not evidence of any
 real laboratory's equipment or accreditation.
 
-For a fresh installation, bootstrap seeds the 70-service development profile.
-To append the additional 12 fictional coatings declarations used by the client
-trial, run the initializer from the checkout through an existing operator SSH
-connection for each target lab account (substitute `lab2`, `lab3`, and `lab4`).
-The runtime image contains the installed package, not the checkout's scripts.
-This sends only the initializer's code, not local data or credentials:
-
-```bash
-python - <<'PY'
-import subprocess
-from pathlib import Path
-source = Path("scripts/initialize_lab.py").read_text()
-prefix = (
-    "from scione.deployment import prepare_host_environment, prepare_data_directory; "
-    "from scione.config import Settings; prepare_host_environment(); "
-    "prepare_data_directory(Settings()); "
-)
-subprocess.run([
-    "npx", "--yes", "@railway/cli", "ssh", "--service", "scione-web",
-    "python", "-c", prefix + "exec(" + repr(source) + ")",
-    "--lab-user", "lab1", "--profile", "ms-pnt-410", "--merge-existing",
-], check=True)
-PY
-```
-
-The initializer retains existing declarations and SQL revisions; it does not
-clear specifications. Removing a specification in the UI archives it, and uploading
-identical bytes restores its prior analysis with an explicit receipt. A genuinely
-fresh trial workspace must be provisioned separately by the operator. Never drop
-SQL tables or delete the application volume to simulate a clean upload.
-
 ### Connect and deploy local code
 
 The official CLI can run through npm without global installation:
@@ -146,22 +124,9 @@ Select the intended project, `production` environment and `scione-web` service.
 `--no-gitignore`. The deployment uploads the current working tree, including
 uncommitted source changes; confirm the intended branch and local tests first.
 
-Install the pinned authoring SDK with `npm ci --prefix .railway --ignore-scripts`,
-then preview the [infrastructure definition](../../.railway/README.md) with
-`npx --yes @railway/cli config plan --file .railway/railway.ts`. Review it before
-applying. The definition retains the existing Web data volume; never remove that
-resource or its `/data` attachment during a routine update. Provider/account
-values remain unmanaged by infrastructure source.
-
-For a fresh clone or another client project, first inspect
-`.railway/railway.ts`: it currently names `sweet-possibility` and explicitly
-retains `scione-web-volume` in `sfo` at 500 MB. Adapt the project name and the
-volume's actual name, region and size to that installation before planning.
-Do not blindly apply this project's volume declaration elsewhere. A service
-attachment removal can be destructive even if the plan says "0 to destroy";
-check the detailed diff and destructive warnings. Never detach `/data`, shrink
-or delete a data volume during an ordinary code release. Keep MySQL separately
-managed, and do not add it to this partial without reviewing ownership.
+Set the web service and storage settings for the target project in the Railway
+dashboard. Verify the existing volume attachment at `/data` and the database volume
+before updating an installation. Preserve both volumes during routine code releases.
 
 The important runtime settings are:
 
@@ -193,6 +158,38 @@ After the first successful startup, remove `SCIONE_BOOTSTRAP_ACCOUNTS` from the 
 service variables. Existing accounts remain in MySQL; a restart does not require
 the plaintext bootstrap list. Retain the private operator file only as needed for
 initial credential delivery, then rotate or remove it according to handoff policy.
+
+### Optional coatings profile
+
+After the linked Web service has started and the bootstrap secret has been
+removed, check that the intended lab account can sign in. Each new lab starts
+with 70 synthetic service declarations. To add the 12 fictional coatings
+declarations for MS-PNT-410, run this command from the repository root with
+operator SSH access to the running service. It sends the initializer script
+from the checkout to the container. Replace `lab1` for each additional lab.
+
+```bash
+python - <<'PY'
+import subprocess
+from pathlib import Path
+source = Path("scripts/initialize_lab.py").read_text()
+prefix = (
+    "from scione.deployment import prepare_host_environment, prepare_data_directory; "
+    "from scione.config import Settings; prepare_host_environment(); "
+    "prepare_data_directory(Settings()); "
+)
+subprocess.run([
+    "npx", "--yes", "@railway/cli", "ssh", "--service", "scione-web",
+    "python", "-c", prefix + "exec(" + repr(source) + ")",
+    "--lab-user", "lab1", "--profile", "ms-pnt-410", "--merge-existing",
+], check=True)
+PY
+```
+
+The initializer preserves existing declarations, revisions and specifications.
+Removing a specification in the UI archives it. Uploading identical bytes restores
+its prior analysis with an explicit receipt. Provision a separate workspace for a
+fresh trial. Keep the SQL tables and application volume intact.
 
 ## Verify the hosted trial
 
@@ -271,7 +268,7 @@ Use Railway deployment logs, health status, service metrics and workspace usage
 for operations. Logs deliberately omit passwords, database URLs and provider keys;
 developer model artifacts remain tenant-scoped private data. Set an email alert
 and a chosen hard spending limit in Railway. Reaching that limit may stop the
-trial; it does not cap spending at Sail, Fireworks or another inference provider.
+trial; it does not cap spending at the inference provider.
 
 ### Railway's native dashboard
 
@@ -327,7 +324,7 @@ requirements before transfer. GitHub automatic deployment can be connected later
 by an owner who can grant the Railway GitHub App access to the team repository;
 CLI deployment does not require moving or forking it.
 
-Deliver the infrastructure definition, this runbook, a database/data-volume backup,
+Deliver the project settings, this runbook, an authorized database and file backup,
 provider ownership details and tested recovery steps. Personal student credits are
 not a permanent hosting dependency. This release supports an authenticated trial;
 it does not add public onboarding, SSO, email delivery, formal quote approval or
