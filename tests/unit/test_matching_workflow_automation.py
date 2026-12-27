@@ -115,12 +115,10 @@ def test_detailed_lab_example_keeps_explicit_gap_missing_field_and_provenance():
     assert negative.stage == "after_cycle"
 
 
-def test_selected_source_quotes_are_literal_in_the_synthetic_pdf():
+def test_selected_source_quotes_are_literal_in_the_synthetic_pdf(source_pdf_path):
     pymupdf = pytest.importorskip("pymupdf")
     fixture = reference()
-    source = Path(__file__).resolve().parents[2] / fixture["source_pdf"]
-    if not source.exists():
-        pytest.skip("Optional source PDF is local; the frozen quotations remain available.")
+    source = source_pdf_path(fixture["source_pdf"])
     assert hashlib.sha256(source.read_bytes()).hexdigest() == fixture["source_pdf_sha256"]
     with pymupdf.open(source) as pdf:
         pages = [page.get_text(sort=True) for page in pdf]

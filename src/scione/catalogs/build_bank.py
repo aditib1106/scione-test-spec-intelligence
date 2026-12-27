@@ -1,4 +1,4 @@
-"""Explicitly rebuild packaged synthetic identity metadata from teammate files.
+"""Rebuild the packaged synthetic method catalog from reviewed source records.
 
 Run manually after reviewing a source update. Startup never scans customer PDFs,
 imports a lab workbook, calls a model or derives aliases from expected outputs.
@@ -22,7 +22,14 @@ _MAIN = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
 
 def audited_identifiers(path: Path) -> set[str]:
-    """Read explicit method-ID cells; other audit labels never become metadata."""
+    """Read the handoff CSV or the original workbook's method-ID column."""
+
+    if path.suffix.lower() == ".csv":
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            rows = csv.DictReader(stream)
+            if "Test document ID" not in (rows.fieldnames or ()):
+                raise MethodBankError("The audit CSV needs a Test document ID column.")
+            return {row["Test document ID"] for row in rows if row["Test document ID"]}
 
     with ZipFile(path) as archive:
         strings = []
@@ -135,8 +142,8 @@ def build_bank(
     destination.mkdir(parents=True, exist_ok=True)
     (destination / "synthetic_method_bank_v1.csv.gz").write_bytes(gzip.compress(content, mtime=0))
     (destination / "runtime_bank_excerpt_v1.json").write_bytes(raw_excerpt)
-    (destination / "bank_manifest_v1.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    (destination / "bank_manifest_v1.json").write_bytes(
+        (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()
     )
     return manifest
 
@@ -144,7 +151,7 @@ def build_bank(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True)
-    parser.add_argument("--audit", type=Path, required=True)
+    parser.add_argument("--audit", type=Path, required=True, help="Method ID CSV or audit XLSX")
     parser.add_argument("--lab-csv", type=Path)
     parser.add_argument("--output", type=Path, default=Path(__file__).parent / "data")
     args = parser.parse_args()

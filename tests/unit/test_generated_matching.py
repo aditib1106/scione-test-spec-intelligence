@@ -2,7 +2,6 @@
 
 from copy import deepcopy
 from decimal import Decimal
-from pathlib import Path
 
 import pytest
 
@@ -53,13 +52,12 @@ def test_bounded_candidates_never_borrow_another_scenarios_lab_row(fixture, batc
     assert all(case["id"] not in payload for case in bundle["cases"])
 
 
-def test_physical_source_provenance_is_exact_and_addenda_are_explicit(fixture):
+def test_physical_source_provenance_is_exact_and_addenda_are_explicit(fixture, source_pdf_path):
     pymupdf = pytest.importorskip("pymupdf")
-    root = Path(__file__).resolve().parents[2]
     checked = 0
     for case in fixture["cases"]:
         source = case["source"]
-        path = root / source["pdf"]
+        path = source_pdf_path(source["pdf"])
         if path.exists():
             with pymupdf.open(path) as pdf:
                 for evidence in source["evidence"]:
@@ -72,8 +70,7 @@ def test_physical_source_provenance_is_exact_and_addenda_are_explicit(fixture):
             assert source["addendum"].startswith("Controlled synthetic addendum:")
         else:
             assert source["addendum"] is None
-    if not checked:
-        pytest.skip("Optional source PDFs are local; frozen quoted evidence remains available.")
+    assert checked > 0
 
 
 def test_oracle_and_rules_remain_policy_probes_not_model_accuracy(fixture):

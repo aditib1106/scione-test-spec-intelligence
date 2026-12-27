@@ -1,6 +1,7 @@
 """Synthetic metadata lookup retains identity and never establishes lab support."""
 
 import csv
+import gzip
 import io
 from pathlib import Path
 
@@ -12,6 +13,7 @@ from scione.catalogs.bank import (
     load_bank_manifest,
     load_synthetic_method_bank,
 )
+from scione.catalogs.build_bank import build_bank
 from scione.catalogs.generated import canonical_test_id_for_family, method_id_for_record
 from scione.catalogs.seed import default_csp301_lab, load_reference_catalog
 from scione.reports.matching import _method_resolution
@@ -24,6 +26,17 @@ def _csv(rows: list[dict[str, str]]) -> bytes:
     writer.writeheader()
     writer.writerows(rows)
     return text.getvalue().encode()
+
+
+def test_handoff_sources_reproduce_the_packaged_catalog(tmp_path):
+    root = Path(__file__).resolve().parents[2]
+    data = root / "src/scione/catalogs/data"
+    inputs = root / "docs/reference-data"
+    source = tmp_path / "test_methods.csv"
+    source.write_bytes(gzip.decompress((data / "synthetic_method_bank_v1.csv.gz").read_bytes()))
+    build_bank(source, inputs / "method_ids.csv", tmp_path, lab_csv=inputs / "lab_capability.csv")
+    for name in ("bank_manifest_v1.json", "runtime_bank_excerpt_v1.json"):
+        assert (tmp_path / name).read_bytes() == (data / name).read_bytes()
 
 
 def test_packaged_bank_retains_all_source_rows_but_runtime_catalog_is_bounded() -> None:

@@ -4,6 +4,8 @@
 # and makes the integrity check fail before any work can start.
 src/scione/catalogs/data/*.json -text
 src/scione/catalogs/data/*.csv.gz -text binary
+docs/reference-data/*.csv -text
+tests/fixtures/*.json -text
 
 # Source page text the evaluation quotes from; a quote is matched against these
 # bytes, so they must not be translated either.

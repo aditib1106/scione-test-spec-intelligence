@@ -12,7 +12,7 @@ from scione.catalogs.models import LabProfile
 
 def development_lab_baseline() -> LabProfile:
     payload = json.loads(
-        files("scione.catalogs").joinpath("data/development_lab_baseline_v1.json").read_text()
+        files("scione.catalogs").joinpath("data/development_lab_baseline_v1.json").read_bytes()
     )
     if payload.get("synthetic") is not True:
         raise ValueError("Development declarations must be explicitly synthetic.")
@@ -27,7 +27,7 @@ def ms_pnt_410_lab_baseline() -> LabProfile:
     baseline or implies that a client lab owns these capabilities.
     """
     payload = json.loads(
-        files("scione.catalogs").joinpath("data/ms_pnt_410_lab_baseline_v1.json").read_text()
+        files("scione.catalogs").joinpath("data/ms_pnt_410_lab_baseline_v1.json").read_bytes()
     )
     if payload.get("synthetic") is not True:
         raise ValueError("MS-PNT-410 test declarations must be explicitly synthetic.")
