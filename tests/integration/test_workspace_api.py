@@ -77,6 +77,10 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         gemini_api_key=None,
         fireworks_api_key=None,
         sail_api_key=None,
+        openai_api_key=None,
+        azure_openai_api_key=None,
+        openai_model="",
+        azure_openai_deployment="",
     )
 
     def reject_model_call(*_args: object, **_kwargs: object) -> None:
@@ -216,6 +220,27 @@ def test_empty_workspace_is_local_and_does_not_seed_demo_or_analyze(client):
             "id": "sail",
             "label": "Sail",
             "model": "zai-org/GLM-5.3",
+            "available": False,
+            "output_limit": 12288,
+        },
+        {
+            "id": "openai",
+            "label": "OpenAI",
+            "model": "",
+            "available": False,
+            "output_limit": 12288,
+        },
+        {
+            "id": "azure_openai",
+            "label": "Azure OpenAI",
+            "model": "",
+            "available": False,
+            "output_limit": 12288,
+        },
+        {
+            "id": "compatible",
+            "label": "Configured model service",
+            "model": "",
             "available": False,
             "output_limit": 12288,
         },

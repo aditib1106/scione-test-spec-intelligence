@@ -1,18 +1,19 @@
-"""Prepare private Railway variables and fresh trial accounts; deploy nothing.
+"""Generate private initial accounts for an organization or a pilot.
 
-Run from the repository root. Secrets are written only to ignored mode-0600
-files, never printed or passed as command arguments. Re-running retains account
-passwords and refreshes the selected provider configuration from local settings.
+Use --accounts-only for an operator-managed host. The original no-argument
+command also prepares Railway variables using the selected provider settings.
+Each mode keeps its own credentials on repeat runs.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 from pathlib import Path
 
 from scione.auth.passwords import generated_password
-from scione.config import Settings
+from scione.config import EXPLICIT_MODEL_PROVIDERS, PROVIDERS, ConfigurationError, Settings
 
 ROOT = Path(__file__).resolve().parents[1]
 PRIVATE = ROOT / "local_data" / "deployment" / "private"
@@ -34,15 +35,19 @@ def write_private(path: Path, value) -> None:
         temporary.unlink(missing_ok=True)
 
 
-def deployment_accounts(path: Path) -> list[dict]:
+def deployment_accounts(path: Path, *, lab_name: str | None = None) -> list[dict]:
     if path.is_symlink() or any(parent.is_symlink() for parent in path.parents):
         raise ValueError("Deployment secrets must not use symlinks.")
     if path.exists():
-        accounts = json.loads(path.read_text())
+        accounts = json.loads(path.read_bytes())
         from scione.auth.bootstrap import BootstrapAccount
 
+        if not isinstance(accounts, list) or not accounts:
+            raise ValueError("Expected a nonempty list of initial accounts.")
         for account in accounts:
-            BootstrapAccount.model_validate(account)
+            current = BootstrapAccount.model_validate(account)
+            if lab_name and (current.lab_name != lab_name or current.seed_development_lab):
+                raise ValueError("This account file belongs to a different setup.")
         return accounts
     definitions = [
         ("admin", "Platform administrator", "maintainer", "Lab 1", True),
@@ -51,6 +56,11 @@ def deployment_accounts(path: Path) -> list[dict]:
         ("lab3", "Lab 3 user", "lab", "Lab 3", True),
         ("lab4", "Lab 4 user", "lab", "Lab 4", True),
     ]
+    if lab_name:
+        definitions = [
+            ("admin", "Platform administrator", "maintainer", lab_name, False),
+            ("reviewer", "Lab reviewer", "lab", lab_name, False),
+        ]
     accounts = [
         {
             "username": name, "password": generated_password(), "display_name": display,
@@ -64,11 +74,13 @@ def deployment_accounts(path: Path) -> list[dict]:
 
 def deployment_variables(settings: Settings, accounts: list[dict]) -> dict[str, str]:
     provider = settings.model_provider
-    if provider not in {"sail", "fireworks", "gemini", "groq"}:
+    if provider not in PROVIDERS:
         raise ValueError("Choose a supported server inference provider.")
-    secret = getattr(settings, f"{provider}_api_key")
-    if not secret or not secret.get_secret_value().strip():
-        raise ValueError("Configure the selected provider's API key locally first.")
+    try:
+        key = settings.require_api_key(provider)
+        model = settings.require_model(provider)
+    except ConfigurationError as exc:
+        raise ValueError(str(exc)) from None
     values = {
         "SCIONE_ENVIRONMENT": "production",
         "SCIONE_AUTH_ENABLED": "true",
@@ -84,13 +96,28 @@ def deployment_variables(settings: Settings, accounts: list[dict]) -> dict[str, 
         "SCIONE_MATCHING_INPUT_CHARACTER_LIMIT": str(
             settings.scione_matching_input_character_limit
         ),
-        f"{provider.upper()}_API_KEY": secret.get_secret_value(),
-        f"{provider.upper()}_MODEL": getattr(settings, f"{provider}_model"),
+        f"{provider.upper()}_MODEL": model,
         f"{provider.upper()}_TIMEOUT_SECONDS": str(
             getattr(settings, f"{provider}_timeout_seconds")
         ),
-        f"{provider.upper()}_TEMPERATURE": "0.0",
     }
+    if key:
+        values[f"{provider.upper()}_API_KEY"] = key
+    if provider == "compatible":
+        values.update(
+            COMPATIBLE_BASE_URL=settings.compatible_base_url,
+            COMPATIBLE_AUTH=settings.compatible_auth,
+            COMPATIBLE_OUTPUT_MODE=settings.compatible_output_mode,
+            COMPATIBLE_TOKEN_FIELD=settings.compatible_token_field,
+            COMPATIBLE_ALLOW_DOCKER_HTTP=str(settings.compatible_allow_docker_http).lower(),
+        )
+        if settings.compatible_ca_file:
+            values["COMPATIBLE_CA_FILE"] = settings.compatible_ca_file
+    if provider == "azure_openai":
+        values["AZURE_OPENAI_DEPLOYMENT"] = values.pop("AZURE_OPENAI_MODEL")
+        values["AZURE_OPENAI_ENDPOINT"] = settings.azure_openai_endpoint
+    if provider not in EXPLICIT_MODEL_PROVIDERS:
+        values[f"{provider.upper()}_TEMPERATURE"] = "0.0"
     if provider == "groq":
         values["GROQ_MAX_RETRIES"] = "0"
         values["GROQ_MAX_COMPLETION_TOKENS"] = str(settings.groq_max_completion_tokens)
@@ -110,17 +137,34 @@ def deployment_variables(settings: Settings, accounts: list[dict]) -> dict[str, 
     return values
 
 
-def main() -> int:
-    accounts_file = PRIVATE / "account-credentials.json"
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--accounts-only", action="store_true",
+        help="Prepare a separate account list without reading provider or Railway settings.",
+    )
+    parser.add_argument(
+        "--lab-name", type=str.strip,
+        help="With --accounts-only, create one empty lab with an administrator and a reviewer.",
+    )
+    args = parser.parse_args(argv)
+    directory = PRIVATE / "self-hosted" if args.accounts_only else PRIVATE
+    if args.lab_name is not None:
+        if not args.accounts_only or not 1 <= len(args.lab_name) <= 300:
+            parser.error("--lab-name requires --accounts-only and a name of 1 to 300 characters.")
+        directory = PRIVATE / "organization"
+    accounts_file = directory / "account-credentials.json"
     variables_file = PRIVATE / "railway-variables.json"
     try:
-        accounts = deployment_accounts(accounts_file)
-        write_private(variables_file, deployment_variables(Settings(), accounts))
+        accounts = deployment_accounts(accounts_file, lab_name=args.lab_name)
+        if not args.accounts_only:
+            write_private(variables_file, deployment_variables(Settings(), accounts))
     except (OSError, ValueError):
-        print("Preparation stopped. Check provider settings and the private output directory.")
+        print("Preparation stopped. Check the settings and any existing private account file.")
         return 1
     print(f"Private initial login details: {accounts_file}")
-    print(f"Private Railway variables: {variables_file}")
+    if not args.accounts_only:
+        print(f"Private Railway variables: {variables_file}")
     print("No services were created, no code was uploaded and no model was called.")
     return 0
 

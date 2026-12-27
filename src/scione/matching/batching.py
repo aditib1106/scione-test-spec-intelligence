@@ -13,6 +13,7 @@ from datetime import UTC, datetime
 from typing import Any
 from uuid import uuid4
 
+from scione.config import PARALLEL_PROVIDERS
 from scione.inference_progress import ProgressProvider, ProgressReporter
 from scione.matching.keyed_wire import KEYED_WIRE_VERSION
 from scione.matching.models import MatchingInput, SemanticMatchingOutput, SemanticMatchingRun
@@ -314,7 +315,7 @@ def run_bounded_matching(
         return result
 
     children: list[SemanticMatchingRun] = []
-    concurrency = max_concurrent_batches if provider.provider_name in {"sail", "fireworks"} else 1
+    concurrency = max_concurrent_batches if provider.provider_name in PARALLEL_PROVIDERS else 1
     plan.manifest["max_concurrent_batches"] = concurrency
     plan.manifest["latency_semantics"] = "wall_time_ms" if concurrency > 1 else "sum_child_ms"
     failure = None

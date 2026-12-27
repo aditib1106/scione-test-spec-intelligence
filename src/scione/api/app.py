@@ -72,7 +72,7 @@ from scione.catalogs.examples import (
 )
 from scione.catalogs.lab_store import LabVersionConflict
 from scione.catalogs.seed import default_csp301_lab
-from scione.config import ConfigurationError, Settings
+from scione.config import PROVIDERS, ConfigurationError, Settings
 from scione.inference_progress import ProgressReporter
 from scione.library.assessment_reviews import SQLAssessmentReviews
 from scione.library.reset import reset_library_workspace
@@ -274,11 +274,23 @@ def create_app(settings: Settings | None = None, frontend_dir: Path | None = Non
         )
         return result
 
+    def inference_settings(body):
+        limit_field = (
+            "groq_max_completion_tokens" if body.provider == "groq"
+            else f"{body.provider}_max_output_tokens"
+        )
+        overrides = {limit_field: body.output_limit, "scione_single_attempt_mode": True}
+        if hasattr(config, f"{body.provider}_temperature"):
+            overrides[f"{body.provider}_temperature"] = 0.0
+        return config.model_copy(update=overrides)
+
     def managed_inference(body):
         if not lab_request():
+            if config.scione_environment == "production" and body.provider != config.model_provider:
+                raise HTTPException(403, "Select the provider configured for this installation.")
             return body
         provider = config.model_provider.strip().casefold()
-        if provider not in {"sail", "fireworks", "groq", "gemini"}:
+        if provider not in PROVIDERS:
             raise HTTPException(503, "Analysis is not configured. Contact your administrator.")
         if not config.provider_configured(provider):
             raise HTTPException(503, "Analysis is unavailable. Contact your administrator.")
@@ -608,19 +620,7 @@ def create_app(settings: Settings | None = None, frontend_dir: Path | None = Non
                 "Allow sending these requirements and lab declarations "
                 "to the selected model API before running matching.",
             )
-        selected = config.model_copy(
-            update={
-                "groq_max_completion_tokens": body.output_limit,
-                "gemini_max_output_tokens": body.output_limit,
-                "fireworks_max_output_tokens": body.output_limit,
-                "sail_max_output_tokens": body.output_limit,
-                "groq_temperature": 0.0,
-                "gemini_temperature": 0.0,
-                "fireworks_temperature": 0.0,
-                "sail_temperature": 0.0,
-                "scione_single_attempt_mode": True,
-            }
-        )
+        selected = inference_settings(body)
         try:
             provider = create_configured_provider(
                 selected, provider_name=body.provider, model_name=body.model
@@ -932,7 +932,7 @@ def create_app(settings: Settings | None = None, frontend_dir: Path | None = Non
             body.provider == "gemini" and body.free_tier_confirmed
         )
         if not body.permission or (
-            body.provider in {"gemini", "fireworks", "sail"} and not usage_acknowledged
+            body.provider != "groq" and not usage_acknowledged
         ):
             raise HTTPException(
                 400, "Confirm sending permission and acknowledge the provider's API usage terms."
@@ -942,19 +942,7 @@ def create_app(settings: Settings | None = None, frontend_dir: Path | None = Non
         try:
             build_plan(stored.document, body.strategy)
             adapter = create_configured_provider(
-                config.model_copy(
-                    update={
-                        "groq_max_completion_tokens": body.output_limit,
-                        "groq_temperature": 0.0,
-                        "gemini_max_output_tokens": body.output_limit,
-                        "gemini_temperature": 0.0,
-                        "fireworks_max_output_tokens": body.output_limit,
-                        "sail_max_output_tokens": body.output_limit,
-                        "fireworks_temperature": 0.0,
-                        "sail_temperature": 0.0,
-                        "scione_single_attempt_mode": True,
-                    }
-                ),
+                inference_settings(body),
                 provider_name=body.provider,
                 model_name=body.model,
             )
@@ -1156,4 +1144,10 @@ def create_app(settings: Settings | None = None, frontend_dir: Path | None = Non
     return app
 
 
-app = create_app()
+def __getattr__(name: str):
+    """Keep the ASGI entry point lazy for tools importing the app factory."""
+    if name != "app":
+        raise AttributeError(name)
+    instance = create_app()
+    globals()["app"] = instance
+    return instance

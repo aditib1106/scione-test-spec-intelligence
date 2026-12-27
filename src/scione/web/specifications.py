@@ -230,6 +230,9 @@ def _key_is_ready(settings: Settings, provider: str) -> bool:
 def _render_extraction_controls(
     settings: Settings, store: FileSpecStore, stored: StoredSpecification, *, has_result: bool
 ) -> None:
+    if settings.model_provider in {"compatible", "openai", "azure_openai"}:
+        st.info("Use the React workspace for the configured model service.")
+        return
     with st.popover(
         "Analyze again" if has_result else "Analyze PDF",
         icon=":material/auto_awesome:",

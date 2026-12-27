@@ -291,8 +291,13 @@ class Workspace:
             ("gemini", "Gemini"),
             ("fireworks", "Fireworks"),
             ("sail", "Sail"),
+            ("openai", "OpenAI"),
+            ("azure_openai", "Azure OpenAI"),
+            ("compatible", "Configured model service"),
         ]
         preferred = self.settings.model_provider.strip().casefold()
+        if self.settings.scione_environment == "production" or preferred == "compatible":
+            choices = [item for item in choices if item[0] == preferred]
         if self.settings.provider_configured(preferred):
             choices.sort(key=lambda item: item[0] != preferred)
         for provider, label in choices:
@@ -319,6 +324,7 @@ class Workspace:
             "catalog": self.catalog_for_lab(lab),
             "documents": [asdict(item) for item in self.active_documents()],
             "providers": providers,
+            "can_reset_workspace": not self.settings.scione_database_url,
         }
 
     def active_documents(self):

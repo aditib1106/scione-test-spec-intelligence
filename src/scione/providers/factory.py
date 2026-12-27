@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from scione.config import ConfigurationError, Settings
+from scione.config import EXPLICIT_MODEL_PROVIDERS, ConfigurationError, Settings
 from scione.providers.base import ModelProvider
 from scione.providers.gemini import GeminiModelProvider
 from scione.providers.groq import GroqModelProvider
-from scione.providers.openai_compatible import OpenAICompatibleModelProvider
+from scione.providers.openai_compatible import ChatEndpoint, OpenAICompatibleModelProvider
 
 
 def create_configured_provider(
@@ -18,6 +18,24 @@ def create_configured_provider(
     """Build the selected adapter without coupling the extraction runner to a vendor."""
 
     selected_provider = (provider_name or settings.model_provider).strip().casefold()
+    if not selected_provider:
+        raise ConfigurationError("Select an approved MODEL_PROVIDER before running analysis.")
+    if settings.model_provider == "compatible" and selected_provider != "compatible":
+        raise ConfigurationError("Use the administrator's configured model service.")
+    if selected_provider in EXPLICIT_MODEL_PROVIDERS:
+        return OpenAICompatibleModelProvider(
+            provider_name=selected_provider,
+            api_key=settings.require_api_key(selected_provider),
+            model_name=settings.require_model(selected_provider, model_name),
+            endpoint=(
+                ChatEndpoint.from_settings(settings) if selected_provider == "compatible" else None
+            ),
+            timeout_seconds=getattr(settings, f"{selected_provider}_timeout_seconds"),
+            max_output_tokens=getattr(settings, f"{selected_provider}_max_output_tokens"),
+            azure_endpoint=(
+                settings.azure_openai_endpoint if selected_provider == "azure_openai" else None
+            ),
+        )
     max_retries = 0 if settings.scione_single_attempt_mode else None
     if selected_provider == "groq":
         return GroqModelProvider(

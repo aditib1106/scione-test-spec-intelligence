@@ -7,9 +7,8 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from scione.catalogs.models import LabCapability
+from scione.config import ProviderName
 from scione.specifications.models import CustomerRequirement
-
-ProviderName = Literal["groq", "gemini", "fireworks", "sail"]
 
 
 class WriteModel(BaseModel):
