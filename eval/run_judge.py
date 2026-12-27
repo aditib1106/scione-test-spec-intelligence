@@ -1,19 +1,17 @@
 """Run the judge over what the scorer could not settle.
 
-The scorer must have run first: this reads its output rather than re-deciding
-anything, which is what keeps the rules' verdicts final.
+Run the extraction scorer first as described in eval/README.md. This script
+reads its output and leaves the rules' verdicts intact.
 
-    py -m pip install -e .            # once, in the repo
-    py eval/run_judge.py --results eval/results --key eval/answer_key_extraction_v3.json \
-        --pages eval/pages --out eval/results
+    python eval/run_judge.py --results local_data/evaluation/extraction \\
+        --key eval/answer_key_extraction_v3.json --pages eval/pages \\
+        --out local_data/evaluation/judge
 
-This calls the configured model provider, so it costs API calls and needs a
-working `.env` (MODEL_PROVIDER plus that provider's key). It cannot run in an
-environment without network access to the provider.
+Requires a reachable model service configured as in docs/model-configuration.md.
+Hosted inference may incur charges.
 
-Calibration runs first, every time. If the judge does not clear the gate it
-does not grade a single real referral, and the run exits saying so. That is
-the agreed behaviour, not a failure of this script.
+Calibration runs first. If it fails or is inconclusive, the script reports
+the outcome and exits before grading referrals.
 """
 from __future__ import annotations
 
@@ -84,7 +82,9 @@ def _load_pages(folder: Path) -> dict[tuple[str, int], str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("--results", type=Path, required=True,
                         help="folder holding extraction_facts.csv and extraction_requirements.csv")
     parser.add_argument("--key", type=Path, required=True)
@@ -108,8 +108,7 @@ def main() -> int:
     try:
         provider = create_configured_provider(Settings())
     except ConfigurationError as exc:
-        sys.exit(f"Provider not configured: {exc}\nSet MODEL_PROVIDER and that provider's "
-                 f"key in .env, the same way the extraction run needs them.")
+        sys.exit(f"Provider not configured: {exc}\nSee docs/model-configuration.md.")
 
     print(f"judge {JUDGE_PROMPT_VERSION} on {provider.provider_name}/{provider.model_name}")
 

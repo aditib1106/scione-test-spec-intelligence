@@ -1,13 +1,9 @@
-"""What did the extraction step actually say about its own claims?
+"""Count how many extracted claims the system mapped to registry parameters.
 
-Offline, no model calls. Reads a folder of extraction output and counts how
-each claim arrived: did the system resolve it to a registry parameter, or did
-it hand it over unresolved? A comparison can only compare resolved claims, so
-this number bounds everything the comparison step can possibly do, and it is
-the system's own verdict on its own output rather than anything this harness
-decided.
+This offline check reads saved extraction JSON and makes no model calls.
+It reports the recorded normalization states and lists unresolved labels.
 
-    py eval\\inspect_predictions.py --pred eval\\predictions-sail2
+    python eval/inspect_predictions.py --pred eval/predictions-sail2
 """
 from __future__ import annotations
 
@@ -20,7 +16,9 @@ SIDECARS = ("run", "failure")
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     ap.add_argument("--pred", type=Path, required=True)
     args = ap.parse_args()
 
